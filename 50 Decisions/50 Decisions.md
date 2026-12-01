@@ -45,5 +45,6 @@ Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0
 - [[ADR-0027 Shell popup and tooltip fade]]
 - [[ADR-0028 Tree rows are flat in the accessibility tree]]
 - [[ADR-0029 Desktop density and type scale]]
+- [[ADR-0030 OS window frames on Windows and macOS]] (proposed)
 
 Back to [[Index]].

@@ -15,6 +15,9 @@ depends_on: []
 > [!important] Status
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-11-21. The owner can overturn it. Raised in the Phase 2 review (decision 1).
 
+> [!note] Amended
+> [[ADR-0030 OS window frames on Windows and macOS]] (proposed, 2026-12-01): the 6 dp window resize border of this record applies to the borderless window on Linux only; Windows and macOS windows use the OS frame. The splitter rules apply everywhere.
+
 ## Context
 
 The 6 dp window resize border is below the 24 dp minimum pointer target of WCAG 2.2 SC 2.5.8, and a splitter resized by dragging needs a single-pointer alternative under SC 2.5.7. Evidence: [[Window]], [[Splitter]], [[Dock]].
