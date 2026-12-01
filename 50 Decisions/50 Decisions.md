@@ -46,5 +46,6 @@ Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0
 - [[ADR-0028 Tree rows are flat in the accessibility tree]]
 - [[ADR-0029 Desktop density and type scale]]
 - [[ADR-0030 OS window frames on Windows and macOS]]
+- [[ADR-0031 Platform scope, Linux only until the frameworks are stable]] (proposed)
 
 Back to [[Index]].

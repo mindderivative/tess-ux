@@ -15,6 +15,9 @@ depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004
 > [!info] Summary
 > The Title Bar is the window's own strip when the application draws it (a borderless window on Linux only; Windows and macOS use the OS frame, [[ADR-0030 OS window frames on Windows and macOS]]): icon, title, the application's own controls and the three window buttons (minimise, maximise or restore, close), and the region the user drags to move the window. MD3's [top app bar](https://m3.material.io/components/top-app-bar/overview) sits inside a window and is not a title bar, so this element is Tesserae-specific. Source of truth in code: see Status in code.
 
+> [!warning] Platform scope
+> From 2026-12-02 Tesserae specifies and tests Linux only ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]). The window bar is a Linux element; what this note says about Windows and macOS using the OS frame ([[ADR-0030 OS window frames on Windows and macOS]]) is the planned target and is `deferred`.
+
 ## Purpose
 
 A title bar names the window, carries the window controls and gives a large target to move the window by. A framework-drawn bar lets the application put its own controls (tabs, search, menu) into the bar and follow its theme in light and dark.

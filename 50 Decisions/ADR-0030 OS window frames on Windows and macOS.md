@@ -15,6 +15,9 @@ depends_on: ["[[ADR-0014 Window resize border and splitter alternative]]", "[[AD
 > [!important] Status
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-12-01, implementing the direction the owner approved on 2026-11-28. The owner can overturn it. Amends [[ADR-0014 Window resize border and splitter alternative]] and [[ADR-0015 System menu default in borderless windows]].
 
+> [!warning] Windows and macOS rules deferred
+> [[ADR-0031 Platform scope, Linux only until the frameworks are stable]] (2026-12-02, owner decision) pauses Windows and macOS work in every Tesserae project. The rules of this record for Windows and macOS (the OS frame, `Borderless` ignored with a warning, the OS system menu and snap layouts) stay as the planned target and are `deferred`: they are not implemented or tested now. The Linux rules of this record are in force.
+
 ## Context
 
 [[Window]], [[Title Bar]] and [[Application Window]] specify a `Borderless` window whose title bar, 1 dp border and 6 dp resize border the application draws, with rules for macOS (a transparent OS title bar with traffic lights and an inset) and Windows (46 dp window buttons, snap layouts as a gap). Evidence gathered for the owner (a research note from the Researcher bot, relayed by the Orchestrator; the vault did not re-fetch the sources):
