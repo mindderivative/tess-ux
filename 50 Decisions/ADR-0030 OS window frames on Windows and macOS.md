@@ -1,7 +1,7 @@
 ---
 title: ADR-0030 OS window frames on Windows and macOS
 type: adr
-status: proposed
+status: accepted
 owner: phil
 created: 2026-12-01
 updated: 2026-12-01
@@ -13,7 +13,7 @@ depends_on: ["[[ADR-0014 Window resize border and splitter alternative]]", "[[AD
 # ADR-0030 OS window frames on Windows and macOS
 
 > [!important] Status
-> `proposed`. Amends [[ADR-0014 Window resize border and splitter alternative]] and [[ADR-0015 System menu default in borderless windows]]. The owner approved the direction (relayed by bot:Orchestrator, 2026-12-01); this record writes it down and waits for `bot:Orchestrator` to accept it under the owner's delegation.
+> `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-12-01, implementing the direction the owner approved on 2026-11-28. The owner can overturn it. Amends [[ADR-0014 Window resize border and splitter alternative]] and [[ADR-0015 System menu default in borderless windows]].
 
 ## Context
 

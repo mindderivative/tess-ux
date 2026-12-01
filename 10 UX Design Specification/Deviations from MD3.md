@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-01
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -235,6 +235,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | Desktop window with minimum size, drag regions and resize border | MD3 specifies content for window size classes, not the window | [[ADR-0002 Desktop density levels and target sizes]] |
 | Minimum pane width 320 dp and the minimum window rule | desktop panes; chapter 10 | [[ADR-0010 Document structure of the specifications]] |
+| Application-drawn window chrome exists on Linux only; Windows and macOS use the OS frame | the OS provides snap layouts, the system menu, keyboard move and resize and (macOS) pointer resize that an undecorated window lacks in the engine | [[ADR-0030 OS window frames on Windows and macOS]] |
 
 ## [[Applications Module]]
 
@@ -1073,11 +1074,12 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | The element exists (MD3 has the top app bar inside the window, no title bar) | a framework-drawn window frame needs a drag region and window buttons | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Height 40, 32, 28 dp by density (MD3 small top app bar container 64 dp in the deprecated tokens of Material Web `_md-comp-top-app-bar-small.scss`) | desktop title bars are about 30 to 40 dp; the bar follows the control height tokens | [[ADR-0002 Desktop density levels and target sizes]] |
-| Window buttons 46 dp wide, 16 dp glyph | the desktop standard on Windows; MD3 icon button is 40 by 40 | [[ADR-0002 Desktop density levels and target sizes]] |
+| Window buttons 46 dp wide, 16 dp glyph | a design choice for the Linux window bar; MD3 icon button is 40 by 40 | [[ADR-0002 Desktop density levels and target sizes]] |
 | Close hover and pressed layer in `error` | desktops colour close red; `error_container` is too pale at an 8 percent layer | [[ADR-0009 State layer percentages]] |
 | Inactive fade to 0.6 | desktop convention for an inactive title bar; MD3 has no window focus state | [[ADR-0002 Desktop density levels and target sizes]] |
 | Inward focus ring on the window buttons | the buttons touch the window edge; an outward ring would be clipped | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
+| Application-drawn window chrome exists on Linux only; Windows and macOS use the OS frame | the OS provides snap layouts, the system menu, keyboard move and resize and (macOS) pointer resize that an undecorated window lacks in the engine | [[ADR-0030 OS window frames on Windows and macOS]] |
 
 ## [[Toggle]]
 
@@ -1197,7 +1199,8 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | A window element exists at all (MD3 has none; it covers window size classes only) | desktop applications own an OS window and need rules for it | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Window minimum size 320 by 240 dp at every density | no MD3 value; 320 dp is the pane minimum of [[10 Layout Overflow and Scrolling]] | [[ADR-0002 Desktop density levels and target sizes]] |
-| Resize border 6 dp, below the 24 dp target minimum | the platform resize path (window manager keyboard resize, title bar maximise and restore) is the equivalent control for WCAG 2.5.8 | [[ADR-0014 Window resize border and splitter alternative]] |
+| Resize border 6 dp, below the 24 dp target minimum (Linux borderless only) | the platform resize path (window manager keyboard resize, title bar maximise and restore) is the equivalent control for WCAG 2.5.8 | [[ADR-0014 Window resize border and splitter alternative]] |
+| Application-drawn window chrome exists on Linux only; Windows and macOS use the OS frame | the OS provides snap layouts, the system menu, keyboard move and resize and (macOS) pointer resize that an undecorated window lacks in the engine | [[ADR-0030 OS window frames on Windows and macOS]] |
 | Initial focus on the first content control | desktop keyboard-first use; MD3 gives no window focus rule | [[ADR-0002 Desktop density levels and target sizes]] |
 
 ## [[Workspaces Module]]
