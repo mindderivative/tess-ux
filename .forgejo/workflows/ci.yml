@@ -1,0 +1,24 @@
+name: Vault checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    container:
+      image: localhost/tess-ci:24.04   # Ubuntu 24.04: system python3 is 3.12, as in the GitHub workflow
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Lint the vault
+        run: python3 tools/lint_vault.py .
+      - name: Check the contrast ratios
+        run: python3 tools/contrast_check.py .
+      - name: Check that the defaults matrix is current
+        run: python3 tools/defaults_matrix.py . --check
+      - name: Check that the deviations register is current
+        run: python3 tools/gen_deviations.py . --check
