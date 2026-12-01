@@ -1,7 +1,7 @@
 ---
 title: ADR-0031 Platform scope, Linux only until the frameworks are stable
 type: adr
-status: proposed
+status: accepted
 owner: phil
 created: 2026-12-02
 updated: 2026-12-02
@@ -13,7 +13,7 @@ depends_on: ["[[ADR-0030 OS window frames on Windows and macOS]]"]
 # ADR-0031 Platform scope, Linux only until the frameworks are stable
 
 > [!important] Status
-> `proposed`. The owner decided this directly (2026-12-02, relayed by bot:Orchestrator); `bot:Orchestrator` accepts it under the delegation for this vault. Amends [[ADR-0030 OS window frames on Windows and macOS]]: its Windows and macOS rules are `deferred`.
+> `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-12-02; it records the owner's direct decision of the same day. The owner can overturn it. Amends [[ADR-0030 OS window frames on Windows and macOS]]: its Windows and macOS rules are `deferred`.
 
 ## Context
 
