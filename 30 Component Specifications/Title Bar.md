@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-01
 tags: [component, frame, title-bar, window, keyboard]
 related: ["[[Window]]", "[[Title Bar|Window Title Bar]]", "[[Application Window]]", "[[Top App Bar]]", "[[Icon Button]]", "[[Tooltip]]", "[[Dialog]]", "[[State Layers]]", "[[Focus Ring]]", "[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Window]]"]
@@ -13,7 +13,7 @@ depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004
 # Title Bar
 
 > [!info] Summary
-> The Title Bar is the window's own strip when the application draws it: icon, title, the application's own controls and the three window buttons (minimise, maximise or restore, close), and the region the user drags to move the window. MD3's [top app bar](https://m3.material.io/components/top-app-bar/overview) sits inside a window and is not a title bar, so this element is Tesserae-specific. Source of truth in code: see Status in code.
+> The Title Bar is the window's own strip when the application draws it (a borderless window on Linux only; Windows and macOS use the OS frame, [[ADR-0030 OS window frames on Windows and macOS]]): icon, title, the application's own controls and the three window buttons (minimise, maximise or restore, close), and the region the user drags to move the window. MD3's [top app bar](https://m3.material.io/components/top-app-bar/overview) sits inside a window and is not a title bar, so this element is Tesserae-specific. Source of truth in code: see Status in code.
 
 ## Purpose
 
@@ -21,26 +21,25 @@ A title bar names the window, carries the window controls and gives a large targ
 
 ## When to use and not
 
-- Use when: the window is `Borderless` and the application draws its own title bar; or a header strip of a dialog or sheet needs a title and a close button (`Buttons: [dismiss]`).
-- Do not use when: the window has the OS title bar (the OS draws it; a view may add a plain header without buttons); a bar inside the window content that is not the window's drag region ([[Top App Bar]]); the toolbar of an editor ([[Toolbar]]).
+- Use when: the window is `Borderless` on Linux and the application draws its own title bar (window bar; Windows and macOS always use the OS frame, [[ADR-0030 OS window frames on Windows and macOS]]); or a header strip of a dialog or sheet needs a title and a close button (`Buttons: [dismiss]`, every platform).
+- Do not use when: the window has the OS title bar (every window on Windows and macOS; the OS draws it, and a view may add a plain header without buttons); a bar inside the window content that is not the window's drag region ([[Top App Bar]]); the toolbar of an editor ([[Toolbar]]).
 - The window buttons are never duplicated by a second set in the view.
 
 ## Anatomy
 
 1. Container: full window width, height per density, the drag region.
-2. Inset (macOS only): room at the start for the OS traffic lights; width from the window's `titlebar_inset`, 0 elsewhere.
-3. Icon (optional): 20 dp.
-4. Title: one line, `title_small` (14/20, weight 500); `title_dense` (13/18) at dense.
-5. Content: the application's own controls between the title and the buttons, growing to push the buttons to the end.
-6. Window buttons: minimise, maximise or restore, close; each 46 dp wide and as high as the bar; 16 dp glyph centred; hidden when the OS shows its own controls.
+2. Icon (optional): 20 dp. The bar has no inset: nothing is reserved at its start.
+3. Title: one line, `title_small` (14/20, weight 500); `title_dense` (13/18) at dense.
+4. Content: the application's own controls between the title and the buttons, growing to push the buttons to the end.
+5. Window buttons: minimise, maximise or restore, close; each 46 dp wide and as high as the bar; 16 dp glyph centred.
 
 ## Variants
 
 | Variant | Use | Differences |
 |---|---|---|
-| Window bar | Borderless window | Drag region; minimise, maximise, close; fades while the window is inactive |
-| Surface bar | Header of a dialog or sheet | `Buttons: [dismiss]`: one 46 dp button that closes the nearest overlay up the tree; no drag region (a press does not move the window), no inset, no fade; in no overlay the button does nothing |
-| Plain header | Bordered window (OS title bar) | `Title_Bar` without buttons: title and icon only |
+| Window bar | Borderless window on Linux only | Drag region; minimise, maximise, close; fades while the window is inactive |
+| Surface bar | Header of a dialog or sheet (every platform; not a window frame) | `Buttons: [dismiss]`: one 46 dp button that closes the nearest overlay up the tree; no drag region (a press does not move the window), no fade; in no overlay the button does nothing |
+| Plain header | Bordered window (OS title bar; always on Windows and macOS) | `Title_Bar` without buttons: title and icon only |
 
 ## States
 
@@ -77,7 +76,7 @@ The close layer is `error` and not `error_container`, because `error_container` 
 | Measure | default | compact | dense | Note |
 |---|---|---|---|---|
 | Bar height | 40 | 32 | 28 | `density.control_height`; tess-ui is 40 at all levels today |
-| Window button width | 46 | 46 | 46 | the Windows desktop size, equals no MD3 value |
+| Window button width | 46 | 46 | 46 | a design choice for the Linux window bar ([[ADR-0030 OS window frames on Windows and macOS]]), equals no MD3 value |
 | Window button height | bar height | bar height | bar height | hit area 46 by 40, 46 by 32, 46 by 28, at least 24 by 24 at every level |
 | Glyph | 16 | 16 | 16 | centred in the button |
 | Icon | 20 | 20 | 20 | |
@@ -89,7 +88,7 @@ A project sets the bar height with `Style { Height: ... }`; every part follows (
 
 ## Dimensions and defaults
 
-Bar height at each density is derived from the control heights (`density.control_height` 40, 32, 28), which the Sizing table already states; MD3 has no title bar. The window buttons are 46 dp wide (the Windows desktop size) and as high as the bar.
+Bar height at each density is derived from the control heights (`density.control_height` 40, 32, 28), which the Sizing table already states; MD3 has no title bar. The window buttons of the Linux window bar are 46 dp wide (a design choice) and as high as the bar.
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -120,10 +119,9 @@ Bar height at each density is derived from the control heights (`density.control
 
 ## Behaviour
 
-- Pointer: a primary press on the bar, its icon or its title moves the window (OS move). A press on a window button, a focusable control, a text field or a control with a click handler in the bar is an ordinary press, not a drag. `Window_Region: none` on a node (and its descendants) removes it from the drag region; `Window_Region: drag` on a node inside a button restores it. When the OS takes the press, the pressed node gets `pointer_cancel` and no click follows. A double press within 500 ms and 4 px on the drag region toggles maximise (on macOS the user's System Settings choice applies). A secondary press opens the system menu, which is on by default in borderless windows ([[ADR-0015 System menu default in borderless windows]]); where a project has turned `system_menu` off in its own decision record, a secondary press is an ordinary press for the application's own menu. A press on the title bar icon opens the same menu.
-- Keyboard: Tab order is the application's own children, then minimise, maximise, close. Enter and Space activate the focused button. Escape does nothing. Alt+Space opens the system menu in a borderless window ([[ADR-0015 System menu default in borderless windows]]); the other window shortcuts of the platform (Alt+F4) are the OS's.
+- Pointer: a primary press on the bar, its icon or its title moves the window (OS move). A press on a window button, a focusable control, a text field or a control with a click handler in the bar is an ordinary press, not a drag. `Window_Region: none` on a node (and its descendants) removes it from the drag region; `Window_Region: drag` on a node inside a button restores it. When the OS takes the press, the pressed node gets `pointer_cancel` and no click follows. A double press within 500 ms and 4 px on the drag region toggles maximise. A secondary press opens the system menu, which is on by default in borderless windows ([[ADR-0015 System menu default in borderless windows]]); where a project has turned `system_menu` off in its own decision record, a secondary press is an ordinary press for the application's own menu. A press on the title bar icon opens the same menu.
+- Keyboard: Tab order is the application's own children, then minimise, maximise, close. Enter and Space activate the focused button. Escape does nothing. Alt+Space opens the system menu in a borderless window on Linux ([[ADR-0015 System menu default in borderless windows]]); the other window shortcuts of the platform (Alt+F4) are the OS's.
 - Touch: a long press on the bar behaves as the secondary press; the 46 by 28 dp minimum button hit area meets the 24 dp minimum; in a touch context hit areas are at least 48 dp ([[ADR-0002 Desktop density levels and target sizes]]), so the bar height is 48 dp in a touch context.
-- macOS: with a transparent OS title bar the bar leaves `titlebar_inset` room at its start and hides its own buttons while `native_controls` is true; in fullscreen the inset is 0 and the OS controls are hidden.
 
 ## Tooltip and overlay behaviour
 
@@ -159,8 +157,7 @@ All colours are role references and follow the scheme. The unthemed app gets the
 | Glyph, icon | 16 dp, 20 dp |
 | Title role | `title_small`; `title_dense` at dense |
 | Inactive opacity | 0.6 |
-| System menu (icon, secondary press on the bar, Alt+Space) | on in borderless windows ([[ADR-0015 System menu default in borderless windows]]); tess-ui: off, fails AC-TTB-18 |
-| Windows 11 snap layouts on maximise hover | not built |
+| System menu (icon, secondary press on the bar, Alt+Space) | on in borderless windows on Linux ([[ADR-0015 System menu default in borderless windows]]); tess-ui: off, fails AC-TTB-18 |
 
 ## Acceptance criteria
 
@@ -177,20 +174,20 @@ All colours are role references and follow the scheme. The unthemed app gets the
 - [ ] AC-TTB-11 (AT tree assertion): the three buttons have role `button` and names Minimise, Maximise (Restore while `maximized` is true) and Close; the dismiss button is named Close; the tooltip text of each equals its name. Pass: property equality in both window states.
 - [ ] AC-TTB-12 (scripted input): Tab from the last application control in the bar focuses minimise, then maximise, then close; Shift+Tab reverses; Enter and Space on each run the action; Escape changes nothing. Pass: focused node ids and action counts match.
 - [ ] AC-TTB-13 (scripted input): each window button shows its tooltip 500 ms (plus one frame) after pointer enter and at once on keyboard focus, and removes it within one frame on leave, press and Escape (see AC-TIP-3 to AC-TIP-5 in [[Tooltip]]). Pass: layer counts at 499, 517 ms and after each dismissal.
-- [ ] AC-TTB-14 (scripted input): on macOS (`native_controls` true) the bar's own buttons are not visible, the inset width equals `titlebar_inset[1]`, and content starts at or after it; with `native_controls` false the inset is 0 and the buttons are visible. Pass: widths and visibility equal.
-- [ ] AC-TTB-15 (scripted input): a bar with `Buttons: [dismiss]` has no drag region, no inset and a single 46 dp button; pressing it closes the nearest overlay up the tree (open state false) and does nothing in a bar that is in no overlay; naming `dismiss` together with window buttons is a build error. Pass: overlay open state and error list.
+- [ ] AC-TTB-14 (scripted input): on Linux the window bar's own minimise, maximise and close buttons are visible and the bar has no inset: the first child starts at the start padding. Pass: button visibility and start offset equal.
+- [ ] AC-TTB-15 (scripted input): a bar with `Buttons: [dismiss]` has no drag region and a single 46 dp button; pressing it closes the nearest overlay up the tree (open state false) and does nothing in a bar that is in no overlay; naming `dismiss` together with window buttons is a build error. Pass: overlay open state and error list.
 - [ ] AC-TTB-16 (scripted input): the bar height read from the density token after a level change equals 40, 32 or 28 and every part follows (glyphs stay centred within 1 px). Pass: values at each level after `Style { Height }` is not set.
-- [ ] AC-TTB-17 (review): the bar's controls follow platform placement: window buttons at the end on Windows and Linux, OS traffic lights at the start on macOS; the application's own controls never duplicate a window button. Pass: reviewer sign-off per platform.
-- [ ] AC-TTB-18 (scripted input): in a borderless window with no `system_menu` setting the system menu is on ([[ADR-0015 System menu default in borderless windows]]); a press on the title bar icon, a secondary press on the drag region and Alt+Space each raise the platform window menu request; where a project has turned it off the secondary press reaches the application's own handler. Pass: the setting reads true and three menu requests are raised. Hand check on a real compositor.
+- [ ] AC-TTB-17 (review): the bar's controls follow platform placement: window buttons at the end of the bar (Linux); the application's own controls never duplicate a window button. Pass: reviewer sign-off.
+- [ ] AC-TTB-18 (scripted input, Linux only): in a borderless window with no `system_menu` setting the system menu is on ([[ADR-0015 System menu default in borderless windows]]); a press on the title bar icon, a secondary press on the drag region and Alt+Space each raise the platform window menu request; where a project has turned it off the secondary press reaches the application's own handler. Pass: the setting reads true and three menu requests are raised. Hand check on a real compositor.
 
 ## Status in code
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/spec/title_bar.py` (`HEIGHT` 40, `BUTTON_WIDTH` 46, `GLYPH` 16, `INACTIVE` 0.6, `STYLES`, `_button`, `_dismiss`), `tess-ui:docs/components/title-bar.md`, `tess-ui:docs/guide/custom-title-bars.md`, tests `tess-ui:tests/test_title_bar.py`, `test_title_bar_macos.py`, `test_title_bar_reload.py`, `test_title_bar_surface.py`, `test_title_bar_theme.py`, `test_title_bar_vocabulary.py`, `test_title_bar_widgets.py` | Partly meets. Meets: AC-TTB-2, AC-TTB-4 to AC-TTB-7 and AC-TTB-10 as designed (drag region, double-click maximise, window actions, glyph swap, role references, fade to 0.6, dismiss variant, macOS inset); not run against the numbers here. Fails AC-TTB-1 and AC-TTB-16 at compact and dense: the height is a constant 40, there is no density setting. Fails AC-TTB-11: the maximise button's label and tooltip are the fixed text Maximise (`_LABELS`, `_TIPS`) and do not become Restore while maximised. AC-TTB-8, AC-TTB-9, AC-TTB-12 (ring variant, state layer values, contrast of the 0.6 fade) are not run and not found in the tests. The start padding is 12 and gap 8 at all levels (AC-DEN-6 at compact and dense fails). Not built: Windows 11 snap layouts on the maximise button, a different glyph set for the buttons. A top app bar made in code on a borderless window acts as a title bar (`top_app_bar(..., window_controls=)`): the `TopAppBar` view is not a title bar |
+| tess-ui | `tess-ui:src/tess_ui/spec/title_bar.py` (`HEIGHT` 40, `BUTTON_WIDTH` 46, `GLYPH` 16, `INACTIVE` 0.6, `STYLES`, `_button`, `_dismiss`), `tess-ui:docs/components/title-bar.md`, `tess-ui:docs/guide/custom-title-bars.md`, tests `tess-ui:tests/test_title_bar.py`, `test_title_bar_reload.py`, `test_title_bar_surface.py`, `test_title_bar_theme.py`, `test_title_bar_vocabulary.py`, `test_title_bar_widgets.py` | Partly meets. Meets: AC-TTB-2, AC-TTB-4 to AC-TTB-7 and AC-TTB-10 as designed (drag region, double-click maximise, window actions, glyph swap, role references, fade to 0.6, dismiss variant); not run against the numbers here. Fails AC-TTB-1 and AC-TTB-16 at compact and dense: the height is a constant 40, there is no density setting. Fails AC-TTB-11: the maximise button's label and tooltip are the fixed text Maximise (`_LABELS`, `_TIPS`) and do not become Restore while maximised. AC-TTB-8, AC-TTB-9, AC-TTB-12 (ring variant, state layer values, contrast of the 0.6 fade) are not run and not found in the tests. The start padding is 12 and gap 8 at all levels (AC-DEN-6 at compact and dense fails). Not built: a different glyph set for the buttons. A top app bar made in code on a borderless window acts as a title bar (`top_app_bar(..., window_controls=)`): the `TopAppBar` view is not a title bar. Per [[ADR-0030 OS window frames on Windows and macOS]] tess-ui ignores `borderless=True` off Linux and logs a warning (not yet built) |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/spec/title_bar.py` | Differences in [[#Dimensions and defaults]]: bar height 40 at all levels, spec 32 and 28 at compact and dense (AC-TTB-1, AC-DEN-11); start padding 12 and gap 8 at all levels, spec 8 and 8 at compact, 4 and 4 at dense (AC-DEN-6). Button width 46 and glyph 16 meet the table. Not settable from the project layer (no hook): the title icon size 20 (literal in `expand`), the button width `BUTTON_WIDTH` 46 and the glyph size `GLYPH` 16, which are inline node style that a stylesheet cannot override |
 | tess-shell | not applicable | Not applicable: no application windows; shell surfaces are layer-shell windows. The shell has no title bar element |
-| tre | `tre:docs/reference/window.md` (Title bar and borders), `tre:docs/guide/custom-title-bars.md` (`window_region`, `titlebar_inset`, `native_controls`, `system_menu`, `minimize`, `maximize`, `restore`, `close`) | Exists as primitives: drag region with the interactive-node rule, `pointer_cancel` when the OS takes a press, double-click maximise (500 ms and 4 px on platforms without a system value), resize border, macOS inset and `native_controls`. The engine draws no title bar; see [[Title Bar|Window Title Bar]] |
+| tre | `tre:docs/reference/window.md` (Title bar and borders), `tre:docs/guide/custom-title-bars.md` (`window_region`, `system_menu`, `minimize`, `maximize`, `restore`, `close`) | Exists as primitives: drag region with the interactive-node rule, `pointer_cancel` when the OS takes a press, double-click maximise (500 ms and 4 px on platforms without a system value), resize border. The engine draws no title bar; see [[Title Bar|Window Title Bar]] |
 
 ## Deviations from Material Design 3
 
@@ -198,11 +195,12 @@ All colours are role references and follow the scheme. The unthemed app gets the
 |---|---|---|
 | The element exists (MD3 has the top app bar inside the window, no title bar) | a framework-drawn window frame needs a drag region and window buttons | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Height 40, 32, 28 dp by density (MD3 small top app bar container 64 dp in the deprecated tokens of Material Web `_md-comp-top-app-bar-small.scss`) | desktop title bars are about 30 to 40 dp; the bar follows the control height tokens | [[ADR-0002 Desktop density levels and target sizes]] |
-| Window buttons 46 dp wide, 16 dp glyph | the desktop standard on Windows; MD3 icon button is 40 by 40 | [[ADR-0002 Desktop density levels and target sizes]] |
+| Window buttons 46 dp wide, 16 dp glyph | a design choice for the Linux window bar; MD3 icon button is 40 by 40 | [[ADR-0002 Desktop density levels and target sizes]] |
 | Close hover and pressed layer in `error` | desktops colour close red; `error_container` is too pale at an 8 percent layer | [[ADR-0009 State layer percentages]] |
 | Inactive fade to 0.6 | desktop convention for an inactive title bar; MD3 has no window focus state | [[ADR-0002 Desktop density levels and target sizes]] |
 | Inward focus ring on the window buttons | the buttons touch the window edge; an outward ring would be clipped | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
+| Application-drawn window chrome exists on Linux only; Windows and macOS use the OS frame | the OS provides snap layouts, the system menu, keyboard move and resize and (macOS) pointer resize that an undecorated window lacks in the engine | [[ADR-0030 OS window frames on Windows and macOS]] |
 
 ## Sources
 
@@ -210,6 +208,6 @@ All colours are role references and follow the scheme. The unthemed app gets the
 - Secondary navigation tab tokens (container `surface`, active label `on_surface`, inactive `on_surface_variant`): https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-secondary-navigation-tab.scss. Used by [[Dock Panel]], not here.
 - State layers: https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-sys-state.scss (hover 0.08, focus 0.10, pressed 0.10), see [[State Layers]].
 - WCAG 2.2 SC 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
-- Engine: `tre:docs/reference/window.md` (Title bar and borders, macOS overlay title bar), `tre:docs/guide/custom-title-bars.md`.
+- Engine: `tre:docs/reference/window.md` (Title bar and borders), `tre:docs/guide/custom-title-bars.md`.
 - tess-ui: `tess-ui:docs/components/title-bar.md`, `tess-ui:docs/guide/custom-title-bars.md`.
 - Not verified: the 0.6 inactive opacity has no MD3 source; it is the tess-ui value; and the 3:1 floor for it is a Tesserae rule #needs-verification. The tooltip on a truncated title is a design choice #needs-verification.

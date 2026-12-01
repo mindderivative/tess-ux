@@ -293,7 +293,7 @@ depends_on: []
 | Component | Part | Token | Default | Compact | Dense | Source | Settable from Python |
 |---|---|---|---|---|---|---|---|
 | [[Accessibility Tree]] | interactive node bounds | - | 24 | 24 | 24 | [[Spacing and Density]] (24 dp pointer minimum, WCAG 2.2 SC 2.5.8) | tess-ui: yes (style min_width on the node); tess-shell: yes (Min_Width on the block); tre: yes (min_width on the node) |
-| [[Application Window]] | resize border (grab zone, not painted) | - | 6 | 6 | 6 | `tre:docs/reference/window.md`, [[ADR-0014 Window resize border and splitter alternative]] | tess-ui: yes (App resize_border); tess-shell: n/a: element absent in tess-shell; tre: yes (resize_border) |
+| [[Application Window]] | resize border, Linux undecorated window only (grab zone, not painted) | - | 6 | 6 | 6 | `tre:docs/reference/window.md`, [[ADR-0014 Window resize border and splitter alternative]], [[ADR-0030 OS window frames on Windows and macOS]] | tess-ui: yes (App resize_border, Linux only); tess-shell: n/a: element absent in tess-shell; tre: yes (resize_border, Linux only) |
 | [[Application Window]] | window | - | 320 | 320 | 320 | design choice, proposed ADR window minimum size, [[10 Layout Overflow and Scrolling]] | tess-ui: yes (window min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | [[Audio Module]] | mute button | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]]; 48 in a touch context | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | [[Audio Module]] | volume slider | - | 96 | 96 | 96 | [[Slider]] (minimum length) | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
@@ -1233,8 +1233,8 @@ depends_on: []
 | [[Tree Node]] | row | - | 0 | 0 | 0 | design choice, proposed ADR (tree row appearance); [[Tree Node#States]] (the row has a fill state and a focus ring, no border) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | [[Video Player]] | stage | - | 0 | 0 | 0 | [[Video Player]], Tokens used (no outline role) | tess-ui: via stylesheet rule (Widget: VideoPlayer, Part: stage, Border_Width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | [[Volume OSD]] | card | - | 0 | 0 | 0 | [[Volume OSD#Tokens used]] (no border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width in the Panel Style); tre: yes (border_width) |
-| [[Window]] | Resize border | - | 6 | 6 | 6 | [[ADR-0014 Window resize border and splitter alternative]] (invisible band, borderless only) | tess-ui: yes (App resize_border); tess-shell: n/a: element absent in tess-shell; tre: yes (resize_border) |
-| [[Window]] | Window border | - | 1 | 1 | 1 | [[Window]] Sizing (borderless, not maximised, not fullscreen) | tess-ui: via stylesheet class window_border (border_width); tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no window border |
+| [[Window]] | Resize border | - | 6 | 6 | 6 | [[ADR-0014 Window resize border and splitter alternative]] (invisible band, Linux borderless only), [[ADR-0030 OS window frames on Windows and macOS]] | tess-ui: yes (App resize_border); tess-shell: n/a: element absent in tess-shell; tre: yes (resize_border) |
+| [[Window]] | Window border | - | 1 | 1 | 1 | [[Window]] Sizing (Linux borderless only, not maximised, not fullscreen), [[ADR-0030 OS window frames on Windows and macOS]] | tess-ui: via stylesheet class window_border (border_width); tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no window border |
 | [[Workspaces Module]] | desktop button | - | 0 | 0 | 0 | [[Workspaces Module]] (States: rest has no fill or border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | [[Workspaces Module]] | desktop button (current) | - | 2 | 2 | 2 | [[Workspaces Module]] (Anatomy 4, 2 px `primary` border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 
@@ -1428,7 +1428,7 @@ depends_on: []
 | [[Active Descendant]] | current row | - | N/A: the selected row follows the shape set by List Item | N/A: same as the Default column | N/A: same as the Default column | [[List Item]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | [[Anchored Placement]] | placement | - | N/A: the placed element owns its shape; a clipped badge follows the parent's rounded edge | N/A: same as the Default column | N/A: same as the Default column | [[Shape]] | tess-ui: n/a: the placed element owns its shape; tess-shell: n/a: the placed element owns its shape; tre: n/a: the placed element owns its shape |
 | [[Application Window]] | maximized or fullscreen window | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: yes (root style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
-| [[Application Window]] | undecorated window, not maximized | `shape.medium` | 12 | 12 | 12 | [[Shape]] | tess-ui: yes (root style corner_radius on a transparent window); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius with transparent) |
+| [[Application Window]] | undecorated window (Linux only), not maximized | `shape.medium` | 12 | 12 | 12 | [[Shape]], [[ADR-0030 OS window frames on Windows and macOS]] | tess-ui: yes (root style corner_radius on a transparent window, Linux only); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius with transparent, Linux only) |
 | [[Applications Module]] | query field | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Text Field]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | [[Applications Module]] | root | - | N/A: the Panel draws the surface and its corners | N/A: as in Default | N/A: as in Default | [[Panel and Surface]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | [[Applications Module]] | row | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` `.list_item` | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
@@ -2139,7 +2139,7 @@ Rows whose Token cell is `-` and whose default is a value, not N/A. Each has a S
 | [[Application Window]] | window | border width | 0 | `tre:docs/reference/window.md` (no painted border; the OS frame or resize border is not drawn by the root) |
 | [[Application Window]] | window | min height | 240 | design choice, proposed ADR window minimum size, [[10 Layout Overflow and Scrolling]] |
 | [[Application Window]] | window | min width | 320 | design choice, proposed ADR window minimum size, [[10 Layout Overflow and Scrolling]] |
-| [[Application Window]] | resize border (grab zone, not painted) | min width | 6 | `tre:docs/reference/window.md`, [[ADR-0014 Window resize border and splitter alternative]] |
+| [[Application Window]] | resize border, Linux undecorated window only (grab zone, not painted) | min width | 6 | `tre:docs/reference/window.md`, [[ADR-0014 Window resize border and splitter alternative]], [[ADR-0030 OS window frames on Windows and macOS]] |
 | [[Applications Module]] | root | border width | 0 | [[Panel and Surface]], the Panel draws the surface |
 | [[Applications Module]] | query field | border width | 1 | [[Text Field]] (outlined field, 2 when focused) |
 | [[Applications Module]] | row (rest) | border width | 0 | [[List Item]] |
@@ -2601,8 +2601,8 @@ Rows whose Token cell is `-` and whose default is a value, not N/A. Each has a S
 | [[Volume OSD]] | bar | height | 8 | [[Volume OSD#Sizing and density]] (MD3 linear progress track is 4) |
 | [[Volume OSD]] | level icon | icon size | 24 | [[Volume OSD#Sizing and density]], [[Iconography]] |
 | [[Volume OSD]] | readout | min width | 64 | [[Volume OSD#Layout and overflow]] |
-| [[Window]] | Window border | border width | 1 | [[Window]] Sizing (borderless, not maximised, not fullscreen) |
-| [[Window]] | Resize border | border width | 6 | [[ADR-0014 Window resize border and splitter alternative]] (invisible band, borderless only) |
+| [[Window]] | Window border | border width | 1 | [[Window]] Sizing (Linux borderless only, not maximised, not fullscreen), [[ADR-0030 OS window frames on Windows and macOS]] |
+| [[Window]] | Resize border | border width | 6 | [[ADR-0014 Window resize border and splitter alternative]] (invisible band, Linux borderless only), [[ADR-0030 OS window frames on Windows and macOS]] |
 | [[Window]] | Window frame | min height | 240 | [[Window]] Sizing, Tesserae rule |
 | [[Window]] | Window frame | min width | 320 | [[Window]] Sizing, Tesserae rule |
 | [[Workspaces Module]] | desktop button | border width | 0 | [[Workspaces Module]] (States: rest has no fill or border) |

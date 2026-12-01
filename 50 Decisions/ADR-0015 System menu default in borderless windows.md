@@ -16,7 +16,7 @@ depends_on: []
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-11-21. The owner can overturn it. Raised in the Phase 2 review (decision 2).
 
 > [!note] Amended
-> [[ADR-0030 OS window frames on Windows and macOS]] (proposed, 2026-12-01): borderless windows exist on Linux only, so this record applies to Linux only; on Windows and macOS the OS provides the system menu.
+> [[ADR-0030 OS window frames on Windows and macOS]] (accepted, 2026-12-01): borderless windows exist on Linux only, so this record applies to Linux only; on Windows and macOS the OS provides the system menu.
 
 ## Context
 
