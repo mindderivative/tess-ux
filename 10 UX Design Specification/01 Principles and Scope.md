@@ -59,6 +59,8 @@ In scope for the first slice: theme and colour roles, spacing and density, layou
 
 Out of scope: implementation code in the projects (this vault writes none beyond short illustrative snippets), platform-specific shell behaviour that no project owns, and visual design of a particular product.
 
+Platform scope (from 2026-12-02, [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]): the specifications are written for Linux. Windows and macOS work is paused in every Tesserae project until tre and the UI frameworks are stable; rules and acceptance criteria that exist only for those platforms are kept and marked `deferred (ADR-0031)`, and the wording stays platform-neutral where that is cheap.
+
 ## How to read the specification
 
 - Each chapter states rules; each component note states anatomy, states, sizes by density, behaviour, accessibility, a numbered list of acceptance criteria, the status in code of each project, and the deviations from Material Design 3.

@@ -12,7 +12,7 @@ depends_on: []
 
 # 30 Component Specifications
 
-One note per element, written from `_templates/Component.md`. The element list and status: [[Inventory]].
+One note per element, written from `_templates/Component.md`. The element list and status: [[Inventory]]. Platform scope: Linux only until the frameworks are stable; rules and criteria for Windows and macOS are marked `deferred` ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]).
 
 ## Notes
 

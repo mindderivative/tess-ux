@@ -16,6 +16,9 @@ aliases: ["Application window"]
 > [!info] Summary
 > The Application Window is the engine's top-level OS window: a node tree, a minimum size, optional framework-drawn title bar and borders, and events for size, scale, colour scheme and activity. This note states what the UX specification requires of it. MD3 describes content adapting to a window by window size classes, not the window itself ([Window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes)). The tess-ui `Window` view is the [[Window]] note; the title bar is [[Title Bar|Window Title Bar]].
 
+> [!warning] Platform scope
+> From 2026-12-02 Tesserae specifies and tests Linux only ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]). The Windows and macOS statements of this note ([[ADR-0030 OS window frames on Windows and macOS]]) are the planned target and are `deferred`.
+
 ## Purpose
 
 Give applications a predictable frame: a size that adapts by class, a minimum that never hides content, a drag and resize behaviour a keyboard user can match, and a state the UX can read.
@@ -132,7 +135,7 @@ Size 480 by 200 in the engine, so the project sets its own; decorations on; resi
 - [ ] AC-APW-7 (scripted input): `close()` fires `close_requested` first, and a listener that cancels keeps the window open.
 - [ ] AC-APW-8 (scripted input): a `resize` event re-evaluates the class and the pane count of [[10 Layout Overflow and Scrolling]] (AC-LAY-9) in the same frame.
 - [ ] AC-APW-9 (pixel check): overlays opened near the window edge are clipped to the window and nothing paints outside it.
-- [ ] AC-APW-10 (review): on Linux, an undecorated window offers a keyboard path to move, resize, minimize and close (in-app commands); the reviewer records which compositors lack it. Windows and macOS windows always use the OS frame, which provides it.
+- [ ] AC-APW-10 (review): on Linux, an undecorated window offers a keyboard path to move, resize, minimize and close (in-app commands); the reviewer records which compositors lack it. Deferred (ADR-0031): Windows and macOS windows always use the OS frame, which provides it.
 
 ## Status in code
 

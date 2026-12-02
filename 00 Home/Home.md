@@ -25,6 +25,7 @@ The UX Design Specification and the UX Component Design Specification: the guidi
 | Open decisions | [[Open Questions]] (none) |
 | Defaults | [[Defaults Matrix]] (every component default and whether it is settable from Python), [[Hooks Needed]] |
 | Adoption | [[Adoption Plan]] and audit worklists in [[70 Adoption]]; vault lint in [[Vault Lint]] |
+| Platform scope | Linux only until the frameworks are stable; Windows and macOS rules are deferred ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]) |
 | Updated | 2026-11-21 |
 
 ## Recent changes
