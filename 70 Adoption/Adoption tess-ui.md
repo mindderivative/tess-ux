@@ -57,8 +57,8 @@ Declared by the tess-ui bot and recorded by bot:Orchestrator, 2026-11-21 ([[17 C
 |---|---|
 | P0 | 8 |
 | P1 | 38 |
-| P2 | 24 |
-| Total | 70 |
+| P2 | 25 |
+| Total | 71 |
 
 ## Worklist
 
@@ -125,6 +125,7 @@ Ids are stable once the note leaves draft. Criteria are cited by id; the spec no
 | TUI-045 | P2 | A disabled filled Button and Icon Button fade the whole control instead of the 12 and 38 percent scheme; same for FAB, Badge, Segmented | AC-BTN-6, AC-ICB-7, AC-FAB-5, AC-BDG-9, AC-SEG-3 | `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl`, `Fab_Stylesheet.tdl` | Use the per-part disabled colours | [[Button]] |
 | TUI-046 | P2 | Slider has no stop indicator or value text; Key Chord Field button is 56 at every density | AC-SLD-11, AC-SLD-12, AC-KCF-11 | `controls.py` (`Slider`); `KeyChordField_Stylesheet.tdl` | Add both | [[Slider]] |
 | TUI-047 | P2 | Search Escape closes and never clears; no Up and Down from the input into the rows | AC-SRB-5, AC-SRB-6 | `tess-ui:src/tess_ui/views/SearchBar_View.tdl` | Add the two key rules | [[Search]] |
+| TUI-097 | P2 | Measurement task: the boxed input (`surface` fill, no border at rest) has no border, so its boundary relies on the fill against the panel it sits on; WCAG 1.4.11 asks 3:1 for the boundary of a component. The ratio of the config app's boxed inputs against the Properties panel is not measured, so the criterion is open, not failed. If it is below 3:1 the variant needs a rest border or a lighter fill (a spec change, not only code) | AC-TXF-20 | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` (class `boxed`) | Measure the two roles in light and dark, report the ratios; later | [[Text Field]] |
 
 ### Roles and accessibility
 
