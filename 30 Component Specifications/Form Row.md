@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|
 | Default value (clean) | reset button disabled, no marker | reset content 0.38 |
 | Modified (dirty: the value differs from the default or is set in the file) | reset button enabled; the choice button uses the tonal variant | button states of [[Icon Button]] |
-| Focus within | help line appears below the controls; the focused control shows its focus ring | [[Focus Ring]] |
+| Focus within | help line appears below the controls (a form with a Details region shows the description there and the row has no help line); the focused control shows its focus ring | [[Focus Ring]] |
 | Invalid | error line in `error` role with an error icon, the control outline in `error`, `invalid` set on the control | `error` role |
 | Required and missing | marker "required" in `label_small`, `error` | `error` role |
 | Disabled | label, control, reset at 0.38; no focus stops | 0.38 |
@@ -117,7 +117,7 @@ Control height, row padding, icon button container and text-field padding are th
 - The control column has a minimum width of 0 and takes the remaining width. A text field fills it.
 - Narrow forms: when the form content width is below 400 dp, the label sits above the control (stacked), the label column becomes the full width. #needs-verification (design choice).
 - Single-line text fields: the text is left aligned and centred vertically by construction; text line height is centred in the control height at every density (F7). Text padding must not be tuned per font.
-- The help line and error line sit below the controls and span the control column; opening the help line does not move the focused control.
+- The help line and error line sit below the controls and span the control column; opening the help line does not move the focused control. In a form with a Details region ([[Forms and Settings]] rule 16) the row has no help line: the description shows in the region, so focus moves no row.
 - The form sits in a scroll container; it shows a vertical bar when rows exceed the height, and a horizontal bar if the minimum row width exceeds the viewport ([[Scrollbar and Scroll Container]], F6).
 
 ## Behaviour
@@ -130,10 +130,10 @@ Control height, row padding, icon button container and text-field padding are th
 
 Per [[ADR-0004 Tooltip rule]] and F8:
 
-- The tooltip belongs to the label element (the label text together with its marker lines). It shows the description of the setting after a 500 ms hover. The label is not focusable, so keyboard users get the same description from the help line that appears on focus within the row and from the control's accessible description.
+- The tooltip belongs to the label element (the label text together with its marker lines). It shows the description of the setting after a 500 ms hover. The label is not focusable, so keyboard users get the same description from the help line that appears on focus within the row (or from the Details region of the form) and from the control's accessible description.
 - The reset button carries its own tooltip with its accessible name "Reset {label} to its default".
 - The row container, the control column, a cell, a group container and the form carry no tooltip. A switch or field has no tooltip of its own; its description is its accessible description.
-- Only one tooltip is visible at a time; leaving the label dismisses it; a tooltip is never the only way to read the description (the help line shows on focus).
+- Only one tooltip is visible at a time; leaving the label dismisses it; a tooltip is never the only way to read the description (the help line shows on focus, or the Details region of the form, [[Forms and Settings]] rule 16).
 
 ## Motion
 

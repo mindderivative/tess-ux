@@ -48,13 +48,14 @@ One agreed layout so the keyboard order, the names read by assistive technology 
 - Zone sizes are the defaults above, resizable with the zone handles ([[Dock]] AC-DCK-3, AC-DCK-4) and clamped as the Dock says (120 dp minimum, 70 percent of the room). The centre zone keeps its minimum at narrow widths ([[Dock]] AC-DCK-13).
 - Density is `compact` for configuration tools ([[Spacing and Density]]).
 - The Problems zone is empty and hidden when there are no findings ([[Dock]] AC-DCK-12); its panel and tab appear when the first finding is listed.
+- The Properties panel is the rows of the selected block over a Details region ([[Forms and Settings]] rule 16): the rows scroll on their own, the Details region (default 120 dp, minimum 48 dp, resizable with a handle, [[Splitter]]) shows the description of the focused row, and focusing a row moves nothing. The Properties rows carry no help line.
 
 ## Behaviour
 
 - Selecting a node in Structure shows its block in Properties and, in Editor, places the caret at the block; View is a one-way picture of the file and does not select ([[Preview Pane]] rule 7).
 - A row in Problems opens its place in Editor (`file:line:column`, [[15 Writing]]) and moves focus there.
 - Editor and View are tabs of the centre zone, so exactly one is shown; F6 skips the one that is not shown ([[11 Interaction]]).
-- The layout (zone sizes, shown tab per zone) is saved and restored ([[Dock]] AC-DCK-9).
+- The layout (zone sizes, shown tab per zone, the height of the Properties Details region) is saved and restored ([[Dock]] AC-DCK-9).
 
 ## Keyboard
 
@@ -81,6 +82,8 @@ F6 and Shift+F6 cycle Files, Structure, Editor, View, Properties, Problems and w
 - [ ] AC-CFG-11 (scripted input, command parity): for each toolbar item, the menu entry of the same name has the same enabled state at every step of a script that edits, saves, checks and reloads; a toolbar command that is not a menu entry fails. Pass: equal at each step.
 - [ ] AC-CFG-12 (geometry check, density): at `compact` the menu bar is 32 dp and the toolbar 40 dp high with 32 dp icon buttons (20 dp icons); the Files and Structure trees are `dense` (24 dp rows, 13/18 text); control heights, switches and dropdowns in Properties are 32 dp ([[ADR-0029 Desktop density and type scale]], [[Spacing and Density]] AC-DEN-2). Pass: rectangles and text roles equal.
 - [ ] AC-CFG-13 (scripted input, toolbar): the toolbar is one Tab stop, Right and Left move between its items and skip the dividers between the three groups, a tooltip shows the name and the shortcut on hover and on keyboard focus, and no toolbar item has visible text. Pass: focus order, tooltip text and tree equal ([[Toolbar]] AC-TLB-15, AC-TLB-16).
+- [ ] AC-CFG-14 (scripted input, Shells dropdown): with the Editor tab shown the toolbar has no Shells dropdown and no divider before it (absent, not disabled, out of the tab order and the accessibility tree); showing the View tab shows it to the right of "Apply as I edit"; choosing an option changes the shell file the View draws; hiding it while it has focus moves focus to the first remaining toolbar item. Pass: rectangles, focus order, tree and View content equal ([[Toolbar]] AC-TLB-19, AC-TLB-20).
+- [ ] AC-CFG-15 (geometry check, details region): the Properties panel is the property rows over a Details region of 120 dp by default; focusing every row moves no row and changes no row height (0.5 dp), and the Details region shows the focused row's description; the rows and the Details region scroll separately; resizing the Details region and restoring the saved layout gives the same height ([[Forms and Settings]] rule 16, AC-FST-17, AC-FST-18). Pass: row rectangles and heights equal.
 
 ## Menus and toolbar
 
@@ -110,8 +113,11 @@ Icon buttons with tooltips (name and shortcut), in three groups; every toolbar c
 | File | `content_save` "Save (Ctrl+S)", `undo` "Undo (Ctrl+Z)", `redo` "Redo (Ctrl+Y)" |
 | Edit | `format_align_left` "Format file" |
 | Shell | `check_circle` "Check (F5)", `refresh` "Reload shell (Ctrl+Shift+R)", `sync` toggle "Apply as I edit (Ctrl+Shift+A)", on or off |
+| View (shown only on the View tab) | after a divider, the Shells dropdown ([[Choice Picker]] button "Shell", one option per shell file of the folder) |
 
 The icon names are the names of the tess-ui icon set (`tess-ui:src/tess_ui/icon_data/mdi.json`, read at `origin/main`), so the specification and the code use the same words ([[Iconography]]). The "Apply as I edit" Switch leaves the toolbar (a switch is a setting, not a command, and the desktop toolbar holds none): it becomes the toggle above and the check item in the Shell menu. The title text that shared the toolbar leaves it (the window title carries it). Save is no longer a filled text button: the unsaved state shows as the enabled state of Save.
+
+View group (owner decision, 2026-12-03): the View tab has its own toolbar group, the Shells dropdown, which picks the shell file the View draws. It sits to the right of "Apply as I edit", after a divider, and is shown only while the View tab is the shown tab of the centre zone; on the Editor tab it is hidden, not disabled ([[Toolbar]] AC-TLB-20). It is a view choice, not a command, so it has no menu entry.
 
 ### Keyboard
 
