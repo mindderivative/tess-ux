@@ -1108,6 +1108,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Roving focus with Home, End and wrap; one Tab stop | WAI-ARIA toolbar, desktop keyboard-first | none |
 | Fade, not slide, to hide | engine has no scroll-linked slide | none (code limit) |
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
+| A dropdown or combo item at the end of a group, and view groups that are hidden, not disabled, while their view is not shown | desktop tools bind a view option (the shell shown in a preview) to the toolbar of its view; the owner asked for it after testing the configuration application 0.1.0 (2026-12-03); MD3 toolbars hold icon buttons only | none (owner decision, [[Config App Layout]]) |
 
 ## [[Tooltip]]
 

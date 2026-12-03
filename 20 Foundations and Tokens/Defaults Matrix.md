@@ -345,7 +345,7 @@ depends_on: []
 | [[Icon Picker]] | Trigger | - | 64 | 48 | 48 | [[Button]] Sizing | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | [[Image]] | box | - | N/A: the owner sets the size; a plain image has no minimum | N/A: the owner sets the size | N/A: the owner sets the size | [[Image]], Sizing and density | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | [[Key Chord Field]] | Record button | - | N/A: the width equals the wider of the "Record" and "Press keys" contents | N/A: same as default | N/A: same as default | Layout and overflow section, [[Button]] | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
-| [[Key Chord Field]] | field | - | 160 | 160 | 160 | Sizing section (the longest chord fits), [[Spacing and Density]] | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
+| [[Key Chord Field]] | field | - | 150 | 150 | 150 | Sizing section (owner decision 2026-12-03: 150 dp minimum, the field expands to the control column), [[Spacing and Density]] | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | [[Label]] | text | - | 0 | 0 | 0 | [[Label]] (Layout: `Min_Width 0` in a flex row so it can shrink) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Min_Width); tre: n/a: element absent in tre |
 | [[Launcher]] | container | `Width` | 480 | 480 | 480 | [[Launcher#Defaults]] (fixed width 480), design choice, proposed ADR Shell surface dimensions | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Width of the Panel); tre: yes (min_width) |
 | [[Launcher]] | text field | - | 456 | 456 | 456 | [[Launcher#Sizing and density]] (480 minus twice the padding at default) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Min_Width); tre: yes (min_width) |
@@ -2315,7 +2315,7 @@ Rows whose Token cell is `-` and whose default is a value, not N/A. Each has a S
 | [[Key Chord Field]] | field | border width | 1 | [Material Web outlined text field tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-text-field.scss), 2 when focused |
 | [[Key Chord Field]] | Record button | border width | 1 | States table (outline 1 dp `outline`), [[Button]] |
 | [[Key Chord Field]] | Record button | icon size | 24 | Anatomy section, [[Iconography]] |
-| [[Key Chord Field]] | field | min width | 160 | Sizing section (the longest chord fits), [[Spacing and Density]] |
+| [[Key Chord Field]] | field | min width | 150 | Sizing section (owner decision 2026-12-03: 150 dp minimum, the field expands to the control column), [[Spacing and Density]] |
 | [[Key Chord Field]] | Record button | padding | 0 16 0 16 | Sizing table, `tess-ui:src/tess_ui/views/KeyChordField_Stylesheet.tdl` (16 at default); compact and dense: design choice, proposed ADR: compact and dense sizes of composite input controls |
 | [[Label]] | text | border width | 0 | [[Label]] (Tokens used: no shape) |
 | [[Label]] | text | min width | 0 | [[Label]] (Layout: `Min_Width 0` in a flex row so it can shrink) |
