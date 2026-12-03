@@ -18,6 +18,9 @@ depends_on: []
 > [!note] Amended
 > [[ADR-0030 OS window frames on Windows and macOS]] (accepted, 2026-12-01): the 6 dp window resize border of this record applies to the borderless window on Linux only; Windows and macOS windows use the OS frame. The splitter rules apply everywhere.
 
+> [!note] Extended
+> [[ADR-0032 Resize handle hit region of 4 px]] (accepted, 2026-12-03) applies the argument of this record, the keyboard path as the equivalent control, to the hit region of splitter and dock handles (4 px).
+
 ## Context
 
 The 6 dp window resize border is below the 24 dp minimum pointer target of WCAG 2.2 SC 2.5.8, and a splitter resized by dragging needs a single-pointer alternative under SC 2.5.7. Evidence: [[Window]], [[Splitter]], [[Dock]].

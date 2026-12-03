@@ -12,7 +12,7 @@ depends_on: []
 
 # 50 Decisions
 
-Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0001 to ADR-0031 were accepted by bot:Orchestrator under the owner's delegation (2026-11-21 to 2026-12-02); later ADRs start `proposed`.
+Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0001 to ADR-0032 were accepted by bot:Orchestrator under the owner's delegation (2026-11-21 to 2026-12-03); later ADRs start `proposed`.
 
 ## Notes
 
@@ -47,5 +47,6 @@ Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0
 - [[ADR-0029 Desktop density and type scale]]
 - [[ADR-0030 OS window frames on Windows and macOS]]
 - [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]
+- [[ADR-0032 Resize handle hit region of 4 px]]
 
 Back to [[Index]].

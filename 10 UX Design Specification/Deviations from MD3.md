@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -470,7 +470,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | The element exists (MD3 has no dock; nearest are the navigation rail and canonical layouts) | desktop tool windows hold many rearrangeable panels | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Tab strip follows the MD3 secondary tab (48 dp) but adds drag, a menu and a roving Tab stop | MD3 tabs are not draggable; desktop users move panels | [[ADR-0002 Desktop density levels and target sizes]] |
-| Handle hit area 24 dp, grip 4 by 48 dp | desktop pointer minimum | [[ADR-0002 Desktop density levels and target sizes]] |
+| Handle hit region 4 px, visible line 2 px, gutter 4 px (below the 24 dp minimum target) | desktop standard 4 to 8 px gutters; the keyboard path is the equivalent control | [[ADR-0032 Resize handle hit region of 4 px]] |
 | Drop highlight `primary` at 16 percent | dragged state layer value | [[ADR-0009 State layer percentages]] |
 
 ## [[Drag and Drop]]
@@ -945,9 +945,8 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | The element exists (MD3 has drag handles in canonical layouts, no splitter) | desktop panes are resized by the user | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| Handle hit area 24 dp (touch 48 dp) | desktop pointer minimum per WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
+| Handle hit region 4 px, visible line 2 px, gutter 4 px (below the 24 dp minimum target) | desktop standard 4 to 8 px gutters; the keyboard path is the equivalent control | [[ADR-0032 Resize handle hit region of 4 px]] |
 | Keyboard operation per the APG window splitter (arrows, Enter, Home, End), required not optional | MD3 describes pointer and touch dragging only; the keyboard path is the dragging alternative | [[ADR-0014 Window resize border and splitter alternative]] |
-| Focus and pressed layers 10 percent, dragged 16 percent on the handle | Material Web latest state tokens | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 
 ## [[Status Bar]]
 

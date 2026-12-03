@@ -18,6 +18,9 @@ depends_on: []
 > [!note] Amended
 > [[ADR-0029 Desktop density and type scale]] (accepted, 2026-11-28) adds the desktop type scale, the Switch, Tabs, Checkbox, Radio and Chip sizes per level, and widens the scope of a density from a project or a container to every element: each element has an optional `Density`, which cascades, and an explicit number on an element overrides any density ([[Spacing and Density]]). The levels, the container heights and the 24 and 48 dp targets of this record are unchanged.
 
+> [!note] Amended
+> [[ADR-0032 Resize handle hit region of 4 px]] (accepted, 2026-12-03) lets a [[Splitter]] or [[Dock]] resize handle have a 4 px pointer hit region (48 dp in a touch context), below the 24 dp minimum target of this record, because its keyboard path is the equivalent control. Every other control keeps the 24 dp minimum.
+
 ## Context
 
 No project has a density scale; tess-ui has `Compact` on `Tree` only (rows 40 px against 56) and the shell hard-codes control heights. Owner feedback F3 and F4 (tree gaps too large). MD3 sizes target touch.

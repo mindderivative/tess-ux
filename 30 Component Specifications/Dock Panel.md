@@ -33,7 +33,7 @@ A dock panel names a piece of content (Files, Outline, Console) so the user can 
 4. Active indicator: 2 dp line at the bottom edge of the selected tab, full tab width, `primary`.
 5. Strip: the row of tabs of a zone or half; a 1 dp divider under it.
 6. Content: the panel's node, shown under the strip.
-7. Half (when split): a column of its own strip over its body; between two halves a 24 dp handle ([[Splitter]]).
+7. Half (when split): a column of its own strip over its body; between two halves a handle with a 4 px hit region ([[Splitter]], [[ADR-0032 Resize handle hit region of 4 px]]).
 8. Drop bands (half): four edge bands, each the outer 25 percent of the half on one side, and the middle (the rest, strip included).
 
 ## Variants
@@ -84,7 +84,7 @@ Layers: [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state
 | Divider | 1 | 1 | 1 | |
 | Tab width | label width + 2 x padding (+ 32 with close) | | | label width measured with `title_small` |
 | Minimum half of a split | 48 | 48 | 48 | `MIN_SPLIT` |
-| Handle between halves | 24 | 24 | 24 | hit area; grip 4 by 48 dp |
+| Handle between halves | 4 | 4 | 4 | hit region 4 px, visible line 2 px, gutter 4 px; 48 dp in a touch context ([[ADR-0032 Resize handle hit region of 4 px]]) |
 
 ## Dimensions and defaults
 
@@ -103,7 +103,7 @@ Layers: [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state
 | Close button | min width | - | 24 | 24 | 24 | [[Dock Panel]] Sizing (hit area; 48 in a touch context) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Close button | min height | - | 24 | 24 | 24 | [[Dock Panel]] Sizing (hit area; 48 in a touch context) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Close glyph | icon size | - | 14 | 14 | 14 | [[Dock Panel]] Sizing | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Handle between halves | min width | - | 24 | 24 | 24 | [[Dock Panel]] Sizing (hit area), [[ADR-0014 Window resize border and splitter alternative]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Handle between halves | min width | - | 4 | 4 | 4 | [[Dock Panel]] Sizing (hit region 4 px, line 2 px), [[ADR-0032 Resize handle hit region of 4 px]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Half of a split | min height | - | 48 | 48 | 48 | [[Dock Panel]] Sizing (`MIN_SPLIT`) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Tab | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 
