@@ -96,7 +96,7 @@ Exact horizontal positions in dp from the left edge of the tree container (the r
 | dense | 1 | 16 to 32 | 36 to 56 | 36 | 60 |
 | dense | 2 | 28 to 44 | 48 to 68 | 48 | 72 |
 
-The label right edge never exceeds the row width minus `P`. A pointer target is the whole row (a click on the chevron box acts as a click on the row); the row height is at least 24 dp at every density, which meets WCAG 2.2 SC 2.5.8 ([[ADR-0002 Desktop density levels and target sizes]]); the 16 dp dense chevron box is not a separate target.
+The label right edge never exceeds the row width minus `P`. A pointer target is the whole row; the chevron box is a separate target that toggles (it reaches the row's full height, extending into the padding and the gap, so it keeps a 24 dp target at every density); the row height is at least 24 dp at every density, which meets WCAG 2.2 SC 2.5.8 ([[ADR-0002 Desktop density levels and target sizes]]).
 
 ## Dimensions and defaults
 
@@ -129,7 +129,7 @@ These are the binding density values of [[Spacing and Density]] and [[ADR-0002 D
 
 ## Behaviour
 
-- Pointer: a press on the row selects it and, for a branch, toggles it open or closed. Hover shows the state layer. The pointer does not scroll the row.
+- Pointer: a single click on the row selects it and never toggles it; a double click on a branch toggles it open or closed; a single click on the chevron box toggles it and does not select; with `Selectable` false (default true) a single click on the label toggles a branch and selects nothing ([[Selection]] rule 16). Hover shows the state layer. The pointer does not scroll the row.
 - Keyboard: see [[Tree]] (Left, Right, Enter, Space act on the focused node).
 - Touch: the row is the target; touch contexts use 48 dp rows ([[ADR-0002 Desktop density levels and target sizes]]).
 
@@ -172,6 +172,7 @@ Density `compact` in configuration tools, `default` elsewhere (set by the projec
 - [ ] AC-TRN-12: Scripted input. A disabled row shows content at opacity 0.38, ignores click, Enter and Space, and the arrow keys and typeahead skip it.
 - [ ] AC-TRN-13: Pixel check. The chevron turns 0 to 90 degrees in 200 ms (sampled at 0, 100 and 200 ms) and in 0 ms under reduced motion.
 - [ ] AC-TRN-14: AT tree assertion. The node has role `treeitem`, name equal to the label, `aria-level` depth + 1, `aria-expanded` only on branches, `aria-selected` only on selectable nodes, `aria-setsize` and `aria-posinset` among siblings.
+- [ ] AC-TRN-15: Scripted input. A single click on a selectable branch row selects it and does not toggle it; a double click toggles it and keeps it selected; a single click on the chevron box toggles it and leaves the selection unchanged; with `Selectable` false a single click on the label toggles it and selects nothing. Pass: selection and open state after each click ([[Selection]] rule 16, AC-SLT-17).
 
 ## Status in code
 

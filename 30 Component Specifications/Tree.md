@@ -98,7 +98,7 @@ The tree is a container: it has no fill, border or text of its own, and every ro
 | Left | open branch: close it; leaf or closed branch that is not a root: focus its parent; closed root: nothing |
 | Home | focus the first node |
 | End | focus the last visible node |
-| Enter | activate: choose the node and, for a branch, toggle it (the same as a press) |
+| Enter | activate: choose the node and, for a branch, toggle it (keyboard only: a single pointer click selects and does not toggle, [[Selection]] rule 16) |
 | Space | choose the node without toggling (single select); toggle its selection (multi select) |
 | A printable character | focus the next visible node whose label starts with the typed text; characters typed within 1 s extend the text; the search wraps |
 | `*` | open all siblings at the level of the focused node |
@@ -153,6 +153,7 @@ Single select, nothing selected, all branches closed, `default` density unless t
 - [ ] AC-TRE-16: Pixel check. A tree with zero nodes shows the empty-state slot text and no rows.
 - [ ] AC-TRE-17: Scripted input. A disabled node is skipped by Up, Down, Home, End and typeahead.
 - [ ] AC-TRE-18: Scripted input. Page Down moves focus by (viewport minus 10 percent) / row height rows, rounded down.
+- [ ] AC-TRE-19: Scripted input. Pointer: a single click selects a node without toggling it, a double click on a branch toggles it, a single click on the chevron toggles it without selecting, and a `Selectable` false branch toggles on a single click ([[Selection]] AC-SLT-17); the keys of the table above are unchanged. Pass: selection and open state after each step.
 
 ## Status in code
 
