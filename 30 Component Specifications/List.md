@@ -93,7 +93,7 @@ The list container sets no row size: rows carry the density values of [[List Ite
 
 ## Behaviour
 
-- Pointer: a single click selects a selectable row; a double click activates it (a non-selectable row, `Selectable` false, activates on a single click); wheel scrolls; hover per row ([[Selection]] rule 16).
+- Pointer: a single click selects a selectable row; a double click activates it (a row of a list that is not selectable activates on a single click); wheel scrolls; hover per row ([[Selection]] rule 16).
 - Focus: one Tab stop for the whole list (roving). On focus: the selected row if any, otherwise the first row. For a single-select list selection does not follow focus unless the app sets it so; the shell List chooses on arrow keys (a choice per project, stated by the app).
 - Keyboard (WAI-ARIA listbox, https://www.w3.org/WAI/ARIA/apg/patterns/listbox/):
 
@@ -148,7 +148,7 @@ Plain list, vertical scroll, no dividers, `default` density unless the project s
 - [ ] AC-LST-09: Pixel check. A list with 0 rows shows the empty-state text centred and no rows; the list role and name remain.
 - [ ] AC-LST-10: Geometry check. Sticky section header stays at the top of the viewport while its rows scroll, and is replaced by the next header when that reaches the top.
 - [ ] AC-LST-11: Scripted input. Shift plus F10 and the Menu key on a focused row emit the context-menu request for that row (applies when a context menu exists).
-- [ ] AC-LST-12: Scripted input. A single click on a row of a selectable list selects it and a double click activates it (the row's primary action) without changing the selection; a click on a row with `Selectable` false activates it at once and selects nothing; Enter and Space are unchanged. Pass: selection and activation counts after each click ([[Selection]] rule 16).
+- [ ] AC-LST-12: Scripted input. A single click on a row of a selectable list selects it and a double click activates it (the row's primary action) without changing the selection; a click on a row of a list that is not selectable activates it at once and selects nothing; Enter and Space are unchanged. Pass: selection and activation counts after each click ([[Selection]] rule 16).
 
 ## Status in code
 

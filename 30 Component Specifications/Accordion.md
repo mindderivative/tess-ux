@@ -102,7 +102,7 @@ The header is a list-row sized button, so its height, padding and gap are the de
 
 ## Behaviour
 
-- Pointer: a single click on the header toggles the section (a header is not selectable: `Selectable` is false by default); a click on the count or chevron acts as a click on the header ([[Selection]] rule 16).
+- Pointer: a single click on the header toggles the section; the header is a label that toggles and never selects (it has no `Selectable` option); a click on the count or chevron acts as a click on the header ([[Selection]] rule 16).
 - Keyboard: Tab and Shift plus Tab move between headers and the focusable content (all of them are in the page Tab order).
 
 | Key | Action |
@@ -157,7 +157,7 @@ Single mode, all sections closed, dividers on, `default` density unless the proj
 - [ ] AC-ACC-12: Scripted input. Collapsing a section that holds the focus moves focus to its header.
 - [ ] AC-ACC-13: Pixel check. Hover shows an 8 percent `on_surface` layer, pressed and keyboard focus 10 percent; keyboard focus draws the 3 dp ring inset; a mouse click does not.
 - [ ] AC-ACC-14: Contrast script. Title on the surface at least 4.5 to 1, chevron at least 3 to 1, in light and dark baseline schemes.
-- [ ] AC-ACC-15: Scripted input. A single click on a header with `Selectable` false (the default for an accordion header) toggles its section once and selects nothing; a single click on the chevron or the count does the same; a double click toggles it twice (back to the starting state). Pass: open state and `selection_change` count (0) after each step ([[Selection]] rule 16, AC-SLT-17).
+- [ ] AC-ACC-15: Scripted input. A single click on a header toggles its section once and selects nothing (an accordion header is a label that toggles and never selects; it has no `Selectable` option); a single click on the chevron or the count does the same; a double click toggles it twice (back to the starting state). Pass: open state and `selection_change` count (0) after each step ([[Selection]] rule 16, AC-SLT-17).
 
 ## Status in code
 
