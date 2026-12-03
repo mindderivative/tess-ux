@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -597,6 +597,8 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | The element exists although MD3 has no key chord field | settings app needs recorded shortcuts | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Field and button heights 40, 32, 28 dp | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
 | Recording state is shown by text and `pressed`, plus a container colour | colour must not be the only cue | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| The `boxed` Text Field variant for the chord text (container `surface`, 8 dp corners, no border at rest) | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
+| `Variant: outlined` or `boxed` on the Key Chord Field; the Record button stays the outlined Button with a leading `keyboard` icon in both | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
 
 ## [[Label]]
 
@@ -1026,6 +1028,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Label may be external (above the field), and is the only placement at compact and dense | a floating label does not fit a 32 or 28 dp container; forms with aligned label column ([[Form Row]]) | [[ADR-0023 Text Field label placement by density]] |
 | Keyboard focus indicator is the 2 dp indicator or outline, no extra ring | MD3 text fields draw no separate ring | [[ADR-0009 State layer percentages]] |
 | Escape clears only in search fields | keyboard-first rule | [[ADR-0010 Document structure of the specifications]] (convention only) |
+| Boxed variant: `surface` fill, 8 dp corners, no border at rest, 2 dp `primary` or `error` border | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
 
 ## [[Text Selection]]
 

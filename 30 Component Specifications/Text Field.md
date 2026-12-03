@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-03
 tags: [component, input, owner-feedback]
 related: ["[[Owner Feedback 2026-11-20]]", "[[Switch]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
 depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
@@ -23,6 +23,7 @@ The user types, pastes or edits one piece of text: a name, a path, a number with
 
 - Use when: the value is free or loosely constrained text.
 - Do not use when: the value is one of a small set (use a Menu or a segmented control), a boolean (use [[Switch]]), or a number that needs stepping and range refusal (use a Spin Box, specified later).
+- Use Boxed when a panel of inputs sits on a dark surface (the config app Properties panel): the box reads as an input without a border at rest.
 - A label and a field that live in one settings row belong to [[Form Row]]; the Text Field specifies the field only.
 
 ## Anatomy
@@ -44,6 +45,7 @@ The user types, pastes or edits one piece of text: a name, a path, a number with
 |---|---|---|
 | Filled | default for forms and dialogs | container role `surface_container_highest`, active indicator 1 dp, 2 dp when focused, top corners 4 dp, square bottom (token `corner-extra-small-top`) |
 | Outlined | dense forms, config panels, fields on a filled surface | outline 1 dp role `outline`, 2 dp role `primary` when focused, all corners 4 dp (`corner-extra-small`) |
+| Boxed | panel of inputs on a dark surface (config app Properties) | container fill role `surface`, corner radius 8 dp (`shape.small`; the shell names it `$shape.medium`), no border at rest, 2 dp `primary` border when focused, 2 dp `error` border in error; height 40, 32, 28 dp by density; horizontal padding 8 dp at every density; external label only ([[ADR-0023 Text Field label placement by density]]); no state layer. Toolkit key `TextField Variant: boxed` is the target name, not built yet (read at origin/main of tess-ui, not run). Deviation, see below |
 | Floating label | default density, forms and dialogs that follow MD3 | the label sits inside the container and rises when the field has focus or text; the container is 56 dp high and holds the label; not available at compact and dense |
 | External label | every density; the only label placement at compact and dense | the label sits above the container, outside its height; the container is 40, 32 or 28 dp; label and field form one block |
 | Single-line | one line of text | content never wraps; long content follows the overflow rule below |
@@ -67,6 +69,7 @@ State layer percentages and the focus ring come from [[State Layers]] and [[Focu
 | Error | indicator or outline `error`; label `error`; supporting text `error`; trailing error icon `error`; input text stays `on_surface`; stays `error` while hovered and focused | same files |
 | Disabled | input text, label, icons and supporting text `on_surface` at 38 percent; filled container `on_surface` at 4 percent; indicator 1 dp `on_surface` at 38 percent; outlined outline `on_surface` at 12 percent | same files (`disabled-*` tokens) |
 | Read-only | rest look, caret not drawn, selection allowed | design choice, review |
+| Boxed | rest: container `surface`, no border, text `on_surface`; hover: no change except the pointer shape (design choice, [[ADR-0029 Desktop density and type scale]]); focus: border 2 dp `primary`; error: border 2 dp `error`, supporting text `error`; disabled: text and label `on_surface` at 38 percent, container `surface` unchanged, no border | project decision relayed by bot:Orchestrator 2026-12-03, `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` (class `boxed`) #needs-verification-as-design-choice |
 | Placeholder shown | text colour `on_surface_variant` while the field is empty and focused, or has no label | [Material Web text-field](https://github.com/material-components/material-web/blob/main/docs/components/text-field.md) |
 
 Selection fill: role `primary` at 30 percent behind the text, text colour unchanged. The role follows Compose Material 3 `rememberTextSelectionColors` (`primary`; MD3 alpha 0.4, https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialTheme.kt; the Material Web text field tokens give the caret colour and no selection colour); the alpha is 30 percent because 40 percent gives body text only 3.74 to 1 on the dark `surface_bright` container (see [[Text Selection]]). The engine draws the text colour at 30 percent for a text input that sets its own fill and the scheme's `secondary_container` otherwise (`tre:docs/guide/text.md`). Caret colour: role `primary` (Material Web `caret-color` token). A project that cannot read these roles keeps the engine default (caret = text colour) and records it in its audit.
@@ -76,6 +79,7 @@ Selection fill: role `primary` at 30 percent behind the text, text colour unchan
 - Colour roles as listed in the State table: [[Colour Roles]].
 - Type: input and label `body_large` (16 dp on 24 dp) at default density; `body_medium` (14 dp on 20 dp) at compact; `body_dense` (13 dp on 18 dp) at dense; floating label and supporting text `body_small` (12 dp on 16 dp). Values: [Material Web typescale tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-typescale.scss). See [[Typography]].
 - Shape: filled top corners 4 dp, bottom square; outlined 4 dp ([[Shape]]).
+- Boxed shape: all corners 8 dp (`shape.small`, [[Shape]]).
 - Spacing and density: [[Spacing and Density]].
 
 ## Sizing and density
@@ -127,6 +131,10 @@ Single-line outlined field unless the Part says filled. Vertical padding is `(he
 | active indicator | height | - | 1 | 1 | 1 | [Material Web filled text field tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-text-field.scss), 2 when focused (filled variant only) | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | active indicator | border color | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | MD3 filled text field tokens, `primary` when focused, `error` in error | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | container (filled) | corner radius | `shape.extra_small_top` | 4 4 0 0 | 4 4 0 0 | 4 4 0 0 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
+| container (boxed) | padding | `density.field_padding_x` | 8 8 8 8 | 6 8 6 8 | 5 8 5 8 | [[Spacing and Density]]: horizontal 8 dp at every density (design choice, [[ADR-0029 Desktop density and type scale]]); vertical = (height - line box) / 2 from the Sizing table | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
+| container (boxed) | border width | - | 0 | 0 | 0 | design choice, [[ADR-0029 Desktop density and type scale]]: no border at rest, 2 dp when focused and in error | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
+| container (boxed) | border color | - | N/A: no border at rest | N/A: no border at rest | N/A: no border at rest | design choice, [[ADR-0029 Desktop density and type scale]]: `primary` when focused, `error` in error; container fill is `surface` | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| container (boxed) | corner radius | `shape.small` | 8 | 8 | 8 | [[Shape]], design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | input | font | `body_large` / `body_medium` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], Tokens used section; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme (family, size, weight), no hook for line height and tracking; tess-shell: yes (Font_Family, Font_Size, Font_Weight), no hook for Line_Height and letter spacing; tre: yes (font_family, font_size, font_weight), hardcoded in tre (text_input takes no line_height or letter_spacing) |
 | container (floating label variant) | height | - | 56 | N/A: the floating label variant is not available at compact | N/A: the floating label variant is not available at dense | MD3 filled text field container height (Material Web `textfield` min-height 56 px), [[ADR-0023 Text Field label placement by density]] | tess-ui: yes (style height); tess-shell: n/a: the TextField block draws no floating label; tre: yes (height) |
 | external label | height | - | 16 | 16 | 16 | [[Typography]] (`body_small` line height), design choice, [[ADR-0023 Text Field label placement by density]] | tess-ui: yes (style height); tess-shell: n/a: the TextField block draws no label; tre: yes (height) |
@@ -231,6 +239,7 @@ All colours are roles ([[Colour Roles]]); the field has no literal colour. Under
 - [ ] AC-TXF-17 (geometry check): label placement by density. At compact and dense a field with a label shows the label above the container: label bottom edge to container top edge is 4 dp at compact and 2 dp at dense (plus or minus 0.5 dp), the container height is 32 and 28 dp, and no label pixel lies inside the container. Pass: gaps and heights as stated, also when the floating variant was requested.
 - [ ] AC-TXF-18 (AT tree assertion): the accessible name of a labelled field is the `Label` property in both placements and does not change when the placeholder is shown or hidden; a field with a placeholder and a label exposes the placeholder only as description or hint. Pass: name equals the label text in every state.
 - [ ] AC-TXF-19 (geometry check): at default density the floating label variant has a 56 dp container with the label inside (the label line within the top 16 dp), and the external variant has a 40 dp container with the label above; both keep the input text centred in the space below the label (AC-TXF-1 applies to the input area). Pass: heights 56 and 40; the vertical centring tolerance of AC-TXF-1.
+- [ ] AC-TXF-20 (contrast script): Boxed boundary contrast. The `surface` container of a Boxed field is measured against the panel role it sits on (in the config app the Properties panel) in the dark and light scheme and the ratio is recorded; WCAG 1.4.11 asks 3 to 1 for the component boundary, and a borderless box depends on its fill alone. Pass: ratio at or above 3 to 1, or the owner accepts the lower ratio as a recorded deviation. Status in code: not run, may fail #needs-verification.
 
 ## Status in code
 
@@ -238,6 +247,7 @@ All colours are roles ([[Colour Roles]]); the field has no literal colour. Under
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/TextField_View.tdl`, `TextField_Stylesheet.tdl` | partly meets: roles for container, indicator, label, icons and error colours match the State table (AC-TXF-12 meets for the TextField view); filled corner 4 dp top, indicator 1 dp rest and 2 dp focus match; disabled is a whole-field 0.38 opacity, not the per-part 4, 12 and 38 percent scheme (AC-TXF-12 fails on disabled); no density setting (AC-TXF-3 fails); suggestions not keyboard-reachable (AC-TXF-7 partial); IME composition not drawn by tess-ui (AC-TXF-14 depends on engine) |
 | tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (config field, `TextInput` 32 px high, padding 8 left and right) | partly meets: heights equal compact (AC-TXF-3 meets for compact); vertical centring by hand-tuned top and bottom padding because the engine `text_input` has no vertical-align property (AC-TXF-1 and AC-TXF-2 unmeasured; F7 reported failing in the 2026-11-20 demo); ellipsis until focus via engine `overflow` is configurable and not verified in the app (AC-TXF-5, AC-TXF-6 unmeasured) |
+| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` (class `boxed` on `TextInput`: Background `surface`, Corner_Radius 8, Padding 8) | the config app draws the Boxed look today through the class `boxed`; the toolkit key `TextField Variant: boxed` is not built yet (read at origin/main of tess-ui, not run); AC-TXF-20 not run, may fail #needs-verification |
 | tess-shell | `tess-shell:src/tess_shell/shipped/TextInput/TextInput_Module.tdl` | partly meets: role textbox with `Label` else `Placeholder` as name (AC-TXF-9 meets for name), `Read_Only`, `Max_Length`, `Password` keys exist; no density, no error or helper text, no label variants (AC-TXF-3, AC-TXF-11, AC-TXF-12 absent) |
 | tre | engine `text_input` node (`tre:docs/guide/text.md`) | not applicable (primitive): provides `overflow`, `wrap`, `max_length`, `read_only`, `obscured`, `caret_blink`, `caret_color`, `selection_fill`; no vertical-align property; draws no focus ring or state layer; IME candidate window drawn by the platform at the caret |
 | tess-ui | same files, Dimensions and defaults | differs: no density setting (container fixed, AC-TXF-3 fails); config field `TextInput` 32 high with hand-tuned vertical padding where the spec derives 6 (AC-TXF-1); disabled is whole-field 0.38 opacity |
@@ -262,6 +272,7 @@ Evidence: F5, F7 in [[Owner Feedback 2026-11-20]].
 | Label may be external (above the field), and is the only placement at compact and dense | a floating label does not fit a 32 or 28 dp container; forms with aligned label column ([[Form Row]]) | [[ADR-0023 Text Field label placement by density]] |
 | Keyboard focus indicator is the 2 dp indicator or outline, no extra ring | MD3 text fields draw no separate ring | [[ADR-0009 State layer percentages]] |
 | Escape clears only in search fields | keyboard-first rule | [[ADR-0010 Document structure of the specifications]] (convention only) |
+| Boxed variant: `surface` fill, 8 dp corners, no border at rest, 2 dp `primary` or `error` border | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
 
 ## Sources
 
