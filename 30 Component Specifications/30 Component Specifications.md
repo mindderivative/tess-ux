@@ -132,6 +132,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[Monitor Field]]
 - [[Notes Popup]]
 - [[Resource Meter]]
+- [[Run Button]]
 - [[Media Module]]
 - [[Network Module]]
 - [[Tasks Module]]

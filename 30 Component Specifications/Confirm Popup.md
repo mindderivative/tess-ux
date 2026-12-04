@@ -172,7 +172,7 @@ Roles only, no literals; the mode follows the system ([[Theme Following the Syst
 
 | Project | Path | Status |
 |---|---|---|
-| tess-shell | not built (planned, tess-shell, 2026-12-04); read at origin/main, not run | absent; the module is built as a plain version first and restyled to this specification |
+| tess-shell | the module `Run_Button` (reported by tess-shell through bot:Orchestrator, 2026-12-05; not read from code, not run) | the popup is not built: version 1 confirms in place (the question with Run and Cancel replace the button, [[Run Button]] Deviations) because a shipped popup needs a second module to draw it; it moves to this popup later without changing the keys |
 | tess-ui | none | not applicable |
 | tre | none | not applicable |
 

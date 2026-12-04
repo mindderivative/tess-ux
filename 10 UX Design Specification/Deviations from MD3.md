@@ -1374,4 +1374,12 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Role `surface_container` (shell `surface_raised`) for the track; variant key `Display`; fixed unit and range in v1 | the theme has no `surface_variant`; `Style` is a block key of a module call and a param of that name is refused at load; decision 2026-12-05 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Track 4 dp (3 dp at dense) and desktop sizes | desktop density ([[ADR-0029 Desktop density and type scale]]); the MD3 value is 4 dp at every size | [[ADR-0029 Desktop density and type scale]] |
 
+## [[Run Button]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A bar button with run states and an optional confirmation | a shell launcher for a configured command; MD3 has no such element | [[ADR-0029 Desktop density and type scale]] |
+| The command runs without a shell, from one string split by shlex rules | no shell injection from configuration text; the owner and tess-shell decision relayed by bot:Orchestrator | none (project decision) |
+| Version 1 confirms in place: the question with Run and Cancel replace the button, instead of the anchored [[Confirm Popup]] | a shipped popup needs a second module to draw it; the keys do not change when it moves to a real popup later | none (tess-shell decision relayed by bot:Orchestrator) |
+
 Back to [[10 UX Design Specification]].
