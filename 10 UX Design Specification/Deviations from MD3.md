@@ -1354,6 +1354,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Desktop type scale for `Label`, `Unit` and `Value` (`body_dense`, `title_dense`) | density rules for 32 and 24 dp rows | [[ADR-0029 Desktop density and type scale]] |
 | Icon `schedule` is a Material Symbols name; the shell icon set is Material Design Icons (the nearest MDI glyph is `clock-outline`, #needs-verification) | one icon name across projects; mapping is the icon set's | [[ADR-0007 Icon set and Material Symbols deviation]] |
 | Tooltip on the Value box, the field is a `group` without one | smallest control rule | [[ADR-0004 Tooltip rule]] |
+| Built by tess-shell with the keys `Label`, `Unit`, `Source`, `Interval`, `Format`, `Divisor`, `Decimals`, `True_Text`, `False_Text`, `Stale_After_Ms`; read from the Orchestrator's relay, not run | status in code only; no design deviation | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## [[Notes Popup]]
 
@@ -1370,7 +1371,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | No MD3 counterpart | Tesserae-specific Bar status module; the track and the 4 dp thickness follow the MD3 linear progress indicator only as a drawing | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Roles `success`, `warning` and `error` for the graphic, never for text | the shell theme has no MD3 extended roles for status; text stays `on_surface` and a shape cue always accompanies the colour | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
-| Role `surface_variant` (legacy MD3 role) for the track | the prompt's choice of a neutral track; MD3 prefers the container roles ([[Colour Roles]]); open point for the shell theme #needs-verification | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Role `surface_container` (shell `surface_raised`) for the track; variant key `Display`; fixed unit and range in v1 | the theme has no `surface_variant`; `Style` is a block key of a module call and a param of that name is refused at load; decision 2026-12-05 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Track 4 dp (3 dp at dense) and desktop sizes | desktop density ([[ADR-0029 Desktop density and type scale]]); the MD3 value is 4 dp at every size | [[ADR-0029 Desktop density and type scale]] |
 
 Back to [[10 UX Design Specification]].

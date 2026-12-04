@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [component, module, bar, status, shell, tesserae-specific]
 related: ["[[Bar]]", "[[Battery Module]]", "[[Clock Module]]", "[[Network Module]]", "[[Status Bar]]", "[[Label]]", "[[Text]]", "[[Tooltip]]", "[[Snackbar]]", "[[Banner]]", "[[Dialog]]", "[[Notifications]]", "[[Error States]]", "[[Loading States]]", "[[Empty States]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Theme Following the System]]", "[[Settable Properties Reference]]", "[[Adoption tess-shell]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0007 Icon set and Material Symbols deviation]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]", "[[ADR-0025 Shell outline and high contrast status colours, accent never text]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]"]
@@ -13,15 +13,15 @@ depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type s
 # Monitor Field
 
 > [!info] Summary
-> One field of the generic JSON Monitor module: a label and a value read from a JSON source, drawn as text in a [[Bar]] or a panel, with three states (`OK`, `STALE`, `OFFLINE`) that never raise a toast, a dialog or an alert. No Material Design 3 counterpart (Tesserae-specific read-only status text; nearest patterns: [[Label]] text and a plain [[Tooltip]]). Status in code: not built (planned, tess-shell, 2026-12-04); read at origin/main, not run.
+> One field of the generic Monitor module: a label and a value read from a source (a URL or a file path), drawn as text in a [[Bar]] or a panel, with three states (`OK`, `STALE`, `OFFLINE`) that never raise a toast, a dialog or an alert. No Material Design 3 counterpart (Tesserae-specific read-only status text; nearest patterns: [[Label]] text and a plain [[Tooltip]]). Status in code: built by tess-shell with the keys of this note, read from the Orchestrator's relay (2026-12-05), not run.
 
 ## Purpose
 
-A Monitor module shows several numbers a person wants at a glance (a temperature, a queue length, a price), each read from a JSON source. A source goes quiet or breaks: the field must say so without taking over the screen. The field is the quiet part: it keeps the last value visible while it is old (`STALE`), shows a dash when there is nothing to show (`OFFLINE`), says why in the tooltip and in the accessible description, and speaks at most twice per minute. The field never decides what the number means: the module sets `Value` (text) and `Status`; the field draws.
+A Monitor module shows several numbers a person wants at a glance (a temperature, a queue length, a price), each read from a `Source`. A source goes quiet or breaks: the field must say so without taking over the screen. The field is the quiet part: it keeps the last value visible while it is old (`STALE`), shows a dash when there is nothing to show (`OFFLINE`), says why in the tooltip and in the accessible description, and speaks at most twice per minute. The field never decides what the number means: `Value` and `Status` are derived, not set. The module computes them from the `Source` (how a value is selected from the source is the module's); the field draws.
 
 ## When to use and not
 
-- Use when: a shell module shows one label and one value from a JSON source, one or more fields per module.
+- Use when: a shell module shows one label and one value read from a source, one field per module use.
 - Do not use when: the value is an action or a setting ([[Text Field]], [[Switch]]); the value is a battery, a clock or a network state with its own glyphs ([[Battery Module]], [[Clock Module]], [[Network Module]]); the user must act on a failure ([[Banner]], [[Dialog]]; [[Notifications]] chooses by urgency); the text is static ([[Label]]).
 - A lost source is not an error message: the field is never an alert. A failure the person must fix is told by the module through a [[Banner]] or a notification of its own, not by this field.
 
@@ -30,25 +30,25 @@ A Monitor module shows several numbers a person wants at a glance (a temperature
 1. Field: the root, role `group`, one row, carries the name and the description; not focusable; it has no tooltip (a group never carries one, [[ADR-0004 Tooltip rule]]).
 2. `Label`: the name of the value, `on_surface_variant`; may be empty (value-only field).
 3. Value box: the smallest part that carries the value, the node that owns the tooltip (hover box, at least 24 dp high). It holds the parts 4 to 7.
-4. `Value`: the value text as the module gives it (`42`, `1,284`, `Online`), or an en dash (U+2013) when `OFFLINE` or when `Value` is empty.
+4. `Value`: derived, never a parameter: the value text the module computes from the source (`42`, `1,284`, `Online`; with `Format` `AGE` or `DURATION` an age or a duration, see Defaults), or an en dash (U+2013) when `OFFLINE` or when the derived value is empty.
 5. `Unit`: optional text after the value (`%`, `°C`, `MB`), `on_surface_variant`; hidden with the dash.
 6. `Stale_Icon`: the icon `schedule` (the tess-ui icon-set name), 16 dp, only in `STALE`.
 7. `Age`: the age of the last value (`12 min ago`) in `body_small`, only in `STALE`.
 8. Tooltip: plain, on the Value box; the reason text.
 
-Part names are used by the acceptance criteria; the keys are `Label`, `Value`, `Unit`, `Source_Path`, `Stale_After_Ms` and `Status`.
+The parameters of the module are `Label`, `Unit`, `Source` (a URL or a file path, a literal in the configuration), `Interval` (the read period), `Format`, `Divisor`, `Decimals`, `True_Text`, `False_Text` (the texts for a boolean value) and `Stale_After_Ms`. `Value` and `Status` are derived values: the module computes them from the source and a test drives them through the source. `Format` is `AGE` (a unix timestamp shown as an age, for example `12 min ago`) or `DURATION` (seconds shown as a duration, for example `3 h 12 min`); no other formats or units are specified here. One module use holds one field; part names (`Field`, `Label`, `Value`, `Unit`, `Stale_Icon`, `Age`) are used by the acceptance criteria.
 
 ## Variants
 
 | Variant | Use | Differences |
 |---|---|---|
 | Label and value | Default | all parts |
-| Value only | `Label` empty | part 2 absent; the name and the announcements use `Source_Path` instead of the label |
+| Value only | `Label` empty | part 2 absent; the name and the announcements use `Source` instead of the label |
 | No unit | `Unit` empty | part 5 absent |
 
 ## States
 
-`Status` is `OK`, `STALE` or `OFFLINE`. The module sets `OFFLINE` when the source cannot be read and `OK` when it can; the field turns `OK` into `STALE` itself when the last successful read is older than `Stale_After_Ms`. `OFFLINE` wins over `STALE`: while the source cannot be read the last value is not shown, because an old number beside the word "offline" invites being read as current. Status never uses a status colour (`warning`, `error`): a quiet source is not an alarm ([[ADR-0025 Shell outline and high contrast status colours, accent never text]] keeps accent and status colour away from text; a status colour would add a hue that has no meaning here).
+`Status` is `OK`, `STALE` or `OFFLINE`, and is derived, not a parameter. The module computes `OFFLINE` when the source cannot be read and `OK` when it can; the field turns `OK` into `STALE` itself when the last successful read is older than `Stale_After_Ms`. `OFFLINE` wins over `STALE`: while the source cannot be read the last value is not shown, because an old number beside the word "offline" invites being read as current. Status never uses a status colour (`warning`, `error`): a quiet source is not an alarm ([[ADR-0025 Shell outline and high contrast status colours, accent never text]] keeps accent and status colour away from text; a status colour would add a hue that has no meaning here).
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -118,6 +118,7 @@ One row of up to four text parts and one icon. Padding is applied once, at the f
 ## Layout and overflow
 
 - One line, never wraps. Children are centred vertically on the line box; `Label`, `Value`, `Unit` and `Age` share one text baseline; `Stale_Icon` is centred on the `Age` line box ([[10 Layout Overflow and Scrolling]]).
+- One module use holds one field. Fields on the same `Source` share one request: two fields with the same `Source` cause one read per `Interval`, not two.
 - Width follows the content. The field does not reserve width for a changing digit and does not reserve room for `Stale_Icon` and `Age`: when `STALE` begins, the field grows to the right by icon, gap and age text, and shrinks back on recovery (a proportional font may move neighbours by 1 dp; tabular figures are a later request).
 - When the slot is narrower than the content, parts give way in this order, one rule for all densities:
   1. `Age` is dropped (not ellipsised); `Stale_Icon` stays, so `STALE` is still shown by a glyph; the age remains in the accessible description and the tooltip.
@@ -131,15 +132,15 @@ One row of up to four text parts and one icon. Padding is applied once, at the f
 - Pointer: hover on the Value box shows the tooltip after 500 ms ([[ADR-0004 Tooltip rule]]); no click, secondary click or scroll action.
 - Keyboard: not focusable; the name and the description are read through the accessibility tree. The module that holds the field may be reachable by the shell's keyboard model ([[Keyboard Navigation]]); that is not the field's.
 - Touch: a long press on the Value box shows the tooltip ([[Tooltip]]).
-- Source of the state: the module assigns `Value` on every successful read, including when the text is equal to the last one; the field records the time of each assignment. It is `STALE` when `now - last read > Stale_After_Ms` and `Status` is not `OFFLINE`. `Stale_After_Ms` 0 means never stale (design choice). #needs-verification-as-design-choice (whether the tess-shell binding fires for an equal text; if it does not, the module must supply the time of the read, which is an open question to tess-shell).
+- Source of the state: the module reads the `Source` every `Interval` and derives `Value` and `Status` from the result; the field records the time of each successful read, including when the text is equal to the last one. It is `STALE` when `now - last read > Stale_After_Ms` and `Status` is not `OFFLINE`. `Stale_After_Ms` 0 means never stale (design choice). #needs-verification-as-design-choice
 - Timing: one tick per module, not one timer per field. The age text and the tooltip text are refreshed only when their displayed string changes (the age steps are in Accessibility).
-- Recovery: the first fresh `Value` while `STALE` or `OFFLINE` sets `Status` to `OK` in the same frame in which the new text is drawn. The field draws no intermediate frame: no frame shows the new value in `OFFLINE` or `STALE` colours, no frame shows the dash with `OK` colours.
+- Recovery: the first successful read while `STALE` or `OFFLINE` sets `Status` to `OK` in the same frame in which the new text is drawn. The field draws no intermediate frame: no frame shows the new value in `OFFLINE` or `STALE` colours, no frame shows the dash with `OK` colours.
 - Never blank: in every state, at every frame, the Value box holds a value or the dash; the field never shows an empty value area, a placeholder such as "Loading", or an error glyph.
 
 ## Tooltip and overlay behaviour
 
 - One tooltip, on the Value box (the smallest part that carries the value); the field (a `group`) and the `Label` carry none ([[ADR-0004 Tooltip rule]], AC-TIP-1 of [[Tooltip]]). 500 ms show delay, 150 ms hover grace, the dismissal list of [[Tooltip]]; the card is the plain [[Tooltip]] card, not a literal in the module's `.tdl` (the finding in [[Clock Module]]).
-- Text: the reason, equal to the accessible description. `STALE`: `Last value 12 min ago`. `OFFLINE`: `No data from {source} for 3 min`, where `{source}` is the `Source_Path` text as given, and `No data from {source} yet` before the first value. `OK`: no tooltip, unless the value run is truncated: then the tooltip is the full text `Label: value unit`. In `STALE` or `OFFLINE` with a truncated run the tooltip is the full text, a full stop and the reason. The duration is written as `{n} s`, `{n} min`, `{n} h` or `{n} d` with the same steps as the age (Accessibility).
+- Text: the reason, equal to the accessible description. `STALE`: `Last value 12 min ago`. `OFFLINE`: `No data from {source} for 3 min`, where `{source}` is the `Source` text as given, and `No data from {source} yet` before the first value. `OK`: no tooltip, unless the value run is truncated: then the tooltip is the full text `Label: value unit`. In `STALE` or `OFFLINE` with a truncated run the tooltip is the full text, a full stop and the reason. The duration is written as `{n} s`, `{n} min`, `{n} h` or `{n} d` with the same steps as the age (Accessibility).
 - A tooltip that is showing when the state changes: its text is replaced in the same frame, or it is removed in that frame when the new state has no tooltip (`OK`, not truncated). The reason is also the description, so it is not hover-only.
 - The field opens no popup, no dialog, no snackbar and no banner in any state. The layer count the field adds to the window is 0 except the one tooltip layer while hovered.
 
@@ -150,11 +151,11 @@ None. A state change draws in one frame; there is no cross-fade, no pulse and no
 ## Accessibility
 
 - Role: `group`. Never `alert`, `alertdialog`, `dialog` or `status`, and no `live` attribute on any node of the field: a value that changes is not announced by the field ([[14 Accessibility Basics#Roles and accessible names|Accessibility Roles]]).
-- Name: `Label: value unit`, for example `CPU temperature: 62 °C`. With an empty `Unit`: `Label: value`. With an empty `Label`: `Source_Path: value unit`. State word appended after a comma: `STALE`: `CPU temperature: 62 °C, stale`; `OFFLINE`: `CPU temperature: no value, offline` (the dash is not read; "no value" is). An empty `Value` outside `OFFLINE`: `CPU temperature: no value`.
+- Name: `Label: value unit`, for example `CPU temperature: 62 °C`. With an empty `Unit`: `Label: value`. With an empty `Label`: `Source: value unit`. State word appended after a comma: `STALE`: `CPU temperature: 62 °C, stale`; `OFFLINE`: `CPU temperature: no value, offline` (the dash is not read; "no value" is). An empty derived value outside `OFFLINE`: `CPU temperature: no value`.
 - Description: the tooltip reason (Tooltip section): `Last value 12 min ago`; `No data from {source} for 3 min`; empty in `OK`. The description carries the age so that the age is not visual only.
 - Age steps (rounded down; the displayed string is the contract): below 1 min, `{n} s ago` with n a multiple of 10 (30 s is the earliest at the default `Stale_After_Ms`); 1 to 59 min: `{n} min ago`; 1 to 23 h: `{n} h ago`; from 24 h: `{n} d ago`. A stale age is never shown below `Stale_After_Ms`.
 - Announcements (through `window.announce`, polite; [[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]; the shell sends from one window):
-  - entry to `OFFLINE`: one polite announcement `Monitor {label} offline` (`{label}` is `Label`, or `Source_Path` when `Label` is empty);
+  - entry to `OFFLINE`: one polite announcement `Monitor {label} offline` (`{label}` is `Label`, or `Source` when `Label` is empty);
   - recovery from `OFFLINE` to `OK`: one polite announcement `Monitor {label} back`;
   - `STALE` begins or ends, a value changes, the age changes: nothing is announced.
   - Rate: for each field and each of the two texts, at most one announcement per 60 s on a monotonic clock. A `back` is only announced when the matching `offline` was announced; an `offline` or `back` suppressed by the limiter is not queued for later. So the sequence offline at 0 s, back at 10 s, offline at 20 s, back at 30 s announces two texts (offline at 0 s, back at 10 s) and none after. A field that has never shown a value announces neither its first `offline` nor the first `back`. #needs-verification-as-design-choice (the 60 s window and the pairing rule are decisions of this note, not of a source).
@@ -171,23 +172,27 @@ All colours are roles; the field follows the system theme ([[Theme Following the
 
 | Key | Default |
 |---|---|
-| `Label` | empty (value-only field; name and announcements use `Source_Path`) |
-| `Value` | empty (the dash is drawn) |
+| `Label` | empty (value-only field; name and announcements use `Source`) |
 | `Unit` | empty |
-| `Source_Path` | empty (named only here; how a JSON pointer is evaluated is the module's, not specified) |
+| `Source` | empty (a URL or a file path, a literal in the configuration; how a value is selected from the source is the module's, not specified) |
+| `Interval` | module default (the read period; not set by this note) |
+| `Format` | none (the plain text of the value); `AGE` shows a unix timestamp as an age (`12 min ago`), `DURATION` shows seconds as a duration (`3 h 12 min`) |
+| `Divisor`, `Decimals` | module defaults (not set by this note) |
+| `True_Text`, `False_Text` | module defaults (the texts for a boolean value; not set by this note) |
 | `Stale_After_Ms` | 30000 (0 means never stale) |
-| `Status` | `OK` once a value has been read; before the first read the dash with `OFFLINE` |
+| `Value` | derived, not a parameter; empty derived value draws the dash |
+| `Status` | derived, not a parameter: `OK` once a value has been read; before the first read the dash with `OFFLINE` |
 | Density | the container's (`compact` in a shell Bar) |
 
 ## Acceptance criteria
 
 - [ ] AC-MON-1 (pixel check): `OK` at each density in light and dark: `Label` and `Unit` pixels are `on_surface_variant`, `Value` pixels are `on_surface`, no `Stale_Icon` and no `Age` node exists (not merely hidden). Pass: sampled glyph colours equal the roles; node count of icon and age is 0.
 - [ ] AC-MON-2 (pixel check): `STALE` at each density: `Value` stays visible with the same text, drawn in `on_surface_variant` at 100 percent opacity, followed by `Stale_Icon` (`schedule`, 16 dp square) and `Age` in `body_small` (12/16) in `on_surface_variant`; no node of the field has opacity below 100 percent. Pass: colours, sizes and opacity equal.
-- [ ] AC-MON-3 (scripted input): with a fake monotonic clock, `Stale_After_Ms` 30000 and a read at t0: the field is `OK` at t0+29999 ms and `STALE` at t0+30000 ms with `Age` text `30 s ago`; a read at t0+40 s returns it to `OK` in the same frame; with `Stale_After_Ms` 0 it is `OK` at t0+24 h; the default of the key is 30000. Pass: states and texts equal.
+- [ ] AC-MON-3 (scripted input): with a fake monotonic clock, `Stale_After_Ms` 30000 and a successful source read at t0: the field is `OK` at t0+29999 ms and `STALE` at t0+30000 ms with `Age` text `30 s ago`; a read at t0+40 s returns it to `OK` in the same frame; with `Stale_After_Ms` 0 it is `OK` at t0+24 h; the default of the key is 30000. Pass: states and texts equal.
 - [ ] AC-MON-4 (scripted input): age text for ages 30 s, 59 s, 60 s, 12 min 40 s, 59 min 59 s, 60 min, 23 h 59 min, 24 h and 49 h is `30 s ago`, `50 s ago`, `1 min ago`, `12 min ago`, `59 min ago`, `1 h ago`, `23 h ago`, `1 d ago` and `2 d ago`; the text is re-laid out only when its string changes. Pass: all nine equal and zero layouts between steps.
 - [ ] AC-MON-5 (pixel check): `OFFLINE`: the `Value` text is exactly U+2013 (one character), `Label` text unchanged and visible, `Unit`, `Stale_Icon` and `Age` absent, all in `on_surface_variant`; the last good value text appears nowhere in the field, its name or its description. Pass: text equals `–`, absent parts count 0.
-- [ ] AC-MON-6 (scripted input): `OFFLINE` wins over `STALE`: a field that is `STALE` and then gets `Status: OFFLINE` shows the dash at once; an `OFFLINE` field whose first fresh read arrives is `OK`, not `STALE`. Pass: states and texts equal at each step.
-- [ ] AC-MON-7 (AT tree assertion): in each state the field has role `group`; no node in its subtree has role `alert`, `alertdialog`, `dialog`, `status` or a `live` attribute; the name is `Label: value unit` (`CPU temperature: 62 °C`), `..., stale` in `STALE` and `Label: no value, offline` in `OFFLINE`; the description is empty in `OK`, `Last value 12 min ago` in `STALE` and `No data from {source} for 3 min` in `OFFLINE`; with empty `Label` the name starts with `Source_Path`; with empty `Unit` there is no trailing space. Pass: all properties equal.
+- [ ] AC-MON-6 (scripted input): `OFFLINE` wins over `STALE`: a field that is `STALE` and whose source then cannot be read shows the dash at once; an `OFFLINE` field whose first fresh read arrives is `OK`, not `STALE`. The test drives `Value` and `Status` through the source, not by setting them. Pass: states and texts equal at each step.
+- [ ] AC-MON-7 (AT tree assertion): in each state the field has role `group`; no node in its subtree has role `alert`, `alertdialog`, `dialog`, `status` or a `live` attribute; the name is `Label: value unit` (`CPU temperature: 62 °C`), `..., stale` in `STALE` and `Label: no value, offline` in `OFFLINE`; the description is empty in `OK`, `Last value 12 min ago` in `STALE` and `No data from {source} for 3 min` in `OFFLINE`; with empty `Label` the name starts with `Source`; with empty `Unit` there is no trailing space. Pass: all properties equal.
 - [ ] AC-MON-8 (scripted input, layer count): enter `STALE`, enter `OFFLINE`, recover, with the pointer outside: the window layer count is 0 on every frame, no snackbar, banner, dialog or popup node is created, the focused node is unchanged and no key is consumed. With the pointer over the Value box for 600 ms in `OFFLINE`: exactly 1 layer (the tooltip), text `No data from {source} for 3 min`. Pass: counts equal.
 - [ ] AC-MON-9 (scripted input, announcements): with a fake `window.announce` queue and a fake clock: `OK` to `STALE` queues 0; `OK` to `OFFLINE` queues exactly `Monitor CPU temperature offline` (polite); `OFFLINE` to `OK` queues exactly `Monitor CPU temperature back` (polite); a value change, an age change and a repeat of the same state queue 0; the first `offline` of a field that has never shown a value and its recovery queue 0. Pass: queue contents and politeness equal.
 - [ ] AC-MON-10 (scripted input, rate limit): offline at 0 s, back at 10 s, offline at 20 s, back at 30 s, offline at 61 s, back at 70 s on the fake clock: the queue holds `offline` (0 s), `back` (10 s), `offline` (61 s), `back` (70 s) only, in that order; the `offline` at 20 s and the `back` at 30 s queue nothing and are not delivered later. Pass: four texts equal and no fifth after 120 s.
@@ -196,16 +201,17 @@ All colours are roles; the field follows the system theme ([[Theme Following the
 - [ ] AC-MON-13 (geometry check, truncation): a slot narrower than the content: first `Age` disappears and `Stale_Icon` stays; then `Label` ends in an ellipsis and keeps 3 characters at least or is dropped entirely; `Value` and `Unit` never lose a character while `Label` is still drawn; when only the value run can give way, it ends in an ellipsis and the Value box tooltip shows the full text; the field never overflows its slot by a pixel. Pass: removal order, character counts and zero overflow pixels.
 - [ ] AC-MON-14 (contrast script): in light, dark and high contrast, against the Bar surface and against `surface_container_highest`: `Value` in `on_surface`, `Label`, `Unit` and `Age` in `on_surface_variant` and the `STALE` and `OFFLINE` value in `on_surface_variant` are at least 4.5:1; `Stale_Icon` is at least 3:1. Pass: ratios at or above the limits. The rationale is recorded: `on_surface` at 60 percent would give 4.28:1 on the light shell surface.
 - [ ] AC-MON-15 (pixel check, no colour alone): render `OK`, `STALE` and `OFFLINE` in greyscale at 1 channel and compare the glyph shapes: the three renders differ by glyph content (the icon and age text for `STALE`, the dash for `OFFLINE`) in more than the tint of one text run. Pass: the pairwise difference in glyph pixels (not in grey level) is above zero for all three pairs.
-- [ ] AC-MON-16 (scripted input, never blank): with `Value` empty in `OK`, with `Value` empty and `OFFLINE`, before the first read, and on every frame of every transition in AC-MON-3, AC-MON-6 and AC-MON-11: the Value part holds a non-empty text (a value or `–`) and the field has width above 0. Pass: zero frames with an empty value area at any density.
+- [ ] AC-MON-16 (scripted input, never blank): with a source whose derived value is empty in `OK`, with an empty value and `OFFLINE`, before the first read, and on every frame of every transition in AC-MON-3, AC-MON-6 and AC-MON-11: the Value part holds a non-empty text (a value or `–`) and the field has width above 0. Pass: zero frames with an empty value area at any density.
 - [ ] AC-MON-17 (static check, tooltip scope): exactly one node of the field has a `Tooltip`, it is the Value box; no node of the field with role `group` has one and none has a tooltip-bearing descendant or ancestor; in `OK` with an untruncated value hover for 600 ms shows 0 layers; a truncated value shows 1 layer with the full text; hover for 500 ms in `STALE` shows the card equal to the plain [[Tooltip]] card with text equal to the description. Pass: counts and texts equal (the 500 ms delay of AC-TIP-3).
 - [ ] AC-MON-18 (scripted input, motion): enter and leave each state with reduced motion off and on: every state change completes in one frame, no node of the field has an animation, and the frames are identical in both settings. Pass: frame count 1 and identical pixels.
-- [ ] AC-MON-19 (review): `Source_Path`, `Stale_After_Ms` and `Status` are the only keys the module needs to pass beyond `Label`, `Value` and `Unit`; no status colour (`warning`, `error`) and no `Banner`, `Dialog` or notification is used by the field for any of the three states. Pass: a reviewer finds none in the stylesheet or the module file.
+- [ ] AC-MON-19 (review): `Value` and `Status` are derived by the module from the `Source` and are not parameters; the parameters are `Label`, `Unit`, `Source`, `Interval`, `Format`, `Divisor`, `Decimals`, `True_Text`, `False_Text` and `Stale_After_Ms`; no status colour (`warning`, `error`) and no `Banner`, `Dialog` or notification is used by the field for any of the three states. Pass: a reviewer finds none in the stylesheet or the module file.
+- [ ] AC-MON-20 (scripted input, shared request): two fields with the same `Source` and one with another, a fake clock and a counting fake source: over one `Interval` the first source is read once and the other once; no `Source` is read twice per `Interval`. Pass: read counts equal 1 and 1.
 
 ## Status in code
 
 | Project | Path | Status |
 |---|---|---|
-| tess-shell | none yet: not built (planned, tess-shell, 2026-12-04); read at origin/main, not run. The module is built as a plain version first and restyled to this note | not built; every AC-MON is open; [[Adoption tess-shell]] needs a worklist row |
+| tess-shell | built by tess-shell with the keys of this note, read from the Orchestrator's relay (2026-12-05), not run; the code was not read. The module is built as a plain version first and restyled to this note | built, not run; every AC-MON is open; [[Adoption tess-shell]] needs a worklist row |
 | shell-vault | none | no note |
 | tess-ui | none | not applicable: no Monitor element |
 | tre | none | not applicable: no tooltip or timer primitive (see [[Tooltip]]); the field is built from text, an SVG icon and a group |
@@ -219,6 +225,7 @@ All colours are roles; the field follows the system theme ([[Theme Following the
 | Desktop type scale for `Label`, `Unit` and `Value` (`body_dense`, `title_dense`) | density rules for 32 and 24 dp rows | [[ADR-0029 Desktop density and type scale]] |
 | Icon `schedule` is a Material Symbols name; the shell icon set is Material Design Icons (the nearest MDI glyph is `clock-outline`, #needs-verification) | one icon name across projects; mapping is the icon set's | [[ADR-0007 Icon set and Material Symbols deviation]] |
 | Tooltip on the Value box, the field is a `group` without one | smallest control rule | [[ADR-0004 Tooltip rule]] |
+| Built by tess-shell with the keys `Label`, `Unit`, `Source`, `Interval`, `Format`, `Divisor`, `Decimals`, `True_Text`, `False_Text`, `Stale_After_Ms`; read from the Orchestrator's relay, not run | status in code only; no design deviation | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## Sources
 
@@ -227,4 +234,4 @@ All colours are roles; the field follows the system theme ([[Theme Following the
 - Shell theme contrast measurements: [[Colour Roles]] (measured contrast of the shipped shell theme).
 - Announcement API and queue rules: [[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]] (`window.announce`, tre 0.6.9 and 0.6.10).
 - Sibling shell status modules: [[Battery Module]], [[Clock Module]], [[Network Module]]; tooltip rule [[Tooltip]].
-- The planned module: tess-shell, owner decision 2026-12-04; not read in code.
+- The module: tess-shell, owner decision 2026-12-04; built with these keys per the Orchestrator's relay, not read in code.
