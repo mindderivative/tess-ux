@@ -19,6 +19,7 @@ Cross-element patterns: empty, loading and error states, validation, notificatio
 - [[Drag and Drop Pattern]]
 - [[Empty States]]
 - [[Error States]]
+- [[Dropdown Terminal]]
 - [[Config App Layout]]
 - [[Forms and Settings]]
 - [[Keyboard Navigation]]

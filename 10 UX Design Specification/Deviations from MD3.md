@@ -1315,4 +1315,62 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | A combo box (field with a filtered list), which MD3 does not have | the configuration application needs to pick one of many names by typing; MD3 offers the select and the search view only | [[ADR-0029 Desktop density and type scale]] |
 | Field 40, 32 and 28 dp and rows 40, 32 and 28 dp | desktop density | [[ADR-0029 Desktop density and type scale]] |
 
+## [[Calendar Popup]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element is a shell flyout from the Clock Module, not a date picker of a form | the shell needs a month view, not a form value | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Day pitch 40, 32, 28 dp; popup 312, 248, 212 dp wide (MD3 docked 360 dp, 48 dp cells) | desktop density | [[ADR-0029 Desktop density and type scale]] |
+| Today's number stays `on_surface` (MD3: `primary`) | accent never text | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| Container `surface_container`, 8 dp corners, level 2 (MD3 docked: `surface_container_high`, 16 dp, level 3) | the shell Popup surface | [[ADR-0027 Shell popup and tooltip fade]] |
+| No year list, no typed mode, no footer, no date limits | a quick month view; years by Shift+Page Up and Page Down | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Fixed six rows | the popup never changes height (the number of rows MD3 shows is not verified #needs-verification) | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Optional week numbers, `Week_Start` key | week-based planning | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Keyboard model and roles follow the APG date picker dialog grid | MD3 gives no keyboard rules | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Fade 200 ms on open, none on close | shell popup rule | [[ADR-0027 Shell popup and tooltip fade]] |
+| Focus ring 3 dp `secondary`, offset 2 dp | foundation rule | [[ADR-0013 Focus and pressed state layer 10 percent]] |
+
+## [[Confirm Popup]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| An anchored non-modal popup with two actions replaces the modal MD3 basic dialog (no scrim, no focus trap) | The question belongs to one button and must not block the desktop; Escape and outside press cancel | [[ADR-0029 Desktop density and type scale]] |
+| Initial focus on Cancel, not on the confirming action | A command run is not easily reversible: the safe action is default ([[Dialog]] rule) | [[ADR-0029 Desktop density and type scale]] |
+| Role `dialog` instead of `alertdialog` | The tre role list has no `alertdialog` | [[ADR-0029 Desktop density and type scale]] |
+
+## [[Dropdown Terminal]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| Element added that MD3 lacks | a call-up terminal panel for the shell | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Fade 200 ms, above the 100 ms recommendation | shell setting for popups | [[ADR-0027 Shell popup and tooltip fade]] |
+
+## [[Monitor Field]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| No MD3 counterpart | Tesserae-specific read-only status text; baseline MD3 only for roles and type names | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| `STALE` value uses `on_surface_variant`, not an opacity (MD3 states dim by opacity, for example disabled at 38 percent) | 60 percent opacity fails 4.5:1 on the light surface; a stale value is still data and must stay readable | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| Desktop type scale for `Label`, `Unit` and `Value` (`body_dense`, `title_dense`) | density rules for 32 and 24 dp rows | [[ADR-0029 Desktop density and type scale]] |
+| Icon `schedule` is a Material Symbols name; the shell icon set is Material Design Icons (the nearest MDI glyph is `clock-outline`, #needs-verification) | one icon name across projects; mapping is the icon set's | [[ADR-0007 Icon set and Material Symbols deviation]] |
+| Tooltip on the Value box, the field is a `group` without one | smallest control rule | [[ADR-0004 Tooltip rule]] |
+
+## [[Notes Popup]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A popup holding an editable multi-line text; MD3 menus hold commands | A note taking surface; the text input rule of [[Popup]] applies | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| No Save button; closing saves | A scratch note must never lose text; autosave replaces an explicit action | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Editor text 14/20 and 13/18 at compact and dense, not 16/24 | Desktop type scale | [[ADR-0029 Desktop density and type scale]] |
+| Fade 200 ms, no slide | Shell popup design choice | [[ADR-0027 Shell popup and tooltip fade]] |
+
+## [[Resource Meter]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| No MD3 counterpart | Tesserae-specific Bar status module; the track and the 4 dp thickness follow the MD3 linear progress indicator only as a drawing | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Roles `success`, `warning` and `error` for the graphic, never for text | the shell theme has no MD3 extended roles for status; text stays `on_surface` and a shape cue always accompanies the colour | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| Role `surface_variant` (legacy MD3 role) for the track | the prompt's choice of a neutral track; MD3 prefers the container roles ([[Colour Roles]]); open point for the shell theme #needs-verification | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Track 4 dp (3 dp at dense) and desktop sizes | desktop density ([[ADR-0029 Desktop density and type scale]]); the MD3 value is 4 dp at every size | [[ADR-0029 Desktop density and type scale]] |
+
 Back to [[10 UX Design Specification]].
