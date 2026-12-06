@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-12-03
+updated: 2026-12-06
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -1381,5 +1381,13 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | A bar button with run states and an optional confirmation | a shell launcher for a configured command; MD3 has no such element | [[ADR-0029 Desktop density and type scale]] |
 | The command runs without a shell, from one string split by shlex rules | no shell injection from configuration text; the owner and tess-shell decision relayed by bot:Orchestrator | none (project decision) |
 | Version 1 confirms in place: the question with Run and Cancel replace the button, instead of the anchored [[Confirm Popup]] | a shipped popup needs a second module to draw it; the keys do not change when it moves to a real popup later | none (tess-shell decision relayed by bot:Orchestrator) |
+
+## [[Code Editor]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A code editor with gutter, folding, syntax colors and a caret line band, which MD3 does not have | the configuration application edits TDL by hand; owner request 2026-12-06 | none (owner request relayed by bot:Orchestrator) |
+| Syntax roles `syntax.block`, `key`, `keyword`, `string`, `number`, `constant`, `expression`, `comment`, `punctuation` and `error` as Tesserae color extensions | MD3 has no code colors; the roles keep 4.5:1 in the three schemes | [[ADR-0029 Desktop density and type scale]] |
+| Fold arrow boxes 16 by 18 dp, below the 24 dp target, with the keyboard folding keys as the equivalent control | a gutter column cannot be 24 dp wide at the density of a code editor | [[ADR-0032 Resize handle hit region of 4 px]] (the same argument for resize handles) |
 
 Back to [[10 UX Design Specification]].

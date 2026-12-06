@@ -32,6 +32,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 ### Text inputs
 
 - [[Text Field]]
+- [[Code Editor]]
 - [[Spin Box]]
 - [[Time Input]]
 - [[Search]]

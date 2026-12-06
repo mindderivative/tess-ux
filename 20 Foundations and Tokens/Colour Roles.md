@@ -251,6 +251,7 @@ Measured contrast of the shipped shell theme (WCAG formula):
 | Alpha suffix | `role@N%` is the role colour with alpha N percent (0 to 100). Contrast is measured on the colour composited over its background. | `tess-ui:src/tess_ui/tokens.py` `resolve_color` |
 | Custom colours | A colour outside the 49 roles (warning, success) is a named custom colour with four derived roles: `x`, `on_x`, `x_container`, `on_x_container`, each pair meeting Rules 3. | This note |
 | `on_scrim` | The colour of text and icons drawn over a `scrim` band: `#FFFFFF` in light and dark. MD3 defines `scrim` and no `on_scrim`. Contrast: white over `scrim` at 0.60 over a white image is 5.74 to 1 (AC-CRS-10). | [[ADR-0016 Carousel caption colour]] |
+| `syntax.block`, `syntax.key`, `syntax.keyword`, `syntax.string`, `syntax.number`, `syntax.constant`, `syntax.expression`, `syntax.comment`, `syntax.punctuation`, `syntax.error` | Ten colors for source text in a [[Code Editor]]: block names, keys, keywords, strings, numbers, constants, slot expressions, comments, punctuation and invalid tokens. Each has a value per scheme (Dark, Light, High_Contrast) and meets 4.5 to 1 against the editor background `surface` and against the caret line band. The values and the computed ratios are in the Code Editor note, section Dark and light. They are display colors of content: Rule 1 allows syntax highlighting as content; a status color is never the only cue for an error. | [[Code Editor]] |
 
 ## Rules
 
