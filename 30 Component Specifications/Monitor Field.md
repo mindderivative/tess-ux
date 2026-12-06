@@ -140,6 +140,7 @@ One row of up to four text parts and one icon. Padding is applied once, at the f
 ## Tooltip and overlay behaviour
 
 - One tooltip, on the Value box (the smallest part that carries the value); the field (a `group`) and the `Label` carry none ([[ADR-0004 Tooltip rule]], AC-TIP-1 of [[Tooltip]]). 500 ms show delay, 150 ms hover grace, the dismissal list of [[Tooltip]]; the card is the plain [[Tooltip]] card, not a literal in the module's `.tdl` (the finding in [[Clock Module]]).
+- A tooltip whose text is empty or only white space is not rendered ([[Tooltip]] AC-TIP-24, AC-MON-21).
 - Text: the reason, equal to the accessible description. `STALE`: `Last value 12 min ago`. `OFFLINE`: `No data from {source} for 3 min`, where `{source}` is the `Source` text as given, and `No data from {source} yet` before the first value. `OK`: no tooltip, unless the value run is truncated: then the tooltip is the full text `Label: value unit`. In `STALE` or `OFFLINE` with a truncated run the tooltip is the full text, a full stop and the reason. The duration is written as `{n} s`, `{n} min`, `{n} h` or `{n} d` with the same steps as the age (Accessibility).
 - A tooltip that is showing when the state changes: its text is replaced in the same frame, or it is removed in that frame when the new state has no tooltip (`OK`, not truncated). The reason is also the description, so it is not hover-only.
 - The field opens no popup, no dialog, no snackbar and no banner in any state. The layer count the field adds to the window is 0 except the one tooltip layer while hovered.
@@ -206,6 +207,7 @@ All colours are roles; the field follows the system theme ([[Theme Following the
 - [ ] AC-MON-18 (scripted input, motion): enter and leave each state with reduced motion off and on: every state change completes in one frame, no node of the field has an animation, and the frames are identical in both settings. Pass: frame count 1 and identical pixels.
 - [ ] AC-MON-19 (review): `Value` and `Status` are derived by the module from the `Source` and are not parameters; the parameters are `Label`, `Unit`, `Source`, `Interval`, `Format`, `Divisor`, `Decimals`, `True_Text`, `False_Text` and `Stale_After_Ms`; no status colour (`warning`, `error`) and no `Banner`, `Dialog` or notification is used by the field for any of the three states. Pass: a reviewer finds none in the stylesheet or the module file.
 - [ ] AC-MON-20 (scripted input, shared request): two fields with the same `Source` and one with another, a fake clock and a counting fake source: over one `Interval` the first source is read once and the other once; no `Source` is read twice per `Interval`. Pass: read counts equal 1 and 1.
+- [ ] AC-MON-21 (scripted input, blank tooltip): when the tooltip text would be empty or only white space, no tooltip is rendered ([[Tooltip]] AC-TIP-24); the `OK` text and the `STALE` and `OFFLINE` reasons are never blank, so each shows one. Pass: layer count 0 for a blank text and 1 for each real text.
 
 ## Status in code
 

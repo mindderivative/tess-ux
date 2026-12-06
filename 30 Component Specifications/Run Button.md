@@ -100,6 +100,7 @@ The hit area is the whole button, at least 24 by 24 dp ([[Spacing and Density]])
 - A command that cannot start (program not found, not executable) ends in `RESULT_ERROR` with the tooltip `Could not start <program>: <reason>` and one warning in the log; never a modal and never a toast.
 - Concurrency: one run at a time per button; a second press while `RUNNING` is ignored (no queue).
 - The command text is shown in the `IDLE` tooltip, in the confirmation and in the accessible description; it is never editable here.
+- A tooltip whose text is empty or only white space is not rendered ([[Tooltip]] AC-TIP-24, AC-RUN-13).
 
 ## Tooltip and overlay behaviour
 
@@ -143,6 +144,7 @@ All colors are roles and follow the scheme; the indicator and result icons keep 
 - [ ] AC-RUN-10 (review): the module `.tdl` defines no size or color literal that a token provides, and no param is named `Style`, `Name`, `Tooltip` or `Class`. Pass: reviewer finds none.
 - [ ] AC-RUN-11 (scripted input, in-place confirmation): with `Confirm` true a press replaces the button by the `Confirm_Text` question and a Run and a Cancel button; focus is on Cancel; Enter on Cancel, Escape and a press outside restore the button and run nothing; Run runs the command once and restores the button in `RUNNING`; a second Run press runs nothing. Pass: process count, item content and focus owner after each step.
 - [ ] AC-RUN-12 (scripted input, own session): a command that outlives the shell keeps running when the shell quits (the child is in its own session). Pass: the child process is alive after the shell exits.
+- [ ] AC-RUN-13 (scripted input, blank tooltip): in `IDLE` with a `Command` that is empty or only white space the button shows no tooltip ([[Tooltip]] AC-TIP-24) and has no description; a real command shows one. Pass: layer count 0 for "" and "   " and 1 for a real command.
 
 ## Status in code
 

@@ -167,6 +167,8 @@ All sizes are Tesserae design choices built on [[ADR-0029 Desktop density and ty
 
 One tooltip, on the root, which is the smallest control of the module and carries no other tooltip ([[ADR-0004 Tooltip rule]]); the root has role `none`, so AC-TIP-1 of [[Tooltip]] (no tooltip on a `group`) holds while the meter group inside it is the one accessibility node. [[ADR-0011 Tooltip hover grace for all tooltips]]: 500 ms delay, 150 ms grace, dismissed by Escape, pointer leave, press, scroll, trigger removal and window focus loss. The tooltip opens as a popup window and fades by [[ADR-0027 Shell popup and tooltip fade]] (200 ms default, instant under reduced motion); it takes the Bar's density.
 
+The tooltip text is never blank: a text that is empty or only white space renders no tooltip ([[Tooltip]] AC-TIP-24, AC-RMT-19).
+
 Tooltip text, one line, the exact value:
 
 | Case | Text |
@@ -240,6 +242,7 @@ Each criterion passes or fails by a test, a measurement or a review.
 - [ ] AC-RMT-16 (geometry check): stable width. For `Value` 0, 9, 10, 99, 100 and absent, and for each of the four levels, the root width is identical in `TEXT` and in `BAR`. Pass: the spread is at most 1 dp.
 - [ ] AC-RMT-17 (scripted input): density. With the Bar at default, compact and dense, the module takes the Bar's density, the root height equals the Bar thickness minus 8, the type role is `label_large`, `label_large` and `title_dense`, and the tooltip uses the same density. Pass: heights and roles equal.
 - [ ] AC-RMT-18 (review): v1 scope. The module has no sparkline, no history, no popup, no click action and no low-is-bad mode, and the note and the module documentation say `not in v1`. Pass: the reviewer finds none of them in the module and the statement in its documentation.
+- [ ] AC-RMT-19 (scripted input, blank tooltip): when the tooltip text would be empty or only white space (a blank `Label` with no value text), no tooltip is rendered ([[Tooltip]] AC-TIP-24); a real text still shows one. Pass: layer count 0 for "" and "  " and 1 for the normal text.
 
 ## Status in code
 
