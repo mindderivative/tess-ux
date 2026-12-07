@@ -107,6 +107,7 @@ Collapse and extend: width and label opacity ease together over `medium2` 300 ms
 
 - Role `button`; the name is the label in both forms (WCAG 2.5.3 label in name).
 - A collapse is not announced; the name does not change.
+- Keys: one Tab stop; Enter and Space activate it once, as for the [[Floating Action Button]]; a collapse does not move focus.
 - Contrast: label against container at least 4.5 to 1 (WCAG 1.4.3).
 
 ## Dark and light

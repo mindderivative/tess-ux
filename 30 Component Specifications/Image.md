@@ -82,7 +82,7 @@ The picture size is content set by the owner; only the row avatar and the glyph 
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
-| box (row avatar or thumbnail) | height | `density.control_height` | 40 | 32 | 24 | [[Image]], Sizing and density | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
+| box (row avatar or thumbnail) | height | `density.row_height` | 40 | 32 | 24 | [[Image]], Sizing and density | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | box (no size given) | height | - | 96 | 96 | 96 | [[Image]], Sizing and density (the shell default, 96 by 96) | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | box | min width | - | N/A: the owner sets the size; a plain image has no minimum | N/A: the owner sets the size | N/A: the owner sets the size | [[Image]], Sizing and density | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | interactive box | min height | - | 24 | 24 | 24 | [[ADR-0002 Desktop density levels and target sizes]] (24 dp pointer minimum; 48 in touch) | tess-ui: yes (style min_height); tess-shell: yes (Min_Height); tre: yes (min_height) |

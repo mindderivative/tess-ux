@@ -17,6 +17,7 @@ Sources, Material Design 3 extracts and evidence with links. Unverified claims c
 ## Notes
 
 - [[Hooks Needed]]
+- [[Audit 2026-12-08 Consistency and Accessibility]]
 - [[Gaps and Contradictions]]
 - [[Inventory Source Shell Vault]]
 - [[Inventory Source tess-shell]]
