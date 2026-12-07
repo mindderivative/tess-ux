@@ -73,6 +73,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[List Item]]
 - [[Tree]]
 - [[Tree Node]]
+- [[Data Table]]
 - [[Form Row]]
 
 ### Navigation
@@ -86,6 +87,8 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[Top App Bar]]
 - [[Status Bar]]
 - [[Pagination]]
+- [[Breadcrumb]]
+- [[Stepper]]
 
 ### Scrolling and overlays
 
@@ -123,6 +126,8 @@ One note per element, written from `_templates/Component.md`. The element list a
 
 ### Shell modules
 
+- [[Notification Mirror Module]]
+- [[Power Menu Module]]
 - [[Applications Module]]
 - [[Audio Module]]
 - [[Audio Outputs]]

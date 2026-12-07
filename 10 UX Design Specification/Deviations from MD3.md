@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -1389,5 +1389,50 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | A code editor with gutter, folding, syntax colors and a caret line band, which MD3 does not have | the configuration application edits TDL by hand; owner request 2026-12-06 | none (owner request relayed by bot:Orchestrator) |
 | Syntax roles `syntax.block`, `key`, `keyword`, `string`, `number`, `constant`, `expression`, `comment`, `punctuation` and `error` as Tesserae color extensions | MD3 has no code colors; the roles keep 4.5:1 in the three schemes | [[ADR-0029 Desktop density and type scale]] |
 | Fold arrow boxes 16 by 18 dp, below the 24 dp target, with the keyboard folding keys as the equivalent control | a gutter column cannot be 24 dp wide at the density of a code editor | [[ADR-0032 Resize handle hit region of 4 px]] (the same argument for resize handles) |
+
+## [[Breadcrumb]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists although MD3 has no breadcrumb | hierarchy navigation for desktop apps | none (Tesserae element) |
+| Heights 40, 32, 28 dp and a 24 dp minimum hit area | desktop density and target size | [[ADR-0002 Desktop density levels and target sizes]] |
+| Compact and dense text follow the desktop type scale (`body_dense` 13/18, `title_dense`) | text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
+| Every link is a Tab stop, with no roving group | a trail is short and its items are links, not tools | none |
+| Space activates a link item (the [[Link]] note binds Enter only) | the items are text buttons; one rule for all trail controls | none |
+
+## [[Data Table]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| Element added that MD3 lacks | desktop records need sort, select and resize | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Resize handle hit region of 4 px, below the 24 dp target, with the Ctrl plus Left and Right keyboard path | desktop column resize; the keyboard path is the equivalent control | [[ADR-0032 Resize handle hit region of 4 px]] |
+| Row and header heights 40, 32, 24 dp | desktop density and target size | [[ADR-0002 Desktop density levels and target sizes]] |
+| Compact and dense text follow the desktop type scale | text must match 32 and 24 dp rows | [[ADR-0029 Desktop density and type scale]] |
+| Minimum column widths, indicator sizes, three-state sort cycle, Ctrl plus Left and Right resize | Tesserae choices | none; design choice, proposed ADR: data table geometry |
+
+## [[Notification Mirror Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists though MD3 has no notification history | a desktop shell needs a history | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Bell hit area 32, 24, 24 dp and icon 20, 18, 18 dp | the shell keeps its Bar item sizes | [[ADR-0024 Shell tray and task item sizes]] |
+| Rows and text follow the desktop scale | 40, 32, 28 dp rows | [[ADR-0029 Desktop density and type scale]] |
+
+## [[Power Menu Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A Bar item that opens a Menu with an in-place confirmation | a shell session control; MD3 has no such element and its dialog is modal | [[ADR-0029 Desktop density and type scale]] |
+| Confirmation in the popup instead of a modal [[Dialog]] or the anchored [[Confirm Popup]] | same decision as the [[Run Button]]: no second layer, the keys are unchanged when a real popup replaces it | none (tess-shell decision relayed by bot:Orchestrator, see [[Run Button]]) |
+
+## [[Stepper]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists although MD3 has no stepper | desktop setup flows and wizards need a step overview | none (Tesserae element) |
+| Marker 28, 24, 20 dp, step 40, 32, 28 dp | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
+| Compact and dense text follow the desktop type scale | text must match smaller controls | [[ADR-0029 Desktop density and type scale]] |
+| One Tab stop with arrow keys, no wrap | desktop keyboard-first; same group rule as [[Pagination]] | none |
+| Back and Next belong to the host | one validation and focus owner per flow | none |
 
 Back to [[10 UX Design Specification]].
