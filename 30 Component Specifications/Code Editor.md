@@ -19,6 +19,8 @@ depends_on: ["[[Text Editor]]", "[[Colour Roles]]", "[[ADR-0029 Desktop density 
 
 The Editor tab of the configuration application edits TDL files by hand ([[Config App Layout]]). A person reads structure, not just text: where a block starts and ends, which line an error is on, what a word is. The gutter, folding, the caret-line highlight and syntax colors give that structure; the cursor and the caret behave as in every other code editor so nothing has to be learned.
 
+This note specifies the component, not an application. The first host is the configuration application; a standalone code editor application is planned (owner idea, 2026-12-07, relayed by bot:Orchestrator), and both use the same component. So the component holds its own state (text, selection, folds, undo history), its settings (the keys of Anatomy) and its commands (folding, editing, go to line), and receives everything that belongs to a host as input: the text and its language, the settings and their persistence, the menu entries and shortcuts that call its commands, and the Problems list. Nothing in the component knows about a TDL file list, a Structure tree or a Properties panel. Where this note names the configuration application, it is an example of a host.
+
 ## When to use and not
 
 - Use when: the text is source code or a structured file that a person edits and navigates by line (TDL, JSON-like text).
@@ -387,6 +389,10 @@ The ratios are against the shell `surface` (#12171D dark, #F4F7FA light, #000000
 | A code editor with gutter, folding, syntax colors and a caret line band, which MD3 does not have | the configuration application edits TDL by hand; owner request 2026-12-06 | none (owner request relayed by bot:Orchestrator) |
 | Syntax roles `syntax.block`, `key`, `keyword`, `string`, `number`, `constant`, `expression`, `comment`, `punctuation` and `error` as Tesserae color extensions | MD3 has no code colors; the roles keep 4.5:1 in the three schemes | [[ADR-0029 Desktop density and type scale]] |
 | Fold arrow boxes 16 by 18 dp, below the 24 dp target, with the keyboard folding keys as the equivalent control | a gutter column cannot be 24 dp wide at the density of a code editor | [[ADR-0032 Resize handle hit region of 4 px]] (the same argument for resize handles) |
+
+## Open questions
+
+- A standalone Code Editor application (several files, a file tree, tabs of open files, find and replace, languages other than TDL) is planned once the Editor tab of the configuration application is stable (owner idea, 2026-12-07). It is not specified here. Open: whether the file tabs, find and the language list become component keys or stay in the host; to be decided when that application is designed. Until then the component keeps to the host-independent rule above, and the engine hooks and the range edit API of the Editing standards are checked against a host that is not TDL and has several files (request to tess-re and tess-ui).
 
 ## Sources
 
