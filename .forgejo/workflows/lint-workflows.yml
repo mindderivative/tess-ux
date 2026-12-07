@@ -1,0 +1,79 @@
+name: Workflow lint
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+jobs:
+  lint-workflows:
+    name: Workflow files are valid YAML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Make sure PyYAML is available
+        run: |
+          if ! python3 -c 'import yaml' 2>/dev/null; then
+            (apt-get update -qq && apt-get install -y -qq python3-yaml) || pip install --quiet --break-system-packages pyyaml
+          fi
+      - name: Parse and check every workflow file
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          import yaml
+
+          files = sorted(glob.glob(".forgejo/workflows/*.y*ml") + glob.glob(".github/workflows/*.y*ml"))
+          errors = []
+          for path in files:
+              try:
+                  with open(path, encoding="utf-8") as fh:
+                      doc = yaml.safe_load(fh)
+              except yaml.YAMLError as exc:
+                  errors.append(f"{path}: not valid YAML: {exc}")
+                  continue
+              if not isinstance(doc, dict):
+                  errors.append(f"{path}: the top level is not a mapping")
+                  continue
+              if "on" not in doc and True not in doc:
+                  errors.append(f"{path}: no 'on' trigger")
+              jobs = doc.get("jobs")
+              if not isinstance(jobs, dict) or not jobs:
+                  errors.append(f"{path}: no jobs")
+                  continue
+              for jid, job in jobs.items():
+                  if not isinstance(job, dict):
+                      errors.append(f"{path}: job {jid} is not a mapping")
+                      continue
+                  if "runs-on" not in job and "uses" not in job:
+                      errors.append(f"{path}: job {jid} has no runs-on")
+                  needs = job.get("needs", [])
+                  for need in [needs] if isinstance(needs, str) else needs:
+                      if need not in jobs:
+                          errors.append(f"{path}: job {jid} needs {need!r}, which is not a job")
+                  if "uses" in job:
+                      continue
+                  steps = job.get("steps")
+                  if not isinstance(steps, list) or not steps:
+                      errors.append(f"{path}: job {jid} has no steps")
+                      continue
+                  for i, step in enumerate(steps, 1):
+                      if not isinstance(step, dict):
+                          errors.append(f"{path}: job {jid} step {i} is not a mapping")
+                          continue
+                      if "name" in step and not isinstance(step["name"], str):
+                          errors.append(f"{path}: job {jid} step {i} has a name that is not text")
+                      if "run" not in step and "uses" not in step:
+                          errors.append(f"{path}: job {jid} step {i} has neither run nor uses")
+          for line in errors:
+              print("ERROR", line)
+          print(f"checked {len(files)} workflow files, {len(errors)} errors")
+          sys.exit(1 if errors else 0)
+          PY
