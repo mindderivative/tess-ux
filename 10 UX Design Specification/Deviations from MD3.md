@@ -37,7 +37,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | Containers for level 4 and 5 are `surface_container_highest` | no component token file gives them; keeps the ladder monotonic | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
-| Regions of a window separate by tone at level 0, not by shadow | desktop windows have many neighbouring regions | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Regions of a window separate by tone at level 0, not by shadow | desktop windows have many neighboring regions | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | tess-shell keeps one scalable shadow | shell has its own flat token set | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## [[06 Motion Rules]]
@@ -103,7 +103,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Result values `not testable` and `not applicable` added to [[Test Method]]'s three | a criterion about an absent element or an undrivable platform is neither a failure nor "not run" | none; Test Method is to be aligned |
 | Version tags and levels are Tesserae design choices | no external standard prescribes them for this vault | none #needs-verification-as-design-choice |
 
-## [[Colour Roles]]
+## [[Color Roles]]
 
 | Deviation | Reason | ADR |
 |---|---|---|
@@ -111,7 +111,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Light `on_*_container` roles at tone 10 (2022 scale), not tone 30 (latest token set) | The 2022 role scale is the baseline | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | High contrast level requires 7:1 for every text pair | Tesserae choice, matches WCAG 1.4.6; the measured baseline already meets it | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | `outline_variant` limited to decoration | Its measured contrast is under 3:1 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| Custom colours (warning, success) with four derived roles | MD3 defines the extension method but no warning or success role | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Custom colors (warning, success) with four derived roles | MD3 defines the extension method but no warning or success role | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## [[Elevation]]
 
@@ -220,7 +220,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Tesserae-specific behaviour (MD3 has none) | search-and-list patterns keep focus in the field | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Tesserae-specific behavior (MD3 has none) | search-and-list patterns keep focus in the field | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## [[Anchored Placement]]
 
@@ -286,14 +286,14 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Heights 52, 44, 36 for single line | density levels | [[ADR-0002 Desktop density levels and target sizes]] |
 | Assertive live region allowed for a decision banner only | one-time interrupt for what must be acted on; MD3 gives no accessibility rule | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Vibrant and standard container pairs of the newer tokens not adopted | Expressive-era; adopt by name only | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
-| Divider colour `outline_variant` instead of `surface_variant` | `surface_variant` is a legacy role in the vault ([[Colour Roles]]) | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Divider color `outline_variant` instead of `surface_variant` | `surface_variant` is a legacy role in the vault ([[Color Roles]]) | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## [[Bar]]
 
 | Deviation | Reason | ADR |
 |---|---|---|
 | A Bar has no MD3 component; it reserves screen space through layer-shell | desktop shell element | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
-| Fill `surface` at level 0 instead of the Navigation bar's `surface_container` at level 2 | the shell ground colour is the Bar ground; separation by tone, shadow only when floating | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Fill `surface` at level 0 instead of the Navigation bar's `surface_container` at level 2 | the shell ground color is the Bar ground; separation by tone, shadow only when floating | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Thickness 48, 40, 36 dp (MD3 Navigation bar 80 dp) | desktop density, one-line modules | [[ADR-0002 Desktop density levels and target sizes]] |
 | Text is not rotated on a vertical Bar | readability; rotation is opt-in and not built | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Keyboard default is none; access by Shortcut Mode | a layer surface that grabs the keyboard unasked steals it from windows | none (shell design of 2026-10-27) |
@@ -359,7 +359,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Caption band `scrim` at 0.60 with caption text `on_scrim` | the image does not follow the theme, so no role pair under the image guarantees 4.5:1; the band at 0.60 gives 5.7:1 over a white image; no colour literal remains | [[ADR-0016 Carousel caption colour]] |
+| Caption band `scrim` at 0.60 with caption text `on_scrim` | the image does not follow the theme, so no role pair under the image guarantees 4.5:1; the band at 0.60 gives 5.7:1 over a white image; no color literal remains | [[ADR-0016 Carousel caption color]] |
 | Scrollbar thumb shown whenever items overflow | owner rule for every scroll container | [[ADR-0003 Scrollbar rule]] |
 | Gap, caption band and small item width scale with density | desktop information density | [[ADR-0002 Desktop density levels and target sizes]] |
 | Items do not resize continuously while scrolling (not built) | engine has no per-item size animation tied to scroll; MD3 describes the effect | [[Deviations from MD3]] |
@@ -375,7 +375,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Pointer target 24 dp minimum; 48 dp only in touch contexts | WCAG 2.2 SC 2.5.8; desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
 | Focus layer and pressed layer 10 percent; ring 3 dp, offset 2 dp, role `secondary` | foundation rule for all controls | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Space toggles; Enter optional | follows the WAI-ARIA Authoring Practices | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
-| Error also exposes `invalid` and supporting text | MD3 shows error by colour; WCAG 1.4.1 and 3.3.1 need more | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule only) |
+| Error also exposes `invalid` and supporting text | MD3 shows error by color; WCAG 1.4.1 and 3.3.1 need more | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule only) |
 
 ## [[Chip]]
 
@@ -383,7 +383,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | Container 28 dp at compact and 24 dp at dense (MD3 32 dp); icon 16 and 14 dp (MD3 18 dp); dense label `title_dense` 13/18 | desktop rows; 24 dp keeps the minimum target | [[ADR-0029 Desktop density and type scale]] |
 | Pointer target 24 dp minimum, 48 dp in touch contexts | WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
-| Focus and pressed layer 10 percent; focus ring 3 dp, offset 2 dp, role `secondary` instead of the outline colour change | foundation rule for all controls | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
+| Focus and pressed layer 10 percent; focus ring 3 dp, offset 2 dp, role `secondary` instead of the outline color change | foundation rule for all controls | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Delete or Backspace removes a focused input chip; the close button is not a keyboard stop | desktop keyboard-first use; fewer Tab stops | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 | Single-choice filter chips are `radio` with a `radiogroup`, arrows choose | APG radio group model | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 | Maximum width 256 dp with ellipsis and tooltip | overflow rule of chapter 10 | [[ADR-0004 Tooltip rule]] |
@@ -411,14 +411,14 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Hover grace for the plain tooltip | WCAG 2.2 SC 1.4.13 | [[ADR-0011 Tooltip hover grace for all tooltips]] |
 | Hover box minimum 24 dp | desktop target floor | [[ADR-0002 Desktop density levels and target sizes]] |
 
-## [[Colour Picker]]
+## [[Color Picker]]
 
 | Deviation | Reason | ADR |
 |---|---|---|
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
-| Element has no MD3 counterpart | MD3 chooses colours for a theme, not content; desktop editors need a square, strips, fields | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Element has no MD3 counterpart | MD3 chooses colors for a theme, not content; desktop editors need a square, strips, fields | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Trigger and field heights 40, 32, 28 dp | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
-| Contrast row with truncated ratio | WCAG 1.4.3 and 1.4.11 apply to a colour the user picks | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Contrast row with truncated ratio | WCAG 1.4.3 and 1.4.11 apply to a color the user picks | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Focus and pressed state layer 10 percent | latest Material Web tokens | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Tooltips on swatches and handles, not on the surface | owner feedback | [[ADR-0004 Tooltip rule]] |
 
@@ -447,7 +447,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Emphasised variant in `outline` | `outline_variant` is below 3 to 1; a divider that is the only separating cue must pass WCAG 1.4.11 | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Emphasized variant in `outline` | `outline_variant` is below 3 to 1; a divider that is the only separating cue must pass WCAG 1.4.11 | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Space inside lists and menus is 8, 4, 4 dp by density | density levels | [[ADR-0002 Desktop density levels and target sizes]] |
 | No heavy 8 dp divider | Android-only option; not in the Material Web tokens | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Insets stay 16 dp at all levels | alignment across levels; MD3 value kept | [[ADR-0002 Desktop density levels and target sizes]] |
@@ -596,7 +596,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
 | The element exists although MD3 has no key chord field | settings app needs recorded shortcuts | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Field and button heights 40, 32, 28 dp | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
-| Recording state is shown by text and `pressed`, plus a container colour | colour must not be the only cue | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Recording state is shown by text and `pressed`, plus a container color | color must not be the only cue | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | The `boxed` Text Field variant for the chord text (container `surface`, 8 dp corners, no border at rest) | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
 | `Variant: outlined` or `boxed` on the Key Chord Field; the Record button stays the outlined Button with a leading `keyboard` icon in both | the configuration application draws its inputs as dark boxes; owner and Orchestrator decision 2026-12-03 | none (project decision relayed by bot:Orchestrator) |
 
@@ -631,7 +631,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
 | The element exists although MD3 has no link component | text that navigates is needed in help, about and settings | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Space does not activate a link, only Enter | link keyboard convention (WAI-ARIA link pattern) | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
-| Underline on hover and focus for a standalone link; always for inline | colour must not be the only cue | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Underline on hover and focus for a standalone link; always for inline | color must not be the only cue | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Hit area extended to 24 dp at compact and dense | WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
 
 ## [[List Editor]]
@@ -660,7 +660,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
-| Keyboard model from the WAI-ARIA listbox pattern; MD3 defines no list keyboard behaviour | desktop, keyboard first | [[ADR-0010 Document structure of the specifications]] |
+| Keyboard model from the WAI-ARIA listbox pattern; MD3 defines no list keyboard behavior | desktop, keyboard first | [[ADR-0010 Document structure of the specifications]] |
 | Densities per [[List Item]] | desktop | [[ADR-0002 Desktop density levels and target sizes]] |
 | Scrollbar visible, no auto-hide | desktop | [[ADR-0003 Scrollbar rule]] |
 
@@ -702,7 +702,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | Destination height, paddings and width per density level (56, 40, 32 dp) | desktop information density; MD3 gives the 56 dp touch size | [[ADR-0002 Desktop density levels and target sizes]] |
-| Scrim 0.32 for the modal drawer; the Material Web drawer token is 0.4 with colour `neutral-variant20` | one scrim value and role for every modal surface | [[Scrim]] |
+| Scrim 0.32 for the modal drawer; the Material Web drawer token is 0.4 with color `neutral-variant20` | one scrim value and role for every modal surface | [[Scrim]] |
 | Selection does not follow focus; Enter or Space chooses | a screen change per arrow press is disruptive; WAI-ARIA APG tabs allow selection to follow focus only when the panel loads instantly | [[14 Accessibility Basics]] |
 | Standard and modal choice follows window size class and the 320 dp pane minimum | desktop layout chapter; MD3 and Android advise standard on tablet and desktop, modal on mobile | [[10 Layout Overflow and Scrolling]] |
 | Home, End, Arrow keys and Escape specified | desktop keyboard-first use; MD3 documents no keyboard model (Android advises an Escape handler) | [[14 Accessibility Basics]] |
@@ -788,7 +788,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| A popup that takes text input is allowed; MD3 menus hold commands only | Launcher and search flyouts; the text input rule is needed because the outside-click mechanism broke typing on KWin | [[ADR-0001 MD3 role names are the specification vocabulary]] (vocabulary); behaviour recorded here |
+| A popup that takes text input is allowed; MD3 menus hold commands only | Launcher and search flyouts; the text input rule is needed because the outside-click mechanism broke typing on KWin | [[ADR-0001 MD3 role names are the specification vocabulary]] (vocabulary); behavior recorded here |
 | The popup-window route (`xdg_popup`) and its grab have no MD3 counterpart | MD3 is platform-agnostic; Wayland layer-shell hosts clip layers to the surface | [[Deviations from MD3]] |
 | Outside click is consumed | MD3 menus dismiss on outside tap; whether the tap is consumed is not specified in the sources read | [[Deviations from MD3]] |
 | tess-shell fades in 200 ms by default (`short4`), `SLIDE` refused | Fade is the only transition that does not move a compositor-placed popup; the design choice of the shell | [[ADR-0027 Shell popup and tooltip fade]] |
@@ -810,7 +810,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | Row height 40, 32, 28 dp; ring 18 dp at compact and 16 dp at dense; layer 32 and 28 dp | desktop rows | [[ADR-0002 Desktop density levels and target sizes]], [[ADR-0029 Desktop density and type scale]] |
 | Pointer target 24 dp minimum, 48 dp in touch contexts | WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
-| Error state in `error` colours | the Material Web radio tokens define none; forms need group validation ([[Validation]]); only the group is exposed as invalid | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
+| Error state in `error` colors | the Material Web radio tokens define none; forms need group validation ([[Validation]]); only the group is exposed as invalid | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
 | Focus and pressed layer 10 percent; ring 3 dp, offset 2 dp | foundation rule | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Group keyboard model of the APG (arrows choose, wrap) | MD3 gives no keyboard rules; APG is the reference | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 
@@ -830,7 +830,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Routes, history, guards and back rules exist (MD3 states destinations only) | an application with many screens needs addressing and back behaviour | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Routes, history, guards and back rules exist (MD3 states destinations only) | an application with many screens needs addressing and back behavior | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Alt+Left and Alt+Right and mouse side buttons go back and forward | desktop convention; MD3 has the Android system back gesture | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Focus placement and screen announcement on a screen change | keyboard-first and screen-reader use; MD3 does not state them | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Fade through 300 ms (90 out, 210 in) from [[Motion]] | an MD3 transition pattern with Tesserae timings | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
@@ -979,14 +979,14 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Hit area is the tab, 24 dp floor, 48 dp in touch contexts | desktop target size | [[ADR-0002 Desktop density levels and target sizes]] |
 | Tab bar overflow scrolls with a visible scrollbar thumb | scrollbar rule: content never silently clipped | [[ADR-0003 Scrollbar rule]] |
 | Focus ring inward, 3 dp, `secondary` | the ring must not be clipped by the bar or a scroller | [[ADR-0009 State layer percentages]] |
-| Manual activation mode and roving focus keys (Home, End, wrap) | desktop keyboard-first use, WAI-ARIA tabs pattern | none (no ADR needed; Tesserae-only behaviour) |
+| Manual activation mode and roving focus keys (Home, End, wrap) | desktop keyboard-first use, WAI-ARIA tabs pattern | none (no ADR needed; Tesserae-only behavior) |
 | Focus and pressed state layers 10 percent (Material Web v0_192 has 12) | latest token set | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 
 ## [[Task Item]]
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Active window marked by fill and 2 px border, not a `secondary_container` pill | legible at 28 dp height without a colour role | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Active window marked by fill and 2 px border, not a `secondary_container` pill | legible at 28 dp height without a color role | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Item height 32, 24, 24 dp and icons 20, 18, 18 dp instead of the control height 40, 32, 28 | the shell keeps today's compact sizes (owner principle: compact keeps today's sizes); 24 dp is the pointer minimum | [[ADR-0024 Shell tray and task item sizes]] |
 | Heights, paddings by density | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
 
@@ -1034,8 +1034,8 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Static text selection with copy as a behaviour | desktop users copy paths and values | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| Highlight from a role pair rather than the text colour at 30 percent | guaranteed contrast | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Static text selection with copy as a behavior | desktop users copy paths and values | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Highlight from a role pair rather than the text color at 30 percent | guaranteed contrast | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Highlight alpha 30 percent (Compose Material 3 uses 40 percent of `primary`) | body text in `on_surface` on a 40 percent `primary` highlight is 3.74 to 1 on the dark `surface_bright` container, below the 4.5 to 1 of AC-SEL-8; at 30 percent the minimum is 4.61 to 1 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Highlight corner radius 2 dp (MD3 and Compose draw a square rectangle) | a softer highlight edge at the shell's default; the shell's approved default for selectable Text | [[ADR-0026 Selection highlight radius 2 dp]] |
 
@@ -1077,7 +1077,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | The element exists (MD3 has the top app bar inside the window, no title bar) | a framework-drawn window frame needs a drag region and window buttons | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Height 40, 32, 28 dp by density (MD3 small top app bar container 64 dp in the deprecated tokens of Material Web `_md-comp-top-app-bar-small.scss`) | desktop title bars are about 30 to 40 dp; the bar follows the control height tokens | [[ADR-0002 Desktop density levels and target sizes]] |
 | Window buttons 46 dp wide, 16 dp glyph | a design choice for the Linux window bar; MD3 icon button is 40 by 40 | [[ADR-0002 Desktop density levels and target sizes]] |
-| Close hover and pressed layer in `error` | desktops colour close red; `error_container` is too pale at an 8 percent layer | [[ADR-0009 State layer percentages]] |
+| Close hover and pressed layer in `error` | desktops color close red; `error_container` is too pale at an 8 percent layer | [[ADR-0009 State layer percentages]] |
 | Inactive fade to 0.6 | desktop convention for an inactive title bar; MD3 has no window focus state | [[ADR-0002 Desktop density levels and target sizes]] |
 | Inward focus ring on the window buttons | the buttons touch the window edge; an outward ring would be clipped | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
@@ -1105,7 +1105,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | Thickness 64, 40, 32 dp; items 40, 32, 28 dp | desktop density; the compact and dense toolbars are one item plus a 4 or 2 dp padding on each side | [[ADR-0029 Desktop density and type scale]] (amends [[ADR-0002 Desktop density levels and target sizes]]) |
-| Labelled variant (text buttons, an optional Switch in the trailing slot), now limited to commands whose icon is ambiguous or that are the primary action of the window | desktop commands need visible names only where an icon cannot carry the meaning | none (Tesserae-only variant) |
+| Labeled variant (text buttons, an optional Switch in the trailing slot), now limited to commands whose icon is ambiguous or that are the primary action of the window | desktop commands need visible names only where an icon cannot carry the meaning | none (Tesserae-only variant) |
 | Desktop icon toolbar: thickness 40 dp at compact and 32 dp at dense (MD3 64 dp), dense icon 18 dp, toggle buttons with a `pressed` state, tooltip with name and shortcut | The owner's feedback on the config app: the top bar of text buttons is not a toolbar and the sizes read as mobile; a desktop toolbar is a row of compact icon buttons with tooltips | [[ADR-0029 Desktop density and type scale]] |
 | Overflow always by menu, never scroll or wrap | no hidden or clipped command (chapter 10 rule 3) | none (chapter 10) |
 | Roving focus with Home, End and wrap; one Tab stop | WAI-ARIA toolbar, desktop keyboard-first | none |
@@ -1131,7 +1131,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | Heights 48 and 40 dp at compact and dense; medium and large only at default | desktop density; no use for tall headers in windows | [[ADR-0002 Desktop density levels and target sizes]] |
 | Title roles `title_medium` and `title_small` at compact and dense | smaller bar | [[ADR-0002 Desktop density levels and target sizes]] |
-| On scroll only the container colour changes, no shadow | the shadow tokens are deprecated in Material Web; tonal separation is enough | none |
+| On scroll only the container color changes, no shadow | the shadow tokens are deprecated in Material Web; tonal separation is enough | none |
 | Frosted variant (translucent with blur) | tess-ui effect; not in MD3 | [[ADR-0006 MD3 baseline with named Expressive adoptions]] #needs-verification |
 | More than three actions overflow into a menu | no hidden command (chapter 10) | none |
 | Hit area is the icon button, 24 dp floor, 48 dp in touch contexts | desktop target size | [[ADR-0002 Desktop density levels and target sizes]] |
@@ -1190,7 +1190,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Container `surface_container`, level 2, shape 12 dp (MD3 Snackbar `inverse_surface`, level 3, shape 4 dp) | the shell's one raised surface colour serves every card; the OSD is a card, not an inverted message | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Container `surface_container`, level 2, shape 12 dp (MD3 Snackbar `inverse_surface`, level 3, shape 4 dp) | the shell's one raised surface color serves every card; the OSD is a card, not an inverted message | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | No action and no dismiss control (MD3 Snackbar has an optional action and close) | the OSD only reflects a state change | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Auto-hide 1500 ms, restarted by each change | a volume key can repeat; MD3 Snackbar durations are presets #needs-verification | none (shell design) |
 | Click-through and no keyboard | it must not take input from the windows below | none (shell design) |
@@ -1202,7 +1202,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | A window element exists at all (MD3 has none; it covers window size classes only) | desktop applications own an OS window and need rules for it | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Window minimum size 320 by 240 dp at every density | no MD3 value; 320 dp is the pane minimum of [[10 Layout Overflow and Scrolling]] | [[ADR-0002 Desktop density levels and target sizes]] |
-| Resize border 6 dp, below the 24 dp target minimum (Linux borderless only) | the platform resize path (window manager keyboard resize, title bar maximise and restore) is the equivalent control for WCAG 2.5.8 | [[ADR-0014 Window resize border and splitter alternative]] |
+| Resize border 6 dp, below the 24 dp target minimum (Linux borderless only) | the platform resize path (window manager keyboard resize, title bar maximize and restore) is the equivalent control for WCAG 2.5.8 | [[ADR-0014 Window resize border and splitter alternative]] |
 | Application-drawn window chrome exists on Linux only; Windows and macOS use the OS frame | the OS provides snap layouts, the system menu, keyboard move and resize and (macOS) pointer resize that an undecorated window lacks in the engine | [[ADR-0030 OS window frames on Windows and macOS]] |
 | Initial focus on the first content control | desktop keyboard-first use; MD3 gives no window focus rule | [[ADR-0002 Desktop density levels and target sizes]] |
 
@@ -1276,8 +1276,8 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | Shift and Ctrl range and toggle rules, anchor, select all | MD3 gives no multi-select model for lists; desktop file managers and APG define one | none; design choice, [[ADR-0006 MD3 baseline with named Expressive adoptions]] for the MD3 baseline |
 | Shift+Arrow extends a range from the anchor (APG recommended model toggles the next item) | desktop convention; Shift+Space and Ctrl+Space give the toggle forms | none; design choice |
-| Start indicator bar in addition to the `secondary_container` fill | selection must not rest on colour alone | none; [[14 Accessibility Basics]] |
-| Unfocused container selection colour | desktop windows keep a selection while another pane has focus | none |
+| Start indicator bar in addition to the `secondary_container` fill | selection must not rest on color alone | none; [[14 Accessibility Basics]] |
+| Unfocused container selection color | desktop windows keep a selection while another pane has focus | none |
 
 ## [[Validation]]
 
@@ -1321,7 +1321,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | The element is a shell flyout from the Clock Module, not a date picker of a form | the shell needs a month view, not a form value | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Day pitch 40, 32, 28 dp; popup 312, 248, 212 dp wide (MD3 docked 360 dp, 48 dp cells) | desktop density | [[ADR-0029 Desktop density and type scale]] |
-| Today's number stays `on_surface` (MD3: `primary`) | accent never text | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| Today's number stays `on_surface` (MD3: `primary`) | accent never text | [[ADR-0025 Shell outline and high contrast status colors, accent never text]] |
 | Container `surface_container`, 8 dp corners, level 2 (MD3 docked: `surface_container_high`, 16 dp, level 3) | the shell Popup surface | [[ADR-0027 Shell popup and tooltip fade]] |
 | No year list, no typed mode, no footer, no date limits | a quick month view; years by Shift+Page Up and Page Down | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Fixed six rows | the popup never changes height (the number of rows MD3 shows is not verified #needs-verification) | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
@@ -1350,7 +1350,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | No MD3 counterpart | Tesserae-specific read-only status text; baseline MD3 only for roles and type names | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| `STALE` value uses `on_surface_variant`, not an opacity (MD3 states dim by opacity, for example disabled at 38 percent) | 60 percent opacity fails 4.5:1 on the light surface; a stale value is still data and must stay readable | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| `STALE` value uses `on_surface_variant`, not an opacity (MD3 states dim by opacity, for example disabled at 38 percent) | 60 percent opacity fails 4.5:1 on the light surface; a stale value is still data and must stay readable | [[ADR-0025 Shell outline and high contrast status colors, accent never text]] |
 | Desktop type scale for `Label`, `Unit` and `Value` (`body_dense`, `title_dense`) | density rules for 32 and 24 dp rows | [[ADR-0029 Desktop density and type scale]] |
 | Icon `schedule` is a Material Symbols name; the shell icon set is Material Design Icons (the nearest MDI glyph is `clock-outline`, #needs-verification) | one icon name across projects; mapping is the icon set's | [[ADR-0007 Icon set and Material Symbols deviation]] |
 | Tooltip on the Value box, the field is a `group` without one | smallest control rule | [[ADR-0004 Tooltip rule]] |
@@ -1370,7 +1370,7 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Deviation | Reason | ADR |
 |---|---|---|
 | No MD3 counterpart | Tesserae-specific Bar status module; the track and the 4 dp thickness follow the MD3 linear progress indicator only as a drawing | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| Roles `success`, `warning` and `error` for the graphic, never for text | the shell theme has no MD3 extended roles for status; text stays `on_surface` and a shape cue always accompanies the colour | [[ADR-0025 Shell outline and high contrast status colours, accent never text]] |
+| Roles `success`, `warning` and `error` for the graphic, never for text | the shell theme has no MD3 extended roles for status; text stays `on_surface` and a shape cue always accompanies the color | [[ADR-0025 Shell outline and high contrast status colors, accent never text]] |
 | Role `surface_container` (shell `surface_raised`) for the track; variant key `Display`; fixed unit and range in v1 | the theme has no `surface_variant`; `Style` is a block key of a module call and a param of that name is refused at load; decision 2026-12-05 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Track 4 dp (3 dp at dense) and desktop sizes | desktop density ([[ADR-0029 Desktop density and type scale]]); the MD3 value is 4 dp at every size | [[ADR-0029 Desktop density and type scale]] |
 

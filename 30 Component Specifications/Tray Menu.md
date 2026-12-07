@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, menu, tray]
-related: ["[[Tray Module]]", "[[Tray Item]]", "[[Menu]]", "[[Menu Item]]", "[[Popup]]", "[[12 Overlays]]", "[[Scrollbar and Scroll Container]]", "[[ADR-0003 Scrollbar rule]]", "[[Divider|Menu Separator]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Tray Module]]", "[[Tray Item]]", "[[Menu]]", "[[Menu Item]]", "[[Popup]]", "[[12 Overlays]]", "[[Scrollbar and Scroll Container]]", "[[ADR-0003 Scrollbar rule]]", "[[Divider|Menu Separator]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -27,7 +27,7 @@ Shows an application's own menu in the shell's look and sends the click to the a
 ## Anatomy
 
 1. Popups `Tray_Menu`, `Tray_Menu_2`, `Tray_Menu_3`: `Attach: BOTTOM`, `Gap: 4` (the first), `Max_Height: 60%`, `surface_raised`, corner 8.
-2. [[Menu]] labelled with the item's title.
+2. [[Menu]] labeled with the item's title.
 3. [[Menu Item]] rows: label (mnemonic underscore removed), icon (theme icon, own picture, check or radio mark for toggle entries), key hint, arrow for a submenu, rule for a separator.
 
 ## Variants
@@ -43,7 +43,7 @@ Shows an application's own menu in the shell's look and sends the click to the a
 |---|---|---|
 | Row rest, hover, pressed, focus, disabled | As [[Menu Item]] | [[Menu Item]] |
 | Submenu open | The row shows `expanded`; the submenu opens to the right (to the left without room) after a 250 ms pointer rest or a click and closes after 300 ms on another row | [[Menu]] |
-| Toggle entry | A check mark or radio mark in the icon slot (shape, not colour) | [[Menu Item]] |
+| Toggle entry | A check mark or radio mark in the icon slot (shape, not color) | [[Menu Item]] |
 | Empty tree | A menu with no entries does not open (spec; code opens an empty popup, unverified) | [[Iconography#Fallback icon|Empty and Error States]] |
 | Error | A failed `Event` call logs one warning a minute per service; the menu still closes | not applicable |
 
@@ -89,13 +89,13 @@ Current shell values, read from `tess-shell:src/tess_shell/schema/default_popups
 
 Rows are single line; a long label ends with an ellipsis and the full text is the accessible name. A menu taller than the popup's maximum height scrolls with the wheel and a scrollbar ([[ADR-0003 Scrollbar rule]]). Vertical centring in the row.
 
-## Behaviour
+## Behavior
 
 - Pointer: hover lights a row; click a row sends `Event(id, "clicked")` to the application and closes the whole menu; a click on a row with a submenu only opens the submenu.
 - Keyboard: Up and Down, Home and End, Enter and Space pick, Right opens a submenu, Left or Escape closes the innermost level, Escape on the root closes the menu with focus back on the tray item ([[Menu]]).
 - Touch: tap a row.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltips on rows: every row has visible text and a row is never a tooltip trigger (ADR-0004). The popup is a focused-grab popup window ([[Popup]], [[12 Overlays]]); one submenu open at a time.
 
@@ -106,13 +106,13 @@ Popups open and close as [[Popup]]; no animation required. Reduced motion: none 
 ## Accessibility
 
 - Roles: `MENU` named by the item's title; rows `MENUITEM` with `expanded` on rows that have a submenu, `SEPARATOR` for rules; checked and disabled states in the names or states.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: none beyond the screen reader's own menu reading.
 - Contrast: row text 4.5:1 on the container; the pressed row uses `primary`, against which `on_surface` is 2.58:1 dark and 2.89:1 light (fails; see [[Menu Item]]).
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 

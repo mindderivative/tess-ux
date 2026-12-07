@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, status, service]
-related: ["[[Bar]]", "[[Iconography#Icon sizes|Icon]]", "[[Text]]", "[[Iconography#Icon set|Icons]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Roles and accessible names|Accessibility Roles]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Iconography#Icon sizes|Icon]]", "[[Text]]", "[[Iconography#Icon set|Icons]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Roles and accessible names|Accessibility Roles]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -44,16 +44,16 @@ Shows whether the machine is online, by which kind of connection and how strong 
 
 | State | Visual change | Token values |
 |---|---|---|
-| Connected, connecting | Glyph in `on_surface`; connecting is a different glyph (`wifi-sync`, `lan-pending`) | text colour |
+| Connected, connecting | Glyph in `on_surface`; connecting is a different glyph (`wifi-sync`, `lan-pending`) | text color |
 | Limited, portal | Alert glyph in `warning` | `warning` 10.02:1 dark, 5.51:1 light on the surface |
 | Disconnected, disabled, unknown | `network-off`, `wifi-off`, `network-outline` in `on_surface_muted` | `on_surface_muted` 7.96:1 dark, 6.70:1 light on the surface |
-| VPN up | Second glyph beside the first, same colour as the level | `mdi:vpn` |
+| VPN up | Second glyph beside the first, same color as the level | `mdi:vpn` |
 | Hover, focus, pressed, selected, disabled | Not applicable: no action, not focusable | not applicable |
 | Hidden (service absent) | NetworkManager is not on the system bus: hidden. Hidden means `Visible: false` on the root: the module takes no space in the [[Bar]], no spacing is left beside it, no placeholder is drawn and the root is absent from the accessibility tree. A machine that is disconnected or has networking off is not hidden: the muted glyph says so | root `Visible: <| available and ready |>` |
 
 ## Tokens used
 
-Roles: `on_surface`, `warning`, `on_surface_muted`; `label_large` for the name. Colour is never the only cue: every state has its own glyph (WCAG 2.2 SC 1.4.1).
+Roles: `on_surface`, `warning`, `on_surface_muted`; `label_large` for the name. Color is never the only cue: every state has its own glyph (WCAG 2.2 SC 1.4.1).
 
 ## Sizing and density
 
@@ -76,7 +76,7 @@ The module has no action, so the sizes are fixed at every density; status icons 
 | root (hover box) | margin | - | N/A: the Bar sets the gap between modules | N/A: as in Default | N/A: as in Default | [[Bar]], [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | root (hover box) | gap | `space.2` | 4 | 4 | 4 | Sizing table of this note (glyphs to text), design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | root (hover box) | border width | - | 0 | 0 | 0 | [[Bar]], the module draws no border | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| root (hover box) | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| root (hover box) | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | root (hover box) | corner radius | - | N/A: the module draws no surface | N/A: as in Default | N/A: as in Default | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | root (hover box) | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
 | glyph | icon size | - | 16 | 16 | 16 | [[Iconography]] (inline status icon), `tess-shell:src/tess_shell/shipped/Network/Network_Module.tdl` `Glyph` | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -87,14 +87,14 @@ The module has no action, so the sizes are fixed at every density; status icons 
 
 One line. Vertical centring in the Bar row. The Root keeps its size from the shown level box. The connection name uses `Overflow: ELLIPSIS` at 160 dp and the tooltip carries the full name ([[10 Layout Overflow and Scrolling]]); today the name is not truncated.
 
-## Behaviour
+## Behavior
 
 - Pointer: hover shows the tooltip; no click in v1.
 - Keyboard: not focusable; name and description are read from the accessibility tree.
 - Touch: long press shows the tooltip.
 - Updates: NetworkManager `PropertiesChanged` on the manager, the primary connection, its device and its access point; never polls; `strength` is sent only when the icon step or the rounded value changes.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 One tooltip, on the content box (one control), never a group. 500 ms, 150 ms grace, dismissal list of ADR-0004 and ADR-0011. The tooltip text is also the accessible description.
 
@@ -110,11 +110,11 @@ No animation. Reduced motion has no effect.
 - Name: `Network connected, Wi-Fi Home-WiFi` style text from the Python (`label`); description: the tooltip.
 - Keys: none.
 - Announcements: one polite announcement when `state` goes to or from `CONNECTED`: `Network connected, Wi-Fi Home-WiFi, VPN <name>` or `Network disconnected`; the signal strength is left out (`Network_Module.py` `announcement_text`).
-- Colour is not the only cue; contrast 4.5:1 text and 3:1 glyph in all schemes.
+- Color is not the only cue; contrast 4.5:1 text and 3:1 glyph in all schemes.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 
@@ -130,8 +130,8 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-NET-2 (scripted input): NetworkManager absent: root `Visible` false, width 0, no accessibility node, no spacing left in the Bar; NetworkManager present with networking off: root visible with the `wifi-off` glyph.
 - [ ] AC-MOD-NET-3 (scripted input): hover 500 ms shows one tooltip, text equal to the description; leave removes it within 150 ms plus one frame.
 - [ ] AC-MOD-NET-4 (static check): one node with a `Tooltip`, role not `group`, no tooltip descendants.
-- [ ] AC-MOD-NET-5 (pixel check): a greyscale render distinguishes connected, limited and disconnected by glyph shape alone.
-- [ ] AC-MOD-NET-6 (contrast script): glyph and text colours (`on_surface`, `warning`, `on_surface_muted`) against the Bar surface: text at least 4.5:1, glyph at least 3:1 in Light, Dark and High_Contrast.
+- [ ] AC-MOD-NET-5 (pixel check): a grayscale render distinguishes connected, limited and disconnected by glyph shape alone.
+- [ ] AC-MOD-NET-6 (contrast script): glyph and text colors (`on_surface`, `warning`, `on_surface_muted`) against the Bar surface: text at least 4.5:1, glyph at least 3:1 in Light, Dark and High_Contrast.
 - [ ] AC-MOD-NET-7 (scripted input): a state change CONNECTED to DISCONNECTED queues exactly one polite announcement; a strength change alone queues none.
 - [ ] AC-MOD-NET-8 (pixel check): the tooltip card equals the plain [[Tooltip]] card; the module `.tdl` holds no card literal.
 - [ ] AC-MOD-NET-9 (geometry check): glyphs are 16 dp square; hover box at least 24 dp high.

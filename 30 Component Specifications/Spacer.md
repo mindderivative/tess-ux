@@ -43,7 +43,7 @@ Not applicable: a Spacer paints nothing and has no states.
 
 ## Tokens used
 
-None: no colour, shape or type. Gaps between the Spacer and its siblings come from the container `Spacing`.
+None: no color, shape or type. Gaps between the Spacer and its siblings come from the container `Spacing`.
 
 ## Sizing and density
 
@@ -72,11 +72,11 @@ Not applicable: the size is the free space. A Spacer has no minimum; in a contai
 - It shrinks to 0 before any sibling shrinks below its minimum.
 - Never clips, never scrolls. A Spacer in a [[ScrollBox]] content column has no free space and measures 0.
 
-## Behaviour
+## Behavior
 
 Not applicable: not hit testable by intent, not focusable, no events. The shell raises pointer events for a Spacer only if a handler is set; none should be.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: no tooltip, no overlay.
 

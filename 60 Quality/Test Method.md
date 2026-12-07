@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [quality, testing]
-related: ["[[01 Principles and Scope]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[Owner Feedback 2026-11-20]]", "[[Plan]]"]
+related: ["[[01 Principles and Scope]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[Owner Feedback 2026-11-20]]", "[[Plan]]"]
 depends_on: ["[[01 Principles and Scope]]"]
 ---
 
@@ -28,7 +28,7 @@ depends_on: ["[[01 Principles and Scope]]"]
 |---|---|---|
 | Token test | a value in the project's token or stylesheet source equals the specified value, or references a role (no literal) | exact equality or "is a role reference" |
 | Geometry check | positions and sizes of laid-out nodes, in dp | equality or inequality with a tolerance of at most 0.5 dp unless stated |
-| Pixel check | colours or shapes read from a rendered frame | pixel inside or outside a region, colour within a stated distance, offsets within 1 px |
+| Pixel check | colors or shapes read from a rendered frame | pixel inside or outside a region, color within a stated distance, offsets within 1 px |
 | Contrast script | contrast ratio of role pairs per scheme | ratio at or above a limit (4.5, 3, 7 to 1) |
 | Scripted input | a sequence of key, pointer and time events, then state, event counts and visible overlays | observed state equals the expected list |
 | AT tree assertion | role, name, description and state flags of nodes in the accessibility tree | property equality |
@@ -40,12 +40,12 @@ depends_on: ["[[01 Principles and Scope]]"]
 ### tess-ui (`tess-ui`, pytest)
 
 - Environment: `tests/real_session.py` removes the person's display and session bus so tests never touch a real desktop, points config and cache at a private folder, and renders on Mesa software Vulkan (lavapipe) where installed, as CI does. A hand run on the real session needs `TESS_UI_ALLOW_REAL_SESSION=1`.
-- Token test: read the shipped stylesheet and view TDL (`src/tess_ui/views/<Name>_Stylesheet.tdl`, `<Name>_View.tdl`) and the theme token tables in `src/tess_ui/theme.py` and `tokens.py`; the existing tests assert roles with `node.get("fill") == role(view, "on_surface")` (example `tests/test_accordion.py`). Add: scan of stylesheets for colour literals.
+- Token test: read the shipped stylesheet and view TDL (`src/tess_ui/views/<Name>_Stylesheet.tdl`, `<Name>_View.tdl`) and the theme token tables in `src/tess_ui/theme.py` and `tokens.py`; the existing tests assert roles with `node.get("fill") == role(view, "on_surface")` (example `tests/test_accordion.py`). Add: scan of stylesheets for color literals.
 - Geometry check: build a `View` in an `App(width=..., height=..., theme_seed=..., dark=...)`, call `app.window.advance(ms)` and read `node.get("layout_x")`, `layout_y`, `layout_width`, `layout_height` (examples in `tests/test_accordion.py`). For scale 1.25 and 2.0 set the window scale factor if the test window supports it #needs-verification.
 - Pixel check: `app.window.advance(32)` then `rgba, width, height = app.window.snapshot()` and index `rgba[(y * width + x) * 4:...]` (helper pattern in `tests/test_effects_visual.py`). For "no pixel outside a region", snapshot before and after the action and diff.
 - Scripted input: `window.simulate("click", node=n)`, `simulate("pointer_enter", node=n)`, `simulate("key_down", key="enter")`, then `window.advance(ms)` for timers (examples `tests/test_button.py`); the shell config app has a headless test driving the window with key events only (`docs/guide/shell-config.md`).
 - AT tree assertion: read `node.get("role")`, `label`, `description`, `expanded`, `checked`, `a11y_hidden`, `focusable`; the engine path for assistive requests is `window.simulate("a11y_action", node=..., action=..., value=...)` (`tre:docs/guide/accessibility.md`). Existing tests: `tests/test_a11y*.py`.
-- Contrast script: compute relative luminance from the resolved role colours of `Theme` for light, dark and high contrast; the script is new (none exists) and lives in the project's `tests/`; spec of the script below.
+- Contrast script: compute relative luminance from the resolved role colors of `Theme` for light, dark and high contrast; the script is new (none exists) and lives in the project's `tests/`; spec of the script below.
 - Run only the affected tests (`pytest tests/test_<component>.py`); the full suite is not run per change.
 
 ### tess-shell (`tess-shell`, pytest plus hand checks)
@@ -64,15 +64,15 @@ depends_on: ["[[01 Principles and Scope]]"]
 
 ## Contrast script specification
 
-- Input: the resolved colour of each role for a scheme (light, dark, high contrast), as sRGB.
+- Input: the resolved color of each role for a scheme (light, dark, high contrast), as sRGB.
 - Method: WCAG 2.2 relative luminance and contrast ratio ([definition](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)): ratio = (L1 + 0.05) / (L2 + 0.05).
-- Alpha: colours with alpha (state layers, disabled at 38 percent) are composited over their actual background before measuring.
-- Pairs: the list "role on role" of [[Colour Roles]] (for example `on_surface` on `surface_container_highest`); a component criterion may add a pair.
+- Alpha: colors with alpha (state layers, disabled at 38 percent) are composited over their actual background before measuring.
+- Pairs: the list "role on role" of [[Color Roles]] (for example `on_surface` on `surface_container_highest`); a component criterion may add a pair.
 - Output: a table scheme, pair, ratio, limit, pass; non-zero exit when any pair fails. The audit records the table.
 
 ## Hand check format
 
-A hand check records: id, steps (keys and pointer moves), expected result, environment (compositor, version, scale, theme), observed result, tester, date. Hand checks are the only way to cover real KWin behaviour and real screen readers; they never count as automated.
+A hand check records: id, steps (keys and pointer moves), expected result, environment (compositor, version, scale, theme), observed result, tester, date. Hand checks are the only way to cover real KWin behavior and real screen readers; they never count as automated.
 
 ## Audit format for `70 Adoption`
 

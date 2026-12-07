@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [pattern, validation, forms]
-related: ["[[40 Patterns]]", "[[Forms and Settings]]", "[[Error States]]", "[[Notifications]]", "[[Form Row]]", "[[Text Field]]", "[[Switch]]", "[[Button]]", "[[Spin Box]]", "[[List Editor]]", "[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
+related: ["[[40 Patterns]]", "[[Forms and Settings]]", "[[Error States]]", "[[Notifications]]", "[[Form Row]]", "[[Text Field]]", "[[Switch]]", "[[Button]]", "[[Spin Box]]", "[[List Editor]]", "[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 depends_on: ["[[Form Row]]", "[[Text Field]]"]
 ---
 
@@ -35,7 +35,7 @@ Prevent wrong values reaching a file or a command, and tell the user what is wro
 2. After a field showed an error, it re-validates on every change so the message disappears as soon as the value is valid.
 3. Refuse, do not coerce: a value outside its range, a non-number or a pattern mismatch writes nothing, keeps the typed text in the field and states the rule with the allowed range ("Must be from 0 to 9", "at least 0"). The config app does this: "a value outside the minimum and maximum is refused with the range, nothing is written and the typed text stays" (`tess-ui:apps/shell_config/README.md`, "The form").
 4. The message sits under the control, in the error line of the [[Form Row]], in `body_small` and the `error` role with an icon; it replaces the help line while it is shown and the help line returns when the value is valid. No layout jump beyond the line itself: space for one line is reserved only if the form sets `reserve_error_line`; otherwise the line appears below and the rows below move by exactly one line height (16 dp) (design choice, #needs-verification-as-design-choice).
-5. The control shows the error state: outline or indicator in `error`, label in `error`, trailing error icon, `invalid` true ([[Text Field]]; Material Web `error-outline-color`, `error-label-text-color`, `error-supporting-text-color` are the `error` role). Focus keeps the focus ring; an error at rest and at focus is distinguishable from normal by the icon and message, not by colour alone.
+5. The control shows the error state: outline or indicator in `error`, label in `error`, trailing error icon, `invalid` true ([[Text Field]]; Material Web `error-outline-color`, `error-label-text-color`, `error-supporting-text-color` are the `error` role). Focus keeps the focus ring; an error at rest and at focus is distinguishable from normal by the icon and message, not by color alone.
 6. Messages say what is allowed, not only what is wrong: range, pattern, accepted forms, with an example for patterns ("Write a chord like Ctrl+Shift+K").
 7. Inline versus summary: one invalid value is reported inline only. A form with several invalid values reports each inline and, on submit, adds a summary at the top of the form (or a problems list for document-scale checks) that lists each problem as a link; activating a link moves focus to that control. The summary does not replace the inline messages.
 8. Document-scale checks (a whole file against a schema) use a problems list: severity icon plus word (Error, Warning, Note), place (`file:line:column`), the message and what to write instead; Enter on a finding opens its place and focuses the control (config app, `tess-ui:apps/shell_config/src/tess_shell_config/problems.py`).
@@ -75,7 +75,7 @@ Config app range refusal: a number field with a unit suffix; entering 12 where t
 | State | Visual change | Token values |
 |---|---|---|
 | Valid | no message; help line when focus is within the row | `on_surface_variant` |
-| Invalid | outline or indicator `error`, label `error`, trailing `error` icon 18 dp, message `body_small` `error` | [[Colour Roles]], [[Typography]] |
+| Invalid | outline or indicator `error`, label `error`, trailing `error` icon 18 dp, message `body_small` `error` | [[Color Roles]], [[Typography]] |
 | Invalid and focused | as invalid plus focus ring 3 dp, 2 dp offset | [[Focus Ring]] |
 | Required and missing | text "required" in `label_small`, `error` | [[Form Row]] |
 | Checking | field `busy`, no message | [[Loading States]] |
@@ -97,7 +97,7 @@ The error line is `body_small`, 16 dp line height, gap above it `space.1` (2 dp)
 - [ ] AC-VAL-1 (scripted input): typing "1", "2" into a field with range 0 to 9 raises no message while typing; Enter shows the message and writes nothing; the field text still reads "12". Pass: message count 0 before Enter and 1 after, written value unchanged, text equal.
 - [ ] AC-VAL-2 (scripted input): after an error, changing the text to "5" removes the message and `invalid` within one frame of the change and Enter writes 5. Pass: flag false, value 5.
 - [ ] AC-VAL-3 (token test): the invalid state uses the roles `error` for outline or indicator, label, supporting text and icon; no literal. Pass: role references only.
-- [ ] AC-VAL-4 (pixel check): an invalid field differs from a valid one in the icon and message pixels, not colour alone (greyscale render). Pass: difference present in greyscale.
+- [ ] AC-VAL-4 (pixel check): an invalid field differs from a valid one in the icon and message pixels, not color alone (grayscale render). Pass: difference present in grayscale.
 - [ ] AC-VAL-5 (AT tree assertion): an invalid field has `invalid` true and its description contains the message; the error line is a polite live region; one announcement per distinct message. Pass: flag, description and count equal.
 - [ ] AC-VAL-6 (scripted input): a form with three invalid values and a submit shows three inline messages and a summary of three links; activating the second link focuses the second control; focus after submit is on the first invalid control before any link is activated. Pass: counts and focus owners equal.
 - [ ] AC-VAL-7 (geometry check): when an error line appears below a control, the control's y position does not change and the rows below move by the error line height (16 dp, 0.5 dp). Pass: offsets equal.

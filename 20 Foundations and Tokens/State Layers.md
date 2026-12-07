@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [foundation, state, interaction, tokens]
-related: ["[[Focus Ring]]", "[[Colour Roles]]", "[[Motion]]", "[[Shape]]", "[[Scrim]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[Existing Tokens]]", "[[Button]]", "[[Icon Button]]", "[[Switch]]", "[[List Item]]", "[[Tree Node]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]"]
-depends_on: ["[[ADR-0009 State layer percentages]]", "[[Colour Roles]]"]
+related: ["[[Focus Ring]]", "[[Color Roles]]", "[[Motion]]", "[[Shape]]", "[[Scrim]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[Existing Tokens]]", "[[Button]]", "[[Icon Button]]", "[[Switch]]", "[[List Item]]", "[[Tree Node]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]"]
+depends_on: ["[[ADR-0009 State layer percentages]]", "[[Color Roles]]"]
 ---
 
 # State Layers
@@ -19,9 +19,9 @@ Decision: [[ADR-0009 State layer percentages]]. The percentages are a specificat
 
 ## What a state layer is
 
-A state layer is a rectangle (or circle, for icon-sized controls) over the container of a control, in the content colour of the control, drawn at a fixed opacity while a state holds. The layer follows the shape of the control ([[Shape]]). It does not change the content colour and does not add elevation.
+A state layer is a rectangle (or circle, for icon-sized controls) over the container of a control, in the content color of the control, drawn at a fixed opacity while a state holds. The layer follows the shape of the control ([[Shape]]). It does not change the content color and does not add elevation.
 
-Result colour of a pixel in the layer: `container * (1 - a) + layer_colour * a`, with `a` the opacity of the state.
+Result color of a pixel in the layer: `container * (1 - a) + layer_colour * a`, with `a` the opacity of the state.
 
 ## Opacities
 
@@ -36,9 +36,9 @@ Result colour of a pixel in the layer: `container * (1 - a) + layer_colour * a`,
 
 Source note on 10 versus 12: Material Web `tokens/versions/v0_192` carries focus 0.12 and pressed 0.12 (older value, kept only as a source note); `tokens/versions/latest` carries 0.10 and 0.10. Tesserae uses 10 ([[ADR-0013 Focus and pressed state layer 10 percent]]). Both are verified at the URLs below.
 
-### Layer colour
+### Layer color
 
-The layer colour is the content colour of the component: `on_surface` on a surface or text-style control, `on_primary` on a filled primary button, `on_secondary_container` on a tonal control, `primary` on selected text controls. The control's note lists the role per part ([[Colour Roles]]). A control with no stated layer colour uses `on_surface`.
+The layer color is the content color of the component: `on_surface` on a surface or text-style control, `on_primary` on a filled primary button, `on_secondary_container` on a tonal control, `primary` on selected text controls. The control's note lists the role per part ([[Color Roles]]). A control with no stated layer color uses `on_surface`.
 
 ### Which layer shows
 
@@ -79,7 +79,7 @@ tess-ui matches these values: hover 15 ms, grow 450, fade-in 105, minimum 225, r
 
 Rules:
 - The ripple is clipped to the control's shape and never paints outside the control.
-- Reduced motion (the user's platform setting): no ripple grow and no fade durations; the state layer changes colour in one frame. This is a Tesserae rule; Material Web hides the ripple only in forced-colours mode #needs-verification as MD3 guidance.
+- Reduced motion (the user's platform setting): no ripple grow and no fade durations; the state layer changes color in one frame. This is a Tesserae rule; Material Web hides the ripple only in forced-colors mode #needs-verification as MD3 guidance.
 - The ripple is optional per project (`App(ripple="shader")` in tess-ui is a renderer option with no MD3 counterpart); a project without a ripple draws the pressed state layer at 10 percent instead.
 
 ## Status in code
@@ -101,7 +101,7 @@ Rules:
 ## Acceptance criteria
 
 - [ ] AC-STL-1 (token test): the state tokens are hover 0.08, focus 0.10, pressed 0.10, dragged 0.16, disabled content 0.38 and disabled container 0.12. Pass: the project's constants equal these values exactly.
-- [ ] AC-STL-2 (pixel check): for a control of known container colour and content colour, the composited pixel in hover equals `container * 0.92 + content * 0.08` with a tolerance of 1 per 8-bit channel; the same for focus and pressed at 0.10 and dragged at 0.16 (after any ripple or fade has ended).
+- [ ] AC-STL-2 (pixel check): for a control of known container color and content color, the composited pixel in hover equals `container * 0.92 + content * 0.08` with a tolerance of 1 per 8-bit channel; the same for focus and pressed at 0.10 and dragged at 0.16 (after any ripple or fade has ended).
 - [ ] AC-STL-3 (scripted input): moving the pointer over the control shows the hover layer within 15 ms of the layer animation start and removes it on leave; no layer remains after the pointer leaves.
 - [ ] AC-STL-4 (pixel check): when hover and focus hold together, the layer opacity is 0.10 (focus), not 0.18; when pressed and focus hold, 0.10; when dragged and any other hold, 0.16.
 - [ ] AC-STL-5 (pixel check): a disabled control's content pixels equal `on_surface` at 0.38 over the container; a filled disabled container equals `on_surface` at 0.12 over the surface; hover, press and focus produce no change on a disabled control.

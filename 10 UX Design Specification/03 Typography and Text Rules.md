@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, typography, text, overflow]
-related: ["[[Typography]]", "[[10 Layout Overflow and Scrolling]]", "[[07 Spacing and Density Rules]]", "[[02 Colour and Theming]]", "[[01 Principles and Scope]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Text Field]]", "[[Button]]", "[[Menu]]", "[[List Item]]", "[[Tree Node]]", "[[Dialog]]", "[[Colour Roles]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
+related: ["[[Typography]]", "[[10 Layout Overflow and Scrolling]]", "[[07 Spacing and Density Rules]]", "[[02 Color and Theming]]", "[[01 Principles and Scope]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Text Field]]", "[[Button]]", "[[Menu]]", "[[List Item]]", "[[Tree Node]]", "[[Dialog]]", "[[Color Roles]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Typography]]", "[[10 Layout Overflow and Scrolling]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
@@ -21,19 +21,19 @@ Text is most of what a Tesserae window shows. Two owner observations (F5, a path
 
 ## Scope
 
-- In scope: which type role each class of element uses, the vertical centring rule across components, the truncation rule across components, tracking, families and text colour.
-- Out of scope: the role values ([[Typography]]), the mechanics of wrapping and minimum widths ([[10 Layout Overflow and Scrolling]]), text colour roles ([[Colour Roles]]), the text field's own behaviour ([[Text Field]]).
+- In scope: which type role each class of element uses, the vertical centring rule across components, the truncation rule across components, tracking, families and text color.
+- Out of scope: the role values ([[Typography]]), the mechanics of wrapping and minimum widths ([[10 Layout Overflow and Scrolling]]), text color roles ([[Color Roles]]), the text field's own behavior ([[Text Field]]).
 
 ## Principles
 
 1. Roles, not sizes. Text takes size, line height, weight and tracking from a named role of [[Typography]]. A literal size is a defect except for user content ([[ADR-0001 MD3 role names are the specification vocabulary]]).
 2. One role per job. The same kind of text takes the same role in every component and every project: all button labels share a role, all menu item labels share a role. A reader who learns one dialog reads every dialog.
-3. The line box decides the geometry. Layout uses the line height of the role, not the ink of the glyphs; a control is never shorter than its line box plus the padding that keeps text centred ([[07 Spacing and Density Rules]]).
-4. Centre by construction. Single-line text sits at the vertical centre of its control at every density (F7, [[Typography]] rule 4).
+3. The line box decides the geometry. Layout uses the line height of the role, not the ink of the glyphs; a control is never shorter than its line box plus the padding that keeps text centered ([[07 Spacing and Density Rules]]).
+4. Center by construction. Single-line text sits at the vertical center of its control at every density (F7, [[Typography]] rule 4).
 5. Text ends, it does not escape. Text that cannot fit ends with an ellipsis or wraps or scrolls; it never paints outside its box (F5, [[10 Layout Overflow and Scrolling]]).
 6. Truncated text stays readable. The full text is available by a tooltip on the control that carries the text ([[ADR-0004 Tooltip rule]]) and by selection or accessible name; the tooltip is never the only source ([[14 Accessibility Basics]]).
 7. Density does not change the role. A compact or dense level changes heights and padding, not type size; a role is the same size at every level ([[07 Spacing and Density Rules]]). A project that needs smaller text at the dense level states it as a deviation.
-8. Text colour comes from an `on_` role and meets contrast ([[Colour Roles]]).
+8. Text color comes from an `on_` role and meets contrast ([[Color Roles]]).
 
 ## Which role for which element class
 
@@ -57,13 +57,13 @@ The shell's five type roles map to these by [[Typography]] (Mapping of the tess-
 
 ## Vertical centring across components
 
-- Every control that holds single-line text (button, text field, list row, tree row, menu item, switch row, tab, chip) centres the line box at the centre of its content box, at all three density levels. The geometry is in [[10 Layout Overflow and Scrolling]] (Vertical centring of single-line text).
-- The component note states the control height per level and names the role; the test measures the line box centre against the control centre (AC-C03-3).
+- Every control that holds single-line text (button, text field, list row, tree row, menu item, switch row, tab, chip) centers the line box at the center of its content box, at all three density levels. The geometry is in [[10 Layout Overflow and Scrolling]] (Vertical centring of single-line text).
+- The component note states the control height per level and names the role; the test measures the line box center against the control center (AC-C03-3).
 - A text field is the reference case and has a pixel check on the ink box ([[Typography]] AC-TYP-5).
 
 ## Truncation across components
 
-- Single-line text ends with `…` (U+2026) when it does not fit. Every component note that holds text states its overflow behaviour: ellipsis, wrap with a line limit, or scroll ([[10 Layout Overflow and Scrolling]] overflow rule).
+- Single-line text ends with `…` (U+2026) when it does not fit. Every component note that holds text states its overflow behavior: ellipsis, wrap with a line limit, or scroll ([[10 Layout Overflow and Scrolling]] overflow rule).
 - Paths and file names use middle truncation that keeps the last segment visible.
 - A truncated label shows its full text in a tooltip on the control that carries the text, not on the row or group ([[ADR-0004 Tooltip rule]]); the tooltip appears only when truncation happens.
 - A label never wraps unless its note says it wraps. Button labels, tab labels, menu item labels and chip labels are single-line.
@@ -73,8 +73,8 @@ The shell's five type roles map to these by [[Typography]] (Mapping of the tess-
 
 - Tracking is part of the role. A project whose text node cannot apply tracking renders 0 and records it in the Status table ([[Typography]] AC-TYP-2).
 - Roboto is the default family with the fallback chain of [[Typography]] rule 7. Mixed families in one control are not allowed.
-- The prominent label weight of [[Typography]] marks a selected or emphasised label; no other control changes weight on state, so state changes never move text (width changes by weight would reflow a row).
-- Emphasised Expressive type styles are not baseline ([[Typography]] rule 9).
+- The prominent label weight of [[Typography]] marks a selected or emphasized label; no other control changes weight on state, so state changes never move text (width changes by weight would reflow a row).
+- Emphasized Expressive type styles are not baseline ([[Typography]] rule 9).
 
 ## Where each rule lives
 
@@ -82,7 +82,7 @@ The shell's five type roles map to these by [[Typography]] (Mapping of the tess-
 |---|---|
 | Role table, tracking, shell mapping, minimum size | [[Typography]] |
 | Ellipsis, wrap, minimum widths, centring geometry | [[10 Layout Overflow and Scrolling]] |
-| Text colour roles and contrast | [[Colour Roles]], [[14 Accessibility Basics]] |
+| Text color roles and contrast | [[Color Roles]], [[14 Accessibility Basics]] |
 | Truncated text tooltip | [[Tooltip]], [[ADR-0004 Tooltip rule]] |
 | Text field input rules | [[Text Field]] |
 
@@ -92,7 +92,7 @@ The 9 criteria AC-TYP-1 to AC-TYP-9 are defined in [[Typography]]. The criteria 
 
 - [ ] AC-C03-1 (token test): every component note of `30 Component Specifications` that shows text names the type role of each text part, and every named role is one of the 15 roles of [[Typography]]. Pass: a script over the notes finds zero text parts without a role and zero names outside the 15.
 - [ ] AC-C03-2 (token test): the role named for each element class in the table above equals the role named in the component note of that class (button and chip `label_large`, plain tooltip `body_small`). Pass: zero mismatches.
-- [ ] AC-C03-3 (geometry check): for each component that holds single-line text, at each of the three density levels, the line box centre is within 1 dp of the control content box centre. Pass: all components and levels pass.
+- [ ] AC-C03-3 (geometry check): for each component that holds single-line text, at each of the three density levels, the line box center is within 1 dp of the control content box center. Pass: all components and levels pass.
 - [ ] AC-C03-4 (geometry check): at each density level, the rendered text size of one role (`body_medium`) is identical in a button row, a list row and a tree row. Pass: the three sizes are equal.
 - [ ] AC-C03-5 (geometry check): for every component that holds text, a test sets the text to 3 times the container width. Pass: the text has one line (unless the note allows wrap), ends with `…`, and its right edge is at or inside the container's right edge.
 - [ ] AC-C03-6 (scripted input): a truncated label in each of Button, List Item, Tree Node and Menu shows a tooltip with the full text on that control after hover for the hover delay of [[Tooltip]], and a label that fits shows none. Pass: 4 of 4 truncated cases show it, 4 of 4 fitting cases do not.
@@ -105,7 +105,7 @@ The per-role and per-criterion facts are in the Status table of [[Typography]]; 
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/tokens.py` (`TYPE_SCALE`); `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`; `tess-ui:src/tess_ui/composed.py` | Partly meets. Roles and sizes exist (AC-TYP-1). Fails AC-C03-3 in part: a single-line config text field is centred by padding, not by the engine. Tooltips use literal sizes (fails AC-TYP-3). AC-C03-8 not run. The role-per-component name is held in each component stylesheet, not checked here (AC-C03-1 not run). |
+| tess-ui | `tess-ui:src/tess_ui/tokens.py` (`TYPE_SCALE`); `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`; `tess-ui:src/tess_ui/composed.py` | Partly meets. Roles and sizes exist (AC-TYP-1). Fails AC-C03-3 in part: a single-line config text field is centered by padding, not by the engine. Tooltips use literal sizes (fails AC-TYP-3). AC-C03-8 not run. The role-per-component name is held in each component stylesheet, not checked here (AC-C03-1 not run). |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` (lines 30 to 34) | Partly meets. 5 roles map to nearest MD3 roles; text size per density is not defined; path labels truncate only where the module sets it (F5 recorded in [[Owner Feedback 2026-11-20]]). AC-C03-1 not applicable in full form (no 15 roles). |
 | tre | `tre:docs/reference/properties.md` (Text), `tre:crates/engine-py/src/window_events.rs` | Not applicable as roles. The engine has text size, weight and line height on the text node, `letter_spacing` on the text node only; no vertical alignment on `text_input`, so AC-C03-3 depends on the caller computing padding. |
 

@@ -21,7 +21,7 @@ depends_on: []
 
 ## Need
 
-The engine's access state has `expanded`, `level`, `current`, `selected`, `pressed` and `checked`, and nothing else for position or grouping state (`tre:crates/engine-core/src/access.rs`, `tre:docs/reference/node.md`). Rows of a virtual list, radios, tabs and carousel items cannot report "2 of 5"; with virtualisation only the engine knows the full count, because only some rows exist. `checked` takes a boolean or none, so a parent checkbox cannot be mixed; `pressed` takes `"mixed"` for a toggle button only and wins over `checked` where both are set. A slider cannot say that it is vertical. A dialog cannot say that it is modal. The criteria below stay `fail` with this request as the issue link until the hooks exist.
+The engine's access state has `expanded`, `level`, `current`, `selected`, `pressed` and `checked`, and nothing else for position or grouping state (`tre:crates/engine-core/src/access.rs`, `tre:docs/reference/node.md`). Rows of a virtual list, radios, tabs and carousel items cannot report "2 of 5"; with virtualization only the engine knows the full count, because only some rows exist. `checked` takes a boolean or none, so a parent checkbox cannot be mixed; `pressed` takes `"mixed"` for a toggle button only and wins over `checked` where both are set. A slider cannot say that it is vertical. A dialog cannot say that it is modal. The criteria below stay `fail` with this request as the issue link until the hooks exist.
 
 ## Request
 

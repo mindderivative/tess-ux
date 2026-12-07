@@ -39,7 +39,7 @@ Let the pointer user move things by direct manipulation without making dragging 
    - the drag image follows the pointer at an offset of 8 dp, `surface_container_high` container, level 2, the item's text at `body_medium`, at most 2 lines;
    - the pointer shape changes: grabbing while dragging, not-allowed over an invalid target (where the platform allows it; the engine sets the cursor per node);
    - the valid target shows a drop indicator (below), the invalid ones show nothing.
-5. Drop indicator: between items a 2 dp line in `primary` with a 6 dp end dot, spanning the row; onto an item (move into a container, a tree branch) a 2 dp `primary` outline on the target and an 8 percent `primary` fill; onto a zone (dock) a `primary` fill at 12 percent with a 2 dp outline. The indicator is never colour alone: the line or outline is a shape. A target holds focus ring and drop indicator without overlap.
+5. Drop indicator: between items a 2 dp line in `primary` with a 6 dp end dot, spanning the row; onto an item (move into a container, a tree branch) a 2 dp `primary` outline on the target and an 8 percent `primary` fill; onto a zone (dock) a `primary` fill at 12 percent with a 2 dp outline. The indicator is never color alone: the line or outline is a shape. A target holds focus ring and drop indicator without overlap.
 6. Targets declare what they accept; a target that cannot accept the item shows no indicator and the drop does nothing. A drop onto itself or a descendant is refused with a polite message.
 7. Hover to open: holding a dragged item over a closed tree branch or collapsed group for 700 ms opens it; moving away within the time cancels it (design choice).
 8. Autoscroll: within 24 dp of a scroll container edge the container scrolls at 8 dp per frame at 60 Hz, up to 32 dp per frame at the edge itself; it stops when the pointer leaves the band or the drag ends ([[Scrollbar and Scroll Container]]).
@@ -80,7 +80,7 @@ The config app moves a block with Alt+Up, Alt+Down, Ctrl+Shift+M and a menu; eve
 | Pressed, not yet dragging | pressed state layer 10 percent | [[State Layers]] |
 | Dragging, source | dragged state layer 16 percent | [[State Layers]] |
 | Drag image | `surface_container_high`, level 2, radius 8 dp | [[Elevation]], [[Shape]] |
-| Valid target | drop indicator (rule 5) | [[Colour Roles]] |
+| Valid target | drop indicator (rule 5) | [[Color Roles]] |
 | Invalid target | no indicator, not-allowed cursor | none |
 | Dropped | 100 ms settle | [[Motion]] |
 | Cancelled | back to rest at once | none |
@@ -103,7 +103,7 @@ The 4 dp start threshold and the 24 dp autoscroll band are density independent. 
 - [ ] AC-DNP-3 (scripted input): a pointer press followed by 3 dp of movement and release is a click (activation count 1, no drag event); 4 dp starts a drag. Pass: counts equal.
 - [ ] AC-DNP-4 (scripted input): Escape during a drag leaves the data unchanged, raises no drop event, removes the drag image and indicator within one frame and removes the dragged state layer; releasing over no target behaves the same. Pass: data equal, event count 0.
 - [ ] AC-DNP-5 (pixel check): while dragging, the source shows the 16 percent dragged state layer, a drag image of `surface_container_high` follows the pointer at 8 dp offset, and over a valid target a drop indicator (2 dp `primary` line, outline or zone fill) is present; over an invalid target none. Pass: pixel regions present or absent.
-- [ ] AC-DNP-6 (pixel check): the drop indicator differs from its absence in shape pixels in a greyscale render (not colour alone). Pass: shape pixels present.
+- [ ] AC-DNP-6 (pixel check): the drop indicator differs from its absence in shape pixels in a grayscale render (not color alone). Pass: shape pixels present.
 - [ ] AC-DNP-7 (scripted input): dragging 3 selected items by one of them carries all three and shows the count 3; dragging an unselected item while others are selected moves only it. Pass: moved sets equal.
 - [ ] AC-DNP-8 (scripted input): holding a dragged item 700 ms over a closed branch opens it; leaving at 600 ms does not. Pass: expanded flag equals.
 - [ ] AC-DNP-9 (geometry check): within 24 dp of a scroll container edge the container scrolls during a drag at 8 to 32 dp per frame and stops 1 frame after the pointer leaves the band or the drag ends. Pass: scroll deltas in range.

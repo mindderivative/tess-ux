@@ -25,10 +25,10 @@ Owner feedback F6 (config-app demo, 2026-11-20, [[Owner Feedback 2026-11-20]]): 
 
 ## Request
 
-An opt-in two-axis scroll view whose behaviour matches [[Scrollbar and Scroll Container]]:
+An opt-in two-axis scroll view whose behavior matches [[Scrollbar and Scroll Container]]:
 
-- Orientation `both` (existing values keep their behaviour, so no existing view changes).
-- Scrollbar tokens: every property of the Settable property set below, settable per view and as a project default; defaults: thumb thickness 8 dp, hit thickness 12 dp, margin 2 dp, minimum thumb length 32 dp, thumb radius half the thickness, thumb colour supplied by the caller, opacity 0.70 at rest, 0.80 on hover, 1.00 while dragged ([[ADR-0012 Scrollbar thumb opacity and hit area exception]]), no track, no auto-hide.
+- Orientation `both` (existing values keep their behavior, so no existing view changes).
+- Scrollbar tokens: every property of the Settable property set below, settable per view and as a project default; defaults: thumb thickness 8 dp, hit thickness 12 dp, margin 2 dp, minimum thumb length 32 dp, thumb radius half the thickness, thumb color supplied by the caller, opacity 0.70 at rest, 0.80 on hover, 1.00 while dragged ([[ADR-0012 Scrollbar thumb opacity and hit area exception]]), no track, no auto-hide.
 - Gutter: 12 dp reserved at the end edge of an axis that overflows, none for an axis that does not.
 - Corner: a 12 dp square, empty, where both axes overflow; the two thumbs never overlap.
 - Wheel: 40 dp per notch (today 20, settable as `wheel_step`), Shift plus wheel scrolls horizontally, a wheel over a view already at its end passes to the parent view.
@@ -45,12 +45,12 @@ The hook set is the table `Properties a project can set` in [[Scrollbar and Scro
 | Property group | tre property | Status today | New tre property |
 |---|---|---|---|
 | Thumb thickness | `scrollbar_width` | settable (default 4 hardcoded) | no |
-| Thumb colour, rest (with alpha) | `scrollbar_fill` | settable (default `#CAC4D0` at 55 percent hardcoded) | no |
-| Thumb colour hover and drag; opacity states 0.70, 0.80, 1.00 | `scrollbar_fill_hover`, `scrollbar_fill_drag`, `scrollbar_opacity_*` | absent (one fill) | yes |
+| Thumb color, rest (with alpha) | `scrollbar_fill` | settable (default `#CAC4D0` at 55 percent hardcoded) | no |
+| Thumb color hover and drag; opacity states 0.70, 0.80, 1.00 | `scrollbar_fill_hover`, `scrollbar_fill_drag`, `scrollbar_opacity_*` | absent (one fill) | yes |
 | Shape and radius | `scrollbar_shape`, `scrollbar_radius` | hardcoded (radius 2 px) | yes |
 | Minimum length, margin | `scrollbar_min_length`, `scrollbar_margin` | hardcoded (32 and 2 px) | yes |
 | Hit area | `scrollbar_hit_slop` | hardcoded (grab slop 6 px) | yes |
-| Track colour and visibility | `scrollbar_track` | absent (no track) | yes |
+| Track color and visibility | `scrollbar_track` | absent (no track) | yes |
 | Wheel notch | `wheel_step` | hardcoded (20 px, `tre:crates/engine-py/src/listeners.rs`) | yes |
 | Key line step | `key_scroll_step` | hardcoded (40 px) | yes |
 | Key page step | `key_page_overlap` | hardcoded (full viewport) | yes |
@@ -72,6 +72,6 @@ Defaults equal the spec values (thumb 8, hit 12, margin 2, minimum length 32, gu
 
 ## Out of scope
 
-Overscroll, rubber band, proximity snap, kinetic wheel inertia (OS-provided), touch behaviour.
+Overscroll, rubber band, proximity snap, kinetic wheel inertia (OS-provided), touch behavior.
 
 Back to [[80 Requests]].

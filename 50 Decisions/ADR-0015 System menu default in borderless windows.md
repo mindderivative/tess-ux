@@ -20,7 +20,7 @@ depends_on: []
 
 ## Context
 
-A borderless window loses the window manager's title bar and its system menu, which is the keyboard route to move, resize, minimise and close. tess-ui's `system_menu` is off by default. Evidence: [[Window]], [[Title Bar]].
+A borderless window loses the window manager's title bar and its system menu, which is the keyboard route to move, resize, minimize and close. tess-ui's `system_menu` is off by default. Evidence: [[Window]], [[Title Bar]].
 
 ## Options
 

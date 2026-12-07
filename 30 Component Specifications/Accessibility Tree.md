@@ -59,7 +59,7 @@ State flags are set by the control, never by the author (shell keys `Checked`, `
 
 ## Tokens used
 
-None: the tree carries no colour. Contrast and target tokens are in [[Colour Roles]] and [[Spacing and Density]].
+None: the tree carries no color. Contrast and target tokens are in [[Color Roles]] and [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -78,7 +78,7 @@ The tree is data, not a painted part: it carries bounds, role, name and state an
 | tree | margin | - | N/A: the tree is not laid out; bounds come from the node tree | N/A: same as the Default column | N/A: same as the Default column | [[Accessibility Tree#Layout and overflow]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
 | tree | gap | - | N/A: the tree has no children laid out in a row or column | N/A: same as the Default column | N/A: same as the Default column | [[Accessibility Tree#Layout and overflow]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
 | tree | border width | - | N/A: the tree draws no border; a focus indicator is the node's own | N/A: same as the Default column | N/A: same as the Default column | [[Focus Ring]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
-| tree | border color | - | N/A: the tree carries no colour | N/A: same as the Default column | N/A: same as the Default column | [[Accessibility Tree#Tokens used]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
+| tree | border color | - | N/A: the tree carries no color | N/A: same as the Default column | N/A: same as the Default column | [[Accessibility Tree#Tokens used]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
 | tree | corner radius | - | N/A: the tree carries no shape | N/A: same as the Default column | N/A: same as the Default column | [[Accessibility Tree#Tokens used]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
 | tree | font | - | N/A: the tree carries names as text, not type roles; the widget draws the text | N/A: same as the Default column | N/A: same as the Default column | [[Typography]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
 | tree | icon size | - | N/A: an icon is exposed by name only, its size is the widget's | N/A: same as the Default column | N/A: same as the Default column | [[Iconography]] | tess-ui: n/a: the tree is data and draws nothing; tess-shell: n/a: the tree is data and draws nothing; tre: n/a: the tree is data and draws nothing |
@@ -88,7 +88,7 @@ The tree is data, not a painted part: it carries bounds, role, name and state an
 
 Not applicable: the tree has no layout. Bounds include scroll shift; a node scrolled out of view keeps bounds outside the viewport; focus and assistive `scroll_into_view` scroll it in ([[Scrollbar and Scroll Container]]). Truncated text keeps the full text as its name ([[10 Layout Overflow and Scrolling]], AC-LAY-13).
 
-## Behaviour
+## Behavior
 
 - Roles the engine knows: button, checkbox, radio, switch, slider, progressbar, link, textbox, tab, tablist, tabpanel, menu, menuitem, dialog, alert, list, listitem, tree, treeitem, heading, img, group, none, separator. Roles it lacks (table, row, cell, combobox, searchbox, tooltip, status, toolbar, menuitemcheckbox, scrollbar) cannot be set; the specification treats these as candidate requests where it needs them ([[14 Accessibility Basics]] names `tooltip`, `searchbox`, `menuitemcheckbox`).
 - Activation arrives as `click`; increment, decrement, expand, collapse and set value arrive as `a11y_action`; `scroll_into_view` is answered by the engine after listeners run.
@@ -96,7 +96,7 @@ Not applicable: the tree has no layout. Bounds include scroll shift; a node scro
 - Names: the visible label text first; an icon-only control's name equals its tooltip text ([[Tooltip]]); a text node's words are not exposed on their own, so the widget that shows them carries the label.
 - Announce queue: `announce(text, politeness)` raises one announcement per call; calls are heard in call order, each update carries the oldest waiting message, six messages take six frames (about 100 ms at 60 Hz), the queue holds 16 and keeps the newest; empty text or any politeness other than polite and assertive raises `ValueError`; it works on windows, layer windows and popup windows and for hidden modules; nothing is heard unless a reader is connected; duplicates are the caller's to remove.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip's text is also the control's description (and the name for icon-only controls); the tooltip is never the only source of information ([[ADR-0004 Tooltip rule]]). A modal layer scopes focus; its role is `dialog`.
 

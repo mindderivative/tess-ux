@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, action]
-related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Floating Action Button]]", "[[Toolbar]]"]
-depends_on: ["[[Button]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Floating Action Button]]"]
+related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Floating Action Button]]", "[[Toolbar]]"]
+depends_on: ["[[Button]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Floating Action Button]]"]
 ---
 
 # Extended Floating Action Button
 
 > [!info] Summary
-> A [[Floating Action Button]] with a text label, for a primary action that an icon alone does not explain: Material Design 3 [extended FAB](https://m3.material.io/components/extended-fab/overview). It shares colours, elevation and states with the FAB; this note holds only what differs. Source of truth in code: see Status in code.
+> A [[Floating Action Button]] with a text label, for a primary action that an icon alone does not explain: Material Design 3 [extended FAB](https://m3.material.io/components/extended-fab/overview). It shares colors, elevation and states with the FAB; this note holds only what differs. Source of truth in code: see Status in code.
 
 ## Purpose
 
@@ -33,11 +33,11 @@ Names the single main action of a view region in words ("Compose", "New") and ca
 
 ## Variants
 
-Same four colour variants as the [[Floating Action Button]] (primary, secondary, tertiary, surface; label and icon use the same "on" role). Forms: icon plus label; label only (no icon); collapsed (icon only, the label becomes the tooltip and stays the name).
+Same four color variants as the [[Floating Action Button]] (primary, secondary, tertiary, surface; label and icon use the same "on" role). Forms: icon plus label; label only (no icon); collapsed (icon only, the label becomes the tooltip and stays the name).
 
 ## States
 
-States, state layers (8, 10, 10 percent) and elevation (rest level_3, hover level_4, focus level_3, pressed level_3) are those of [[Floating Action Button]]; the state layer uses the label colour. The collapsed form behaves as the FAB. Verified in the `extended-fab-primary` tokens (hover level4, focus, pressed level3, rest level3; lowered rest level1, not adopted) #needs-verification for lowered hover and pressed.
+States, state layers (8, 10, 10 percent) and elevation (rest level_3, hover level_4, focus level_3, pressed level_3) are those of [[Floating Action Button]]; the state layer uses the label color. The collapsed form behaves as the FAB. Verified in the `extended-fab-primary` tokens (hover level4, focus, pressed level3, rest level3; lowered rest level1, not adopted) #needs-verification for lowered hover and pressed.
 
 ## Tokens used
 
@@ -56,7 +56,7 @@ Tesserae by density ([[ADR-0002 Desktop density levels and target sizes]]; compa
 | dense | 32 | 8, 12 | 12, 12 | 20 | 4 | 8 |
 
 - Width is the content width, minimum height by height (never narrower than a square FAB of the same height); maximum width is the region width minus twice the margin.
-- The label line box is vertically centred in the container (space above equals space below ±0.5 dp) at every density.
+- The label line box is vertically centered in the container (space above equals space below ±0.5 dp) at every density.
 - Collapsed: the container is the square of the [[Floating Action Button]] size for the same density.
 - Hit area as the FAB.
 
@@ -82,7 +82,7 @@ Values agree with the Sizing table above and the FAB elevations; compact and den
 | container (rest, focus, pressed) | elevation | `elevation.level3` | 3 | 3 | 3 | as [[Floating Action Button]], [[Elevation]] | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | container (hover) | elevation | `elevation.level4` | 4 | 4 | 4 | as [[Floating Action Button]], [[Elevation]] | tess-ui: via stylesheet Rule (State: hovered, Elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | focus ring | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
-| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
+| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 | focus ring | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the container) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
@@ -91,11 +91,11 @@ Values agree with the Sizing table above and the FAB elevations; compact and den
 - Out of flow, positioned and padded as the FAB ([[Floating Action Button]]).
 - Collapse and extend: bound to scroll direction (collapse when the list scrolls down, extend when it scrolls up) or to the user's choice. The width change animates over 200 ms where the engine can; a width that switches at once is a deviation of the engine, not of the spec ([[Motion]]) #needs-verification.
 
-## Behaviour
+## Behavior
 
 As [[Floating Action Button]]. Collapse never changes focus: a focused FAB stays focused and keeps its ring when it collapses.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Extended form with a visible label: no tooltip needed unless the label is truncated. Collapsed form: plain tooltip with the label on the FAB ([[ADR-0004 Tooltip rule]], [[Tooltip]]).
 
@@ -120,9 +120,9 @@ Variant primary, icon plus label, extended (not collapsed).
 ## Acceptance criteria
 
 - [ ] AC-EFB-1 (token test): heights 56, 40, 32 dp at default, compact, dense; paddings, icon sizes and gaps equal the Sizing table. Pass: values equal.
-- [ ] AC-EFB-2 (geometry check): the label line box is vertically centred (offset at most 0.5 dp) at each density and scale 1.0, 1.25, 2.0. Pass: offset at most 0.5 dp.
-- [ ] AC-EFB-3 (pixel check): label glyph box centre within 1 px of the container centre vertically for "Hg". Pass: offset at most 1 px.
-- [ ] AC-EFB-4 (token test): colours, elevation levels (3, 4, 3, 3) and state layer opacities (8, 10, 10) equal those of [[Floating Action Button]] with the label colour for the layer. Pass: values equal.
+- [ ] AC-EFB-2 (geometry check): the label line box is vertically centered (offset at most 0.5 dp) at each density and scale 1.0, 1.25, 2.0. Pass: offset at most 0.5 dp.
+- [ ] AC-EFB-3 (pixel check): label glyph box center within 1 px of the container center vertically for "Hg". Pass: offset at most 1 px.
+- [ ] AC-EFB-4 (token test): colors, elevation levels (3, 4, 3, 3) and state layer opacities (8, 10, 10) equal those of [[Floating Action Button]] with the label color for the layer. Pass: values equal.
 - [ ] AC-EFB-5 (geometry check): a label longer than the maximum width shows an ellipsis and no text pixel lies outside the container. Pass: ellipsis present, zero pixels outside.
 - [ ] AC-EFB-6 (AT tree assertion): role `button`, name equal to the label in the extended and in the collapsed form. Pass: both equal.
 - [ ] AC-EFB-7 (contrast script): light and dark, label and icon on container at least 4.5 to 1 for all variants. Pass: ratios at or above 4.5.

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [pattern, state, loading, progress]
-related: ["[[40 Patterns]]", "[[Empty States]]", "[[Error States]]", "[[Notifications]]", "[[Button]]", "[[Progress Indicator]]", "[[Progress Indicator|Circular Progress Indicator]]", "[[Progress Indicator|Linear Progress Indicator]]", "[[Motion]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
-depends_on: ["[[Motion]]", "[[Colour Roles]]", "[[Spacing and Density]]"]
+related: ["[[40 Patterns]]", "[[Empty States]]", "[[Error States]]", "[[Notifications]]", "[[Button]]", "[[Progress Indicator]]", "[[Progress Indicator|Circular Progress Indicator]]", "[[Progress Indicator|Linear Progress Indicator]]", "[[Motion]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+depends_on: ["[[Motion]]", "[[Color Roles]]", "[[Spacing and Density]]"]
 ---
 
 # Loading States
@@ -49,7 +49,7 @@ Make a wait visible without flashing for short waits, honest about its length, a
 | A button action (Save, Check) | no | under 3 s | spinner in the button, `busy` | no |
 | A button action | no | over 3 s | spinner in the button plus status text in the status line | yes |
 | A region of content (list, form, preview) | no | 200 ms to 3 s | skeleton of the content shape | no |
-| A region of content | no | over 3 s | circular indeterminate indicator centred, text "Loading" | yes after 10 s |
+| A region of content | no | over 3 s | circular indeterminate indicator centered, text "Loading" | yes after 10 s |
 | A transfer, import, build | yes | any | linear determinate bar with the percentage as text | yes |
 | An image or icon | no | any | placeholder at the final size (shell Image `Placeholder`) | no |
 | Whole-window start | no | any | window shell and skeleton, never a blank frame | no |
@@ -70,7 +70,7 @@ The config app runs `check` on a worker thread with a 10 s timeout and reports a
 | State | Visual change | Token values |
 |---|---|---|
 | Waiting under 200 ms | none; `busy` true | none |
-| Indicator shown | indicator in `primary` on the surface, track `secondary_container` | [[Colour Roles]] |
+| Indicator shown | indicator in `primary` on the surface, track `secondary_container` | [[Color Roles]] |
 | Determinate | arc or bar length equals value 0 to 1; eased to each new value | [[Motion]] |
 | Slow (over 10 s) | text "Still loading" and Cancel | `body_medium` |
 | Timed out | error state | [[Error States]] |
@@ -97,8 +97,8 @@ Indicator sizes are Tesserae choices on the 4 dp grid (#needs-verification-as-de
 - [ ] AC-LOD-6 (scripted input): with a simulated clock, a wait of 10 s shows "Still loading" and Cancel; Cancel ends the wait and clears `busy`; a wait of 30 s ends in the error state with Retry. Pass: state at 9.9 s, 10 s, 30 s equals the table.
 - [ ] AC-LOD-7 (scripted input): with `reduced_motion` true, an indeterminate indicator shows no animation over 30 frames and the text "Loading" is present. Pass: frames identical.
 - [ ] AC-LOD-8 (AT tree assertion): an action of 5 s produces exactly one polite announcement at its end; progress updates produce none beyond every 25 percent. Pass: announcement count equals.
-- [ ] AC-LOD-9 (contrast script): the indicator colour against its surface is at least 3 to 1 in light and dark. Pass: ratio at or above 3.
-- [ ] AC-LOD-10 (token test): inline indicator 18, 18, 16 dp; region 40 dp; linear 4 dp; colours are role references. Pass: values equal.
+- [ ] AC-LOD-9 (contrast script): the indicator color against its surface is at least 3 to 1 in light and dark. Pass: ratio at or above 3.
+- [ ] AC-LOD-10 (token test): inline indicator 18, 18, 16 dp; region 40 dp; linear 4 dp; colors are role references. Pass: values equal.
 - [ ] AC-LOD-11 (scripted input): a region with a region indicator has no second indicator for the same wait in any child. Pass: indicator count 1.
 
 ## Status in code
@@ -106,7 +106,7 @@ Indicator sizes are Tesserae choices on the 4 dp grid (#needs-verification-as-de
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/Button_View.tdl` (`Loading`), `tess-ui:src/tess_ui/widgets/progress.py`, `tess-ui:docs/components/progress-indicators.md` | partly meets: `Button` `Loading` spinner and `busy` (AC-LOD-2, AC-LOD-3 meet by reading), determinate and indeterminate indicators, `LoadingIndicator`, still bar under reduced motion (AC-LOD-7 meets by reading); no delay or minimum display (AC-LOD-1 fails), no skeleton (AC-LOD-4 fails), no timeout rule (AC-LOD-6 fails); the config app handles the 10 s `check` timeout in the app |
-| tess-shell | `tess-shell:src/tess_shell/shipped/Image/Image_Module.tdl`, ProgressBar module | partly meets: Image `Placeholder` at final size (rule 5 for images); `ProgressBar` honours reduced motion per the shell accessibility note; no busy flag convention, no delay, no timeouts (AC-LOD-1, AC-LOD-2, AC-LOD-6 fail) |
+| tess-shell | `tess-shell:src/tess_shell/shipped/Image/Image_Module.tdl`, ProgressBar module | partly meets: Image `Placeholder` at final size (rule 5 for images); `ProgressBar` honors reduced motion per the shell accessibility note; no busy flag convention, no delay, no timeouts (AC-LOD-1, AC-LOD-2, AC-LOD-6 fail) |
 | tre | `tre:docs/reference/node.md` (`busy`) | not applicable: the engine supplies the flag and timers (`window.after`); no indicator or delay |
 
 ## Deviations from Material Design 3

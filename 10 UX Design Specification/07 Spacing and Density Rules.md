@@ -21,7 +21,7 @@ depends_on: ["[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and t
 2. Density is a set, not a knob. A level (`default`, `compact`, `dense`) sets all heights, paddings, gaps, indents and icon sizes together. An element never takes the height of one level and the padding of another (AC-DEN-2, AC-DEN-6).
 3. Size what the user touches, not what the user sees. The painted size may shrink with the level; the hit area never goes below 24 dp, and in a touch context never below 48 dp (AC-DEN-7).
 4. Spacing is the same everywhere in a level. Two trees, two lists or two forms of one project have the same indent, padding and row height at the same level. The owner feedback of the config-app demo (tree indentation too wide, chevron too far from the container edge) is a violation of this principle and of the numbers; see [[Owner Feedback 2026-11-20]] F3 and F4.
-5. Content decides the minimum, density the comfort. A row is never shorter than its line box (20 dp for `body-medium`) plus the padding that keeps text centred; the dense list row of 24 dp is the shortest row.
+5. Content decides the minimum, density the comfort. A row is never shorter than its line box (20 dp for `body-medium`) plus the padding that keeps text centered; the dense list row of 24 dp is the shortest row.
 
 ## Choosing a level
 
@@ -41,13 +41,13 @@ How a level is chosen:
 ## Hit area and painted size
 
 - Painted size and hit area are separate. A 16 dp chevron at the `dense` level has a hit area 24 dp wide and as high as the row; an 18 dp icon sits in a 28 dp button whose hit area is the whole container.
-- The hit area grows into padding and gaps, never into a neighbour's hit area.
+- The hit area grows into padding and gaps, never into a neighbor's hit area.
 - Gaps between targets are the spacing steps. Targets whose hit areas are smaller than 24 dp need a spacing exception from WCAG 2.2 SC 2.5.8 (a 24 dp circle on each does not overlap another target); the spec avoids exceptions by making every hit area at least 24 dp.
 - The painted size never exceeds the hit area.
 
 ## Touch contexts
 
-- A project or container declares a touch context when touch is the primary input (a tablet or touchscreen shell mode). The level stays `default`; hit areas grow to at least 48 by 48 dp; the painted sizes of [[Spacing and Density]] stay; spacing between neighbouring hit areas stays as stated (they do not overlap).
+- A project or container declares a touch context when touch is the primary input (a tablet or touchscreen shell mode). The level stays `default`; hit areas grow to at least 48 by 48 dp; the painted sizes of [[Spacing and Density]] stay; spacing between neighboring hit areas stays as stated (they do not overlap).
 - A text field in a touch context keeps its painted height of its level and grows its hit area to 48 dp; a taller touch variant (MD3 56 dp) may be stated in [[Text Field]].
 - A pointer-only desktop window never needs the 48 dp hit area, and does not use it as a reason to grow painted controls.
 

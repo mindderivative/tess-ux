@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, terminal, primitive, post-v1]
-related: ["[[Text Selection]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Focus Ring]]", "[[Typography]]", "[[14 Accessibility Basics]]", "[[Accessibility Tree]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[14 Accessibility Basics]]", "[[Colour Roles]]"]
+related: ["[[Text Selection]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Focus Ring]]", "[[Typography]]", "[[14 Accessibility Basics]]", "[[Accessibility Tree]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[14 Accessibility Basics]]", "[[Color Roles]]"]
 aliases: ["Terminal node"]
 ---
 
@@ -29,7 +29,7 @@ Embed a command line in a window or panel.
 
 1. Grid of `Columns` by `Rows` cells in a monospace font (`Font_Size`).
 2. Cursor, selection, scrollback (`Scrollback_Lines`).
-3. Palette: 16 ANSI colours, foreground, background, cursor, selection.
+3. Palette: 16 ANSI colors, foreground, background, cursor, selection.
 
 ## Variants
 
@@ -46,7 +46,7 @@ Not applicable: one variant; embedded in a panel or a window.
 
 ## Tokens used
 
-Palette entries map to roles: `background` is `surface_container_lowest`, `foreground` is `on_surface`, `selection` is `primary` at 30 percent with the text colour unchanged (as [[Text Selection]]), `cursor` is `primary` (Tesserae choices, #needs-verification as design). The 16 ANSI colours need 4.5 to 1 against `background` for text (WCAG 2.2 SC 1.4.3); black on a dark background fails in most schemes and needs a palette check. Font: a monospace role of [[Typography]].
+Palette entries map to roles: `background` is `surface_container_lowest`, `foreground` is `on_surface`, `selection` is `primary` at 30 percent with the text color unchanged (as [[Text Selection]]), `cursor` is `primary` (Tesserae choices, #needs-verification as design). The 16 ANSI colors need 4.5 to 1 against `background` for text (WCAG 2.2 SC 1.4.3); black on a dark background fails in most schemes and needs a palette check. Font: a monospace role of [[Typography]].
 
 ## Sizing and density
 
@@ -81,14 +81,14 @@ The grid is 80 by 24 cells: height 24 x 18 = 432 and minimum 5 x 18 = 90. The fo
 - No ellipsis; lines wrap or cut as the program decides.
 - Hit testing: the whole box.
 
-## Behaviour
+## Behavior
 
 - Pointer: press and drag selects cells; wheel scrolls history.
 - Keyboard: while focused every key goes to the shell except the reserved escape chord (below); Ctrl plus a letter sends its control byte (Ctrl+C interrupts), Ctrl+Shift+C copies the selection. Tab belongs to the shell.
 - Keyboard trap and escape chord ([[ADR-0018 Terminal escape chord]]): the terminal takes every key, so without a way out a keyboard user cannot leave it by Tab (WCAG 2.2 SC 2.1.2). A terminal block reserves one chord, Ctrl+Shift+Escape, that moves focus to the next focusable element outside the terminal. The chord is reserved before the program receives keys, so it is never sent to the program, and it is shown in the block's description. A project may change the chord and must keep one. Ctrl+Shift+Escape is a proposed default: the shell's shortcut map needs a collision check (the chord is also the task-manager shortcut of Windows and of some desktops). The engine or framework must reserve the chord; the engine does not yet (candidate UXREQ).
 - Touch: not specified.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: no tooltip on the grid.
 
@@ -113,8 +113,8 @@ Palette is two sets (dark and light) of the roles above; the terminal follows th
 - [ ] AC-BLK-TRM-1 (geometry check): `Columns` 80 and `Rows` 24 at font size 13 give a box whose width equals 80 cell widths and height 24 cell heights within 1 px.
 - [ ] AC-BLK-TRM-2 (scripted input): with focus in the terminal, Ctrl+C sends byte 0x03 and Ctrl+Shift+C copies the selection without sending a byte.
 - [ ] AC-BLK-TRM-3 (scripted input): with focus in the terminal, Ctrl+Shift+Escape (or the project's recorded replacement chord) moves focus to the next focusable node outside the terminal and a plain Tab does not ([[ADR-0018 Terminal escape chord]]). Pass: focused node id after each of the two inputs.
-- [ ] AC-BLK-TRM-4 (contrast script): each of the 16 ANSI colours against the palette `background` has at least 4.5 to 1 in the light and the dark palette, or the palette marks the colour as decorative-only.
-- [ ] AC-BLK-TRM-5 (token test): every palette entry resolves to a role of [[Colour Roles]].
+- [ ] AC-BLK-TRM-4 (contrast script): each of the 16 ANSI colors against the palette `background` has at least 4.5 to 1 in the light and the dark palette, or the palette marks the color as decorative-only.
+- [ ] AC-BLK-TRM-5 (token test): every palette entry resolves to a role of [[Color Roles]].
 - [ ] AC-BLK-TRM-6 (AT tree assertion): the terminal exposes role `textbox` with a name; with focus it is the focused node.
 - [ ] AC-BLK-TRM-7 (pixel check): a focused terminal shows the focus ring with 3 dp thickness and 2 dp offset.
 - [ ] AC-BLK-TRM-8 (scripted input): a TDL file that places a Terminal block cannot start a process: no `Command` key is accepted.
@@ -127,7 +127,7 @@ Palette is two sets (dark and light) of the roles above; the terminal follows th
 |---|---|---|
 | tess-shell | `shell-vault:41 TDL Reference/Block Reference.md` (Terminal, post-v1); no `Terminal` in `tess-shell:src/tess_shell/schema/blocks.py` | absent: fails AC-BLK-TRM-1 to 7, 9 and 10 (AC-BLK-TRM-8 holds by absence) |
 | tess-ui | none | absent |
-| tre | `tre:docs/guide/text.md` (Terminal), `tre:docs/reference/properties.md`, `tre:crates/engine-py/src/terminal.rs` | partly meets (reported by tess-re, tre 0.6.12; not re-checked): PTY, grid, scrollback, palette, selection; `escape_chord` and `escape_chord_reverse` exist since 0.6.11 (PR 333; AC-BLK-TRM-3, -9, -10 need the audit); the history scrollbar is opt-in (`scrollbar_show`, default `never`) since PR 347. Settable since PR 347: `font_family`, `line_height`, `caret_shape`, `caret_width`, `caret_blink`, `caret_unfocused`, `bold_weight`, `dim_opacity`, `underline_offset`, `underline_thickness`, `selection_foreground`, `selection_radius`, and the `palette` entries (the selection highlight is `palette['selection']`; a terminal has no `selection_fill`). Not built: the 256-colour cube and grey ramp, italic and strikethrough geometry, a ligature toggle, cell padding |
+| tre | `tre:docs/guide/text.md` (Terminal), `tre:docs/reference/properties.md`, `tre:crates/engine-py/src/terminal.rs` | partly meets (reported by tess-re, tre 0.6.12; not re-checked): PTY, grid, scrollback, palette, selection; `escape_chord` and `escape_chord_reverse` exist since 0.6.11 (PR 333; AC-BLK-TRM-3, -9, -10 need the audit); the history scrollbar is opt-in (`scrollbar_show`, default `never`) since PR 347. Settable since PR 347: `font_family`, `line_height`, `caret_shape`, `caret_width`, `caret_blink`, `caret_unfocused`, `bold_weight`, `dim_opacity`, `underline_offset`, `underline_thickness`, `selection_foreground`, `selection_radius`, and the `palette` entries (the selection highlight is `palette['selection']`; a terminal has no `selection_fill`). Not built: the 256-color cube and gray ramp, italic and strikethrough geometry, a ligature toggle, cell padding |
 
 ## Deviations from Material Design 3
 

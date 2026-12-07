@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, tree, density, owner-feedback]
-related: ["[[Tree]]", "[[List Item]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Typography]]", "[[Motion]]", "[[Iconography]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
+related: ["[[Tree]]", "[[List Item]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Typography]]", "[[Motion]]", "[[Iconography]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]"]
 ---
 
@@ -52,7 +52,7 @@ State layers use role `on_surface` at the percentages of [[ADR-0009 State layer 
 |---|---|---|
 | Rest | transparent container; chevron and icon `on_surface_variant`, label `on_surface` | none |
 | Hover | state layer over the row | `on_surface` at 8 percent |
-| Focus (keyboard) | state layer plus the focus ring, drawn inset inside the row so that a clipping scroll container does not cut it | 10 percent; ring 3 dp, colour `secondary`; inset ring is #needs-verification (design choice, see [[Focus Ring]]) |
+| Focus (keyboard) | state layer plus the focus ring, drawn inset inside the row so that a clipping scroll container does not cut it | 10 percent; ring 3 dp, color `secondary`; inset ring is #needs-verification (design choice, see [[Focus Ring]]) |
 | Pressed | state layer | 10 percent |
 | Selected | container `secondary_container`; icon and label `on_secondary_container`; chevron `on_secondary_container` | state layers stack on it |
 | Selected and hover | selected container plus 8 percent layer in `on_secondary_container` | |
@@ -62,7 +62,7 @@ State layers use role `on_surface` at the percentages of [[ADR-0009 State layer 
 
 ## Tokens used
 
-[[Colour Roles]] (`on_surface`, `on_surface_variant`, `secondary_container`, `on_secondary_container`, `secondary`), [[Typography]], [[Motion]], [[Spacing and Density]].
+[[Color Roles]] (`on_surface`, `on_surface_variant`, `secondary_container`, `on_secondary_container`, `secondary`), [[Typography]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -124,16 +124,16 @@ These are the binding density values of [[Spacing and Density]] and [[ADR-0002 D
 
 - The label has a minimum width of 0, takes the remaining row width, shows one line and ends with an ellipsis when cut (F5). It never wraps and never widens the row, so a tree with long labels has no horizontal overflow from labels.
 - Chevron box and icon do not shrink; the label gives way first.
-- The text is vertically centred in the row: the line box (label type line height) is centred within the row height, so at `dense` 20 dp of line height sits in 24 dp with 2 dp above and below.
+- The text is vertically centered in the row: the line box (label type line height) is centered within the row height, so at `dense` 20 dp of line height sits in 24 dp with 2 dp above and below.
 - A leaf keeps its chevron spacer so that sibling leaf and branch labels at the same depth align.
 
-## Behaviour
+## Behavior
 
 - Pointer: a single click on the row selects it and never toggles it; a double click on a branch toggles it open or closed; a single click on the chevron box toggles it and does not select; with `Selectable` false (default true) a single click on the label toggles a branch and selects nothing ([[Selection]] rule 16). Hover shows the state layer. The pointer does not scroll the row.
 - Keyboard: see [[Tree]] (Left, Right, Enter, Space act on the focused node).
 - Touch: the row is the target; touch contexts use 48 dp rows ([[ADR-0002 Desktop density levels and target sizes]]).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Per [[ADR-0004 Tooltip rule]] the tooltip belongs to the smallest element that carries the text: the label. When, and only when, the label is cut by an ellipsis, the label shows a plain tooltip with its full text after a 500 ms hover or immediately on keyboard focus of the row (focus is on the row, whose label tooltip then shows; the label is the trigger for hover). The row, the tree level and the tree carry no tooltip, so hovering the row outside the label shows none. A label that fits shows no tooltip. The tooltip text is never the only way to read the label: the accessible name holds it.
 
@@ -166,8 +166,8 @@ Density `compact` in configuration tools, `default` elsewhere (set by the projec
 - [ ] AC-TRN-06: Geometry check. The chevron box is 24, 20 and 16 dp square and a leaf row has a spacer of identical size, so the labels of a leaf and a branch at the same depth start at the same x.
 - [ ] AC-TRN-07: Geometry check (F5). A label of 300 characters in a 240 dp tree: the label right edge is at most the row width minus `P`, the row has no horizontal overflow (container scroll extent equals its viewport), and the last visible glyph is the ellipsis.
 - [ ] AC-TRN-08: Scripted input (F8). Hovering the row outside the label for 2 s shows no tooltip; hovering the truncated label for 500 ms shows one tooltip with the full text; a label that fits shows none; the tooltip key is set on no row, tree level or tree node.
-- [ ] AC-TRN-09: Geometry check. The vertical centre of the label line box is within 0.5 dp of the row vertical centre at all densities.
-- [ ] AC-TRN-10: Pixel check. A hovered row is the rest colour with an 8 percent `on_surface` layer, a pressed one 10 percent, a keyboard-focused one 10 percent plus a 3 dp `secondary` ring inside the row bounds.
+- [ ] AC-TRN-09: Geometry check. The vertical center of the label line box is within 0.5 dp of the row vertical center at all densities.
+- [ ] AC-TRN-10: Pixel check. A hovered row is the rest color with an 8 percent `on_surface` layer, a pressed one 10 percent, a keyboard-focused one 10 percent plus a 3 dp `secondary` ring inside the row bounds.
 - [ ] AC-TRN-11: Contrast script. Label on `secondary_container` and on the surface, light and dark baseline schemes: at least 4.5 to 1; chevron and icon at least 3 to 1.
 - [ ] AC-TRN-12: Scripted input. A disabled row shows content at opacity 0.38, ignores click, Enter and Space, and the arrow keys and typeahead skip it.
 - [ ] AC-TRN-13: Pixel check. The chevron turns 0 to 90 degrees in 200 ms (sampled at 0, 100 and 200 ms) and in 0 ms under reduced motion.

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, picker, input, grid]
-related: ["[[Time Picker]]", "[[Time Input]]", "[[Dialog]]", "[[Popup]]", "[[Text Field]]", "[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Form Row]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Shape]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Scrim]]", "[[Validation]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Dialog]]", "[[Popup]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Time Picker]]", "[[Time Input]]", "[[Dialog]]", "[[Popup]]", "[[Text Field]]", "[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Form Row]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Shape]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Scrim]]", "[[Validation]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Dialog]]", "[[Popup]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Date Picker
@@ -52,9 +52,9 @@ Day cell: a circle holding the number (`body_large`), the state layer over the c
 
 ## States
 
-State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colours from the Material Web modal date picker tokens ([`_md-comp-date-picker-modal.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss)):
+State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colors from the Material Web modal date picker tokens ([`_md-comp-date-picker-modal.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss)):
 
-| State of a day cell | Container | Outline | Number | State layer (colour) |
+| State of a day cell | Container | Outline | Number | State layer (color) |
 |---|---|---|---|---|
 | Normal | none | none | `on_surface` | `on_surface_variant` |
 | Today | none | 1 dp `primary` | `primary` | `primary` |
@@ -63,17 +63,17 @@ State layer percentages come from [[State Layers]] ([[ADR-0009 State layer perce
 | Disabled (outside `earliest` and `latest`) | none | none | `on_surface` at 38 percent | none |
 | Focused day (keyboard) | as the state | as the state | as the state | layer 10 percent, ring 3 dp, offset 2 dp, role `secondary` |
 
-Layer opacities: hover 8, focus 10, pressed 10 percent. Today and selected are not carried by colour alone: today has the outline and `aria-current`, selected has the filled circle and the selected state ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)). The dialog container is `surface_container_high` with corner `extra_large` (28 dp); the docked container is `surface_container_high` with corner `large` (16 dp).
+Layer opacities: hover 8, focus 10, pressed 10 percent. Today and selected are not carried by color alone: today has the outline and `aria-current`, selected has the filled circle and the selected state ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)). The dialog container is `surface_container_high` with corner `extra_large` (28 dp); the docked container is `surface_container_high` with corner `large` (16 dp).
 
 ## Tokens used
 
-[[Colour Roles]] (roles above), [[Shape]] (modal `extra_large` 28 dp, docked `large` 16 dp, day circle `corner-full`), [[Typography]] (`headline_large` header, `label_large` supporting text, `body_large` days and weekdays, `title_small` month), [[Elevation]] (level 3 for the modal container in tess-ui), [[Motion]], [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]] (roles above), [[Shape]] (modal `extra_large` 28 dp, docked `large` 16 dp, day circle `corner-full`), [[Typography]] (`headline_large` header, `label_large` supporting text, `body_large` days and weekdays, `title_small` month), [[Elevation]] (level 3 for the modal container in tess-ui), [[Motion]], [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
 MD3 values (Material Web tokens): modal container 360 by 524 dp, header 120 dp, day container 40 by 40 dp, today outline 1 dp, year cell 72 by 36 dp; docked container 360 by 456 dp, day container 48 by 48 dp with a 40 dp state layer, header 64 dp, menu button 40 dp; date input modal 328 by 512 dp ([modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss), [docked](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-docked.scss), [input](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-input-modal.scss)).
 
-Rule: the day pitch (cell width and height, circle diameter and hit area) equals the control height of the level; the dialog width is seven pitches plus twice the dialog padding, at least 280 dp, with the grid centred; the header height scales down with the level.
+Rule: the day pitch (cell width and height, circle diameter and hit area) equals the control height of the level; the dialog width is seven pitches plus twice the dialog padding, at least 280 dp, with the grid centered; the header height scales down with the level.
 
 | Level | Day pitch (circle, hit area) | Weekday row height | Dialog padding | Dialog width | Header height | Month bar height |
 |---|---|---|---|---|---|---|
@@ -96,7 +96,7 @@ Modal container, day cell, header and today outline come from the Material Web d
 | dialog | height | - | N/A: the height follows the content; the grid is always six rows | N/A: the height follows the content; the grid is always six rows | N/A: the height follows the content; the grid is always six rows | [[Date Picker]], Layout and overflow | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | dialog | min width | - | 328 | 280 | 280 | [md-comp-date-input-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-input-modal.scss); compact and dense: design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | dialog | padding | `space.6` | 24 24 24 24 | 16 16 16 16 | 12 12 12 12 | design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
-| dialog | margin | - | N/A: the window centres the dialog; the window keeps 24 each side | N/A: the window centres the dialog; the window keeps 24 each side | N/A: the window centres the dialog; the window keeps 24 each side | [[Date Picker]], Layout and overflow | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
+| dialog | margin | - | N/A: the window centers the dialog; the window keeps 24 each side | N/A: the window centers the dialog; the window keeps 24 each side | N/A: the window centers the dialog; the window keeps 24 each side | [[Date Picker]], Layout and overflow | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | dialog | gap | `space.0` | 0 | 0 | 0 | [[Date Picker]], Sizing and density (header, month bar, weekday row and grid sit directly below each other) | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | dialog | border width | - | 0 | 0 | 0 | [md-comp-date-picker-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) (no container outline) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | dialog | border color | - | N/A: the dialog container draws no border | N/A: the dialog container draws no border | N/A: the dialog container draws no border | [md-comp-date-picker-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
@@ -118,7 +118,7 @@ Modal container, day cell, header and today outline come from the Material Web d
 | day cell | height | `density.control_height` | 40 | 32 | 28 | [md-comp-date-picker-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss); compact and dense: design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | day cell | min width | `target.min` | 24 | 24 | 24 | [[Spacing and Density]], WCAG 2.5.8 | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | day cell | min height | `target.min` | 24 | 24 | 24 | [[Spacing and Density]], WCAG 2.5.8 | tess-ui: yes (style min_height); tess-shell: n/a: element absent in tess-shell; tre: yes (min_height) |
-| day cell | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | design choice, [[ADR-0002 Desktop density levels and target sizes]] (the number is centred in the circle) | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
+| day cell | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | design choice, [[ADR-0002 Desktop density levels and target sizes]] (the number is centered in the circle) | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
 | day cell | border width | - | 1 | 1 | 1 | [md-comp-date-picker-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) (today only; 0 otherwise) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | day cell | border color | `primary` | `primary` | `primary` | `primary` | [md-comp-date-picker-modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) (today) | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | day cell | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]] (half of the pitch) | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
@@ -128,19 +128,19 @@ Modal container, day cell, header and today outline come from the Material Web d
 
 ## Layout and overflow
 
-- The dialog is centred in the window and never larger than the window minus 24 dp on each side; if the window is shorter than the dialog, the grid keeps its size and the dialog body scrolls under the header with the scrollbar rule ([[Scrollbar and Scroll Container]], [[ADR-0003 Scrollbar rule]]).
+- The dialog is centered in the window and never larger than the window minus 24 dp on each side; if the window is shorter than the dialog, the grid keeps its size and the dialog body scrolls under the header with the scrollbar rule ([[Scrollbar and Scroll Container]], [[ADR-0003 Scrollbar rule]]).
 - Day numbers are one or two digits and never truncate; the weekday initials are one character in the shown locale; the header date truncates with an ellipsis only when it exceeds the dialog width.
 - The docked popup opens below the field, left-aligned with it; when there is no room below it opens above ([[Popup]]); its width is 7 pitches plus padding.
 - Month names and weekday initials come from the platform locale; the first weekday is the locale's unless the project sets it.
 
-## Behaviour
+## Behavior
 
 - Pointer: press on a day shows the pressed layer; release inside selects it (modal: the draft date; docked: the date, then the popup closes). A press on an outside-month day selects it and shows its month. Previous and next buttons change the month by one. A press on the month-year selector toggles a year list (cells 72 by 36 dp); choosing a year returns to the grid.
 - Keyboard ([APG date picker dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/), verified 2026-11-21):
 
 | Key | In the day grid |
 |---|---|
-| Right Arrow, Left Arrow | next day, previous day; at a month edge the grid shows the neighbouring month |
+| Right Arrow, Left Arrow | next day, previous day; at a month edge the grid shows the neighboring month |
 | Down Arrow, Up Arrow | same weekday next week, previous week; at a month edge the grid changes month |
 | Home, End | first and last day of the current week |
 | Page Up, Page Down | previous and next month; the same day number, else the last day of that month |
@@ -156,15 +156,15 @@ Modal container, day cell, header and today outline come from the Material Web d
 - Touch: tap on the 48 dp day cell selects.
 - Events: `On_Ok` runs once after OK (modal) or once after a docked selection; Cancel and Escape raise a cancel event; the date value changes only on OK (modal) or on selection (docked); setting the date from code raises no event.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 - The picker is an overlay: the modal form is a [[Dialog]] over a [[Scrim]] (focus trapped, Escape cancels, [[Popup]] and Dialog rules apply); the docked form is a popup that closes on Escape, on a press outside and on window focus loss.
 - Day cells carry no tooltips. The icon buttons (mode, previous, next, calendar icon of the field) each carry their own tooltip with their name, 500 ms after hover and at once on keyboard focus ([[ADR-0004 Tooltip rule]], [[Tooltip]]); the grid, the month bar and the header carry none.
-- Focus on open: the focused day (see Behaviour). Focus on close: the control that opened the picker.
+- Focus on open: the focused day (see Behavior). Focus on close: the control that opened the picker.
 
 ## Motion
 
-The modal container opens and closes per [[Dialog]]. The month changes in one frame (no slide). State layers follow the fade timing of [[State Layers]]; colour changes use `short3` 150 ms ([[Motion]]). Reduced motion: no fades ([[14 Accessibility Basics]]).
+The modal container opens and closes per [[Dialog]]. The month changes in one frame (no slide). State layers follow the fade timing of [[State Layers]]; color changes use `short3` 150 ms ([[Motion]]). Reduced motion: no fades ([[14 Accessibility Basics]]).
 
 ## Accessibility
 
@@ -198,7 +198,7 @@ Modal variant, grid mode, density from the container, week starts on the locale'
 - [ ] AC-DTP-6 (scripted input): with `earliest` and `latest` set, days outside are disabled, cannot be selected by pointer or Enter, and arrow keys skip them; initial focus on open is the current date's day, else today, else the nearest enabled day. Pass: focus owner and date equal.
 - [ ] AC-DTP-7 (scripted input): in typed mode a valid text sets the draft date; an invalid or out-of-range text shows the field error, sets the description, disables OK and leaves the draft date unchanged; the mode button preserves the draft date both ways. Pass: draft date, error flag and OK state equal.
 - [ ] AC-DTP-8 (AT tree assertion): the dialog has role `dialog`, a name and modal true; the grid has role `grid` with the month heading as name; weekday headers expose full names; each day is a `gridcell` with a name equal to the full date, `selected` equal to the state, current `date` on today and `disabled` on disabled days; the month heading and the header date are live regions (polite). Pass: all equal.
-- [ ] AC-DTP-9 (token test): state layer opacities 0.08, 0.10, 0.10; layer colours per the States table; disabled day number 0.38; selected container `primary` and number `on_primary`; today outline `primary`. Pass: values equal.
+- [ ] AC-DTP-9 (token test): state layer opacities 0.08, 0.10, 0.10; layer colors per the States table; disabled day number 0.38; selected container `primary` and number `on_primary`; today outline `primary`. Pass: values equal.
 - [ ] AC-DTP-10 (scripted input): hover a day cell 1000 ms: no tooltip is visible; hover the next-month button 600 ms: exactly its tooltip is visible. Pass: visible tooltip count and owner equal.
 - [ ] AC-DTP-11 (contrast script): light and dark, day number against the container at least 4.5 to 1; `on_primary` against `primary` at least 4.5 to 1; selected circle and today outline against the container at least 3 to 1; focus ring against the container at least 3 to 1. Pass: ratios at or above the limits.
 - [ ] AC-DTP-12 (pixel check): the modal container is opaque `surface_container_high` with the scrim over the window; the focused day's ring is fully visible inside the dialog (no clipped ring pixels); nothing paints outside the dialog except the scrim. Pass: pixels equal within 1 per 8-bit channel.
@@ -210,7 +210,7 @@ Modal variant, grid mode, density from the container, week starts on the locale'
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/DatePicker_View.tdl`, `DatePicker_Stylesheet.tdl`, `DatePickerDay_View.tdl`, `DatePickerDay_Stylesheet.tdl`, `tess-ui:docs/components/date-pickers.md` | partly meets: modal overlay with `Modal: true`, dialog role with title, 28 dp corner, `surface_container_high`, header with live date, mode button swapping a masked `####-##-##` field, month bar with live month, previous and next, six rows by seven, `earliest` and `latest` disable days, `Week_Starts`, today `current: date`, selected state, Cancel and OK, date set only on OK, Escape and scrim close (AC-DTP-4, AC-DTP-6 partly, AC-DTP-9 by reading). Fails: no density: 48 dp cells in a 384 dp dialog (AC-DTP-1, AC-DTP-2 at the three levels; the touch size is the only size); the grid is role `group` named "Days" with no `grid`, `row`, `gridcell` or `columnheader` and each day is a `button` named by its number only (AC-DTP-8; the engine has no grid roles); the grid is one Tab stop with arrows through `Focus_Group: both`, but Home, End, Page Up, Page Down and Shift variants are not built, and arrow behaviour across the 6 by 7 edges is not read (AC-DTP-3); disabled days are not focusable and the skip rule is untested (AC-DTP-6); an invalid typed date is left out silently and OK stays enabled (AC-DTP-7); no month-year selector (AC-DTP-14); no docked variant (AC-DTP-13); English names only (AC-DTP-15); tooltips of the icon buttons not read (AC-DTP-10 unmeasured); not built: range picker |
+| tess-ui | `tess-ui:src/tess_ui/views/DatePicker_View.tdl`, `DatePicker_Stylesheet.tdl`, `DatePickerDay_View.tdl`, `DatePickerDay_Stylesheet.tdl`, `tess-ui:docs/components/date-pickers.md` | partly meets: modal overlay with `Modal: true`, dialog role with title, 28 dp corner, `surface_container_high`, header with live date, mode button swapping a masked `####-##-##` field, month bar with live month, previous and next, six rows by seven, `earliest` and `latest` disable days, `Week_Starts`, today `current: date`, selected state, Cancel and OK, date set only on OK, Escape and scrim close (AC-DTP-4, AC-DTP-6 partly, AC-DTP-9 by reading). Fails: no density: 48 dp cells in a 384 dp dialog (AC-DTP-1, AC-DTP-2 at the three levels; the touch size is the only size); the grid is role `group` named "Days" with no `grid`, `row`, `gridcell` or `columnheader` and each day is a `button` named by its number only (AC-DTP-8; the engine has no grid roles); the grid is one Tab stop with arrows through `Focus_Group: both`, but Home, End, Page Up, Page Down and Shift variants are not built, and arrow behavior across the 6 by 7 edges is not read (AC-DTP-3); disabled days are not focusable and the skip rule is untested (AC-DTP-6); an invalid typed date is left out silently and OK stays enabled (AC-DTP-7); no month-year selector (AC-DTP-14); no docked variant (AC-DTP-13); English names only (AC-DTP-15); tooltips of the icon buttons not read (AC-DTP-10 unmeasured); not built: range picker |
 | tess-shell | none | absent |
 | tre | `tre:docs/reference/node.md` (`current`, `selected`, `live`, `describedby`) | not applicable: the engine offers `current="date"`, `selected` and live regions; no `grid`, `row`, `gridcell`, `columnheader` roles and no `aria-modal`; candidate requests: grid roles and a modal flag |
 
@@ -231,7 +231,7 @@ Evidence: `tess-ui:docs/components/date-pickers.md` ("Not built: a range picker,
 
 ## Sources
 
-- Material Web tokens: [date picker modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) (container 360 by 524 px, header 120 px, date container 40 px, today outline 1 px, year cell 72 by 36 px, corner extra large, colours `primary`, `on_primary`, `on_surface`, `on_surface_variant`), [docked](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-docked.scss) (360 by 456 px, date container 48 px, state layer 40 px, header 64 px, corner large), [date input modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-input-modal.scss) (328 by 512 px) (verified 2026-11-21).
+- Material Web tokens: [date picker modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-modal.scss) (container 360 by 524 px, header 120 px, date container 40 px, today outline 1 px, year cell 72 by 36 px, corner extra large, colors `primary`, `on_primary`, `on_surface`, `on_surface_variant`), [docked](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-picker-docked.scss) (360 by 456 px, date container 48 px, state layer 40 px, header 64 px, corner large), [date input modal](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-date-input-modal.scss) (328 by 512 px) (verified 2026-11-21).
 - [Material Components Android DatePicker](https://github.com/material-components/material-components-android/blob/master/docs/components/DatePicker.md): modal, docked and range variants, switch-to-keyboard input icon, today outline 1 dp.
 - [WAI-ARIA Authoring Practices date picker dialog example](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/): keyboard table, grid roles, live month heading, `aria-current`, roving tab stop (verified 2026-11-21); [grid pattern](https://www.w3.org/WAI/ARIA/apg/patterns/grid/).
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 1.4.1, 1.4.11, 2.5.8, 3.3.1.

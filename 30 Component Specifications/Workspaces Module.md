@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, navigation]
-related: ["[[Bar]]", "[[Button]]", "[[Text]]", "[[Selection]]", "[[Focus Ring]]", "[[State Layers]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Button]]", "[[Text]]", "[[Selection]]", "[[Focus Ring]]", "[[State Layers]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -30,7 +30,7 @@ Shows which desktop is current and switches to another in one click or one key p
 1. Root: horizontal box, role `GROUP`, name `Workspaces`.
 2. Desktop button: one per desktop, role `BUTTON`, class `workspace`, corner 6, padding 10 by 4 (code).
 3. Face: [[Text]] `label_large`: the desktop's name (its number when it has none) or the number (`label` param).
-4. Current mark: the `:selected` look, a `surface_raised` fill and a 2 px `primary` border (shape and colour), plus the accessible state `selected`.
+4. Current mark: the `:selected` look, a `surface_raised` fill and a 2 px `primary` border (shape and color), plus the accessible state `selected`.
 
 ## Variants
 
@@ -53,7 +53,7 @@ Shows which desktop is current and switches to another in one click or one key p
 
 ## Tokens used
 
-Roles: `on_surface`, `primary` (current border), `surface_raised` (fill; nearest MD3 `surface_container`); `label_large`; shape `medium` 8 dp (code: 6). The MD3 navigation indicator uses `secondary_container` in a full-shaped pill ([[Colour Roles]], [[Shape]]); Tesserae keeps the border form because it works without a colour role.
+Roles: `on_surface`, `primary` (current border), `surface_raised` (fill; nearest MD3 `surface_container`); `label_large`; shape `medium` 8 dp (code: 6). The MD3 navigation indicator uses `secondary_container` in a full-shaped pill ([[Color Roles]], [[Shape]]); Tesserae keeps the border form because it works without a color role.
 
 ## Sizing and density
 
@@ -80,7 +80,7 @@ The desktop button follows the [[Button]] heights by density; the module is a ro
 | desktop button | border width | - | 0 | 0 | 0 | [[Workspaces Module]] (States: rest has no fill or border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | desktop button (current) | border width | - | 2 | 2 | 2 | [[Workspaces Module]] (Anatomy 4, 2 px `primary` border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | desktop button | border color | - | N/A: no border at rest | N/A: same as the default column | N/A: as in Default | [[Workspaces Module]] (States) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
-| desktop button (current) | border color | `primary` | `primary` | `primary` | `primary` | [[Colour Roles]], [[Workspaces Module]] (States) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| desktop button (current) | border color | `primary` | `primary` | `primary` | `primary` | [[Color Roles]], [[Workspaces Module]] (States) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | desktop button | corner radius | `shape.small` | 8 | 8 | 8 | [[Shape]], [[Workspaces Module]] (Tokens used, 8 dp); code 6 | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | face | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 14/20/500/0.1 | [[Typography]], [[Workspaces Module]] (Anatomy 3) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | desktop button | icon size | - | N/A: the face is text only, there is no icon | N/A: same as the default column | N/A: as in Default | [[Iconography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Width, Height of the SVG block); tre: n/a: element absent in tre |
@@ -90,14 +90,14 @@ The desktop button follows the [[Button]] heights by density; the module is a ro
 
 A button is one line with an ellipsis beyond 160 dp; the full text is the tooltip. Vertical centring of the Face. The row is as wide as its buttons; the Bar decides scrolling or hiding when it runs out of room (the Bar does not scroll modules). With 20 desktops the row is 20 buttons wide: spec: the module does not wrap.
 
-## Behaviour
+## Behavior
 
 - Pointer: click a button sets KWin's current desktop; hover shows the tooltip.
 - Keyboard: Tab visits each button in order; Enter and Space activate like a click; Left and Right move focus along the row.
 - Touch: tap switches; long press shows the tooltip.
 - The mark moves within one loop turn of KWin's signal, also when the desktop was switched elsewhere.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Each button has one tooltip: its accessible name (`Desktop 2, Code`) so a number-only face is explained; shown 500 ms after hover and at once on keyboard focus; the Root group has none (ADR-0004). No tooltip is needed when the visible text equals the name and fits; spec still shows one on number-only faces. Today no tooltip exists on any button (fails AC-MOD-WSP-4). 150 ms grace and the dismissal list of [[Tooltip]] apply. The tooltip card is the plain card of [[Tooltip]], not a literal.
 
@@ -108,14 +108,14 @@ The mark moves in one frame; no module animation. Reduced motion: none to remove
 ## Accessibility
 
 - Roles: row `GROUP` named `Workspaces`; each button `BUTTON` named `Desktop 2, Code`, state `selected` for the current one.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: none; a desktop change is the desktop switcher's to announce.
-- The current desktop is conveyed by fill, border and the state, not by colour alone.
+- The current desktop is conveyed by fill, border and the state, not by color alone.
 - Target 24 dp minimum at every density.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 
@@ -133,7 +133,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-WSP-4 (scripted input): hover a button for 500 ms: exactly one tooltip layer with the accessible name; hover the gap between buttons: 0 layers.
 - [ ] AC-MOD-WSP-5 (scripted input): Tab visits each button once in visual order and leaves; Enter and Space each switch once.
 - [ ] AC-MOD-WSP-6 (geometry check): button height is 40, 32 and 28 dp and the minimum width at least 24 dp at default, compact and dense; adjacent hit areas do not overlap.
-- [ ] AC-MOD-WSP-7 (pixel check): the current button differs from others in fill and border in a greyscale render.
+- [ ] AC-MOD-WSP-7 (pixel check): the current button differs from others in fill and border in a grayscale render.
 - [ ] AC-MOD-WSP-8 (pixel check): a desktop name longer than the maximum width ends with an ellipsis inside the button.
 - [ ] AC-MOD-WSP-9 (contrast script): Face text against the Bar surface at least 4.5:1 and the 2 px border at least 3:1 in Light, Dark and High_Contrast.
 - [ ] AC-MOD-WSP-10 (static check): no node with role `GROUP` carries a tooltip.

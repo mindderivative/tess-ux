@@ -26,7 +26,7 @@ tess-ui follows the OS but macOS and Windows answer after the window opens (flas
 
 ## Decision
 
-Themes follow the system by default. The user may override with system, light or dark and the override persists. The scheme is resolved before the first frame. Every surface uses colour roles. An app without a seed uses the baseline scheme and still follows light and dark.
+Themes follow the system by default. The user may override with system, light or dark and the override persists. The scheme is resolved before the first frame. Every surface uses color roles. An app without a seed uses the baseline scheme and still follows light and dark.
 
 ## Consequences
 
@@ -35,4 +35,4 @@ Projects whose platform answers late delay the first frame or draw a neutral sur
 ## Affected notes
 
 - [[Theme Following the System]]
-- [[02 Colour and Theming]]
+- [[02 Color and Theming]]

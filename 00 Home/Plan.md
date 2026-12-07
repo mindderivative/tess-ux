@@ -35,7 +35,7 @@ Each chapter is one note in `10 UX Design Specification` (principles, rules) and
 | # | Chapter | Note home | Content | Evidence in [[Existing Tokens]] | Effort |
 |---|---|---|---|---|---|
 | 1 | Principles and scope | 10 | Goals, audiences (desktop, shell, dashboard), keyboard first, MD3 baseline and deviation policy, conformance language | AGENTS.md of the vault | S |
-| 2 | Colour roles and theming | 20 and 10 | Role set, tonal generation, light, dark, following the system, high contrast levels, the shell versus tess-ui vocabulary, contrast rules | colour groups | L |
+| 2 | Color roles and theming | 20 and 10 | Role set, tonal generation, light, dark, following the system, high contrast levels, the shell versus tess-ui vocabulary, contrast rules | color groups | L |
 | 3 | Typography | 20 | Type scale, tracking, line height, fonts and fallbacks, text rendering rules | type groups | M |
 | 4 | Shape | 20 | Corner scale, per-component use, Expressive steps | shape groups | S |
 | 5 | Elevation | 20 | Levels, shadow geometry, tonal containers, scrim | elevation groups | M |
@@ -48,17 +48,17 @@ Each chapter is one note in `10 UX Design Specification` (principles, rules) and
 | 12 | Overlays | 10 | Tooltips, popups, menus, dialogs, scrim, placement, dismissal | tooltip rows | L |
 | 13 | Patterns | 40 | Empty, loading, error, validation, notifications, selection, drag and drop, forms, settings | none exist | L |
 | 14 | Accessibility | 60 and 10 | Roles, names, announcements, live regions, contrast, target sizes, screen-reader support level | accessibility rows | L |
-| 15 | Writing | 10 | Labels, errors, tooltips text, capitalisation (skill ux-writing) | none | S |
+| 15 | Writing | 10 | Labels, errors, tooltips text, capitalization (skill ux-writing) | none | S |
 | 16 | Deviations from MD3 | 10 | The register of all departures with ADR links | built up across chapters | S, last |
 | 17 | Conformance and testing | 60 | How each rule type is tested, per project | see below | M |
 
 ## UX Component Design Specification: order of families
 
-One note per spec note name in [[Inventory]] (276 rows; many foundation, behaviour and state rows become sections of the chapters above, not component notes: roughly 170 component notes, [INFERENCE] until the families are written). Order follows dependency: tokens first, then the elements other elements are built from.
+One note per spec note name in [[Inventory]] (276 rows; many foundation, behavior and state rows become sections of the chapters above, not component notes: roughly 170 component notes, [INFERENCE] until the families are written). Order follows dependency: tokens first, then the elements other elements are built from.
 
 | Order | Family | Examples (provisional note names) | Why here |
 |---|---|---|---|
-| 0 | Foundations and behaviours | Colour Roles, Typography, Shape, Elevation, Motion, State Layers, Focus Ring, Ripple, Scrollbars | every component links to them |
+| 0 | Foundations and behaviors | Color Roles, Typography, Shape, Elevation, Motion, State Layers, Focus Ring, Ripple, Scrollbars | every component links to them |
 | 1 | MD3 actions | Button, Icon Button, FAB, Extended FAB, Button Group, Split Button, Segmented Button, Token Button | most used; defines state rules |
 | 2 | MD3 text inputs | Text Field, Spin Box, Time Input, Search Bar, Key Chord Field | the config app feedback sits here |
 | 3 | MD3 selection | Checkbox, Radio Button, Switch, Chip, Slider, Date Picker, Time Picker | share the state scheme |
@@ -68,7 +68,7 @@ One note per spec note name in [[Inventory]] (276 rows; many foundation, behavio
 | 7 | Lists, trees, tables | List, Tree, Virtual List, Table (not in code), List Editor | density and indentation feedback |
 | 8 | MD3 navigation | Top App Bar, Tabs, Navigation Rail, Navigation Drawer, Toolbar, Pagination, Status Bar | |
 | 9 | Window, dock and panels | Window, Title Bar, Splitter, Dock, Dock Panel, Routed Views | |
-| 10 | Pickers | File Dialog, Colour Picker, Font List, Icon Picker, Choice Picker | config app elements |
+| 10 | Pickers | File Dialog, Color Picker, Font List, Icon Picker, Choice Picker | config app elements |
 | 11 | Shell surfaces | Bar, Frame, Panel, Popup, Launcher, Volume OSD, Peek, Auto Hide | design intent in the shell vault |
 | 12 | Shell modules | Clock, Battery, Audio, Network, Tray, Tasks, Workspaces, Applications, Media, TextBox, TextEditor | uses families 1 to 8 |
 | 13 | Blocks and primitives | Box, FlexBox, Text, Rectangle, Circle, Ring, Path, Bitmap, SVG, Marquee, Canvas | structural; thin notes |
@@ -79,7 +79,7 @@ Estimate: about 1 session per 3 to 5 component notes once the foundations are ac
 
 ## Template check
 
-`_templates/Component.md` was created from the vault `AGENTS.md` list: purpose, when to use and not, anatomy, variants, states, tokens used, sizing and density, layout and overflow, behaviour (pointer, keyboard, touch), tooltip and overlay behaviour, motion, accessibility, dark and light, defaults, acceptance criteria, source of truth in code, deviations from MD3. It matches the list one to one; the Phase 0 reading adds no section. Candidates for later: a `Related elements` section (the frontmatter `related` covers it) and a per-project status row inside the source table (already present).
+`_templates/Component.md` was created from the vault `AGENTS.md` list: purpose, when to use and not, anatomy, variants, states, tokens used, sizing and density, layout and overflow, behavior (pointer, keyboard, touch), tooltip and overlay behavior, motion, accessibility, dark and light, defaults, acceptance criteria, source of truth in code, deviations from MD3. It matches the list one to one; the Phase 0 reading adds no section. Candidates for later: a `Related elements` section (the frontmatter `related` covers it) and a per-project status row inside the source table (already present).
 
 `_templates/ADR.md` carries context, options with the recommendation first, decision, consequences, affected notes; status starts `proposed`.
 
@@ -106,9 +106,9 @@ The decisions are in [[Open Questions]] with a recommendation first. Short list:
 The full list with evidence is [[Gaps and Contradictions]]. The ones named in the brief:
 
 - Config app tree indentation and chevron gaps: no density token; `Tree` has `Compact` only (40 px rows against 56); no rule for indentation per level.
-- Tooltip behaviour: delay and grace values in tess-ui code only, engine without timers, whole-row triggers in the config app, rich tooltip actions unreachable by keyboard.
+- Tooltip behavior: delay and grace values in tess-ui code only, engine without timers, whole-row triggers in the config app, rich tooltip actions unreachable by keyboard.
 - Dark theme: tess-ui follows the OS with a first-frame flash; the config app sets three rules and relies on roles; the shell is dark by default.
-- Scrollbars: colour only in tess-ui, 4 px thumb in the engine, no horizontal-scrollbar rule, none in the shell.
+- Scrollbars: color only in tess-ui, 4 px thumb in the engine, no horizontal-scrollbar rule, none in the shell.
 - Text: ellipsis only until focus in the engine for single-line inputs; no vertical centring rule.
 - Everything in the list at the top of [[Gaps and Contradictions]]: two token systems, state feedback, missing patterns, unbuilt shell keys, documentation drift, screen-reader testing, icon set.
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, tray]
-related: ["[[Tray Module]]", "[[Tray Menu]]", "[[Iconography#Icon sizes|Icon]]", "[[Icon Button]]", "[[Iconography#Icon set|Icons]]", "[[Focus Ring]]", "[[State Layers]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Tray Module]]", "[[Tray Menu]]", "[[Iconography#Icon sizes|Icon]]", "[[Icon Button]]", "[[Iconography#Icon set|Icons]]", "[[Focus Ring]]", "[[State Layers]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -47,7 +47,7 @@ Gives an application a status icon in the Bar with its title and text on hover, 
 | Hover | Fill `surface_raised` (code); spec: state layer 8 percent | [[State Layers]] |
 | Focus (keyboard) | Focus ring 3 dp, 2 dp offset; not built | [[Focus Ring]] |
 | Pressed | State layer 10 percent | [[State Layers]] |
-| Attention | 2 px `warning` border (code); spec: the border plus a dot of 6 dp so the cue is not colour alone | `warning` 10.02:1 dark, 5.51:1 light |
+| Attention | 2 px `warning` border (code); spec: the border plus a dot of 6 dp so the cue is not color alone | `warning` 10.02:1 dark, 5.51:1 light |
 | Disabled | Not applicable | not applicable |
 | Icon missing | Broken-image icon, one warning ([[Iconography#Fallback icon|Empty and Error States]]) | [[Iconography#Icon set|Icons]] |
 
@@ -78,9 +78,9 @@ The item is the icon-button geometry of [[Icon Button]] by density; the attentio
 | root | border width | - | 0 | 0 | 0 | MD3 icon button https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-icon-button.scss | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | root (attention) | border width | - | 2 | 2 | 2 | code `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Module.tdl` (2 px) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | root | border color | - | N/A: no border at rest | N/A: same as the default column | N/A: as in Default | MD3 icon button https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-icon-button.scss | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
-| root (attention) | border color | `warning` | `warning` | `warning` | `warning` | [[Colour Roles]], [[Tray Item]] (States) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| root (attention) | border color | `warning` | `warning` | `warning` | `warning` | [[Color Roles]], [[Tray Item]] (States) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | root | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]]; half the container; code 6 | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
-| attention dot | height | - | 6 | 6 | 6 | design choice, proposed ADR: tray attention cue not by colour alone; [[Tray Item#States]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Height); tre: n/a: element absent in tre |
+| attention dot | height | - | 6 | 6 | 6 | design choice, proposed ADR: tray attention cue not by color alone; [[Tray Item#States]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Height); tre: n/a: element absent in tre |
 | icon | font | - | N/A: the icon draws no text | N/A: same as the default column | N/A: as in Default | [[Typography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | tooltip title | font | `title_small` | 14/20/500/0.1 | 14/20/500/0.1 | 14/20/500/0.1 | [[Tooltip]] (rich, geometry does not scale with density) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | tooltip text | font | `body_medium` | 14/20/400/0.25 | 14/20/400/0.25 | 14/20/400/0.25 | [[Tooltip]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
@@ -90,15 +90,15 @@ The item is the icon-button geometry of [[Icon Button]] by density; the attentio
 
 ## Layout and overflow
 
-The item is square; the icon is centred. Application icons that are not square are fitted (`xMidYMid meet`) and never stretched. A tooltip text longer than the maximum width wraps (320 dp maximum for a rich tooltip).
+The item is square; the icon is centered. Application icons that are not square are fitted (`xMidYMid meet`) and never stretched. A tooltip text longer than the maximum width wraps (320 dp maximum for a rich tooltip).
 
-## Behaviour
+## Behavior
 
 - Pointer: click activates the item; middle click sends the secondary action; secondary click opens the item's menu ([[Tray Menu]]); wheel sends scroll to the application.
 - Keyboard: Tab to the item; Enter and Space activate; Menu key or Shift+F10 opens the menu (required by AR-9; not built).
 - Touch: tap activates; long press shows the tooltip.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 One tooltip, on the item (the control): a rich tooltip without actions with title and text; the title is the accessible name and the text the description. 500 ms, 150 ms grace, keyboard focus immediate ([[Tooltip]]). The menu opens beside the item (a popup).
 
@@ -111,14 +111,14 @@ No animation. Reduced motion: none to remove.
 ## Accessibility
 
 - Role: `BUTTON`; name = the item's title with `needs attention` when it applies; description = the tooltip text.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: none.
 - Target at least 24 dp square (code: 18, fails).
 - Contrast: the icon is an application image and is not under the shell's control; the attention border is at least 3:1.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 
@@ -135,14 +135,14 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-TRI-4 (scripted input): Enter and Space activate; the Menu key opens the item's menu and focus enters the menu.
 - [ ] AC-MOD-TRI-5 (scripted input): hover for 500 ms: exactly 1 tooltip layer with the title and the text; leave removes it within 150 ms plus one frame.
 - [ ] AC-MOD-TRI-6 (static check): only the item root carries a `Tooltip`; the icon child carries none.
-- [ ] AC-MOD-TRI-7 (pixel check): the attention look differs from rest in a greyscale render.
+- [ ] AC-MOD-TRI-7 (pixel check): the attention look differs from rest in a grayscale render.
 - [ ] AC-MOD-TRI-8 (pixel check): the tooltip card equals the rich [[Tooltip]] card; the module `.tdl` holds no card literal.
 
 ## Status in code
 
 | Project | Path | Status |
 |---|---|---|
-| tess-shell | `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Module.tdl`, `Tray_Item_Style.tdl` | partly meets: role, name, description, one tooltip on the root, attention look (meets AC-MOD-TRI-1, -3 by reading, -5, -6); hit area is 24 by 24 dp, the icon is 18 (meets the 24 dp floor, fails the 40, 32, 28 dp sizes of AC-MOD-TRI-2); Menu key absent (fails AC-MOD-TRI-4); tooltip literal (fails AC-MOD-TRI-8); attention is colour plus border only (AC-MOD-TRI-7 unverified) |
+| tess-shell | `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Module.tdl`, `Tray_Item_Style.tdl` | partly meets: role, name, description, one tooltip on the root, attention look (meets AC-MOD-TRI-1, -3 by reading, -5, -6); hit area is 24 by 24 dp, the icon is 18 (meets the 24 dp floor, fails the 40, 32, 28 dp sizes of AC-MOD-TRI-2); Menu key absent (fails AC-MOD-TRI-4); tooltip literal (fails AC-MOD-TRI-8); attention is color plus border only (AC-MOD-TRI-7 unverified) |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Style.tdl` (dimensions) | differs: padding 3 (spec 8, 6, 4), corner 6 (spec 20, 16, 14), icon 18 (spec 24, 20, 20), gap 6 (spec 4); fails AC-MOD-TRI-2; letter spacing (tracking) has no hook in tess-shell |
 | shell-vault | `shell-vault:40 Specifications/Modules/Tray Module.md` | exists |
 | tess-ui | none | not applicable |

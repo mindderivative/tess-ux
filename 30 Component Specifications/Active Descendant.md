@@ -5,7 +5,7 @@ status: draft
 owner: phil
 created: 2026-11-21
 updated: 2026-11-21
-tags: [component, behaviour, accessibility, engine, tesserae-specific]
+tags: [component, behavior, accessibility, engine, tesserae-specific]
 related: ["[[Accessibility Tree]]", "[[List]]", "[[List Item]]", "[[Text Field]]", "[[Menu]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Accessibility Tree]]", "[[14 Accessibility Basics]]"]
 ---
@@ -49,7 +49,7 @@ Let a user type in a field and move through results with Up and Down while the s
 
 ## Tokens used
 
-Selection colours as [[List Item]] ([[Colour Roles]], [[State Layers]]); no new token.
+Selection colors as [[List Item]] ([[Color Roles]], [[State Layers]]); no new token.
 
 ## Sizing and density
 
@@ -78,14 +78,14 @@ Active descendant is a relation, not a painted part. The field keeps its own dim
 
 The current row is scrolled into view by the least distance that shows it when it changes ([[Scrollbar and Scroll Container]]). The engine's automatic scroll follows focus only, and focus does not move, so the widget calls `scroll_into_view()` on the row (rule of the spec, not an engine promise).
 
-## Behaviour
+## Behavior
 
 - Keyboard: Up and Down move the current row and set `active_descendant`; at the first or last row they stop or wrap as the owning pattern says (a launcher wraps, a menu does not #needs-verification); Home and End go to the ends; Enter activates the current row; Escape clears the field or closes the list; Tab leaves the field.
 - Keyboard focus does not move: `focused` stays true on the field and no focus or unfocus event fires.
 - Pointer: hovering a row does not set the relation; a click activates the row.
 - Touch: as pointer.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: the list is a popup or panel of the owning pattern ([[Popup]], [[Menu]]).
 
@@ -131,7 +131,7 @@ Not applicable.
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Tesserae-specific behaviour (MD3 has none) | search-and-list patterns keep focus in the field | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Tesserae-specific behavior (MD3 has none) | search-and-list patterns keep focus in the field | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 
 ## Sources
 

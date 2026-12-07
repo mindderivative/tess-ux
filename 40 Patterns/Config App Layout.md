@@ -13,7 +13,7 @@ depends_on: ["[[Dock]]", "[[Preview Pane]]"]
 # Config App Layout
 
 > [!info] Summary
-> The window layout of the Tesserae Shell configuration application: a docked arrangement with Files and Structure on the left, Editor and View in the centre, Properties on the right and Problems under the centre. The layout, the names and the sizes are decisions of the owner (2026-11-27, relayed by the Orchestrator) and are recorded here as decisions, not as verified claims. Status in code: in progress (tess-ui `apps/shell_config`; not re-checked). Material Design 3 has no counterpart; the parts are [[Dock]], [[Dock Panel]], [[Tabs]], [[Splitter]] and [[Status Bar]].
+> The window layout of the Tesserae Shell configuration application: a docked arrangement with Files and Structure on the left, Editor and View in the center, Properties on the right and Problems under the center. The layout, the names and the sizes are decisions of the owner (2026-11-27, relayed by the Orchestrator) and are recorded here as decisions, not as verified claims. Status in code: in progress (tess-ui `apps/shell_config`; not re-checked). Material Design 3 has no counterpart; the parts are [[Dock]], [[Dock Panel]], [[Tabs]], [[Splitter]] and [[Status Bar]].
 
 ## Purpose
 
@@ -27,9 +27,9 @@ One agreed layout so the keyboard order, the names read by assistive technology 
 ## Anatomy
 
 1. Left zone, full height: panels Files and Structure as tabs (a [[Dock]] zone).
-2. Centre zone: panels Editor and View as tabs.
+2. Center zone: panels Editor and View as tabs.
 3. Right zone, full height: the panel Properties (the form of the selected block).
-4. Bottom zone, under the centre only: the panel Problems ([[Dock]] corner rule: side zones run the full height).
+4. Bottom zone, under the center only: the panel Problems ([[Dock]] corner rule: side zones run the full height).
 5. [[Menu Bar]] (File, Edit, View, Shell) under the [[Title Bar]], then the [[Toolbar]] of icon buttons above the dock, and a [[Status Bar]] under the dock (see Menus and toolbar).
 
 ## Decisions (owner, 2026-11-27)
@@ -45,16 +45,16 @@ One agreed layout so the keyboard order, the names read by assistive technology 
 
 ## Layout and sizes
 
-- Zone sizes are the defaults above, resizable with the zone handles ([[Dock]] AC-DCK-3, AC-DCK-4) and clamped as the Dock says (120 dp minimum, 70 percent of the room). The centre zone keeps its minimum at narrow widths ([[Dock]] AC-DCK-13).
+- Zone sizes are the defaults above, resizable with the zone handles ([[Dock]] AC-DCK-3, AC-DCK-4) and clamped as the Dock says (120 dp minimum, 70 percent of the room). The center zone keeps its minimum at narrow widths ([[Dock]] AC-DCK-13).
 - Density is `compact` for configuration tools ([[Spacing and Density]]).
 - The Problems zone is empty and hidden when there are no findings ([[Dock]] AC-DCK-12); its panel and tab appear when the first finding is listed.
 - The Properties panel is the rows of the selected block over a Details region ([[Forms and Settings]] rule 16): the rows scroll on their own, the Details region (default 150 dp, minimum 48 dp, resizable with a handle, [[Splitter]]) shows the description of the focused row, and focusing a row moves nothing. The Properties rows carry no help line.
 
-## Behaviour
+## Behavior
 
 - Selecting a node in Structure shows its block in Properties and, in Editor, places the caret at the block; View is a one-way picture of the file and does not select ([[Preview Pane]] rule 7).
 - A row in Problems opens its place in Editor (`file:line:column`, [[15 Writing]]) and moves focus there.
-- Editor and View are tabs of the centre zone, so exactly one is shown; F6 skips the one that is not shown ([[11 Interaction]]).
+- Editor and View are tabs of the center zone, so exactly one is shown; F6 skips the one that is not shown ([[11 Interaction]]).
 - The layout (zone sizes, shown tab per zone, the height of the Properties Details region) is saved and restored ([[Dock]] AC-DCK-9).
 
 ## Keyboard
@@ -63,20 +63,20 @@ F6 and Shift+F6 cycle Files, Structure, Editor, View, Properties, Problems and w
 
 ## Accessibility
 
-- Zone strips: role `tablist` named "{Side} panels" ([[Dock]] AC-DCK-10): "Left panels", "Right panels", "Bottom panels", "Centre panels" (an English spelling choice, #needs-verification).
+- Zone strips: role `tablist` named "{Side} panels" ([[Dock]] AC-DCK-10): "Left panels", "Right panels", "Bottom panels", "Center panels" (an English spelling choice, #needs-verification).
 - Each panel: role `tabpanel` named by its title. View is one `img` region with a description ([[Preview Pane]] AC-PRV-3).
 - Problems: a change of the number of findings raises one polite announcement, "3 problems", through the status bar ([[Status Bar]] AC-STB-7).
 
 ## Acceptance criteria
 
-- [ ] AC-CFG-1 (geometry check): at 1100 by 700 dp with default sizes, the left zone is 240 dp wide and the right zone 380 dp wide, both full height; the bottom zone is 160 dp high and spans only the width between them; the centre fills the rest. Pass: rectangles equal.
+- [ ] AC-CFG-1 (geometry check): at 1100 by 700 dp with default sizes, the left zone is 240 dp wide and the right zone 380 dp wide, both full height; the bottom zone is 160 dp high and spans only the width between them; the center fills the rest. Pass: rectangles equal.
 - [ ] AC-CFG-2 (AT tree assertion): the panel titles read, in tree order, Files, Structure, Editor, View, Properties, Problems; no panel is named Form, Text or Errors. Pass: names equal.
-- [ ] AC-CFG-3 (scripted input): F6 from Files goes to Structure, Editor (when Editor is the shown centre tab), Properties, Problems (when it has findings) and wraps; with View shown instead of Editor, F6 goes Structure, View, Properties; Shift+F6 reverses. Pass: focus order equals in each case.
+- [ ] AC-CFG-3 (scripted input): F6 from Files goes to Structure, Editor (when Editor is the shown center tab), Properties, Problems (when it has findings) and wraps; with View shown instead of Editor, F6 goes Structure, View, Properties; Shift+F6 reverses. Pass: focus order equals in each case.
 - [ ] AC-CFG-4 (scripted input): no panel has a close button and a tab drag does not change a panel's zone (a press on a tab and a move of 40 dp leaves it in place); the tab menu offers no move. Pass: zone of each panel unchanged.
-- [ ] AC-CFG-5 (scripted input): with no findings the bottom zone and its handle are absent and the centre zone takes the room; adding one finding shows the zone at 160 dp. Pass: rectangles equal.
+- [ ] AC-CFG-5 (scripted input): with no findings the bottom zone and its handle are absent and the center zone takes the room; adding one finding shows the zone at 160 dp. Pass: rectangles equal.
 - [ ] AC-CFG-6 (scripted input): activating a Problems row moves focus to the Editor with the caret at the row's line and column, and shows the Editor tab when View was shown. Pass: focus owner, caret and shown tab equal.
 - [ ] AC-CFG-7 (scripted input): saving and restoring the layout after resizing every zone and selecting the other tab of each zone gives equal sizes and shown tabs. Pass: equal.
-- [ ] AC-CFG-8 (review): the View obeys every rule of [[Preview Pane]] and shows the Panel as the desktop at fidelity A (the shell's structure and theme, not its behaviour); a reviewer lists no interactive element in the View. Pass: zero violations.
+- [ ] AC-CFG-8 (review): the View obeys every rule of [[Preview Pane]] and shows the Panel as the desktop at fidelity A (the shell's structure and theme, not its behavior); a reviewer lists no interactive element in the View. Pass: zero violations.
 - [ ] AC-CFG-9 (AT tree assertion, menu bar): below the title bar the window has a `menubar` (today a `group` if the engine lacks the role) named "Menu bar" with the titles File, Edit, View, Shell in that order and the mnemonics F, E, V, S; each menu lists the entries of the menu map with their shortcuts as the key shortcut; no entry exists for a command the application lacks. Pass: names, order, shortcuts equal.
 - [ ] AC-CFG-10 (scripted input, menu commands): from every control including the Editor: Alt+F opens File; Ctrl+S saves once with the menu closed; choosing View, Theme, Dark sets the theme and exactly one radio entry is checked; Shell, Apply as I edit flips the check and the toolbar toggle together. Pass: state and counts equal.
 - [ ] AC-CFG-11 (scripted input, command parity): for each toolbar item, the menu entry of the same name has the same enabled state at every step of a script that edits, saves, checks and reloads; a toolbar command that is not a menu entry fails. Pass: equal at each step.
@@ -122,7 +122,7 @@ Icon buttons with tooltips (name and shortcut), in three groups; every toolbar c
 
 The icon names are the names of the tess-ui icon set (`tess-ui:src/tess_ui/icon_data/mdi.json`, read at `origin/main`), so the specification and the code use the same words ([[Iconography]]). The "Apply as I edit" Switch leaves the toolbar (a switch is a setting, not a command, and the desktop toolbar holds none): it becomes the toggle above and the check item in the Shell menu. The title text that shared the toolbar leaves it (the window title carries it). Save is no longer a filled text button: the unsaved state shows as the enabled state of Save.
 
-View group (owner decision, 2026-12-03): the View tab has its own toolbar group, the Shells dropdown, which picks the shell file the View draws. It sits to the right of "Apply as I edit", after a divider, and is shown only while the View tab is the shown tab of the centre zone; on the Editor tab it is hidden, not disabled ([[Toolbar]] AC-TLB-20). It is a view choice, not a command, so it has no menu entry.
+View group (owner decision, 2026-12-03): the View tab has its own toolbar group, the Shells dropdown, which picks the shell file the View draws. It sits to the right of "Apply as I edit", after a divider, and is shown only while the View tab is the shown tab of the center zone; on the Editor tab it is hidden, not disabled ([[Toolbar]] AC-TLB-20). It is a view choice, not a command, so it has no menu entry.
 
 ### Keyboard
 
@@ -145,7 +145,7 @@ Alt or F10 focuses the menu bar; Alt+F, Alt+E, Alt+V and Alt+S open the four men
 ## Open questions
 
 - Whether 380 dp still suits the longest Properties rows: the widest need about 420 px, so such a row is clipped or wrapped at the default ([[10 Layout Overflow and Scrolling]] applies).
-- Corner ownership is specified in [[Dock]] AC-DCK-17; tess-ui's `Dock` behaviour is not re-checked.
+- Corner ownership is specified in [[Dock]] AC-DCK-17; tess-ui's `Dock` behavior is not re-checked.
 - Help menu (a keyboard shortcuts list, an about view) is not specified: no such view exists.
 
 ## Sources

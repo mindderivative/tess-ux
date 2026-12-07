@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, drawing, primitive, post-v1]
-related: ["[[Path Block]]", "[[Box]]", "[[Rectangle Block]]", "[[Colour Roles]]", "[[14 Accessibility Basics]]", "[[Accessibility Tree]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Colour Roles]]", "[[14 Accessibility Basics]]"]
+related: ["[[Path Block]]", "[[Box]]", "[[Rectangle Block]]", "[[Color Roles]]", "[[14 Accessibility Basics]]", "[[Accessibility Tree]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Color Roles]]", "[[14 Accessibility Basics]]"]
 aliases: ["Canvas node"]
 ---
 
@@ -18,7 +18,7 @@ aliases: ["Canvas node"]
 
 ## Purpose
 
-Draw content that blocks and paths cannot express (data plots), with the accessibility and colour rules of every other block.
+Draw content that blocks and paths cannot express (data plots), with the accessibility and color rules of every other block.
 
 ## When to use and not
 
@@ -44,7 +44,7 @@ Not applicable: states are drawn by the module's callback from its own state.
 
 ## Tokens used
 
-Every colour the callback draws comes from a role ([[Colour Roles]]), resolved by the module when it draws; a literal colour is a defect. The canvas does not redraw when the scheme changes unless the module calls `redraw()` on the scheme event ([[Theme Following the System]]).
+Every color the callback draws comes from a role ([[Color Roles]]), resolved by the module when it draws; a literal color is a defect. The canvas does not redraw when the scheme changes unless the module calls `redraw()` on the scheme event ([[Theme Following the System]]).
 
 ## Sizing and density
 
@@ -75,11 +75,11 @@ The 24 dp minimum applies to a chart point that is a pointer target (48 in touch
 - No wrapping or scrolling; a large drawing goes in a [[ScrollBox]] or is scaled by its owner.
 - Hit testing: the whole box unless narrowed by `set_hit_test_circle` or `set_hit_test_path`.
 
-## Behaviour
+## Behavior
 
 Pointer events if handlers are set; keyboard only if the module makes it focusable and implements the keys; a chart whose data points can be selected by pointer must offer the same selection by keyboard (WCAG 2.2 SC 2.1.1).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable on the canvas as a whole; a hover value on a data point is a tooltip from a control, never drawn in the canvas ([[ADR-0004 Tooltip rule]]).
 
@@ -89,7 +89,7 @@ Animation is the callback's: it redraws per frame only while something changes; 
 
 ## Accessibility
 
-Role none and hidden from AT unless `Label` is set; a canvas that conveys data has `Label` and `Description` giving the summary, and the data is available as text or a table next to it (WCAG 2.2 SC 1.1.1). Colour is not the only carrier (SC 1.4.1); non-text contrast 3 to 1 (SC 1.4.11).
+Role none and hidden from AT unless `Label` is set; a canvas that conveys data has `Label` and `Description` giving the summary, and the data is available as text or a table next to it (WCAG 2.2 SC 1.1.1). Color is not the only carrier (SC 1.4.1); non-text contrast 3 to 1 (SC 1.4.11).
 
 ## Dark and light
 
@@ -103,7 +103,7 @@ No `draw`, nothing painted, role none, hidden from AT, hit box.
 
 - [ ] AC-BLK-CNV-1 (pixel check): a callback that fills a 200 by 100 dp rectangle in a 100 by 100 canvas leaves no ink outside the canvas box.
 - [ ] AC-BLK-CNV-2 (scripted input): `draw` runs once at creation and once per `redraw()`, and zero times in 60 idle frames.
-- [ ] AC-BLK-CNV-3 (token test): a scheme change followed by the module's redraw repaints series with the new role colours; the colours before and after differ by role resolution, and no literal remains in the callback source (static check).
+- [ ] AC-BLK-CNV-3 (token test): a scheme change followed by the module's redraw repaints series with the new role colors; the colors before and after differ by role resolution, and no literal remains in the callback source (static check).
 - [ ] AC-BLK-CNV-4 (AT tree assertion): a data canvas exposes a name and a description; a decorative canvas is absent.
 - [ ] AC-BLK-CNV-5 (scripted input): with `set_hit_test_circle`, a click outside the circle reaches the node behind.
 - [ ] AC-BLK-CNV-6 (review): every pointer-only interaction on a canvas has a keyboard equivalent.

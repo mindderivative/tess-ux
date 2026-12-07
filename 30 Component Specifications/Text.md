@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, content, text]
-related: ["[[Text Field]]", "[[Link]]", "[[Text Selection]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "Text Measurement", "[[Text|Rich Text]]", "[[Text|Rich Text Span]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[List Item]]", "[[Button]]", "[[Typography]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[03 Typography and Text Rules]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
-depends_on: ["[[Typography]]", "[[Colour Roles]]", "[[10 Layout Overflow and Scrolling]]"]
+related: ["[[Text Field]]", "[[Link]]", "[[Text Selection]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "Text Measurement", "[[Text|Rich Text]]", "[[Text|Rich Text Span]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[List Item]]", "[[Button]]", "[[Typography]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[03 Typography and Text Rules]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+depends_on: ["[[Typography]]", "[[Color Roles]]", "[[10 Layout Overflow and Scrolling]]"]
 ---
 
 # Text
@@ -17,7 +17,7 @@ depends_on: ["[[Typography]]", "[[Colour Roles]]", "[[10 Layout Overflow and Scr
 
 ## Purpose
 
-Every label, heading, description, value and message in a Tesserae interface is a text element. This note holds the rules for the element itself: which type role it uses, when it wraps, how it ends when it does not fit, how it is selected, how it is centred in its control and how it reads to a screen reader. The principles for overflow and centring are in chapter [[10 Layout Overflow and Scrolling]]; this note applies them to the element and states what a test measures. Type values are in [[Typography]].
+Every label, heading, description, value and message in a Tesserae interface is a text element. This note holds the rules for the element itself: which type role it uses, when it wraps, how it ends when it does not fit, how it is selected, how it is centered in its control and how it reads to a screen reader. The principles for overflow and centring are in chapter [[10 Layout Overflow and Scrolling]]; this note applies them to the element and states what a test measures. Type values are in [[Typography]].
 
 ## When to use and not
 
@@ -46,22 +46,22 @@ Every label, heading, description, value and message in a Tesserae interface is 
 
 ## States
 
-Static text has few states; the colour carries meaning through roles, not through state layers.
+Static text has few states; the color carries meaning through roles, not through state layers.
 
 | State | Visual change | Token values |
 |---|---|---|
-| Rest | colour from the role of the context: `on_surface` for primary text, `on_surface_variant` for secondary and supporting text | [[Colour Roles]] |
-| Selected (a range of characters) | highlight `primary` at 30 percent, glyph colour unchanged | `tre:docs/guide/text.md` |
+| Rest | color from the role of the context: `on_surface` for primary text, `on_surface_variant` for secondary and supporting text | [[Color Roles]] |
+| Selected (a range of characters) | highlight `primary` at 30 percent, glyph color unchanged | `tre:docs/guide/text.md` |
 | Truncated | ends with `…`; tooltip on the owning control shows the full text | [[10 Layout Overflow and Scrolling]] |
 | Disabled (inside a disabled control) | `on_surface` at 38 percent | [[State Layers]] |
-| Error text | `error` role | [[Colour Roles]] |
+| Error text | `error` role | [[Color Roles]] |
 | Focus (selectable text) | no ring on the text; the text is not a tab stop unless it is a link | [[Focus Ring]] |
 
-Text on a coloured container takes the matching `on_` role (`on_primary_container` on `primary_container`) so that contrast holds in both schemes.
+Text on a colored container takes the matching `on_` role (`on_primary_container` on `primary_container`) so that contrast holds in both schemes.
 
 ## Tokens used
 
-- Colour roles above; `Foreground` is required and is always a role reference, never a literal ([[Colour Roles]]).
+- Color roles above; `Foreground` is required and is always a role reference, never a literal ([[Color Roles]]).
 - Type: one of the 15 roles of [[Typography]] (`display_*`, `headline_*`, `title_*`, `body_*`, `label_*`); tess-ui and tess-shell name the role (`Typography_Role`) or the shell's five roles ([[Typography]], mapping table). A text that sets size and family by hand without a role is a defect unless the note of the owning component says why.
 - Role choice by use at the three densities:
 
@@ -99,7 +99,7 @@ A text has no container: it draws glyphs in a line box and takes spacing from it
 | content | margin | - | N/A: the parent container sets the outer space | N/A: same as default | N/A: same as default | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | content | gap | - | N/A: lines stack with no extra space; the line height is the line spacing | N/A: same as default | N/A: same as default | Sizing section, [[Typography]] | tess-ui: n/a: a text has no children to space; tess-shell: n/a: a text has no children to space; tre: n/a: a text has no children to space |
 | content | border width | - | N/A: the text draws no border | N/A: same as default | N/A: same as default | Anatomy section, [[Shape]] | tess-ui: yes (style border_width); tess-shell: n/a: the Text block has no Border_Width key; tre: yes (border_width) |
-| content | border color | - | N/A: the text draws no border | N/A: same as default | N/A: same as default | Anatomy section, [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: the Text block has no Border_Color key; tre: yes (border_color) |
+| content | border color | - | N/A: the text draws no border | N/A: same as default | N/A: same as default | Anatomy section, [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: the Text block has no Border_Color key; tre: yes (border_color) |
 | content | corner radius | - | N/A: the text draws no container; the selection highlight is an engine rectangle | N/A: same as default | N/A: same as default | Anatomy section, `tre:docs/guide/text.md` | tess-ui: yes (style corner_radius); tess-shell: n/a: the Text block has no Corner_Radius key; tre: yes (corner_radius) |
 | content | font | `body_large` / `body_medium` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], Tokens used section (control label row); compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme (text.font_size, text.font_weight, text.line_height, text.letter_spacing); tess-shell: yes (Font_Size, Font_Weight, Line_Height), no hook for letter spacing; tre: yes (font_size, font_weight, line_height, letter_spacing) |
 | supporting text | font | `body_small` | 12/16/400/0.4 | 12/16/400/0.4 | 12/16/400/0.4 | [[Typography]], Tokens used section | tess-ui: via type role in the theme (text.font_size, text.font_weight, text.line_height, text.letter_spacing); tess-shell: yes (Font_Size, Font_Weight, Line_Height), no hook for letter spacing; tre: yes (font_size, font_weight, line_height, letter_spacing) |
@@ -115,12 +115,12 @@ This section applies chapter [[10 Layout Overflow and Scrolling]]; it does not r
 - Single line (`Wrap: none`): content that exceeds the width is cut and ended with `…` (`Overflow: ellipsis`). Silent clipping (`Overflow: clip`) of text that can exceed its box is a defect (F5). The default of the engine is `clip` (`tre:docs/guide/text.md`; `Overflow` default `clip` in tess-ui and tess-shell), so a text that can exceed its box sets `ellipsis` explicitly, or the project's stylesheet does it for every Text (`Label { Overflow: ELLIPSIS }`, `tess-shell:src/tess_shell/shipped/Label/Label_Module.tdl`).
 - Paths and file names: middle truncation keeps the last segment ([[03 Typography and Text Rules#Truncation across components|Text Truncation]]); this is a project computation, the engine ellipsis ends the line only.
 - Wrapping block (`Wrap: word`): breaks at word boundaries; a word longer than the container breaks at a glyph boundary; line height from the role; `Max_Lines` cuts at n lines and the last ends with `…` when `Overflow` is `ellipsis`. Without `Max_Lines` the block grows and its container scrolls ([[Scrollbar and Scroll Container]], [[ADR-0003 Scrollbar rule]]).
-- Alignment: `Text_Align` is `start`, `center` or `end`; `start` is the default and means left in a left-to-right locale. Numbers in columns align `end`. A centred label is centred in its box, not by padding.
-- Vertical centring: a single-line text in a control is centred on the control's content box by construction: the line box has the role's line height and the space above equals the space below within 1 px at every density ([[10 Layout Overflow and Scrolling]], AC-DEN-9). The engine places a text node at the top of its box; a control centres it by `Align_Content: center` (tess-ui, tess-shell) or by computing equal padding, never by a hand-tuned asymmetric padding (F7). A project whose engine has no vertical-align property computes the padding from the control height.
-- Baseline: when a text shares a row with an icon or a value, the row centres the line boxes; baseline alignment between texts of different roles in one row is the row's property, not the text's ([[Form Row]]).
+- Alignment: `Text_Align` is `start`, `center` or `end`; `start` is the default and means left in a left-to-right locale. Numbers in columns align `end`. A centered label is centered in its box, not by padding.
+- Vertical centring: a single-line text in a control is centered on the control's content box by construction: the line box has the role's line height and the space above equals the space below within 1 px at every density ([[10 Layout Overflow and Scrolling]], AC-DEN-9). The engine places a text node at the top of its box; a control centers it by `Align_Content: center` (tess-ui, tess-shell) or by computing equal padding, never by a hand-tuned asymmetric padding (F7). A project whose engine has no vertical-align property computes the padding from the control height.
+- Baseline: when a text shares a row with an icon or a value, the row centers the line boxes; baseline alignment between texts of different roles in one row is the row's property, not the text's ([[Form Row]]).
 - Hugging width: `Width` and `Height` default to `fit-content` in tess-shell because tre lays out an unset width as 0 (`tess-shell:src/tess_shell/schema/blocks.py`, `shell-vault:41 TDL Reference/Block Reference.md`, Text).
 
-## Behaviour
+## Behavior
 
 - Pointer: static text takes no pointer events unless it is selectable or has a link; hover shows no change except the I-beam over selectable text and a hand over a link (`tre:docs/guide/text.md`).
 - Selection (`Selectable: true`): press and drag selects; double-click selects a word; triple-click selects a line; a drag that starts in one selectable text and moves into others selects across them; a press anywhere else clears the selection; the selection is `primary` at 30 percent ([[Text Selection]], `tre:docs/guide/text.md`).
@@ -129,7 +129,7 @@ This section applies chapter [[10 Layout Overflow and Scrolling]]; it does not r
 - Touch: a long press selects a word on a selectable text where the platform does; otherwise as pointer.
 - IME: not applicable (static text takes no composition).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Static text opens no overlay. When the text is truncated, the control that carries the text shows the full text in a tooltip ([[ADR-0004 Tooltip rule]], [[Tooltip]]): the tooltip is on that control (the row, the label, the cell), not on a group, and appears only while the text is truncated. The full text is also available by selection and copy where the text is selectable, and through the accessible name; a tooltip is never the only way to read it ([[14 Accessibility Basics]]).
 
@@ -150,7 +150,7 @@ None. A text that changes its content changes at once; a marquee text scrolls (s
 
 ## Dark and light
 
-The colour is a role; the scheme recomputes it ([[Theme Following the System]]). The contrast criterion runs in both schemes. A literal colour in a text style is a defect.
+The color is a role; the scheme recomputes it ([[Theme Following the System]]). The contrast criterion runs in both schemes. A literal color in a text style is a defect.
 
 ## Defaults
 
@@ -161,13 +161,13 @@ The colour is a role; the scheme recomputes it ([[Theme Following the System]]).
 
 ## Acceptance criteria
 
-- [ ] AC-TXT-1 (token test): every text in a stylesheet or view names a type role of [[Typography]] and a `Foreground` that is a role reference; no text sets only a literal size and colour. Pass: zero violations in a lint over the project's views and stylesheets.
+- [ ] AC-TXT-1 (token test): every text in a stylesheet or view names a type role of [[Typography]] and a `Foreground` that is a role reference; no text sets only a literal size and color. Pass: zero violations in a lint over the project's views and stylesheets.
 - [ ] AC-TXT-2 (token test): the type role values equal the table of [[Typography]] (size, line height, weight; tracking where the theme sets it): `body_large` 16 on 24, `body_medium` 14 on 20, `body_small` 12 on 16, `label_large` 14 on 20, `title_medium` 16 on 24. Pass: values equal.
 - [ ] AC-TXT-3 (scripted input): a single-line text with `Wrap: none` set to a string at least 3 times wider than its box ends with `…` and no pixel of text lies outside the box; the same text in a flex row next to a fixed-width icon does not push the icon out of the container. Pass: ellipsis present, zero pixels outside, icon position unchanged (F5).
 - [ ] AC-TXT-4 (geometry check): a wrapping block 200 dp wide with `Wrap: word` and a 600-character text has no line wider than 200 dp; a single word of 40 characters without a break breaks at a glyph boundary and fits; with `Max_Lines: 3` the visible lines are 3 and the third ends with `…`. Pass: line widths at most the container, line count 3, ellipsis present.
 - [ ] AC-TXT-5 (geometry check): a single-line text with the role `body_medium` in a control 32 dp high has the space above its line box and below it differing by at most 1 px; the same at 40 dp with `body_large` and at 28 dp with `body_dense`, at scale 1.0, 1.25 and 2.0. Pass: difference at most 1 px (AC-DEN-9, F7).
-- [ ] AC-TXT-6 (pixel check): a render of "Hg" in a 32 dp control has the vertical centre of its glyph bounding box within 1 px of the control's vertical centre. Pass: offset at most 1 px.
-- [ ] AC-TXT-7 (scripted input): on a selectable text, double-click selects the word under the pointer, triple-click selects the line, press-drag selects the dragged range, a press elsewhere clears it, Ctrl+A selects all, Ctrl+C places the selected text in the clipboard, and the highlight is the role `primary` at 30 percent with the glyph colour unchanged. Pass: selection range, clipboard and highlight colour equal.
+- [ ] AC-TXT-6 (pixel check): a render of "Hg" in a 32 dp control has the vertical center of its glyph bounding box within 1 px of the control's vertical center. Pass: offset at most 1 px.
+- [ ] AC-TXT-7 (scripted input): on a selectable text, double-click selects the word under the pointer, triple-click selects the line, press-drag selects the dragged range, a press elsewhere clears it, Ctrl+A selects all, Ctrl+C places the selected text in the clipboard, and the highlight is the role `primary` at 30 percent with the glyph color unchanged. Pass: selection range, clipboard and highlight color equal.
 - [ ] AC-TXT-8 (scripted input): a drag from one selectable paragraph into the next selects the rest of the first, the start of the second and every selectable text between; the drag over a non-selectable node keeps the selection it had. Pass: selection ranges equal.
 - [ ] AC-TXT-9 (AT tree assertion): a `Heading: 2` text has role `heading` and level 2; a selectable text with a link exposes a text container with a `link` node holding its URL; a selection is reported; headings in a window do not skip levels. Pass: roles, levels and URL equal.
 - [ ] AC-TXT-10 (contrast script): in light and dark, `on_surface` text on `surface`, `on_surface_variant` on `surface`, `error` text on `surface`, and each `on_*` text on its container have contrast at least 4.5 to 1 (3 to 1 for text of 24 dp and larger). Pass: ratios at or above the limits.
@@ -181,7 +181,7 @@ The colour is a role; the scheme recomputes it ([[Theme Following the System]]).
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/` (the `Text` node of the engine bridge), `tess-ui:docs/components/text.md`, `tess-ui:src/tess_ui/tokens.py` | partly meets: `Typography_Role`, `Wrap`, `Overflow`, `Max_Lines`, `Text_Align`, `Selectable`, `Runs`, `Heading` exist (AC-TXT-1, AC-TXT-4, AC-TXT-7, AC-TXT-9 meet as documented, unmeasured); `Foreground` is required so the view does not build without it, which supports AC-TXT-1; `Overflow` defaults to `clip` and the ellipsis is opt-in per node (AC-TXT-14 fails unless each view sets it); per-role tracking is off unless the theme sets `MD3_TRACKING` (AC-TXT-2 partial); no density rule for the role choice (the role table above is not enforced) |
-| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` | partly meets: the directory text neither wrapped nor ellipsised and ran past its container in the 2026-11-20 demo (AC-TXT-3 fails, F5); single-line text top-aligned in fields (AC-TXT-5 fails, F7) |
+| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` | partly meets: the directory text neither wrapped nor ellipsized and ran past its container in the 2026-11-20 demo (AC-TXT-3 fails, F5); single-line text top-aligned in fields (AC-TXT-5 fails, F7) |
 | tess-shell | `tess-shell:src/tess_shell/schema/blocks.py`, `tess-shell:src/tess_shell/binder/tables.py`, `tess-shell:src/tess_shell/shipped/Label/Label_Module.tdl`, `shell-vault:41 TDL Reference/Block Reference.md` | partly meets: `Text` with `Wrap`, `Max_Lines`, `Selectable`, `On_Link`, `Overflow` (`CLIP` or `ELLIPSIS`) exists; `Label` sets `Wrap: NONE`; the default is `CLIP` (AC-TXT-14 fails by default); shell type roles are 5 names (`caption` and four more) mapped to MD3 roles in [[Typography]]; `Width` and `Height` default to `fit-content` (a bridge for tre); no `Heading` property in the Text block table of the block reference (AC-TXT-9 absent for headings) |
 | tre | `tre:docs/guide/text.md`, `tre:docs/guide/accessibility.md`, `tre:docs/reference/window.md` | meets as the primitive: `wrap`, `max_lines`, `overflow` (`clip`, `ellipsis`), `align`, `selectable`, spans with `link`, selection model, measuring (`measure_text`), accessibility text container; draws a text at the top of its box (no vertical align), so centring is the parent's job (AC-TXT-5) |
 | tess-ui | same files, Dimensions and defaults | differs: no density rule for the role choice, a view sets its own role (AC-TXT-2 partial); tracking 0 unless the theme sets `MD3_TRACKING` where the spec has the per-role tracking |

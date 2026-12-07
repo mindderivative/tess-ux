@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, tasks]
-related: ["[[Task Item]]", "[[Bar]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "Pointer Events", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Task Item]]", "[[Bar]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "Pointer Events", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -17,7 +17,7 @@ depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and
 
 ## Purpose
 
-Shows which windows are open, which is active, and lets the user activate, minimise or close them from the Bar. The list comes from the shell's KWin script.
+Shows which windows are open, which is active, and lets the user activate, minimize or close them from the Bar. The list comes from the shell's KWin script.
 
 ## When to use and not
 
@@ -85,14 +85,14 @@ The row is transparent and owns only the gap between items; every size of an ite
 
 A horizontal row, no wrapping. When the windows do not fit the Bar slot the items shrink to their minimum (icon only) and then the row overflows; spec: the Tasks row clips at the slot edge and the active item is kept in view; no scrollbar (the Bar has no scroll). Vertical centring of the row. Code: the row is not clipped or scrolled (candidate request).
 
-## Behaviour
+## Behavior
 
 - Pointer: click, middle click and wheel as [[Task Item]]; wheel over the row activates the next or the previous window.
 - Keyboard: Tab visits each item; Left and Right move focus along the row; keys per [[Task Item]]. The wheel action is reachable by the Enter key on the next item (AR-9).
 - Touch: as [[Task Item]].
 - Updates: the list follows KWin's script messages; at most one update per frame per item for a title that changes quickly.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The row (a group) has no tooltip. Each [[Task Item]] owns its tooltip (title and application). One tooltip at a time; 500 ms, 150 ms grace, dismissal list of [[Tooltip]]; scroll of the row (wheel) removes the tooltip of an item. The module opens no popup.
 
@@ -103,13 +103,13 @@ Items appear and disappear by the keyed diff in one frame; spec allows a 100 ms 
 ## Accessibility
 
 - Roles: `GROUP` named `Tesserae Shell windows` (the vault note says `list`; a group is accepted because the items are buttons, not list items); items `BUTTON` ([[Task Item]]).
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: with `announce` true the module says, politely, a window that opens, closes or wants attention; default false (the specification names none; AR-24). The `label` of each item is the stable name; title churn is not announced.
 - Target 24 dp minimum.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 

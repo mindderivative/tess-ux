@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, shape, corner-radius]
-related: ["[[Shape]]", "[[Elevation]]", "[[Focus Ring]]", "[[State Layers]]", "[[02 Colour and Theming]]", "[[07 Spacing and Density Rules]]", "[[01 Principles and Scope]]", "[[Button]]", "[[Icon Button]]", "[[Menu]]", "[[Tooltip]]", "[[Dialog]]", "[[Popup]]", "[[Panel and Surface]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Switch]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[Deviations from MD3]]"]
+related: ["[[Shape]]", "[[Elevation]]", "[[Focus Ring]]", "[[State Layers]]", "[[02 Color and Theming]]", "[[07 Spacing and Density Rules]]", "[[01 Principles and Scope]]", "[[Button]]", "[[Icon Button]]", "[[Menu]]", "[[Tooltip]]", "[[Dialog]]", "[[Popup]]", "[[Panel and Surface]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Switch]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Shape]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 ---
 
@@ -32,7 +32,7 @@ Shape tells the user what an element is: a pill is an action, a small-radius she
 4. A shape is one fact for all its decorations. State layer, ripple, focus ring, shadow and clip all follow the same shape ([[State Layers]], [[Focus Ring]], [[Elevation]]).
 5. Nested radii shrink. An inner rounded container has the outer radius minus the gap between them, never below 0 ([[Shape]] rule 3).
 6. Edges are square. A container that touches a screen or window edge uses `none` on the touching side; the window itself follows the compositor's decoration.
-7. Shape does not carry state alone. A selected or error state changes colour and a second cue; a project that changes shape on state (MD3 changes a button's radius when pressed in Expressive) does so only through a named deviation.
+7. Shape does not carry state alone. A selected or error state changes color and a second cue; a project that changes shape on state (MD3 changes a button's radius when pressed in Expressive) does so only through a named deviation.
 8. Baseline first. Expressive steps are not used without a named entry in [[Deviations from MD3]] ([[ADR-0006 MD3 baseline with named Expressive adoptions]]).
 
 ## Which shape for which element class

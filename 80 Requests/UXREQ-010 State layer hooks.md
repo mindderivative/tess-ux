@@ -23,15 +23,15 @@ depends_on: []
 
 ## Need
 
-[[State Layers]] specifies hover 8, focus 10, pressed 10 and dragged 16 percent, disabled content 38 and container 12 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). tre draws no state layer and has no hover or pressed paint: tess-ui draws them with module constants (`HOVERED` and the others), tess-shell changes opacity literals. Neither project can change the percentages, the tint colour or the fade time from its stylesheet or theme.
+[[State Layers]] specifies hover 8, focus 10, pressed 10 and dragged 16 percent, disabled content 38 and container 12 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). tre draws no state layer and has no hover or pressed paint: tess-ui draws them with module constants (`HOVERED` and the others), tess-shell changes opacity literals. Neither project can change the percentages, the tint color or the fade time from its stylesheet or theme.
 
 ## Request
 
-Declarative state-layer properties on any node, evaluated by the engine on pointer and focus state changes: the layer colour (role colour), the opacity per state (hover, focus, pressed, dragged), the fade duration and easing, the layer shape (the node corner radius or a circle of a given size), and the disabled scheme (content and container opacities). Defaults are the specification values. The properties may be set per node and by a rule.
+Declarative state-layer properties on any node, evaluated by the engine on pointer and focus state changes: the layer color (role color), the opacity per state (hover, focus, pressed, dragged), the fade duration and easing, the layer shape (the node corner radius or a circle of a given size), and the disabled scheme (content and container opacities). Defaults are the specification values. The properties may be set per node and by a rule.
 
 ## Acceptance
 
-[[State Layers]] AC-STL-1 to AC-STL-9: a node with the properties set to non-default values renders the layer colour and opacity per state after a scripted pointer or focus change, with no Python callback per frame.
+[[State Layers]] AC-STL-1 to AC-STL-9: a node with the properties set to non-default values renders the layer color and opacity per state after a scripted pointer or focus change, with no Python callback per frame.
 
 ## Out of scope
 

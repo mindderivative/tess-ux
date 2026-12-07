@@ -13,7 +13,7 @@ depends_on: ["[[Spacing and Density]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-00
 # 10 Layout Overflow and Scrolling
 
 > [!info] Summary
-> Principles for window size classes, panes, overflow, text truncation and wrapping, vertical centring and scrolling. The scrollbar itself (geometry, colours, keys) is in [[Scrollbar and Scroll Container]]; the text field details are in [[Text Field]]. This chapter holds the rules every container obeys.
+> Principles for window size classes, panes, overflow, text truncation and wrapping, vertical centring and scrolling. The scrollbar itself (geometry, colors, keys) is in [[Scrollbar and Scroll Container]]; the text field details are in [[Text Field]]. This chapter holds the rules every container obeys.
 
 Evidence: [[Owner Feedback 2026-11-20]] F5 (directory text neither wraps nor has an ellipsis and runs past the container), F6 (no horizontal scroll bars though panels have content past the frame), F7 (text in fields top aligned).
 
@@ -37,9 +37,9 @@ Rules:
 
 ## The overflow rule
 
-Content never paints outside its container. Each container takes one of four behaviours for each axis, and states it in its component note:
+Content never paints outside its container. Each container takes one of four behaviors for each axis, and states it in its component note:
 
-| Behaviour | Use | Result |
+| Behavior | Use | Result |
 |---|---|---|
 | Clip | decoration, image covers, ripples and state layers | content beyond the container's bounds is not painted |
 | Wrap | multi-line text | text breaks at word boundaries so no line is wider than the container |
@@ -72,11 +72,11 @@ Hard rules:
 
 ## Vertical centring of single-line text
 
-A single-line text in a control (text field, button, switch row, list row, tree row, menu item) is centred vertically on the control's content box. Centring is by construction, not by tuned padding:
+A single-line text in a control (text field, button, switch row, list row, tree row, menu item) is centered vertically on the control's content box. Centring is by construction, not by tuned padding:
 
 - the text line box has the line height of its [[Typography]] role (`body-medium` is 20 dp);
 - the line box sits in the control so that the space above and below differs by at most 1 px;
-- padding above and below is `(control height - line height) / 2` at each density: 10, 6 and 4 dp for 40, 32 and 28 dp controls with a 20 dp line, and 2 dp for a 24 dp row. These are derived values, not tokens: a project does not store them, it centres.
+- padding above and below is `(control height - line height) / 2` at each density: 10, 6 and 4 dp for 40, 32 and 28 dp controls with a 20 dp line, and 2 dp for a 24 dp row. These are derived values, not tokens: a project does not store them, it centers.
 - a project whose engine has no vertical-alignment property (tre `text_input`) computes the padding from the control height; it does not use top-aligned text with padding of the dense value.
 
 Left alignment of text in fields is correct and stays; only the vertical axis changes (F7). Multi-line fields top-align the first line with the field's vertical padding.
@@ -99,20 +99,20 @@ Details live in [[Scrollbar and Scroll Container]] and [[ADR-0003 Scrollbar rule
 - Scroll chaining: a nested scroll container at its end passes the wheel to its parent only after the wheel stops for 200 ms, a Tesserae design choice #needs-verification as a default.
 - A scroll position is restored when a container is rebuilt with the same content.
 
-## Virtualised lists
+## Virtualized lists
 
-A virtualised list or tree realises only the rows in view plus a buffer of one viewport at each end.
-- The scrollbar thumb length and position reflect the total extent, not the realised rows; a thumb is draggable.
+A virtualized list or tree realizes only the rows in view plus a buffer of one viewport at each end.
+- The scrollbar thumb length and position reflect the total extent, not the realized rows; a thumb is draggable.
 - Arrow Up and Down move focus by one row and scroll it into view; Page Up and Page Down move by one viewport minus 10 percent; Home and End move to the first and last row; the focused row stays inside the viewport with its ring ([[Focus Ring]]).
 - Row height is uniform at a density level ([[Spacing and Density]]); variable rows are measured before they are placed.
-- Screen readers get the row count and position (set size and position in set) for rows not realised ([[14 Accessibility Basics]]).
+- Screen readers get the row count and position (set size and position in set) for rows not realized ([[14 Accessibility Basics]]).
 - The tre `virtual_list` has a draggable vertical thumb but handles no Home, End, Page or arrow keys, and `scroll_into_view` skips it (`tre:crates/engine-core/src/tree/scroll.rs`, `dispatch.rs`); this fails AC-LAY-11.
 
 ## Status in code
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/composed.py`, `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` | partly meets: the config app gives tree labels `Min_Width 0` with ellipsis (meets AC-LAY-6 for trees); ScrollView scrolls one axis, two-axis is planned (`feat/scrollview-two-way`), so AC-LAY-7 fails; text input shows an ellipsis only while unfocused; the single-line TextInput centres by 7 px padding in 32 px (meets AC-LAY-2 at compact by padding, not by construction); no AC-LAY-1 layout test is known |
+| tess-ui | `tess-ui:src/tess_ui/composed.py`, `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` | partly meets: the config app gives tree labels `Min_Width 0` with ellipsis (meets AC-LAY-6 for trees); ScrollView scrolls one axis, two-axis is planned (`feat/scrollview-two-way`), so AC-LAY-7 fails; text input shows an ellipsis only while unfocused; the single-line TextInput centers by 7 px padding in 32 px (meets AC-LAY-2 at compact by padding, not by construction); no AC-LAY-1 layout test is known |
 | tess-shell | `tess-shell:src/tess_shell/shipped/` | partly meets: wheel scrolling only; no scrollbar and no scroll affordance on long lists (fails AC-LAY-7, AC-LAY-8 for long lists) |
 | tre | `tre:crates/engine-core/src/tree/scroll.rs` | partly meets: `scroll_view` one axis (nest for two), clips children, thumb 4 px, 32 px minimum, no auto-hide; `virtual_list` without keys (fails AC-LAY-11); text input has no vertical-align property |
 
@@ -139,11 +139,11 @@ Facts are from [[Existing Tokens]] and [[Gaps and Contradictions]].
 - [ ] AC-LAY-8 (scripted input): in a container whose content is 1000 dp wide in a 400 dp viewport, the horizontal scroll offset can reach 600 dp (content minus viewport) by wheel, drag and End key; the last pixel of the content becomes visible.
 - [ ] AC-LAY-9 (geometry check): at widths 599, 600, 839, 840, 1199, 1200, 1599 and 1600 dp the window reports the class compact, medium, medium, expanded, expanded, large, large, extra-large, the number of panes shown lies in the range the pane table gives for that class (1; 1 to 2; 2; 2 to 3; 3), and no shown pane is narrower than 320 dp.
 - [ ] AC-LAY-10 (geometry check): wrapping text in a container wider than 120 dp has no line wider than the container; a 400 dp unbroken word in a 200 dp container breaks at a glyph boundary.
-- [ ] AC-LAY-11 (scripted input): in a virtualised list of 10000 rows, End moves focus to the last row and scrolls it into view with its ring visible, Home to the first, Page Down moves by the viewport height minus 10 percent, and the thumb position matches the focused row index within 1 percent of the extent.
+- [ ] AC-LAY-11 (scripted input): in a virtualized list of 10000 rows, End moves focus to the last row and scrolls it into view with its ring visible, Home to the first, Page Down moves by the viewport height minus 10 percent, and the thumb position matches the focused row index within 1 percent of the extent.
 - [ ] AC-LAY-12 (pixel check): at 150, 200 and 250 dp container widths, an editable text field with a 600 dp value shows its value truncated with `…` when unfocused, and scrolls the caret into view when focused; no text ink lies outside the field's content box.
-- [ ] AC-LAY-13 (AT tree assertion): rows of a virtualised list expose set size and position; a truncated label's accessible name is the full text.
+- [ ] AC-LAY-13 (AT tree assertion): rows of a virtualized list expose set size and position; a truncated label's accessible name is the full text.
 - [ ] AC-LAY-14 (scripted input): Tab to a control outside the viewport of a scroll container scrolls it so that the control and its ring (5 dp beyond the border box) are fully visible.
-- [ ] AC-LAY-15 (review): every component note states its overflow behaviour per axis (clip, wrap, ellipsis, scroll). Pass: a reviewer finds no component note without it.
+- [ ] AC-LAY-15 (review): every component note states its overflow behavior per axis (clip, wrap, ellipsis, scroll). Pass: a reviewer finds no component note without it.
 
 ## Sources
 

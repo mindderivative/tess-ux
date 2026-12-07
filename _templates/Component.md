@@ -35,18 +35,18 @@ Numbered parts (container, label, icon, indicator, ...). A Mermaid diagram only 
 
 ## States
 
-Rest, hover, focus, pressed, dragged, selected, disabled, error, loading, empty. For each state: state layer opacity, container and content colour roles, and what else changes.
+Rest, hover, focus, pressed, dragged, selected, disabled, error, loading, empty. For each state: state layer opacity, container and content color roles, and what else changes.
 
 | State | Visual change | Token values |
 |---|---|---|
 
 ## Tokens used
 
-Link to [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. List the role per part; do not repeat values defined there.
+Link to [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. List the role per part; do not repeat values defined there.
 
 ## Sizing and density
 
-Minimum target size (dp), height and padding per density (default, compact, dense), icon size, window size class behaviour.
+Minimum target size (dp), height and padding per density (default, compact, dense), icon size, window size class behavior.
 
 ## Dimensions and defaults
 
@@ -67,28 +67,28 @@ Mandatory. One row per visual part and property; every cell holds a value or `N/
 
 Rules:
 - Properties (exact names): `height`, `min width`, `min height`, `padding`, `margin`, `gap`, `border width`, `border color`, `corner radius`, `font`, `icon size`, `elevation`. The ten properties `height`, `padding`, `margin`, `gap`, `border width`, `border color`, `corner radius`, `font`, `icon size` and `elevation` appear at least once in every component note; add `min width` and `min height` where they exist and extra rows for parts that differ.
-- Units: dp for lengths, written as numbers without the unit; `padding` is four numbers in the order top right bottom left (CSS order); `font` is size/line height/weight/tracking in sp, dp, weight and sp; `border color` and colour rows name a role; `elevation` is the level 0 to 5. Percentages and ratios carry their unit.
+- Units: dp for lengths, written as numbers without the unit; `padding` is four numbers in the order top right bottom left (CSS order); `font` is size/line height/weight/tracking in sp, dp, weight and sp; `border color` and color rows name a role; `elevation` is the level 0 to 5. Percentages and ratios carry their unit.
 - The Token column names the token or `-`. The Source column links the foundation note, the MD3 token file or a project path. A Tesserae design choice names its ADR or a proposed ADR and carries `#needs-verification-as-design-choice` in the note text.
 - The Settable column answers, for each default, whether a project can change it from Python without touching engine code ([[ADR-0020 The engine never blocks the design]]): `tess-ui: <v>; tess-shell: <v>; tre: <v>` with `<v>` one of `yes` (a property or key, named in parentheses), `via <route>` (a stylesheet key, token or theme entry), `hardcoded in tre` (the engine fixes it: name the constant; this is an engine request), `no hook` (the project layer does not expose it), `n/a: <reason>` (for example the element does not exist in that project). The lookup table is [[Settable Properties Reference]].
 - `N/A: <reason>` needs a reason of at least 8 characters. A blank cell, `-` in a value column or `TBD` fails the lint.
 
 ## Layout and overflow
 
-Alignment, baseline, truncation (ellipsis rule), wrapping, scrolling (scrollbar rule), minimum and maximum width, behaviour when space runs out.
+Alignment, baseline, truncation (ellipsis rule), wrapping, scrolling (scrollbar rule), minimum and maximum width, behavior when space runs out.
 
-## Behaviour
+## Behavior
 
 - Pointer: ...
 - Keyboard: key sequences and focus order.
 - Touch: ...
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Which part shows a tooltip, delay in ms, dismiss rules, which overlay the element opens, focus handling on open and close.
 
 ## Motion
 
-Durations (ms), easing, what animates; reduced-motion behaviour.
+Durations (ms), easing, what animates; reduced-motion behavior.
 
 ## Accessibility
 

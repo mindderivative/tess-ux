@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, picker, icon, grid, search, keyboard]
-related: ["[[Font List]]", "[[Colour Picker]]", "[[Choice Picker]]", "[[Text Field]]", "[[Popup]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Font List]]", "[[Color Picker]]", "[[Choice Picker]]", "[[Text Field]]", "[[Popup]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Iconography]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0007 Icon set and Material Symbols deviation]]"]
 ---
 
@@ -22,7 +22,7 @@ Let a person choose an icon by name or by sight for a launcher, a button or a bl
 ## When to use and not
 
 - Use when: the value is an icon name or an icon file name.
-- Do not use when: the set is fewer than about 8 icons ([[Choice Picker]]); the value is a font ([[Font List]]) or a colour ([[Colour Picker]]).
+- Do not use when: the set is fewer than about 8 icons ([[Choice Picker]]); the value is a font ([[Font List]]) or a color ([[Color Picker]]).
 
 ## Anatomy
 
@@ -58,7 +58,7 @@ Let a person choose an icon by name or by sight for a launcher, a button or a bl
 
 ## Tokens used
 
-[[Colour Roles]], [[Shape]] (cells 12 dp), [[Elevation]] (level 2), [[Iconography]] (glyph sizes, `currentColor` rule for SVG), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]], [[Shape]] (cells 12 dp), [[Elevation]] (level 2), [[Iconography]] (glyph sizes, `currentColor` rule for SVG), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -85,7 +85,7 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 | Trigger | padding | `space.6` | 0 16 0 24 | 0 12 0 16 | 0 8 0 12 | [[Button]] Sizing; design choice, [[ADR-0002 Desktop density levels and target sizes]] #needs-verification-as-design-choice | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | border width | - | 1 | 1 | 1 | [[Button]] Variants (outlined) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
-| Trigger | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
+| Trigger | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]], [[Button]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Button]], [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger icon | icon size | - | 24 | 24 | 24 | [[Icon Picker]] Anatomy part 1 | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
@@ -109,9 +109,9 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 - The grid scrolls vertically only; cells never truncate because they hold no text. The scrollbar is visible when more than `Rows` rows exist ([[ADR-0003 Scrollbar rule]]).
 - Virtual: rows in view and three past each edge are built, however many icons exist; a new search makes new rows. The grid opens scrolled so the value shows.
 - The trigger shows the icon and its name on one line with end ellipsis on the name.
-- Glyphs are centred in the cell on both axes. A PNG scales down to fit the 32 dp preview box; an SVG draws in the text colour where it says `currentColor`; any other file shows a plain file glyph; an SVG with a document type or entity declaration is refused.
+- Glyphs are centered in the cell on both axes. A PNG scales down to fit the 32 dp preview box; an SVG draws in the text color where it says `currentColor`; any other file shows a plain file glyph; an SVG with a document type or entity declaration is refused.
 
-## Behaviour
+## Behavior
 
 - Search keeps icons whose name has every typed word, any order, case ignored, with `_`, `-` and `.` as spaces (`arrow back` finds `arrow_back`, `svg` finds `logo.svg`); a name that starts with the first word comes first.
 - Pointer: a press picks; the wheel scrolls; Escape or a press outside closes.
@@ -133,7 +133,7 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 - A pick writes `Value` (a name such as `home`, or a file name with extension such as `logo.svg`), calls `On_Change` once and closes a popup unless `Close_On_Pick` is false.
 - Touch: 48 dp cells in a touch context; drag scrolls.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Cells show no text, so each cell is a control with a tooltip naming its icon (`arrow_back`), after 500 ms of hover and immediately on keyboard cursor arrival; the tooltip is on the cell, never on the grid, the layer or a row ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]). The trigger shows the icon name when truncated. The layer is a [[Popup]] ([[12 Overlays]]): focus to the search field on open, back to the trigger on close. Selection preview: the trigger shows the chosen icon at once after a pick; a larger preview of the cursor icon is not built.
 
@@ -146,12 +146,12 @@ Layer fade 150 ms in, 100 ms out ([[Motion]]); reduced motion 0 ms. No cell anim
 - The picker is a `group` named by `Label` (default "Icon"). The trigger is a `button` named "Icon: name" with `expanded`. The grid is role `grid` with `row` and `gridcell` (code today: `list` of `listitem`), each cell named by its icon name and `selected` when it is the value. The search is a `searchbox`.
 - Keys: the table above; the grid follows the WAI-ARIA grid keys (arrows, Home, End, Ctrl+Home, Ctrl+End, Page Up and Page Down).
 - Announcements: moving the cursor announces the icon name and "n of N"; a pick announces "name selected"; no match and an unreadable folder are `alert` messages (polite).
-- Contrast: glyph on `secondary_container` uses `on_secondary_container` at least 3:1 (icons) and the cell fill at least 3:1 against the layer ([[Colour Roles]]); the focus ring at least 3:1.
+- Contrast: glyph on `secondary_container` uses `on_secondary_container` at least 3:1 (icons) and the cell fill at least 3:1 against the layer ([[Color Roles]]); the focus ring at least 3:1.
 - Target size at least 24 by 24 dp at every density.
 
 ## Dark and light
 
-Roles only; SVG icons that use `currentColor` follow the text colour, PNGs keep their own colours ([[Theme Following the System]]).
+Roles only; SVG icons that use `currentColor` follow the text color, PNGs keep their own colors ([[Theme Following the System]]).
 
 ## Defaults
 
@@ -170,15 +170,15 @@ Inline, 8 columns, 6 rows, label "Icon", placeholder "Choose an icon", `Close_On
 - [ ] AC-ICP-9 (scripted input): a folder that cannot be read shows a message with role `alert` and the built-in icons stay; a file that is not SVG or PNG shows the file glyph; an SVG with a document type declaration is refused.
 - [ ] AC-ICP-10 (scripted input): a `Value` that is no known icon is kept, no cell shows selected, and the trigger shows the placeholder.
 - [ ] AC-ICP-11 (contrast script): cursor and selected cell fills measure at least 3:1 against the layer in light and dark at standard contrast, and the glyph at least 3:1 against the cell fill.
-- [ ] AC-ICP-12 (review): each Not built item (categories or tags, recently used icons, other file types, a PNG's own colour, sizes other than 24 dp) is recorded in this note.
+- [ ] AC-ICP-12 (review): each Not built item (categories or tags, recently used icons, other file types, a PNG's own color, sizes other than 24 dp) is recorded in this note.
 
 ## Status in code
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/IconPicker_View.tdl`, `IconPickerPanel_View.tdl`, `IconPicker_Stylesheet.tdl`, `IconPickerPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/icon_controls.py`, `tess-ui:docs/components/icon-pickers.md` | partly meets. Passes AC-ICP-2, 3, 4, 5, 8, 9, 10 by documented behaviour. Fails AC-ICP-1 (cell 48 and trigger 48 at every level), AC-ICP-6 in part (`list` and `listitem` roles), AC-ICP-7 (no tooltip on cells) |
+| tess-ui | `tess-ui:src/tess_ui/views/IconPicker_View.tdl`, `IconPickerPanel_View.tdl`, `IconPicker_Stylesheet.tdl`, `IconPickerPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/icon_controls.py`, `tess-ui:docs/components/icon-pickers.md` | partly meets. Passes AC-ICP-2, 3, 4, 5, 8, 9, 10 by documented behavior. Fails AC-ICP-1 (cell 48 and trigger 48 at every level), AC-ICP-6 in part (`list` and `listitem` roles), AC-ICP-7 (no tooltip on cells) |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/views/IconPicker_Stylesheet.tdl` | Differences in [[#Dimensions and defaults]]: trigger 48 at all levels, spec 40, 32 and 28; cell 48 at all levels, spec 40 and 32 at compact and dense (AC-ICP-1); glyph 24 at dense, spec 20; layer padding 8 at dense, spec 4. Not settable from the project layer (no hook): the trigger gap 8, trigger and chevron icons 24, panel gap 8, cell 48 (`Item_Height`) and glyph 24, which are inline in `IconPicker_View.tdl` and `IconPickerPanel_View.tdl` |
-| tess-ui | Not built (component doc) | icon categories or tags, recently used icons, other file types (`.jpg`, `.webp`), a PNG's own colour, sizes other than 24 pixels |
+| tess-ui | Not built (component doc) | icon categories or tags, recently used icons, other file types (`.jpg`, `.webp`), a PNG's own color, sizes other than 24 pixels |
 | tess-shell | `tess-ui:apps/shell_config/src/tess_shell_config/widgets.py` (`IconWidget`), `Main_View.tdl` | partly meets: popup variant with the user Icons folder; the shell-vault specification asks for a searchable picker over the shipped set and the user Icons folder, which it does |
 | tre | none | not applicable |
 

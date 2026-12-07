@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-05
 updated: 2026-12-05
 tags: [component, shell, module, button]
-related: ["[[Confirm Popup]]", "[[Bar]]", "[[Button]]", "[[Popup]]", "[[Tooltip]]", "[[Progress Indicator]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Resource Meter]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0025 Shell outline and high contrast status colours, accent never text]]", "[[ADR-0029 Desktop density and type scale]]"]
+related: ["[[Confirm Popup]]", "[[Bar]]", "[[Button]]", "[[Popup]]", "[[Tooltip]]", "[[Progress Indicator]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Resource Meter]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0025 Shell outline and high contrast status colors, accent never text]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Bar]]", "[[Confirm Popup]]", "[[ADR-0029 Desktop density and type scale]]"]
 ---
 
@@ -48,7 +48,7 @@ The button states are those of the [[Button]] (hover, focus, pressed, disabled) 
 |---|---|---|
 | `IDLE` | the label (and icon) as a bar button; the tooltip shows the command text | label `on_surface` |
 | `RUNNING` | a circular indeterminate indicator replaces the leading icon (or sits before the label), the label stays, further presses do nothing, the button stays focusable (a Tab stop); tooltip `Running <command>` | indicator `primary` ([[Progress Indicator]]); the button content stays `on_surface` |
-| `RESULT_OK` | the glyph `mdi:check` for 3 s, then `IDLE`; tooltip `Done` | icon `success` plus the changed glyph and the tooltip word ([[ADR-0025 Shell outline and high contrast status colours, accent never text]]) |
+| `RESULT_OK` | the glyph `mdi:check` for 3 s, then `IDLE`; tooltip `Done` | icon `success` plus the changed glyph and the tooltip word ([[ADR-0025 Shell outline and high contrast status colors, accent never text]]) |
 | `RESULT_ERROR` | the glyph `mdi:alert-circle` for 3 s, then `IDLE`; tooltip `Exited with code N`, or `Could not start <program>: <reason>` when the process could not start | icon `error` plus the changed glyph and the tooltip words |
 | Disabled | the whole button at 38 percent of `on_surface`; no press | [[State Layers]] |
 
@@ -56,7 +56,7 @@ The module starts the command itself on a worker thread and waits for it, so all
 
 ## Tokens used
 
-Roles per the State table ([[Colour Roles]]); type: the Bar label role of the density (`label_large` at default and compact, `title_dense` at dense, [[Typography]], [[ADR-0029 Desktop density and type scale]]); shape: the bar item corner of [[Bar]]; spacing and density: [[Spacing and Density]].
+Roles per the State table ([[Color Roles]]); type: the Bar label role of the density (`label_large` at default and compact, `title_dense` at dense, [[Typography]], [[ADR-0029 Desktop density and type scale]]); shape: the bar item corner of [[Bar]]; spacing and density: [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -79,7 +79,7 @@ The hit area is the whole button, at least 24 by 24 dp ([[Spacing and Density]])
 | button | margin | - | N/A: the Bar places its items and sets the outer space | N/A: as in Default | N/A: as in Default | [[Bar]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Margin); tre: n/a: element absent in tre |
 | button | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] (icon or indicator to label) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Spacing); tre: n/a: element absent in tre |
 | button | border width | - | 0 | 0 | 0 | [[Bar]], design choice, [[ADR-0029 Desktop density and type scale]] (a bar button draws no border) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
-| button | border color | - | N/A: the button draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| button | border color | - | N/A: the button draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | button | corner radius | `shape.small` | 8 | 8 | 8 | [[Shape]], [[Bar]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | button | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Typography]], [[ADR-0029 Desktop density and type scale]] (dense is `title_dense`) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | button | icon size | - | 18 | 18 | 16 | [[Iconography]], [[Button]] (leading icon sizes) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Width, Height of the SVG block); tre: n/a: element absent in tre |
@@ -92,7 +92,7 @@ The hit area is the whole button, at least 24 by 24 dp ([[Spacing and Density]])
 - One row: optional icon or indicator, then the label; the label is one line and ends in an ellipsis at the end when the Bar slot is narrower than the text; the full label is in the accessible name and the tooltip ([[Tooltip]]).
 - The module width is constant across `IDLE`, `RUNNING` and the result states (the icon slot is always present), so the Bar does not shift. While the in-place confirmation is shown the item is as wide as the question and its two buttons need; that is the only width change.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press runs the command (`Confirm` false) or shows the confirmation (`Confirm` true); a press while `RUNNING` does nothing.
 - Keyboard: the button is a Tab stop; Enter and Space press it. In the in-place confirmation the initial focus is on Cancel; Enter presses the focused button; Escape cancels; after Run or Cancel focus returns to the button ([[Confirm Popup]] rules apply).
@@ -102,7 +102,7 @@ The hit area is the whole button, at least 24 by 24 dp ([[Spacing and Density]])
 - The command text is shown in the `IDLE` tooltip, in the confirmation and in the accessible description; it is never editable here.
 - A tooltip whose text is empty or only white space is not rendered ([[Tooltip]] AC-TIP-24, AC-RUN-13).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The button carries a tooltip with the command text in `IDLE`, `Running <command>` in `RUNNING`, `Done` after exit code 0, `Exited with code N` after another exit code and `Could not start <program>: <reason>` when the process did not start ([[ADR-0004 Tooltip rule]]: the tooltip belongs to the smallest control, this button). Version 1 has no overlay; the target form opens the [[Confirm Popup]].
 
@@ -114,7 +114,7 @@ The running indicator spins; under reduced motion it shows a still arc ([[Progre
 
 - Role `button`; name `Label`, with `, running` while `RUNNING`, `, done` after success and `, failed` after a failure (the suffix holds for the 3 s result cue); description `Runs: {Command}` truncated to 200 characters. These are not a live region: results are not announced in v1.
 - A press while `RUNNING` is not available: the button exposes `disabled` for the press and stays focusable so keyboard focus is not lost.
-- Contrast: the label 4.5:1 against the Bar surface; the result icons 3:1; `success` and `error` are never the text color ([[Colour Roles]] rule 12).
+- Contrast: the label 4.5:1 against the Bar surface; the result icons 3:1; `success` and `error` are never the text color ([[Color Roles]] rule 12).
 - Target size: at least 24 by 24 dp.
 
 ## Dark and light
@@ -165,5 +165,5 @@ All colors are roles and follow the scheme; the indicator and result icons keep 
 ## Sources
 
 - tess-shell module report and answers relayed by bot:Orchestrator (2026-12-05); not read from code.
-- [[Confirm Popup]], [[Bar]], [[Button]], [[Progress Indicator]], [[ADR-0025 Shell outline and high contrast status colours, accent never text]].
+- [[Confirm Popup]], [[Bar]], [[Button]], [[Progress Indicator]], [[ADR-0025 Shell outline and high contrast status colors, accent never text]].
 - WCAG 2.2 SC 1.4.1 Use of Color, SC 2.5.8 Target Size (Minimum).

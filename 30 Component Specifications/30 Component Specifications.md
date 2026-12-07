@@ -108,7 +108,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 ### Pickers and editors
 
 - [[File Dialog]]
-- [[Colour Picker]]
+- [[Color Picker]]
 - [[Font List]]
 - [[Icon Picker]]
 - [[Choice Picker]]
@@ -171,7 +171,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[Terminal]]
 - [[Node Graph]]
 
-### Engine surfaces and behaviours
+### Engine surfaces and behaviors
 
 - [[Application Window]]
 - [[Layer Window]]

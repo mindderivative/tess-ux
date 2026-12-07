@@ -39,7 +39,7 @@ Let the shell draw bars and panels at screen edges, reserve space, accept input 
 | Variant | Use | Differences |
 |---|---|---|
 | Bar | edge strip | anchored to one edge and both across; `exclusive_zone` equals its thickness; `keyboard` none or on_demand |
-| Panel | floating or attached surface | anchored to edges or centred; keyboard on_demand or exclusive |
+| Panel | floating or attached surface | anchored to edges or centered; keyboard on_demand or exclusive |
 | Launcher or dialog panel | opened by shortcut | `layer: overlay`, `keyboard: exclusive`, content-sized, role `dialog` |
 | OSD | transient indicator | click-through (`input_region` empty), no keyboard |
 | Content-sized | result lists that grow | `size: ("content", "content")` with `min_size` and `max_size` |
@@ -54,7 +54,7 @@ Let the shell draw bars and panels at screen edges, reserve space, accept input 
 
 ## Tokens used
 
-Background of the body: roles `surface` or `surface_container` ([[Colour Roles]]); shadow margin and corner radius by [[Elevation#Margin a layer window reserves for its shadow|Surface Shadow]], [[Shape]] and [[Elevation]]; padding 0 on the root and `space.*` steps inside; the root is transparent.
+Background of the body: roles `surface` or `surface_container` ([[Color Roles]]); shadow margin and corner radius by [[Elevation#Margin a layer window reserves for its shadow|Surface Shadow]], [[Shape]] and [[Elevation]]; padding 0 on the root and `space.*` steps inside; the root is transparent.
 
 ## Sizing and density
 
@@ -94,15 +94,15 @@ A layer window has no look of its own: the root is transparent. Rows below give 
 - Overflow: content past a fixed size is clipped; there is no scrolling of the surface itself.
 - Input: a transparent area that must not catch clicks is excluded by `input_region`; `auto` follows painted, hit-testable shapes, with rounded corners and the painted hit shape counted.
 
-## Behaviour
+## Behavior
 
 - Pointer: events as a window; a press on a bar does not move another window's keyboard focus.
 - Keyboard: `none` never gets keys; `on_demand` gets keys after a click; `exclusive` takes the keyboard on opening and nothing else gets keys until it closes. Escape closes an exclusive panel; Tab stays in the surface.
-- A surface that holds the keyboard exclusively cannot be left by a click elsewhere; it closes itself on the `active` event or by a 1 by 1 grabbing popup (engine behaviour); the click that dismisses is not delivered to what lies under it.
+- A surface that holds the keyboard exclusively cannot be left by a click elsewhere; it closes itself on the `active` event or by a 1 by 1 grabbing popup (engine behavior); the click that dismisses is not delivered to what lies under it.
 - Moving: `window_region: drag_margin` on a handle node moves a movable panel by its margins; only anchored edges move; margins clamp so the surface stays on its output. A keyboard alternative to drag is required (WCAG 2.2 SC 2.5.7): a movable panel offers a command or key to reposition it (not built).
 - Touch: as pointer.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Tooltips and menus of a bar are popups ([[Popup Window]], [[Popup]]); the bar surface does not enlarge for them. A tooltip opens after 500 ms of hover and at once on keyboard focus ([[ADR-0004 Tooltip rule]]).
 
@@ -124,7 +124,7 @@ Follows the scheme; the transparent root shows the desktop; text on bars keeps 4
 
 ## Defaults
 
-`layer` top, no anchor (centred), size (0, 0), `exclusive_zone` 0, `margin` 0, `keyboard` none, whole-surface input, transparent root with no padding or gap.
+`layer` top, no anchor (centered), size (0, 0), `exclusive_zone` 0, `margin` 0, `keyboard` none, whole-surface input, transparent root with no padding or gap.
 
 ## Acceptance criteria
 
@@ -144,7 +144,7 @@ Follows the scheme; the transparent root shows the desktop; text on bars keeps 4
 |---|---|---|
 | tess-shell | `tess-shell:src/tess_shell/surfaces/manager.py` (`_make_window`: namespace, layer, anchor, size, margin, `exclusive_zone`, `exclusive_edge`, `keyboard`, `input_region`; window node named from the surface; `dialog` role for exclusive panels), `tess-shell:src/tess_shell/surfaces/frame.py` | meets AC-LYW-1, 3, 4, 6 by construction; Movable Panel uses `drag_margin` (AC-LYW-7 not verified); no keyboard way to move a panel (fails AC-LYW-8); the surface min width has no key (tre `min_size` is not exposed), a project request |
 | tess-ui | none | not applicable |
-| tre | `tre:docs/reference/layer-window.md`, `tre:docs/guide/bars-and-panels.md`, `tre:crates/engine-platform/src/layer.rs` | meets by documented behaviour; content size is unreleased (TRE-REQ-022 at the time of reading) #needs-verification; screen position not given under Wayland |
+| tre | `tre:docs/reference/layer-window.md`, `tre:docs/guide/bars-and-panels.md`, `tre:crates/engine-platform/src/layer.rs` | meets by documented behavior; content size is unreleased (TRE-REQ-022 at the time of reading) #needs-verification; screen position not given under Wayland |
 
 ## Deviations from Material Design 3
 

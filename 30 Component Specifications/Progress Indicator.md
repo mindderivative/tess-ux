@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, communication, progress]
-related: ["[[Progress Indicator|Linear Progress Indicator]]", "[[Progress Indicator|Circular Progress Indicator]]", "[[Progress Indicator|Loading Indicator]]", "[[Progress Indicator|Progress Bar]]", "[[Loading States]]", "[[Notifications]]", "[[Button]]", "[[Snackbar]]", "[[Colour Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Tooltip]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
-depends_on: ["[[Colour Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]"]
+related: ["[[Progress Indicator|Linear Progress Indicator]]", "[[Progress Indicator|Circular Progress Indicator]]", "[[Progress Indicator|Loading Indicator]]", "[[Progress Indicator|Progress Bar]]", "[[Loading States]]", "[[Notifications]]", "[[Button]]", "[[Snackbar]]", "[[Color Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Tooltip]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+depends_on: ["[[Color Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]"]
 ---
 
 # Progress Indicator
@@ -58,7 +58,7 @@ A progress indicator has no hover, focus, pressed, selected or dragged state: it
 
 ## Tokens used
 
-Colour: `primary` (active indicator and stop indicator), `surface_container_highest` (linear track; Material Web latest). Shape: `full` for the active indicator's ends and the track (Material Web latest sets `corner-none` for the baseline linear and circular tokens and `corner-full` for the newer progress-indicator tokens; Tesserae uses `full`, a rounded end, as the 2023 specification does #needs-verification). Motion: determinate change `medium1` (250 ms) with `standard`; indeterminate cycles in the table of Motion. See [[Colour Roles]], [[Shape]], [[Motion]].
+Color: `primary` (active indicator and stop indicator), `surface_container_highest` (linear track; Material Web latest). Shape: `full` for the active indicator's ends and the track (Material Web latest sets `corner-none` for the baseline linear and circular tokens and `corner-full` for the newer progress-indicator tokens; Tesserae uses `full`, a rounded end, as the 2023 specification does #needs-verification). Motion: determinate change `medium1` (250 ms) with `standard`; indeterminate cycles in the table of Motion. See [[Color Roles]], [[Shape]], [[Motion]].
 
 | Token | Value | Source |
 |---|---|---|
@@ -67,7 +67,7 @@ Colour: `primary` (active indicator and stop indicator), `surface_container_high
 | `md.comp.progress-indicator.stop-indicator-size` | 4 dp | same |
 | `md.comp.circular-progress-indicator.active-indicator-width` | 4 dp | [latest `_md-comp-circular-progress-indicator.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-circular-progress-indicator.scss) |
 | `md.comp.circular-progress-indicator.size` | 40 dp | same |
-| linear and circular colour | `primary`; linear track `surface_container_highest` | same |
+| linear and circular color | `primary`; linear track `surface_container_highest` | same |
 
 ## Sizing and density
 
@@ -109,19 +109,19 @@ The bar thickness is fixed; the ring size and stroke follow the density level (S
 ## Layout and overflow
 
 - A bar fills the width its container gives it, or the caller's width; it never wraps and it keeps its thickness when the width shrinks. Minimum useful width 48 dp; below it the caller shows the ring.
-- A ring keeps a square box; it is centred in the space given and never clipped by the box (stroke inside the box).
-- A bar inside a row is vertically centred in the row; a ring beside text is centred on the text line box within 1 px (see [[10 Layout Overflow and Scrolling]]).
+- A ring keeps a square box; it is centered in the space given and never clipped by the box (stroke inside the box).
+- A bar inside a row is vertically centered in the row; a ring beside text is centered on the text line box within 1 px (see [[10 Layout Overflow and Scrolling]]).
 - Right-to-left: a linear bar fills from the end edge.
-- A ring over content (a buffering ring on a picture) is centred on the content, and the content below does not shift.
+- A ring over content (a buffering ring on a picture) is centered on the content, and the content below does not shift.
 
-## Behaviour
+## Behavior
 
 - Pointer, keyboard, touch: none. The indicator is hit-test transparent and not in the Tab order. A cancel action is a separate [[Button]] beside it.
 - Value changes: determinate eases to the new value over 250 ms (`medium1`, `standard`); a value that goes backwards snaps (no reverse animation) so the bar never appears to unfill slowly.
 - Switching from indeterminate to determinate settles to the determinate look without a jump larger than 1 px; the reverse restarts the sweep from the start.
 - Show and hide rule (design choice #needs-verification-as-design-choice): an indicator that appears for an operation expected under 1 s is delayed by 300 ms and not shown if the operation ends first; once shown, it stays at least 500 ms so it does not flash.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The indicator carries no tooltip ([[ADR-0004 Tooltip rule]]). A control that shows a ring in place of its icon keeps its own tooltip. The indicator opens no overlay.
 
@@ -134,7 +134,7 @@ The indicator carries no tooltip ([[ADR-0004 Tooltip rule]]). A control that sho
 | Linear indeterminate two-bar sweep | 1900 ms per bar, second bar 650 ms behind | tess-ui (`TWO_BARS`), approximates MD3 #needs-verification |
 | Circular indeterminate turn | 1568 ms per turn, arc length changes over 666 ms | tess-ui (`TURN_MS`, `ARC_MS`) |
 
-Reduced motion. When the OS preference is on ([[Motion]], rule 4; [[14 Accessibility Basics]]), an indeterminate indicator is drawn still, with no movement: a linear bar is a bar of 40 percent of the track width, centred; a ring is an arc of 25 percent of the circle (90 degrees) at 12 o'clock. It stays exposed as busy. This note takes the stricter of the two options that [[Motion]] rule 4 permits (animation may continue when it is the only sign of activity): the baseline is still, because the busy state is also exposed to assistive technology and a moving element lasting over 5 s with no stop control fails [WCAG 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide) unless the essential-activity exception applies. A project may keep the motion only by a named entry in [[Deviations from MD3]]. A determinate change under reduced motion draws the new value on the next frame.
+Reduced motion. When the OS preference is on ([[Motion]], rule 4; [[14 Accessibility Basics]]), an indeterminate indicator is drawn still, with no movement: a linear bar is a bar of 40 percent of the track width, centered; a ring is an arc of 25 percent of the circle (90 degrees) at 12 o'clock. It stays exposed as busy. This note takes the stricter of the two options that [[Motion]] rule 4 permits (animation may continue when it is the only sign of activity): the baseline is still, because the busy state is also exposed to assistive technology and a moving element lasting over 5 s with no stop control fails [WCAG 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide) unless the essential-activity exception applies. A project may keep the motion only by a named entry in [[Deviations from MD3]]. A determinate change under reduced motion draws the new value on the next frame.
 
 The cycle never flashes more than 3 times a second ([WCAG 2.3.1](https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold)).
 
@@ -145,7 +145,7 @@ The cycle never flashes more than 3 times a second ([WCAG 2.3.1](https://www.w3.
 - Name: required (AC-PRG-6). The label states the process ("Downloading update"), never "progress". An indicator inside a busy button takes the button's name and sets the button `busy` ([[Button]]).
 - Announcements: no announcement per tick; a determinate indicator is not a live region. The end of the process is announced once, politely, by the caller ([[Notifications]], [[Accessibility Rules]] AR-26). Assertive is never used for progress.
 - Contrast: active indicator against the track and against the surface at least 3 to 1 ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)). `primary` on `surface` is 6.1 to 1 in light (computed for this note from #6750A4 on #FEF7FF); the 38 percent buffer bar is decorative.
-- Colour is not the only cue: the length or the motion carries the state.
+- Color is not the only cue: the length or the motion carries the state.
 
 ## Dark and light
 
@@ -161,13 +161,13 @@ Roles only. The track `surface_container_highest` is lighter than the surface in
 - [ ] AC-PRG-2 (pixel check): a determinate linear indicator at value 0.4 in a 240 dp track paints the active bar 96 dp long (within 1 px) from the start edge with rounded ends, the track behind in `surface_container_highest`; value 0 paints no bar and value 1 paints the full track length. Pass: edge columns equal.
 - [ ] AC-PRG-3 (pixel check): a determinate ring at value 0.25 paints an arc from 12 o'clock to 3 o'clock; with a track, the gap between the arc end and the track start is 4 dp. Pass: sampled angles within 3 degrees; gap within 1 px.
 - [ ] AC-PRG-4 (scripted input): set the value 0.2, then 0.8: the painted length reaches 0.8 no earlier than 250 ms and no later than 250 ms plus 2 frames; set 0.8, then 0.3: the bar reaches 0.3 on the next frame. Pass: frame times equal.
-- [ ] AC-PRG-5 (scripted input): with reduced motion on, an indeterminate bar and ring are drawn still: two frames 500 ms apart are pixel-identical, the bar is 40 percent of the track and centred, the ring arc is 90 degrees at 12 o'clock. With reduced motion off the frames differ. Pass: frame diff 0 and nonzero respectively.
+- [ ] AC-PRG-5 (scripted input): with reduced motion on, an indeterminate bar and ring are drawn still: two frames 500 ms apart are pixel-identical, the bar is 40 percent of the track and centered, the ring arc is 90 degrees at 12 o'clock. With reduced motion off the frames differ. Pass: frame diff 0 and nonzero respectively.
 - [ ] AC-PRG-6 (AT tree assertion): determinate: role `progressbar`, non-empty name, `value_min` 0, `value_max` 1 (or the project range), `value` equal to the value, `value_text` "40%" for 0.4, not busy. Indeterminate: role `progressbar`, non-empty name, busy true, no value. Pass: all equal.
 - [ ] AC-PRG-7 (scripted input): a value change produces zero announcements; the end of the process produces exactly one polite announcement from the caller. Pass: the announce queue length equals 0 during, 1 after.
 - [ ] AC-PRG-8 (contrast script): `primary` against `surface_container_highest`, and against `surface`, at least 3 to 1 in light, dark and high contrast. Pass: no ratio below 3.
 - [ ] AC-PRG-9 (scripted input): a pointer press and the Tab key pass through the indicator: it takes no focus, no event handler runs, and the element beneath receives the press. Pass: the Tab sequence excludes it and the lower element's event count is 1.
 - [ ] AC-PRG-10 (scripted input): an operation that ends within 200 ms shows no indicator; one that runs 3 s shows it from 300 ms (within 2 frames) and keeps it at least 500 ms after it was shown. Pass: visibility times equal.
-- [ ] AC-PRG-11 (token test): the shell `ProgressBar` track and fill use role colours `surface_container_highest` and `primary` (no `outline` for the track), the fill width equals clamp((value minus min) over (max minus min), 0, 1) of the track width and stays inside the track. Pass: values equal; fill at most the track width for any input.
+- [ ] AC-PRG-11 (token test): the shell `ProgressBar` track and fill use role colors `surface_container_highest` and `primary` (no `outline` for the track), the fill width equals clamp((value minus min) over (max minus min), 0, 1) of the track width and stays inside the track. Pass: values equal; fill at most the track width for any input.
 - [ ] AC-PRG-12 (scripted input): switching from indeterminate to determinate and back leaves no frame in which the bar exceeds the track or jumps by more than 1 px. Pass: max frame-to-frame jump at most 1 px apart from the intended motion.
 
 ## Status in code
@@ -204,8 +204,8 @@ Evidence: [[Gaps and Contradictions]] (no indeterminate or circular progress in 
 
 ## Sources
 
-- [Material Web linear progress tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-linear-progress-indicator.scss): active indicator height 4 px, track height 4 px, colours `primary`, `surface-container-highest`, shapes `corner-none`. Verified 2026-11-21.
-- [Material Web circular progress tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-circular-progress-indicator.scss): width 4 px, size 40 px. [progress-indicator-linear](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-progress-indicator-linear.scss): track and active indicator space 4 px, stop indicator 4 px, thick 8 px, wave amplitude 3 px and wavelength 40 px (Expressive). [progress-indicator](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-progress-indicator.scss): track colour `secondary-container`, shapes `corner-full` (a newer set that conflicts with the linear and circular files: #needs-verification).
+- [Material Web linear progress tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-linear-progress-indicator.scss): active indicator height 4 px, track height 4 px, colors `primary`, `surface-container-highest`, shapes `corner-none`. Verified 2026-11-21.
+- [Material Web circular progress tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-circular-progress-indicator.scss): width 4 px, size 40 px. [progress-indicator-linear](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-progress-indicator-linear.scss): track and active indicator space 4 px, stop indicator 4 px, thick 8 px, wave amplitude 3 px and wavelength 40 px (Expressive). [progress-indicator](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-progress-indicator.scss): track color `secondary-container`, shapes `corner-full` (a newer set that conflicts with the linear and circular files: #needs-verification).
 - [Material Components Android progress indicators](https://github.com/material-components/material-components-android/blob/master/docs/components/ProgressIndicator.md): track thickness 4 dp, gap 4 dp, spinner size 40 dp, `showDelay`, corner radius 50 percent.
 - [WAI-ARIA 1.2 progressbar](https://www.w3.org/TR/wai-aria-1.2/#progressbar); [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 1.4.1, 1.4.11, 2.2.2, 2.3.1, 4.1.3.
 - The 38 percent buffer opacity (alpha 96 of 255 is 0.376) and the 1500, 1900 and 1568 ms cycles are tess-ui values; the m3.material.io page could not be fetched #needs-verification.

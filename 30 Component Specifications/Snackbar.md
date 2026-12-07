@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, communication, snackbar, live-region]
-related: ["[[Banner]]", "[[Notifications]]", "[[Notifications|Notification Window]]", "[[12 Overlays#Layers and routes|Layer]]", "Timers", "[[Button]]", "[[Icon Button]]", "[[Dialog]]", "[[Popup]]", "[[Tooltip]]", "[[Colour Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]"]
-depends_on: ["[[12 Overlays]]", "[[Colour Roles]]", "[[Elevation]]", "[[Motion]]"]
+related: ["[[Banner]]", "[[Notifications]]", "[[Notifications|Notification Window]]", "[[12 Overlays#Layers and routes|Layer]]", "Timers", "[[Button]]", "[[Icon Button]]", "[[Dialog]]", "[[Popup]]", "[[Tooltip]]", "[[Color Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]"]
+depends_on: ["[[12 Overlays]]", "[[Color Roles]]", "[[Elevation]]", "[[Motion]]"]
 ---
 
 # Snackbar
@@ -40,7 +40,7 @@ Confirm what the app did ("Note saved"), offer an immediate undo or retry, and r
 | Two lines | message of two lines | container grows to fit, 64 dp at default |
 | With action | undo, retry, view | action button after the text; duration 10 s |
 | With close | the message may stay until dismissed | close icon button at the end; required for an untimed snackbar |
-| Centred | narrow windows or centred layouts | horizontally centred instead of at the start |
+| Centered | narrow windows or centered layouts | horizontally centered instead of at the start |
 
 MD3 also describes a longer action layout below the text for long labels; it is not specified here #needs-verification.
 
@@ -61,12 +61,12 @@ MD3 also describes a longer action layout below the text for long labels; it is 
 
 | Part | Token | Value |
 |---|---|---|
-| Container colour | `md.comp.snackbar.container.color` | `inverse_surface` (#322F35 light, #E6E0E9 dark) |
+| Container color | `md.comp.snackbar.container.color` | `inverse_surface` (#322F35 light, #E6E0E9 dark) |
 | Container elevation | `container.elevation` | `level_3` (6 dp, see [[Elevation]]) |
 | Container shape | `container.shape` | `extra_small`, 4 dp ([[Shape]]) |
 | Single-line height | `with-single-line.container.height` | 48 dp |
 | Two-line height | `with-two-lines.container.height` | 68 dp (see Sizing and density) |
-| Icon size and colour | `icon.size`, `icon.color` | 24 dp, `inverse_on_surface` |
+| Icon size and color | `icon.size`, `icon.color` | 24 dp, `inverse_on_surface` |
 | Supporting text | `supporting-text.*` | `body_medium` 14/20, `inverse_on_surface` |
 | Action label | `action.label-text.*` | `label_large` 14/20, 500, `inverse_primary` |
 
@@ -111,23 +111,23 @@ Heights follow Sizing and density (two lines 64, not the MD3 68). Gap values fol
 
 ## Layout and overflow
 
-- Position: inside the window, above the content, at the bottom edge, `margin` from the edge, at the start side (left in left-to-right locales) or centred. It sits in an in-window layer ([[12 Overlays#Layers and routes|Layer]]); it is clipped to the window, never a separate window ([[12 Overlays]]).
-- Text wraps at word boundaries to at most 2 lines; a third line is truncated with an ellipsis and the full text stays in the accessible name. The text width is the container width minus paddings minus the action and close controls. Text is vertically centred in the container within 1 px for one line.
+- Position: inside the window, above the content, at the bottom edge, `margin` from the edge, at the start side (left in left-to-right locales) or centered. It sits in an in-window layer ([[12 Overlays#Layers and routes|Layer]]); it is clipped to the window, never a separate window ([[12 Overlays]]).
+- Text wraps at word boundaries to at most 2 lines; a third line is truncated with an ellipsis and the full text stays in the accessible name. The text width is the container width minus paddings minus the action and close controls. Text is vertically centered in the container within 1 px for one line.
 - Action label: one line, at most 1 word to 3 words; a label longer than the available space truncates with an ellipsis and keeps its full name.
 - Focus not obscured: if the control that has keyboard focus lies under the snackbar rectangle, the snackbar moves up by its own height plus 8 dp until the control is fully visible, or hides, so the focused control is never covered ([WCAG 2.4.11](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum)) #needs-verification-as-design-choice.
 - Lifting above a floating action button or a bottom bar is not built in tess-ui; the spec requires it where those elements exist (the snackbar never covers them).
 
-## Behaviour
+## Behavior
 
 - Duration. A snackbar with text only stays 4000 ms; one with an action stays 10000 ms. A caller may set a duration from 4000 to 10000 ms, or untimed with a close control. The range comes from Compose Material 3: `SnackbarDuration.Short` is 4000 ms, `Long` is 10000 ms, and `Indefinite` stays until dismissed or replaced ([source](https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/SnackbarHost.kt), `toMillis`, verified 2026-11-21). Material Components Android presets are shorter (`LENGTH_SHORT` 1500 ms, `LENGTH_LONG` 2750 ms, in `SnackbarManager.java`); Tesserae takes the Compose figures because a desktop user reads while their pointer is elsewhere and [WCAG 2.2.1](https://www.w3.org/TR/WCAG22/#timing-adjustable) asks for enough time. The statement "4 to 10 seconds" in the Material Design 3 guidelines is not readable by tools: #needs-verification.
 - The timer is a project timer (Timers); it stops while the pointer is over the snackbar or keyboard focus is inside it, and restarts at the full duration when the pointer leaves or focus leaves.
 - One at a time. At most one snackbar is visible per window. A new message waits in a first-in first-out queue and shows when the current one has closed; no gap longer than 100 ms between them. A message with the same `id` as the visible or a queued one replaces it. A queue of more than 5 drops the oldest message that has no action. Rationale: MD3 and Material Components show one snackbar at a time ([Android docs](https://github.com/material-components/material-components-android/blob/master/docs/components/Snackbar.md): "Only one snackbar will be shown at a time"), but the Android library dismisses the old one on a new `show`; Tesserae queues so that a result is not lost.
 - Dismissal: timeout, the action (runs the action then closes), the close control, a replacing message. A press elsewhere in the window does not dismiss it and is not consumed by it. Escape while focus is inside it dismisses it and returns focus to the control that had it.
 - Keyboard. The snackbar is not modal and takes no focus when it appears, so typing is not interrupted. An action must still be reachable: while a snackbar with an action or close control is visible, its controls are the last stops of the window's Tab cycle, and the chord Alt+Shift+N moves focus to the current snackbar's action ([[ADR-0019 Banner and snackbar focus chords]]). Without this a keyboard user cannot undo (WCAG 2.1.1). Alt+Shift+N is a proposed default: a collision check against the shell's shortcut map and the application's own map is required before a project adopts it, and the chord table of [[11 Interaction]] lists it as proposed.
-- Touch: swipe to dismiss is MD3 behaviour and is not built; where touch is the primary input it is required (swipe toward the nearest window edge dismisses).
+- Touch: swipe to dismiss is MD3 behavior and is not built; where touch is the primary input it is required (swipe toward the nearest window edge dismisses).
 - The action runs once per snackbar; after it runs the snackbar closes and the action text is not shown again for the same message.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The snackbar carries no tooltip ([[ADR-0004 Tooltip rule]]). Its close control, an icon-only button, carries the tooltip "Close". It is a non-modal in-window layer: no scrim, not dismissed by outside press, below tooltips, popups and dialogs in the stacking order ([[12 Overlays]]: snackbars are layer 2 of the stacking table, above content). A dialog hides it or shows above it; a snackbar never shows above a modal scrim.
 
@@ -152,7 +152,7 @@ Reduced motion: appears and disappears in one frame, no slide ([[Motion]], rule 
 
 ## Dark and light
 
-Roles only. `inverse_surface` is dark in light theme and light in dark theme, so the snackbar always contrasts with the page. High contrast adds a 1 dp `outline` stroke ([[Colour Roles]]).
+Roles only. `inverse_surface` is dark in light theme and light in dark theme, so the snackbar always contrasts with the page. High contrast adds a 1 dp `outline` stroke ([[Color Roles]]).
 
 ## Defaults
 

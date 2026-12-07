@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-07
 updated: 2026-12-07
 tags: [component, module, bar, session, menu]
-related: ["[[Bar]]", "[[Icon Button]]", "[[Menu]]", "[[Menu Item]]", "[[Menu Bar]]", "[[Popup]]", "[[Run Button]]", "[[Confirm Popup]]", "[[Dialog]]", "[[Button]]", "[[Tooltip]]", "[[Battery Module]]", "[[Tray Module]]", "[[Keyboard Navigation]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[14 Accessibility Basics]]"]
+related: ["[[Bar]]", "[[Icon Button]]", "[[Menu]]", "[[Menu Item]]", "[[Menu Bar]]", "[[Popup]]", "[[Run Button]]", "[[Confirm Popup]]", "[[Dialog]]", "[[Button]]", "[[Tooltip]]", "[[Battery Module]]", "[[Tray Module]]", "[[Keyboard Navigation]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[14 Accessibility Basics]]"]
 depends_on: ["[[Bar]]", "[[Menu]]", "[[Run Button]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0027 Shell popup and tooltip fade]]"]
 ---
 
@@ -22,7 +22,7 @@ Give the user one always-findable place to leave the session, lock the screen or
 ## When to use and not
 
 - Use when: a Bar needs session and power commands for a person at the machine.
-- Do not use when: a single fixed command is wanted (use a [[Run Button]]); the choice is among arbitrary commands ([[Menu]]); the user must see unsaved documents or inhibitors (that is the session manager's job, see Behaviour).
+- Do not use when: a single fixed command is wanted (use a [[Run Button]]); the choice is among arbitrary commands ([[Menu]]); the user must see unsaved documents or inhibitors (that is the session manager's job, see Behavior).
 - The module never hides: a Bar that carries it always shows it, so the way out of the session is never missing.
 
 ## Anatomy
@@ -30,7 +30,7 @@ Give the user one always-findable place to leave the session, lock the screen or
 1. Button: an icon-only [[Icon Button]] (standard variant) in the Bar, icon from the key `Icon` (default `mdi:power`), role `button`, carries the tooltip.
 2. Menu: a [[Menu]] popup opened by the button, entries in the order below.
 3. Entry: [[Menu Item]] with a leading icon, the label and an underlined mnemonic letter. Divider between the three groups.
-4. Confirmation: in the same popup, replacing the entries: the question, a Cancel button and the action button (see Behaviour).
+4. Confirmation: in the same popup, replacing the entries: the question, a Cancel button and the action button (see Behavior).
 
 | Entry | Action name | Icon | Mnemonic | Asks by default (`Confirm`) | Availability source |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ The icon is the one named by `Icon` (default `mdi:power`) in every state, at eve
 
 ## Tokens used
 
-[[Colour Roles]]: icon `on_surface_variant`; menu container `surface_container`; labels `on_surface`; the confirm action button is a filled [[Button]] (`primary`, `on_primary`) as in [[Confirm Popup]]. Type: the Menu entry roles of the density ([[Typography]], [[ADR-0029 Desktop density and type scale]]). Shape `shape.full` for the button, `shape.extra_small` for the menu ([[Shape]]); elevation `elevation.level2` for the menu ([[Elevation]]); motion per [[ADR-0027 Shell popup and tooltip fade]].
+[[Color Roles]]: icon `on_surface_variant`; menu container `surface_container`; labels `on_surface`; the confirm action button is a filled [[Button]] (`primary`, `on_primary`) as in [[Confirm Popup]]. Type: the Menu entry roles of the density ([[Typography]], [[ADR-0029 Desktop density and type scale]]). Shape `shape.full` for the button, `shape.extra_small` for the menu ([[Shape]]); elevation `elevation.level2` for the menu ([[Elevation]]); motion per [[ADR-0027 Shell popup and tooltip fade]].
 
 ## Sizing and density
 
@@ -130,7 +130,7 @@ The button takes the standard [[Icon Button]] values and the entries the [[Menu]
 - Placement: against the button rectangle with the Popup gap, on the side away from the screen edge the Bar is on (below a top Bar, above a bottom Bar), slid to stay inside the output ([[Popup]]).
 - The confirmation replaces the entries in the same popup, same anchor and width; the popup grows only in height.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the button opens the menu; a second press closes it. Hover opens nothing. A press on an action that is not in `Confirm` (by default Lock and Suspend) runs it at once and closes the menu. A press on an action that is in `Confirm` (by default Log out, Hibernate, Restart and Shut down) shows the confirmation and runs nothing. A press outside closes the menu and is consumed ([[Popup]]).
 - Keyboard: the button is a Tab stop (or reached by Shortcut Mode); Enter and Space open the menu with the first enabled entry highlighted. Down, Up, Home and End move over the enabled entries and wrap ([[Menu]]). A mnemonic letter (L, o, S, H, R, d, case-insensitive; each is a letter of its label and underlined there) runs its entry as Enter would, so a confirmed action shows its confirmation; a disabled entry's letter does nothing. Mnemonics replace the first-letter typeahead of the Menu in this menu, so each letter is unique. Escape closes the menu and focus returns to the button. Tab closes the menu.
@@ -141,7 +141,7 @@ The button takes the standard [[Icon Button]] values and the entries the [[Menu]
 - Failure: when the service refuses or the call fails, the menu closes, one warning goes to the log and one polite announcement says `Could not <action>`; no modal and no toast #needs-verification-as-design-choice.
 - Touch: a tap opens the menu and runs an entry as a press; the entries are at least 24 dp high and 48 dp in a touch context.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The button has the one tooltip, `Power`, equal to its accessible name ([[ADR-0004 Tooltip rule]]): 500 ms hover delay, at once on keyboard focus, dismissed on press. While the menu is open no tooltip shows. Entries show no tooltip ([[Menu Item]]). The menu is a non-modal [[Popup]] with a keyboard grab, closed by outside press, Escape or a pick; the confirmation is inside that popup, never a second layer.
 
@@ -154,8 +154,8 @@ The popup opens with the shell fade (default 200 ms, no slide) and closes at onc
 - Button: role `button`, name `Power`, `expanded` false or true, popup kind menu (`haspopup` is a request if the engine lacks it #needs-verification). The icon is decorative and hidden from assistive technology.
 - Menu: role `menu` named `Power`; entries `menuitem`, each with a name equal to its label; disabled entries expose `disabled`; dividers are `separator`. The mnemonic is exposed as the entry's access key and the underline is not the only cue ([[Menu Bar]]).
 - Confirmation: role today `group` named `Confirm: Shut down` (the action's name); a candidate role `alertdialog` is a request to tre, not a promise. On showing it, focus is on the `Cancel` button and one polite announcement `Confirm: Shut down` is made; the question text is the group's description; the buttons are `button` named `Cancel` and the action name. When `Confirm_Timeout` ends it, one polite announcement `Canceled: Shut down` is made.
-- Keys: as Behaviour; focus never leaves the popup until it closes and then returns to the button (WCAG 2.2 SC 2.4.3, 2.1.2).
-- Contrast: label and icons at least 4.5 to 1 and non-text at least 3 to 1 on `surface_container` and on the highlighted entry; disabled entries are exempt but stay distinguishable by more than color ([[Colour Roles]]).
+- Keys: as Behavior; focus never leaves the popup until it closes and then returns to the button (WCAG 2.2 SC 2.4.3, 2.1.2).
+- Contrast: label and icons at least 4.5 to 1 and non-text at least 3 to 1 on `surface_container` and on the highlighted entry; disabled entries are exempt but stay distinguishable by more than color ([[Color Roles]]).
 - Targets: at least 24 by 24 dp (WCAG 2.2 SC 2.5.8).
 
 ## Dark and light

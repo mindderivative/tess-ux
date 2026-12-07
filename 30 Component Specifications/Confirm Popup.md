@@ -6,8 +6,8 @@ owner: phil
 created: 2026-12-04
 updated: 2026-12-04
 tags: [component, popup, shell, module, confirmation]
-related: ["[[Popup]]", "[[Dialog]]", "[[Button]]", "[[Progress Indicator]]", "[[Tooltip]]", "[[12 Overlays]]", "[[Focus Ring]]", "[[State Layers]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[Iconography]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics]]", "[[Error States]]", "[[Loading States]]", "[[Deviations from MD3]]"]
-depends_on: ["[[ADR-0029 Desktop density and type scale]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0025 Shell outline and high contrast status colours, accent never text]]", "[[ADR-0004 Tooltip rule]]"]
+related: ["[[Popup]]", "[[Dialog]]", "[[Button]]", "[[Progress Indicator]]", "[[Tooltip]]", "[[12 Overlays]]", "[[Focus Ring]]", "[[State Layers]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[Iconography]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics]]", "[[Error States]]", "[[Loading States]]", "[[Deviations from MD3]]"]
+depends_on: ["[[ADR-0029 Desktop density and type scale]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0025 Shell outline and high contrast status colors, accent never text]]", "[[ADR-0004 Tooltip rule]]"]
 ---
 
 # Confirm Popup
@@ -23,7 +23,7 @@ A button that runs a shell command can do harm by one stray press. When the modu
 
 - Use when: a Run-command button has `Confirm: true` (`Confirm` is a BOOL, default false).
 - Do not use when: the answer must block the whole application or carries a form ([[Dialog]], modal). Do not use it for a hint ([[Tooltip]]) or for a list of commands ([[Menu]]).
-- The result of the command is not shown here: the result cue belongs to the bar button (see Behaviour).
+- The result of the command is not shown here: the result cue belongs to the bar button (see Behavior).
 
 ## Anatomy
 
@@ -47,14 +47,14 @@ Module keys (named only, TDL style): `Label`, `Command`, `Confirm` (BOOL, defaul
 |---|---|---|
 | Closed | not drawn | not applicable |
 | Open | container drawn, focus on Cancel | container `surface_container`, elevation `elevation.level2`; [[ADR-0027 Shell popup and tooltip fade]] |
-| Cancel and Run hover, focus, pressed | State layer over the button | 8, 10, 10 percent ([[ADR-0009 State layer percentages]]) in `primary` (Cancel text colour `primary`, Run content `on_primary`) |
+| Cancel and Run hover, focus, pressed | State layer over the button | 8, 10, 10 percent ([[ADR-0009 State layer percentages]]) in `primary` (Cancel text color `primary`, Run content `on_primary`) |
 | Focus | [[Focus Ring]] on the focused button | `secondary` ring, per [[Focus Ring]] |
 | Run activated | popup closes at once; the command starts | the bar button enters `RUNNING` |
 | Bar button `RUNNING` | label stays; a circular indeterminate indicator replaces the leading glyph; the button is disabled for pressing | `primary` indicator ([[Progress Indicator]]); disabled content `on_surface` at 38 percent per [[Button]] |
-| Bar button `RESULT_OK` | check icon for 3 s, then `IDLE` | icon `success` plus the word in the tooltip ([[ADR-0025 Shell outline and high contrast status colours, accent never text]]) |
+| Bar button `RESULT_OK` | check icon for 3 s, then `IDLE` | icon `success` plus the word in the tooltip ([[ADR-0025 Shell outline and high contrast status colors, accent never text]]) |
 | Bar button `RESULT_ERROR` | alert icon for 3 s, then `IDLE`; tooltip `Exited with code N` | icon `error` plus the tooltip text and the changed glyph shape |
 
-Colour never stands alone: the result icons differ in shape and the tooltip carries words (WCAG 2.2 SC 1.4.1). The text of the label stays `on_surface`.
+Color never stands alone: the result icons differ in shape and the tooltip carries words (WCAG 2.2 SC 1.4.1). The text of the label stays `on_surface`.
 
 ## Tokens used
 
@@ -107,7 +107,7 @@ Rows marked design choice carry #needs-verification-as-design-choice and follow 
 - Command text: wraps at the width, ellipsis after line 2; it is selectable text only through the description, not by pointer in v1.
 - Actions are right-aligned, Cancel left of Run. Placement is the [[Popup]] rule (flip, 8 dp edge margin).
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on Cancel closes without running; a press on Run runs once; a press outside the popup closes it and is consumed (nothing runs).
 - Keyboard: on open focus is on Cancel (safe action, the [[Dialog]] initial-focus rule for a not easily reversible action). Tab and Shift+Tab cycle Cancel, Run within the popup. Enter or Space activates the focused button. Escape cancels. Focus returns to the bar button on every close.
@@ -116,7 +116,7 @@ Rows marked design choice carry #needs-verification-as-design-choice and follow 
 - Running: the bar button shows a circular indeterminate indicator ([[Progress Indicator]]), keeps its label and refuses presses until the command ends. Result: for 3 s the bar button shows a check (success) or an alert icon (error) and its tooltip reads `Exited with code N` (`Exited with code 0` on success); afterwards it returns to `IDLE`. The result cue is the button's, not the popup's: the popup is already closed, and no toast or notification is raised ([[Loading States]], [[Error States]]).
 - Touch: as pointer.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The command text carries a tooltip with the full command when it is truncated ([[ADR-0004 Tooltip rule]]: the tooltip belongs to the smallest control). The bar button tooltip shows the result text during the 3 s result cue. The popup is non-modal, exclusive (opening another popup closes it), and closes on an outside press, on Escape and on the opener losing visibility. Tooltips inside it show above it ([[12 Overlays]]).
 
@@ -126,11 +126,11 @@ Fade in and out 200 ms ([[ADR-0027 Shell popup and tooltip fade]]); no slide. Re
 
 ## Accessibility
 
-- Role: the container has role `dialog` (the tre role list has `dialog` and `alert` but no `alertdialog`); its accessible name is the heading (the button `Label`) and its description is `Confirm_Text`. Choice: `dialog`, not `alert`, because the popup is user-opened and non-modal. #needs-verification (AT behaviour of `dialog` on Orca/KDE).
+- Role: the container has role `dialog` (the tre role list has `dialog` and `alert` but no `alertdialog`); its accessible name is the heading (the button `Label`) and its description is `Confirm_Text`. Choice: `dialog`, not `alert`, because the popup is user-opened and non-modal. #needs-verification (AT behavior of `dialog` on Orca/KDE).
 - Buttons: Cancel and Run have role `button`, names `Cancel` and `Run`. The command node has role `text` with the full command as description.
 - Announcements: opening announces the heading and `Confirm_Text` through the dialog name and description; there is no extra live region. The result of the command is exposed as the bar button tooltip and description, not as an announcement or toast.
-- Keys: Tab, Shift+Tab, Enter, Space, Escape as in Behaviour ([[Keyboard Navigation]]).
-- Contrast: text 4.5:1 and the result icons 3:1 against the surface; `success` and `error` are never the text colour (Colour Roles rule 12).
+- Keys: Tab, Shift+Tab, Enter, Space, Escape as in Behavior ([[Keyboard Navigation]]).
+- Contrast: text 4.5:1 and the result icons 3:1 against the surface; `success` and `error` are never the text color (Color Roles rule 12).
 - Targets: buttons at least 24 dp (`target.min`) at every density.
 
 ## Dark and light
@@ -164,9 +164,9 @@ Roles only, no literals; the mode follows the system ([[Theme Following the Syst
 - [ ] AC-CNF-12 (AT tree assertion): the container has role `dialog`, name equal to the button `Label`, description equal to `Confirm_Text`; Cancel and Run have role `button`; no live region is created on open.
 - [ ] AC-CNF-13 (geometry check): width is 280 dp for a short text and never below 240 or above 360; button heights are 40, 32 and 28 dp at default, compact and dense; the popup lies at least 8 dp inside the output edge. Pass: all measures equal.
 - [ ] AC-CNF-14 (token test): the popup takes the density of its opener: with the bar button at dense, the buttons are 28 dp and the message role is `body_dense`.
-- [ ] AC-CNF-15 (pixel check): fade is 200 ms; under reduced motion the popup appears in one frame; success and error icons differ in shape in a greyscale render.
+- [ ] AC-CNF-15 (pixel check): fade is 200 ms; under reduced motion the popup appears in one frame; success and error icons differ in shape in a grayscale render.
 - [ ] AC-CNF-16 (contrast script): heading, message and command text against `surface_container` at least 4.5:1, result icons at least 3:1 in Light, Dark and High_Contrast.
-- [ ] AC-CNF-17 (review): the module `.tdl` defines no popup colour or size literal; all values resolve to tokens in the table above.
+- [ ] AC-CNF-17 (review): the module `.tdl` defines no popup color or size literal; all values resolve to tokens in the table above.
 
 ## Status in code
 
@@ -187,6 +187,6 @@ Roles only, no literals; the mode follows the system ([[Theme Following the Syst
 ## Sources
 
 - [[Popup]], [[Dialog]], [[Button]], [[Progress Indicator]], [[Tooltip]], [[Focus Ring]], [[12 Overlays]]
-- [[ADR-0027 Shell popup and tooltip fade]], [[ADR-0025 Shell outline and high contrast status colours, accent never text]], [[ADR-0004 Tooltip rule]], [[ADR-0029 Desktop density and type scale]]
+- [[ADR-0027 Shell popup and tooltip fade]], [[ADR-0025 Shell outline and high contrast status colors, accent never text]], [[ADR-0004 Tooltip rule]], [[ADR-0029 Desktop density and type scale]]
 - WCAG 2.2 SC 1.4.1, 2.5.8; WAI-ARIA dialog pattern
 - Material Design 3 [Dialogs](https://m3.material.io/components/dialogs/overview)

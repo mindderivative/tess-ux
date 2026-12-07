@@ -473,7 +473,7 @@ def check_tokens(root: Path, notes: list[Note], f: Findings) -> None:
                     if s not in allowed:
                         f.add("TOKEN", "error", n, i + 1, f"token `{s}` is not defined in the foundation notes")
                 elif ROLE_SHAPE.match(s) and s not in allowed:
-                    f.add("TOKEN", "warn", n, i + 1, f"colour role name `{s}` is not in the foundation notes")
+                    f.add("TOKEN", "warn", n, i + 1, f"color role name `{s}` is not in the foundation notes")
 
 
 # ---- check 7: markdown rules ---------------------------------------------
@@ -518,6 +518,39 @@ def check_privacy(notes: list[Note], f: Findings) -> None:
                 if m:
                     f.add("PRIV", "error", n, i + 1, f"possible secret '{m.group(0)[:12]}...'")
 
+# ---- check 8b: US English -------------------------------------------------
+# Owner rule (2026-12-04): US spelling only. Code spans (identifiers, paths) are
+# not checked; prose, headings and wikilinks are. "cancelled" is not flagged.
+_ISE_STEMS = (r"maxim|minim|virtual|emphas|material|capital|summar|real|normal|general|token|"
+              r"synthes|synchron|special|raster|local|initial|ellips|organ|recogn|serial|optim|"
+              r"author|categor|custom|priorit|visual|util|standard|stabil|character|memor|final")
+US_ENGLISH = re.compile(
+    r"\b(?:colour\w*|behaviou\w*|centre\w*|centred|grey\w*|neighbou\w*|favou\w*|honou\w*|licence\w*|"
+    r"labelled|labelling|modelled|judgement|artefact\w*|defence\w*|analys(?:e|ed|es|ing)|catalogue\w*|"
+    r"programme\w*|whilst|amongst|(?:" + _ISE_STEMS + r")is(?:e|ed|es|ing|ation|ations))\b", re.I)
+# British spellings that are really US words or names: keep this list short.
+US_ENGLISH_ALLOW: set[str] = set()
+
+
+def check_us_english(notes: list[Note], f: Findings) -> None:
+    for n in notes:
+        in_fence = False
+        for i, line in enumerate(n.lines):
+            if line.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            for m in US_ENGLISH.finditer(n.masked(i)):
+                w = m.group(0)
+                line_m = n.masked(i)
+                before = line_m[m.start() - 1] if m.start() else " "
+                after = line_m[m.end()] if m.end() < len(line_m) else " "
+                # a code identifier or path of another project (ColourPicker, colour_controls, tess-ui:colour.py)
+                dotted = after == "." and line_m[m.end() + 1:m.end() + 2].isalnum()
+                if w.lower() in US_ENGLISH_ALLOW or "_" in w or re.search(r"[a-z][A-Z]", w) or before in "/_:" or after in "/_:" or dotted:
+                    continue
+                f.add("LANG", "error", n, i + 1, f"non-US spelling '{w}' (owner rule 2026-12-04)")
 
 # ---- check 9: needs-verification -----------------------------------------
 def check_needs_verification(notes: list[Note], f: Findings) -> dict:
@@ -548,6 +581,7 @@ def main(argv: list[str]) -> int:
     check_tokens(root, notes, f)
     check_markdown(notes, f)
     check_privacy(notes, f)
+    check_us_english(notes, f)
     nv = check_needs_verification(notes, f)
     items = sorted(f.items, key=lambda x: (x["check"], {"error": 0, "warn": 1, "info": 2}[x["severity"]], x["file"], x["line"]))
     counts: dict[str, dict[str, int]] = defaultdict(lambda: {"error": 0, "warn": 0, "info": 0})
@@ -569,7 +603,7 @@ def main(argv: list[str]) -> int:
             loc = f"{it['file']}:{it['line']}" if it["line"] else it["file"]
             print(f"{it['severity'].upper():5} {loc}: {it['message']}")
         print("\nSummary")
-        for ck in ["FM", "LINK", "ORPHAN", "COMP", "DIM", "AC", "TOKEN", "MD", "PRIV", "NV"]:
+        for ck in ["FM", "LINK", "ORPHAN", "COMP", "DIM", "AC", "TOKEN", "MD", "PRIV", "LANG", "NV"]:
             c = counts.get(ck, {"error": 0, "warn": 0, "info": 0})
             print(f"  {ck:7} error {c['error']:4}  warn {c['warn']:4}  info {c['info']:4}")
         print(f"  #needs-verification: {sum(nv.values())} tags in {len(nv)} notes")

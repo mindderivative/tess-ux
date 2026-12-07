@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, overlay, menu, keyboard]
-related: ["[[12 Overlays]]", "[[Popup]]", "[[Tooltip]]", "[[List Item]]", "[[Icon Button]]", "[[Button]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Colour Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[12 Overlays]]", "[[Popup]]", "[[Tooltip]]", "[[List Item]]", "[[Icon Button]]", "[[Button]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Color Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0009 State layer percentages]]"]
 ---
 
 # Menu
 
 > [!info] Summary
-> A menu shows a list of commands or choices on a temporary surface next to the control that opened it. Material Design 3 counterpart: [Menus](https://m3.material.io/components/menus/overview) (container `surface_container`, 4 dp corners, elevation level 2, list items of 48 dp). In Tesserae a menu is a [[Popup]] with menu content and menu keyboard behaviour. Source of truth in code: see the last section.
+> A menu shows a list of commands or choices on a temporary surface next to the control that opened it. Material Design 3 counterpart: [Menus](https://m3.material.io/components/menus/overview) (container `surface_container`, 4 dp corners, elevation level 2, list items of 48 dp). In Tesserae a menu is a [[Popup]] with menu content and menu keyboard behavior. Source of truth in code: see the last section.
 
 ## Purpose
 
@@ -47,7 +47,7 @@ Offer a short list of actions or one-of-many choices, reachable by pointer and f
 |---|---|---|
 | Enabled | Label `on_surface`, leading and trailing icon `on_surface_variant` | verified tokens, see Sources |
 | Hover | State layer `on_surface` | 8 percent ([[ADR-0009 State layer percentages]], matches `md.comp.menu.list-item.hover.state-layer.opacity`) |
-| Focus (keyboard) | State layer `on_surface`; the highlighted item is the keyboard focus indicator, drawn inside the item in colour `secondary` (menu token `focus-indicator-color`, inner offset per `md.sys.state.focus-indicator`) | 10 percent |
+| Focus (keyboard) | State layer `on_surface`; the highlighted item is the keyboard focus indicator, drawn inside the item in color `secondary` (menu token `focus-indicator-color`, inner offset per `md.sys.state.focus-indicator`) | 10 percent |
 | Pressed | State layer `on_surface` | 10 percent |
 | Selected (check or radio on) | Container `secondary_container`, label `on_secondary_container` | verified tokens |
 | Disabled | Label and icons at 38 percent of `on_surface`; no state layer; skipped by keyboard | 38 percent |
@@ -58,15 +58,15 @@ Pointer hover and keyboard highlight share one highlighted item: moving the poin
 
 | Part | Role or token |
 |---|---|
-| Container colour | `surface_container` |
+| Container color | `surface_container` |
 | Shape | `extra_small` (4 dp) |
-| Elevation | level 2 (3 dp in MD3 numbers); shadow colour `shadow` |
+| Elevation | level 2 (3 dp in MD3 numbers); shadow color `shadow` |
 | Label | `on_surface`, `label_large` (14/20; `title_dense` 13/18 at dense) |
 | Icons | `on_surface_variant`, trailing submenu indicator `on_surface_variant` |
 | Divider | `surface_variant` (token `md.comp.menu.divider.color`) |
 | Selected item | container `secondary_container`, content `on_secondary_container` |
 
-See [[Colour Roles]], [[Shape]], [[Elevation]], [[Typography]], [[State Layers]], [[Focus Ring]].
+See [[Color Roles]], [[Shape]], [[Elevation]], [[Typography]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -111,7 +111,7 @@ Values agree with Sizing and density above. Compact and dense paddings and the d
 | item | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
 | divider | height | - | 1 | 1 | 1 | https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-menu.scss | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | divider | margin | `space.3`, `space.2` | 8 0 8 0 | 4 0 4 0 | 4 0 4 0 | design choice, proposed ADR: menu container padding per density (MD3 divider margin 8: https://github.com/material-components/material-web/blob/main/menu/internal/_menu.scss) | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
-| divider | border color | `surface_variant` | `surface_variant` | `surface_variant` | `surface_variant` | [[Colour Roles]], md.comp.menu.divider.color | tess-ui: yes (style background); tess-shell: yes (Fill of the rule Rectangle); tre: yes (background) |
+| divider | border color | `surface_variant` | `surface_variant` | `surface_variant` | `surface_variant` | [[Color Roles]], md.comp.menu.divider.color | tess-ui: yes (style background); tess-shell: yes (Fill of the rule Rectangle); tre: yes (background) |
 
 ## Layout and overflow
 
@@ -120,7 +120,7 @@ Values agree with Sizing and density above. Compact and dense paddings and the d
 - Placement: opens `below` its anchor, start-aligned, 0 dp gap; flips above when there is no room below and more room above; then slides to stay inside the window or output. A submenu opens beside its item (`end`), flipping to `start` when there is no room.
 - Trailing text (shortcuts) is right-aligned in the item and never truncated before the label.
 
-## Behaviour
+## Behavior
 
 - Pointer: click or press-and-release on an item runs it and closes the whole menu; disabled items do nothing. Hover on an item highlights it. Hover rest on a submenu item opens the submenu after 250 ms; hover rest on another item of the same menu closes the open submenu after 300 ms (shell values; Material Web uses 400 ms for both, see Sources). Click on a submenu item opens it at once. Outside press dismisses and is consumed ([[Popup]]).
 - Keyboard (when the menu has focus):
@@ -134,7 +134,7 @@ Values agree with Sizing and density above. Compact and dense paddings and the d
 - On open, focus moves to the menu and the first enabled item is highlighted, whether opened by pointer or keyboard. The focus ring (keyboard focus indicator) is visible only when opened by keyboard.
 - Touch: tap an item runs it; a long press on a control may open a context menu.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A menu is a non-modal [[Popup]]: scrim none, one popup at a time (a submenu chain counts as one), outside click closes and is consumed, focus returns to the opener on close. Menu items do not show tooltips by default; if an item's label is truncated, the full label is the item's accessible name ([[Tooltip]] rule: the tooltip never is the only source).
 
@@ -152,7 +152,7 @@ No animation is required. Where a project animates, open uses a fade or scale fr
 
 ## Dark and light
 
-All roles come from the scheme ([[Theme Following the System]]); state layers use `on_surface` so they work in both schemes. The container stays opaque (a frosted variant with 72 percent container colour and 20 px backdrop blur exists in tess-ui; it is optional and must keep text contrast at least 4.5:1 over any background, which is not guaranteed: see AC-MEN-15).
+All roles come from the scheme ([[Theme Following the System]]); state layers use `on_surface` so they work in both schemes. The container stays opaque (a frosted variant with 72 percent container color and 20 px backdrop blur exists in tess-ui; it is optional and must keep text contrast at least 4.5:1 over any background, which is not guaranteed: see AC-MEN-15).
 
 ## Defaults
 
@@ -172,7 +172,7 @@ All roles come from the scheme ([[Theme Following the System]]); state layers us
 - [ ] AC-MEN-1 (geometry check, density): open a menu with plain single-line items at each density level; each item height measures 40 / 32 / 28 dp ±0.5 (default / compact / dense); in touch context 48 dp.
 - [ ] AC-MEN-2 (geometry check, width): a menu with one short item is 112 dp wide; with a 400 dp label it is 280 dp wide #needs-verification (280) and the label shows an ellipsis; its accessible name is the full label.
 - [ ] AC-MEN-3 (token test, spacing): item horizontal padding 12 / 8 / 4 dp, icon-to-label gap 8 / 8 / 4 dp, icon size 24 / 20 / 20 dp, container vertical padding 8 / 4 / 4 dp, divider 1 dp, for default / compact / dense.
-- [ ] AC-MEN-4 (pixel check, look): in light and dark schemes, the container pixel equals `surface_container` (alpha 255), container radius 4 dp, elevation level 2; label colour `on_surface`, icon colour `on_surface_variant`; selected item container `secondary_container` with label `on_secondary_container`; no pixel outside the menu changes when it opens (diff of the window outside the menu and shadow area is 0, so no scrim).
+- [ ] AC-MEN-4 (pixel check, look): in light and dark schemes, the container pixel equals `surface_container` (alpha 255), container radius 4 dp, elevation level 2; label color `on_surface`, icon color `on_surface_variant`; selected item container `secondary_container` with label `on_secondary_container`; no pixel outside the menu changes when it opens (diff of the window outside the menu and shadow area is 0, so no scrim).
 - [ ] AC-MEN-5 (pixel check, states): the item pixel under hover equals `on_surface` blended at 8 percent over the container; focus 10 percent; pressed 10 percent (±1 per channel).
 - [ ] AC-MEN-6 (scripted input, disabled): a disabled item draws label and icon at 38 percent alpha; a click on it does nothing and the menu stays open; Down Arrow never highlights it; a typeahead character matching only a disabled item moves nowhere.
 - [ ] AC-MEN-7 (scripted input, arrows): with items A, B (disabled), C highlighted at A: Down highlights C, Down wraps to A, Up wraps to C. Pass: highlighted id after each key equals the expectation.
@@ -193,7 +193,7 @@ All roles come from the scheme ([[Theme Following the System]]); state layers us
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/Menu_View.tdl`, `Menu_Stylesheet.tdl`, `MenuItem_View.tdl`, `MenuItem_Stylesheet.tdl`, `tess-ui:src/tess_ui/overlays.py` (`Menu`), `tess-ui:docs/components/menus.md`, tests `tess-ui:tests/test_menu.py`, `tess-ui:tests/test_menu_item.py` | Partly meets. Fails AC-MEN-1 and AC-MEN-3 (item height 48 literal at every size, padding 12, gap 12, no density), AC-MEN-14 (`Focus_First` default false: a pointer-opened menu is not focused), AC-MEN-12 in part (submenu opens by press or Right, no hover timer documented, no third-level limit stated), AC-MEN-16 not verified, AC-MEN-8, AC-MEN-11 (Tab) not documented. Meets in part: AC-MEN-2 (width held 112 to 280), AC-MEN-4 (surface `surface_container`, radius 4, elevation 2, 8 above and below, label `on_surface`, icon `on_surface_variant`), AC-MEN-6 (dimmed, not focusable, does not respond; 38 percent not verified), AC-MEN-7, AC-MEN-9 (arrows and typing the start of a label jump, tested), AC-MEN-10, AC-MEN-11 (Escape closes the submenu first, tested). |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Menu/Menu_Module.tdl`, `MenuItem/MenuItem_Module.tdl`, `tess-shell:src/tess_shell/surfaces/popup.py` (`_menu_key`, `OPEN_REST_MS` 250, `CLOSE_REST_MS` 300), `tess-shell:src/tess_shell/schema/default_popups.py`, tests `tess-shell:tests/test_menu.py`, `tess-shell:tests/test_popup.py` | Partly meets. Meets AC-MEN-7 and AC-MEN-8 (Up and Down round the ends over a disabled row, Home and End), AC-MEN-10, AC-MEN-11 in part (Escape closes the innermost level and gives focus back; Tab not specified), AC-MEN-12 (Right opens, Left closes, 250 and 300 ms, 3 levels, one at a time; right-to-left not specified). Fails AC-MEN-1 and AC-MEN-3 (item 28 dp literal, padding 10, spacing 8, icon 16, container padding 4, no density), AC-MEN-2 (minimum width 160 not 112), AC-MEN-4 and AC-MEN-5 (`surface_raised`, radius 8 literal; hover is a `outline` background, pressed `primary`, no state layers), AC-MEN-6 (disabled at 0.5 opacity), AC-MEN-9 (no typeahead found), AC-MEN-14 in part. |
-| tre | `tre:docs/reference/layers.md`, `tre:docs/reference/node.md` (role) | Not applicable as a component: no menu node, item model, arrow keys, typeahead or submenu timing in the engine; only `role="menu"`, `menuitem`, `dismiss` and layers. All menu behaviour is framework code. |
+| tre | `tre:docs/reference/layers.md`, `tre:docs/reference/node.md` (role) | Not applicable as a component: no menu node, item model, arrow keys, typeahead or submenu timing in the engine; only `role="menu"`, `menuitem`, `dismiss` and layers. All menu behavior is framework code. |
 
 ## Deviations from Material Design 3
 
@@ -207,9 +207,9 @@ All roles come from the scheme ([[Theme Following the System]]); state layers us
 
 ## Sources
 
-- Menu tokens (container `surface-container`, elevation `level2`, shape `corner-extra-small`, selected container `secondary-container`, selected label `on-secondary-container`, item container height 48 px, leading and trailing icon size 24 px, disabled opacity 0.38, divider height 1 px, divider colour `surface-variant`, state layer colour `on-surface` with the state opacities, focus indicator colour `secondary`), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-menu.scss`; baseline set: `https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-menu.scss`.
+- Menu tokens (container `surface-container`, elevation `level2`, shape `corner-extra-small`, selected container `secondary-container`, selected label `on-secondary-container`, item container height 48 px, leading and trailing icon size 24 px, disabled opacity 0.38, divider height 1 px, divider color `surface-variant`, state layer color `on-surface` with the state opacities, focus indicator color `secondary`), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-menu.scss`; baseline set: `https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-menu.scss`.
 - Minimum menu width 112 px, divider margin 8 px: `https://github.com/material-components/material-web/blob/main/menu/internal/_menu.scss`.
 - Keyboard and timing implementation (arrow, Home, End navigation keys; wrapping on by default; typeahead buffer 1000 ms (as in [[11 Interaction]]); sub-menu hover open and close delay 400 ms; Escape closes one menu; Right, Left, Space, Enter open and close submenus, right-to-left aware; default focus first item): `https://github.com/material-components/material-web/blob/main/menu/internal/menu.ts` and `.../submenu/sub-menu.ts`.
 - WAI-ARIA Authoring Practices menu and menubar pattern (Home, End, printable character, Escape closes and returns focus, Tab and Shift+Tab move focus out and close all menus): `https://www.w3.org/WAI/ARIA/apg/patterns/menubar/`; menu button: `https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/`.
-- Shell menu behaviour and keys: `tess-shell:src/tess_shell/shipped/Menu/Menu_Module.tdl`, `MenuItem_Module.tdl`; `shell-vault:50 Design System/Standard Modules.md` (Menu and MenuItem).
+- Shell menu behavior and keys: `tess-shell:src/tess_shell/shipped/Menu/Menu_Module.tdl`, `MenuItem_Module.tdl`; `shell-vault:50 Design System/Standard Modules.md` (Menu and MenuItem).
 - tess-ui menu documentation: `tess-ui:docs/components/menus.md`.

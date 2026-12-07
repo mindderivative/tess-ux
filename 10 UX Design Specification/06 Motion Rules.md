@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, motion, animation, reduced-motion]
-related: ["[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Elevation]]", "[[Scrim]]", "[[Theme Following the System]]", "[[14 Accessibility Basics]]", "[[12 Overlays]]", "[[02 Colour and Theming]]", "[[Tooltip]]", "[[Dialog]]", "[[Menu]]", "[[Popup]]", "[[Switch]]", "[[Scrollbar and Scroll Container]]", "[[Accordion]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[Deviations from MD3]]"]
+related: ["[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Elevation]]", "[[Scrim]]", "[[Theme Following the System]]", "[[14 Accessibility Basics]]", "[[12 Overlays]]", "[[02 Color and Theming]]", "[[Tooltip]]", "[[Dialog]]", "[[Menu]]", "[[Popup]]", "[[Switch]]", "[[Scrollbar and Scroll Container]]", "[[Accordion]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Motion]]", "[[14 Accessibility Basics]]"]
 ---
 
@@ -17,7 +17,7 @@ depends_on: ["[[Motion]]", "[[14 Accessibility Basics]]"]
 
 ## Purpose
 
-Motion explains a change and confirms an action. On a desktop where the pointer is already at the target, long motion is delay. The chapter keeps motion short, tokenised, interruptible and removable.
+Motion explains a change and confirms an action. On a desktop where the pointer is already at the target, long motion is delay. The chapter keeps motion short, tokenized, interruptible and removable.
 
 ## Scope
 
@@ -26,7 +26,7 @@ Motion explains a change and confirms an action. On a desktop where the pointer 
 
 ## Principles
 
-1. Animate only to explain. A change animates when the user would otherwise lose track of it: an overlay opening from its opener, an accordion expanding, a switch moving. A change that the user caused and sees at once (typing, selection by key, a scroll) does not animate beyond the engine's own scroll behaviour.
+1. Animate only to explain. A change animates when the user would otherwise lose track of it: an overlay opening from its opener, an accordion expanding, a switch moving. A change that the user caused and sees at once (typing, selection by key, a scroll) does not animate beyond the engine's own scroll behavior.
 2. Tokens, not numbers. Each animation takes a duration token and an easing token of [[Motion]]. A literal that equals a token is allowed only on the allow-list of [[Motion]] AC-MOT-6.
 3. Short on desktop. A control state change takes at most the `short3` to `short4` tokens; a modal opens in at most 500 ms; nothing exceeds 1000 ms ([[Motion]] rule 2, [[ADR-0002 Desktop density levels and target sizes]]).
 4. Exit is faster than enter, at most 75 percent of the enter duration, with an accelerate easing ([[Motion]] rule 3).
@@ -40,7 +40,7 @@ Motion explains a change and confirms an action. On a desktop where the pointer 
 
 | Change | Animates | Token class (see [[Motion]]) | Reduced motion |
 |---|---|---|---|
-| Hover, press, focus layer on a control | yes, a fade | state colour, `short3` | next frame |
+| Hover, press, focus layer on a control | yes, a fade | state color, `short3` | next frame |
 | Ripple on press | yes | ripple timings of [[State Layers]] | no ripple, pressed layer in one frame |
 | Control shape or elevation change | yes | `short4` | next frame |
 | Switch handle move | yes | `short3` to `short4` per [[Switch]] | next frame |
@@ -50,7 +50,7 @@ Motion explains a change and confirms an action. On a desktop where the pointer 
 | Accordion expand and collapse | yes, height | `short4` to `medium1` per [[Accordion]] #needs-verification | next frame |
 | Screen or view change | fade through | per [[Motion]] | cut |
 | Focus ring | no: drawn in the first frame | none ([[Focus Ring]]) | unchanged |
-| Scroll position by wheel or key | engine scroll behaviour; smooth scroll uses `short4` at most | | immediate |
+| Scroll position by wheel or key | engine scroll behavior; smooth scroll uses `short4` at most | | immediate |
 | Text caret blink | no; caret stays visible | none | none |
 | Progress indicator | yes (essential) | indeterminate loop | may keep animating when it is the only sign of work |
 | Marquee, carousel advance, parallax | not used on desktop controls | | never plays |
@@ -94,7 +94,7 @@ Detail per criterion is in [[Motion]].
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/theme.py` (`DURATIONS`, `EASINGS`); `tess-ui:src/tess_ui/spec/transition.py`; `tess-ui:src/tess_ui/motion.py`; `tess-ui:src/tess_ui/screen_transition.py` | Partly meets. 16 durations meet; `emphasized` has two values (fails AC-MOT-2); stylesheets use literals 150 and 200 equal to `short3` and `short4` (AC-C06-1 fails by name); `motion.py` zeroes durations under reduced motion by design (AC-C06-4 not run). Ripple and screen-transition timings are Material Web's own numbers, not tokens. |
-| tess-shell | `tess-shell:src/tess_shell/binder/motion.py`; `tess-shell:src/tess_shell/model/look.py`; `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Partly meets. 3 duration tokens whose values equal `short2`, `short4`, `medium4`; every duration is 0 under reduced motion and the Marquee does not scroll (AC-C06-4 meets in code, not run); the theme's `Reduced_Motion` block is empty, so the behaviour lives in code. |
+| tess-shell | `tess-shell:src/tess_shell/binder/motion.py`; `tess-shell:src/tess_shell/model/look.py`; `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Partly meets. 3 duration tokens whose values equal `short2`, `short4`, `medium4`; every duration is 0 under reduced motion and the Marquee does not scroll (AC-C06-4 meets in code, not run); the theme's `Reduced_Motion` block is empty, so the behavior lives in code. |
 | tre | `tre:docs/guide/animation.md`; `tre:crates/engine-core/src/tree/scroll.rs` | Not applicable as tokens. Default easing linear, default duration 0; cubic Bezier and spring supported. Reduced motion is reported as a signal and is not enforced, so enforcement lies with the project. |
 
 ## Deviations from Material Design 3

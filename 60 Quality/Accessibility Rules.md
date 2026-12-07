@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [quality, accessibility, checklist]
-related: ["[[14 Accessibility Basics]]", "[[Test Method]]", "[[01 Principles and Scope]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[List]]", "[[Colour Roles]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]"]
+related: ["[[14 Accessibility Basics]]", "[[Test Method]]", "[[01 Principles and Scope]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[List]]", "[[Color Roles]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]"]
 depends_on: ["[[14 Accessibility Basics]]", "[[Test Method]]"]
 ---
 
@@ -42,15 +42,15 @@ How to use: go down the list for every view; mark pass, fail or not run; link fa
 | AR-14 | Focus in a scroll container, tree or list scrolls the focused item into view; Home, End, Page keys work. | scripted input | [[Scrollbar and Scroll Container]], [[Tree]], [[List]] | WCAG 2.2 SC 2.1.1 |
 | AR-15 | A multi-line text field lets Tab leave it (or documents Escape then Tab). | scripted input | AC-TXF-8 | WCAG 2.2 SC 2.1.2 |
 
-## Contrast, colour and size
+## Contrast, color and size
 
 | ID | Rule | Test type | Defined in | Standard |
 |---|---|---|---|---|
 | AR-16 | Text pairs have contrast at least 4.5 to 1 (3 to 1 for large text) in light, dark and high contrast. | contrast script | AC-A11Y-5, AC-TXF-11, AC-BTN-9 | WCAG 2.2 SC 1.4.3 |
-| AR-17 | Non-text parts (icons, switch, outlines, focus indicator, scrollbar thumb) have contrast at least 3 to 1 against the adjacent colour. | contrast script | AC-A11Y-5, AC-A11Y-6, AC-SWI-7, AC-ICB-8 | WCAG 2.2 SC 1.4.11 |
-| AR-18 | Colour is never the only carrier of a state: each state differs in a shape, icon, text or position. | pixel check | AC-A11Y-16, AC-ICB-9 | WCAG 2.2 SC 1.4.1 |
-| AR-19 | Pointer targets are at least 24 dp by 24 dp or spaced by a 24 dp circle; touch hit areas are 48 dp. The 6 dp window resize border is the recorded exception: the platform resize path (window manager keyboard resize, title bar maximise and restore) is the equivalent control ([[ADR-0014 Window resize border and splitter alternative]]). | geometry check | AC-A11Y-7, AC-SWI-9, AC-ICB-2, AC-BTN-8, AC-WIN-4 | WCAG 2.2 SC 2.5.8 |
-| AR-20 | Every colour comes from a role; no component carries a literal. | token test | AC-PRI-2, AC-TXF-12, AC-BTN-4 | vault principle 3 |
+| AR-17 | Non-text parts (icons, switch, outlines, focus indicator, scrollbar thumb) have contrast at least 3 to 1 against the adjacent color. | contrast script | AC-A11Y-5, AC-A11Y-6, AC-SWI-7, AC-ICB-8 | WCAG 2.2 SC 1.4.11 |
+| AR-18 | Color is never the only carrier of a state: each state differs in a shape, icon, text or position. | pixel check | AC-A11Y-16, AC-ICB-9 | WCAG 2.2 SC 1.4.1 |
+| AR-19 | Pointer targets are at least 24 dp by 24 dp or spaced by a 24 dp circle; touch hit areas are 48 dp. The 6 dp window resize border is the recorded exception: the platform resize path (window manager keyboard resize, title bar maximize and restore) is the equivalent control ([[ADR-0014 Window resize border and splitter alternative]]). | geometry check | AC-A11Y-7, AC-SWI-9, AC-ICB-2, AC-BTN-8, AC-WIN-4 | WCAG 2.2 SC 2.5.8 |
+| AR-20 | Every color comes from a role; no component carries a literal. | token test | AC-PRI-2, AC-TXF-12, AC-BTN-4 | vault principle 3 |
 
 ## Tooltips and overlays
 
@@ -65,7 +65,7 @@ How to use: go down the list for every view; mark pass, fail or not run; link fa
 | ID | Rule | Test type | Defined in | Standard |
 |---|---|---|---|---|
 | AR-24 | A validation error or status message is announced once through a polite live region or polite announce; assertive only for what the user must act on. | AT tree assertion | AC-A11Y-11 | WCAG 2.2 SC 4.1.3 |
-| AR-25 | Announce calls are heard in call order and the queue stays at 16 or fewer, the oldest dropped. | scripted input | AC-A11Y-10 | tre 0.6.10 behaviour |
+| AR-25 | Announce calls are heard in call order and the queue stays at 16 or fewer, the oldest dropped. | scripted input | AC-A11Y-10 | tre 0.6.10 behavior |
 | AR-26 | Loading is exposed as `busy`; the end of a long action is announced. | AT tree assertion | AC-BTN-7 | WCAG 2.2 SC 4.1.3 |
 | AR-27 | With the OS reduced-motion preference on, non-essential animation is replaced by an immediate change and the caret is steady. | scripted input | AC-A11Y-12, AC-SWI-10, AC-TXF-15 | WCAG 2.2 SC 2.3.3 |
 | AR-28 | With the OS high-contrast preference on, the high-contrast scheme resolves without restart and AR-16 and AR-17 hold. | scripted input | AC-A11Y-13 | WCAG 2.2 SC 1.4.3, 1.4.11 |

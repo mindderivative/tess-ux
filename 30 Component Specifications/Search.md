@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, input, search]
-related: ["[[Text Field]]", "[[Icon Button]]", "[[List]]", "[[List Item]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Empty States|Empty State]]", "[[Active Descendant]]", "[[Launcher]]", "[[Applications Module]]", "[[Keyboard Navigation]]", "[[Validation]]", "[[Forms and Settings]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[State Layers]]", "[[Focus Ring]]", "[[Motion]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Text Field]]", "[[Icon Button]]", "[[List]]", "[[List Item]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Empty States|Empty State]]", "[[Active Descendant]]", "[[Launcher]]", "[[Applications Module]]", "[[Keyboard Navigation]]", "[[Validation]]", "[[Forms and Settings]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[State Layers]]", "[[Focus Ring]]", "[[Motion]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Text Field]]", "[[Icon Button]]", "[[List]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
@@ -28,7 +28,7 @@ The user types a query and picks a result or runs a search. The bar is the entry
 
 Search bar:
 
-1. Container: pill with the container colour and elevation.
+1. Container: pill with the container color and elevation.
 2. Leading icon: a search glass, or a menu button (opens a drawer). While the search is active it is a back arrow.
 3. Input: the query text, placeholder, caret and selection.
 4. Clear button: shown once there is text.
@@ -50,7 +50,7 @@ Search view (docked):
 | Search field | search inside a toolbar, a list header or a dense panel | an outlined or filled [[Text Field]] with a leading search icon, a clear button and role `searchbox`; no pill, no elevation; Escape clears |
 | Docked search view | results under the bar on desktop | panel under the bar, same width as the bar, maximum height 400 dp |
 | Full-screen search view | compact windows (width below 600 dp, [[Spacing and Density]]) | the view replaces the screen; not built in tess-ui |
-| Frosted | surfaces over imagery | container colour at 72 percent plus a 20 dp backdrop blur; text contrast must still pass on the worst backdrop (AC-SRB-12) |
+| Frosted | surfaces over imagery | container color at 72 percent plus a 20 dp backdrop blur; text contrast must still pass on the worst backdrop (AC-SRB-12) |
 
 ## States
 
@@ -71,7 +71,7 @@ State layers come from [[State Layers]], focus from [[Focus Ring]]. Values below
 
 ## Tokens used
 
-- Colour: roles above ([[Colour Roles]]); no literal colour.
+- Color: roles above ([[Color Roles]]); no literal color.
 - Type: input `body_large` at default density, `body_medium` at compact, `body_dense` at dense; result count `label_small`; empty text and rows per [[List Item]] ([[Typography]]).
 - Shape: bar `corner-full`; view panel 28 dp (`corner-extra-large`) ([[Shape]]).
 - Elevation: bar level 3 in tess-ui (the MD3 value could not be read, #needs-verification; a project may set level 0 and use an outline) ([[Elevation]]).
@@ -132,10 +132,10 @@ Search bar at the three levels; the search field variant is a [[Text Field]] (ro
 - The input is one line and never wraps. Overlong text: the unfocused bar truncates the query with an ellipsis; the focused input scrolls the caret into view ([[Text Field]], [[10 Layout Overflow and Scrolling]]).
 - Input has `min-width: 0` so the trailing icons never leave the bar.
 - Result rows are single-line with an ellipsis and an optional second line of supporting text, as [[List Item]]. Rows are selectable text only where the row says so; the full value appears in the row tooltip when truncated ([[ADR-0004 Tooltip rule]]: the tooltip is on the row's text control, not the panel).
-- Vertical centring of the query: the line box is centred in the bar by construction (AC-DEN-9).
+- Vertical centring of the query: the line box is centered in the bar by construction (AC-DEN-9).
 - The panel opens below the bar; when there is not enough room below it opens above, and it never leaves the window ([[12 Overlays]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the bar focuses the input and activates the search; a press on the leading icon runs its action (focus the input for the glass, `On_Leading` for the menu); a press on the back arrow deactivates and closes the view; a press on the clear button empties the query and keeps focus in the input; a press on a row chooses it, closes the view and sets `Chosen`; a press outside the bar and the view closes the view.
 - Keyboard (focus in the input):
@@ -158,7 +158,7 @@ Search bar at the three levels; the search field variant is a [[Text Field]] (ro
 - IME: composition text is shown inline; the results update on committed text only, not on the pre-edit string, so a half-composed word does not flash a result list; the candidate window follows the caret ([[Text Field]]).
 - Validation hooks: a search query has no invalid value; a query that finds nothing is the empty state ([[Empty States|Empty State]]), not an error. Patterns for filters, saved searches and errors from a search backend: [[Validation]] and [[Forms and Settings]].
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 - The search view is a docked [[Popup]]-class overlay under the bar ([[12 Overlays]]): it does not trap focus, closes on Escape and on a press outside, and clips to the window, not to the scroll container.
 - Tooltips: the leading, clear, trailing and avatar parts are icon buttons and carry a tooltip equal to their accessible name ("Search", "Menu", "Clear", "Back"); the bar container and the panel carry none ([[ADR-0004 Tooltip rule]]). A truncated result row shows the row's text in a tooltip on that row's text control.
@@ -182,7 +182,7 @@ Search bar at the three levels; the search field variant is a [[Text Field]] (ro
 
 ## Dark and light
 
-All colours are roles; the frosted variant mixes the container role at 72 percent over the backdrop, so contrast is checked against the darkest and lightest backdrop the project allows. The control follows the system theme ([[Theme Following the System]]).
+All colors are roles; the frosted variant mixes the container role at 72 percent over the backdrop, so contrast is checked against the darkest and lightest backdrop the project allows. The control follows the system theme ([[Theme Following the System]]).
 
 ## Defaults
 
@@ -193,7 +193,7 @@ All colours are roles; the frosted variant mixes the container role at 72 percen
 ## Acceptance criteria
 
 - [ ] AC-SRB-1 (token test): the bar height is 56, 40, 32 dp, the icon button containers 48, 32, 28 dp and icons 24, 20, 20 dp at default, compact, dense; the search field variant height is 40, 32, 28 dp. Pass: values equal.
-- [ ] AC-SRB-2 (geometry check): the query's line box is centred vertically in the bar with space above and below differing by at most 1 px; icon buttons are centred vertically within 0.5 dp, at scale 1.0, 1.25, 2.0 (AC-DEN-9). Pass: within tolerance.
+- [ ] AC-SRB-2 (geometry check): the query's line box is centered vertically in the bar with space above and below differing by at most 1 px; icon buttons are centered vertically within 0.5 dp, at scale 1.0, 1.25, 2.0 (AC-DEN-9). Pass: within tolerance.
 - [ ] AC-SRB-3 (geometry check): the bar's corner radius equals half its height (full) and the panel's corner radius is 28 dp. Pass: values equal.
 - [ ] AC-SRB-4 (scripted input): focus the input and type "a": `Active` becomes true and the view opens; the clear button is visible; press the clear button: the query is empty, the input is focused, the view stays open. Pass: states equal.
 - [ ] AC-SRB-5 (scripted input): with the view open and the query "ab", Escape closes the view and keeps the query; a second Escape clears the query; a third deactivates the bar and `Active` is false and focus returns to the previous control. In the search field variant one Escape clears the query. Pass: states after each key equal.
@@ -204,7 +204,7 @@ All colours are roles; the frosted variant mixes the container role at 72 percen
 - [ ] AC-SRB-10 (scripted input): a press outside the bar and the view closes the view; a press inside the view on a row chooses it; the panel never lies outside the window at any bar position (opens above when below does not fit). Pass: panel bounds inside the window bounds.
 - [ ] AC-SRB-11 (geometry check): a query at least 3 times wider than the input width shows an ellipsis when unfocused and a scrolled caret inside the content box when focused; the icons stay inside the bar. Pass: ellipsis present, caret inside, zero pixels outside the bar.
 - [ ] AC-SRB-12 (contrast script): in light and dark, input text and placeholder on the bar container 4.5 to 1 or more, icons 3 to 1 or more; frosted: the same against the lightest and darkest allowed backdrop. Pass: ratios at or above the limits.
-- [ ] AC-SRB-13 (token test): no literal colour in the stylesheets; every colour is a role or a role with an alpha (the 72 percent frosted container). Pass: every colour property is a role reference.
+- [ ] AC-SRB-13 (token test): no literal color in the stylesheets; every color is a role or a role with an alpha (the 72 percent frosted container). Pass: every color property is a role reference.
 - [ ] AC-SRB-14 (geometry check): hover on the bar container for 600 ms shows no tooltip; hover on each icon button for 600 ms shows its name ([[ADR-0004 Tooltip rule]]). Pass: zero tooltips on the container and panel, one per icon button.
 - [ ] AC-SRB-15 (scripted input): with an injected IME pre-edit string the results do not update; on commit they update once. Pass: result request count equals 0 during composition and 1 after commit (record `not testable` where the platform cannot be driven).
 - [ ] AC-SRB-16 (scripted input): with the debounce set, 10 keystrokes 30 ms apart produce at most 2 result updates and the last update matches the final query. Pass: update count at most 2, last query equal.
@@ -240,7 +240,7 @@ All colours are roles; the frosted variant mixes the container role at 72 percen
 
 ## Sources
 
-- [Material Components Android search docs](https://github.com/material-components/material-components-android/blob/master/docs/components/Search.md): search bar and search view, container colour `colorSurfaceContainerHigh`, clear button, menu-to-back-arrow animation, accessibility of siblings, soft keyboard flag.
+- [Material Components Android search docs](https://github.com/material-components/material-components-android/blob/master/docs/components/Search.md): search bar and search view, container color `colorSurfaceContainerHigh`, clear button, menu-to-back-arrow animation, accessibility of siblings, soft keyboard flag.
 - [Material Components Android search dimens](https://github.com/material-components/material-components-android/blob/master/lib/java/com/google/android/material/search/res/values/dimens.xml): bar height, elevation and view heights are references to `m3_comp_search_*` tokens whose numbers were not read; the 56 dp bar height and 28 dp panel corner are the tess-ui values and are marked #needs-verification against the MD3 token set.
 - [WAI-ARIA APG combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), [WAI-ARIA 1.2 searchbox](https://www.w3.org/TR/wai-aria-1.2/#searchbox) and [search landmark](https://www.w3.org/TR/wai-aria-1.2/#search).
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): SC 1.4.3, 1.4.11, 2.5.8.

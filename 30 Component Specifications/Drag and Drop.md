@@ -5,7 +5,7 @@ status: draft
 owner: phil
 created: 2026-11-21
 updated: 2026-11-21
-tags: [component, behaviour, drag, engine, shell]
+tags: [component, behavior, drag, engine, shell]
 related: ["[[Drag and Drop Pattern]]", "[[Drag and Drop|Drag Interaction]]", "[[Panel and Surface]]", "[[Layer Window]]", "[[Application Window]]", "[[Node Graph]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Accessibility Tree]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[14 Accessibility Basics]]", "[[State Layers]]"]
 aliases: ["Drag And Drop", "Pointer capture and drag", "OS file drag and drop", "Panel drag (docking)"]
@@ -58,7 +58,7 @@ State layer percentages from [[State Layers]]: dragged 16 percent.
 
 ## Tokens used
 
-[[State Layers]] (dragged), [[Colour Roles]] (`primary` for targets), [[Focus Ring]] for the keyboard path, [[Motion]] for the return animation.
+[[State Layers]] (dragged), [[Color Roles]] (`primary` for targets), [[Focus Ring]] for the keyboard path, [[Motion]] for the return animation.
 
 ## Sizing and density
 
@@ -77,7 +77,7 @@ Dragging has no box of its own: the engine draws nothing, and the framework draw
 | drop target | margin | - | N/A: a hovered target never changes its size or position, so no space is added | N/A: same as the Default column | N/A: same as the Default column | [[Drag and Drop#Layout and overflow]] | tess-ui: n/a: a hovered target adds no space; tess-shell: n/a: a hovered target adds no space; tre: n/a: a hovered target adds no space |
 | press to first drag move (start distance) | gap | - | 4 | 4 | 4 | design choice, proposed ADR drag start distance, [[Drag and Drop#Sizing and density]] (AC-DND-8) | tess-ui: no hook; tess-shell: no hook; tre: n/a: the engine has no pointer drag threshold, the app code decides |
 | valid drop target highlight | border width | - | 2 | 2 | 2 | design choice, proposed ADR drop target highlight, [[Drag and Drop#States]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no drop highlight |
-| valid drop target highlight | border color | `primary` | `primary` | `primary` | `primary` | design choice, proposed ADR drop target highlight, [[Colour Roles]] | tess-ui: via theme role primary; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no drop highlight |
+| valid drop target highlight | border color | `primary` | `primary` | `primary` | `primary` | design choice, proposed ADR drop target highlight, [[Color Roles]] | tess-ui: via theme role primary; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no drop highlight |
 | drop target | corner radius | - | N/A: the highlight follows the shape of the target zone | N/A: same as the Default column | N/A: same as the Default column | [[Shape]] | tess-ui: n/a: the highlight follows the target zone; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no drop highlight |
 | drag source and target | font | - | N/A: dragging draws no text; the dragged control keeps its own type role | N/A: same as the Default column | N/A: same as the Default column | [[Typography]] | tess-ui: n/a: dragging draws no text; tess-shell: n/a: dragging draws no text; tre: n/a: dragging draws no text |
 | drag source and target | icon size | - | N/A: dragging draws no icon; the cursor is the OS cursor | N/A: same as the Default column | N/A: same as the Default column | [[Iconography]] | tess-ui: n/a: dragging draws no icon; tess-shell: n/a: dragging draws no icon; tre: n/a: dragging draws no icon |
@@ -89,7 +89,7 @@ Dragging has no box of its own: the engine draws nothing, and the framework draw
 - Dragging near an edge of a scroll container scrolls it: not built in the engine; a long list that needs it must also offer key moves.
 - A drop target never changes its own size while hovered.
 
-## Behaviour
+## Behavior
 
 - Pointer: press captures; moves report window and local positions; Escape cancels a drag in progress (spec; the engine ends the drag only on release or `undock_panel`); release over a target drops; release elsewhere cancels.
 - Keyboard: every drag has a key equivalent: arrow keys move a node or a slider; a Move command places a panel; a file is opened by a command. A pointer-only drag fails WCAG 2.2 SC 2.5.7.
@@ -97,7 +97,7 @@ Dragging has no box of its own: the engine draws nothing, and the framework draw
 - File drag on Wayland does not fire events (the toolkit under the engine does not implement it); a Wayland session must offer an Open command.
 - OS file drag gives no position of its own: the target is the node under the pointer's last known position, which on some platforms is where the drag entered; for a full-window drop target listen on the window.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip open when a drag starts is dismissed (activation or press of the trigger, [[ADR-0004 Tooltip rule]]). A drag does not open overlays.
 
@@ -109,7 +109,7 @@ Direct manipulation follows the pointer with no easing; a cancelled drag returns
 
 - Announce the result of a drop politely ("Panel moved to the right dock") once, through the live region or `announce` ([[Accessibility Tree]]).
 - The source has a role and a name; the keyboard alternative is documented in its note.
-- A dragged state is not colour only: cursor and a layer shape change.
+- A dragged state is not color only: cursor and a layer shape change.
 
 ## Dark and light
 

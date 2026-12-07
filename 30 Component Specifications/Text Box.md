@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, module, text]
-related: ["[[Text]]", "[[Label]]", "[[Text Editor]]", "[[Text Selection]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "[[Scrollbar and Scroll Container]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Text]]", "[[Label]]", "[[Text Editor]]", "[[Text Selection]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "[[Scrollbar and Scroll Container]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -43,7 +43,7 @@ Shows a paragraph, a description or a message that needs more than one line.
 | State | Visual change | Token values |
 |---|---|---|
 | Rest | `on_surface` text | [[Text]] |
-| Selected text (when `Selectable`) | Selection highlight in `primary` at a contrast of at least 3:1 against the text background ([[Text Selection]]) | [[Colour Roles]] |
+| Selected text (when `Selectable`) | Selection highlight in `primary` at a contrast of at least 3:1 against the text background ([[Text Selection]]) | [[Color Roles]] |
 | Focus (when `Selectable`) | Focus ring 3 dp, 2 dp offset | [[Focus Ring]] |
 | Disabled | Opacity 0.5 (`TextBox:disabled`) | [[State Layers#Disabled scheme|Disabled State]] |
 | Empty | No text, zero height unless `Height` is set | not applicable |
@@ -51,7 +51,7 @@ Shows a paragraph, a description or a message that needs more than one line.
 
 ## Tokens used
 
-Colour `on_surface`; type `body_medium` (shell body 14/20); optional `on_surface_variant`; no container.
+Color `on_surface`; type `body_medium` (shell body 14/20); optional `on_surface_variant`; no container.
 
 ## Sizing and density
 
@@ -82,13 +82,13 @@ Colour `on_surface`; type `body_medium` (shell body 14/20); optional `on_surface
 
 Wraps by word at the width; the caller gives a `Width` or places it in a column that sets one. Height grows with the text unless `Max_Lines` limits it. `Max_Lines` cuts with an ellipsis on the last line. Vertical alignment: top of the text box. A very long text belongs in a scroll container ([[10 Layout Overflow and Scrolling]]); the Text Box does not scroll itself.
 
-## Behaviour
+## Behavior
 
 - Pointer: when `Selectable`, drag selects; double click selects a word; copy with Ctrl+C.
 - Keyboard: when `Selectable` the box is focusable; Shift+arrows extend a selection, Ctrl+A selects all, Ctrl+C copies; otherwise not focusable.
 - Touch: long press selects a word when `Selectable`.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltip by default. A cut text (`Max_Lines`) may show the full text in a tooltip on the Text Box itself (the control). 500 ms, 150 ms grace ([[Tooltip]]). The box opens no overlay.
 
@@ -99,7 +99,7 @@ Not applicable: no animation.
 ## Accessibility
 
 - Role: none, with `Label` = the text; a Text Box that holds the main content of a view takes `Role: TEXTBOX` and a `Label` from the author, and `read_only`.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: none; a changing message uses a polite announcement ([[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]).
 - Contrast 4.5:1 for text, 3:1 for the selection highlight.
 

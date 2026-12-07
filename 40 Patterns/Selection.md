@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [pattern, selection, keyboard, list, tree]
-related: ["[[40 Patterns]]", "[[Keyboard Navigation]]", "[[Drag and Drop Pattern]]", "[[List]]", "[[List Item]]", "[[Tree]]", "[[Tree Node]]", "[[Checkbox]]", "[[Menu]]", "[[Text Selection]]", "[[Colour Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[11 Interaction]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[40 Patterns]]", "[[Keyboard Navigation]]", "[[Drag and Drop Pattern]]", "[[List]]", "[[List Item]]", "[[Tree]]", "[[Tree Node]]", "[[Checkbox]]", "[[Menu]]", "[[Text Selection]]", "[[Color Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[11 Interaction]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Gaps and Contradictions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[List]]", "[[Tree]]", "[[Focus Ring]]", "[[State Layers]]"]
 ---
 
 # Selection
 
 > [!info] Summary
-> How a set of items (list rows, tree nodes, table rows, grid cells) is chosen: single and multiple selection, range, select all, the anchor, the Shift and Ctrl rules for pointer and keyboard, how a selected item looks, and what a screen reader hears. The MD3 counterpart is the selected state of [list items](https://m3.material.io/components/lists/overview); the multi-select model follows the [WAI-ARIA APG listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) and [tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) patterns. Text selection is a separate behaviour: [[Text Selection]].
+> How a set of items (list rows, tree nodes, table rows, grid cells) is chosen: single and multiple selection, range, select all, the anchor, the Shift and Ctrl rules for pointer and keyboard, how a selected item looks, and what a screen reader hears. The MD3 counterpart is the selected state of [list items](https://m3.material.io/components/lists/overview); the multi-select model follows the [WAI-ARIA APG listbox](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) and [tree view](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) patterns. Text selection is a separate behavior: [[Text Selection]].
 
 ## Problem
 
@@ -65,9 +65,9 @@ One selection model for every collection, so Shift and Ctrl behave the same in a
 7. Escape never clears a selection ([[11 Interaction]], Escape rule order). Select all and clear are also operable by a control when they matter: a toolbar button or menu item "Select all" and "Clear selection" (APG note 4: separate controls improve accessibility). Ctrl+A in a text field selects the field's text, not the list's.
 8. In a tree: range and Ctrl+A act on visible nodes only; selecting a closed branch does not select its hidden children unless the tree says "select with children" and then states so in each node's name ("3 items").
 9. In a table or grid: row selection by the row header or the first cell; cell selection only in a grid that declares it; Shift+Arrow extends a rectangular range from the anchor cell; Ctrl+Space selects the column and Shift+Space the row (spreadsheet convention, #needs-verification); header cell press sorts, not selects.
-10. Virtualised containers: selection is stored by item id, not by built row; Shift+End on 100000 rows selects the range without building every row; the count is exact.
+10. Virtualized containers: selection is stored by item id, not by built row; Shift+End on 100000 rows selects the range without building every row; the count is exact.
 11. A disabled item is skipped by every key and cannot be selected by a range (the range passes it without selecting it). An unselectable item is different from a disabled one: it takes focus and is reached by every key, but it is never selected, whatever the input: a press on it, Space, a range, Select all and a selection set from code leave it out, and a range passes over it. Use it for a header row, a separator or an item that only opens something (tre: `unselectable_keys` and the `item_selectable` hook, reported by the tess-re bot, not re-checked here; tess-ui and tess-shell use it).
-12. Look: a selected item shows the role `secondary_container` fill with `on_secondary_container` content (the tess-ui Tree row), plus a non-colour cue: a 3 dp start indicator bar in `primary` at default and compact and 2 dp at dense (design choice, #needs-verification-as-design-choice; the shell uses a 2 px `primary` border, also more than colour). The focus ring is separate and drawn over it. An unfocused window or container shows the selection with `surface_container_highest` and `on_surface`. Hover on a selected item adds the 8 percent state layer ([[State Layers]], [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]).
+12. Look: a selected item shows the role `secondary_container` fill with `on_secondary_container` content (the tess-ui Tree row), plus a non-color cue: a 3 dp start indicator bar in `primary` at default and compact and 2 dp at dense (design choice, #needs-verification-as-design-choice; the shell uses a 2 px `primary` border, also more than color). The focus ring is separate and drawn over it. An unfocused window or container shows the selection with `surface_container_highest` and `on_surface`. Hover on a selected item adds the 8 percent state layer ([[State Layers]], [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]).
 13. Announcements (polite): a single selection change announces the item name and "selected" (the reader does it from the `selected` flag; no extra announce). Only changes the user makes (a pointer or keyboard input) are announced; a selection set from code (the host or the app restoring a saved selection) is not announced, and the app announces it itself when it matters (WCAG 2.2 SC 4.1.3, [[14 Accessibility Basics]]). A multi change announces the count once, debounced 300 ms: "4 selected"; select all announces "all 120 selected"; clear announces "selection cleared". The count is also in the container's description for a status bar to display.
 
 14. Engine selection model (tre, PR 350, 0.6.12 unreleased; reported by tess-re, not re-checked here). A `virtual_list` takes `selection_mode` (`none` default, `single`, `multiple`), `selection` (keys, the row indices), `selection_anchor` (read only), `select_all_key` (False by default), `select_on_focus` (False by default) and `unselectable_keys`. The `selection_change` event carries `event.selection` (a list of keys), `event.ranges` (half-open pairs), `event.count`, `event.anchor` and `event.selection_source` (`pointer`, `keyboard` or `api`). The field is `selection_source`, never `source`: `Event.source` is a removed name in tre (M100) and reusing it would be a migration trap. A project that wraps the event keeps the name `selection_source`.
@@ -110,10 +110,10 @@ Tree { Nodes: <| nodes |>, Selected: <| current |> }   # single select, tess-ui
 |---|---|---|
 | Unselected | no fill | none |
 | Hover | 8 percent state layer | [[State Layers]] |
-| Selected | `secondary_container` fill, `on_secondary_container` content, 3 dp start indicator in `primary` | [[Colour Roles]] |
+| Selected | `secondary_container` fill, `on_secondary_container` content, 3 dp start indicator in `primary` | [[Color Roles]] |
 | Selected and hover | selected look plus 8 percent layer | [[State Layers]] |
 | Focused (keyboard) | ring 3 dp, 2 dp offset, `secondary`; for rows inside a clipped scroll container, an inset ring so it is never cut | [[Focus Ring]] |
-| Selected, container unfocused | `surface_container_highest`, `on_surface` | [[Colour Roles]] |
+| Selected, container unfocused | `surface_container_highest`, `on_surface` | [[Color Roles]] |
 | Disabled | 38 percent content, not selectable | [[State Layers]] |
 | Drag source | selected look, 38 percent opacity while dragging | [[Drag and Drop Pattern]] |
 
@@ -124,8 +124,8 @@ Rows follow the list and tree heights 40, 32, 24 dp and padding 12, 8, 4 dp ([[S
 ## Accessibility
 
 - Container role `list`/`listbox`, `tree`, `grid`, `table` with `aria-multiselectable` true for a multi container; item role `option`, `treeitem`, `row` with `aria-selected` (APG: use `aria-selected` for single, `aria-checked` for check-style multi, one convention per app).
-- Virtualised: `aria-setsize` and `aria-posinset` on built rows.
-- Selection state is carried by the flag, the fill and the indicator bar, not colour alone (SC 1.4.1).
+- Virtualized: `aria-setsize` and `aria-posinset` on built rows.
+- Selection state is carried by the flag, the fill and the indicator bar, not color alone (SC 1.4.1).
 - Keyboard alone does everything pointer does: range, toggle, select all, clear (SC 2.1.1).
 - Pointer targets at least 24 dp ([[ADR-0002 Desktop density levels and target sizes]]).
 
@@ -136,16 +136,16 @@ Rows follow the list and tree heights 40, 32, 24 dp and padding 12, 8, 4 dp ([[S
 - [ ] AC-SLT-3 (scripted input): Ctrl+Down twice moves focus two rows with selection unchanged; Ctrl+Space toggles the focused row only; Space in a multi list toggles and in a single list chooses. Pass: sets equal at each step.
 - [ ] AC-SLT-4 (scripted input): Ctrl+A in a multi list selects all enabled items; in a text field inside the same window it selects only the field text; Escape leaves the selection unchanged ([[11 Interaction]]: Escape never clears a selection). Pass: sets equal.
 - [ ] AC-SLT-5 (scripted input): a range across a disabled row selects the enabled rows only; Up, Down, Home, End skip the disabled row. Pass: set excludes the disabled row; focus never lands on it.
-- [ ] AC-SLT-6 (scripted input): in a virtualised list of 100000 rows, Shift+End from row 0 selects 100000 items with at most (viewport rows + 20) built rows, and the reported count is 100000. Pass: count and built rows equal.
+- [ ] AC-SLT-6 (scripted input): in a virtualized list of 100000 rows, Shift+End from row 0 selects 100000 items with at most (viewport rows + 20) built rows, and the reported count is 100000. Pass: count and built rows equal.
 - [ ] AC-SLT-7 (scripted input): in a tree, Ctrl+A selects visible nodes only; collapsing a branch whose children are selected keeps them selected and reports the count. Pass: count equals visible nodes; hidden selection state unchanged.
 - [ ] AC-SLT-8 (AT tree assertion): a multi container has `multiselectable` true and each item has `selected` true or false; a single container has `multiselectable` false and at most one selected item. Pass: flags equal.
 - [ ] AC-SLT-9 (AT tree assertion): after Shift+click selecting 4 items, exactly one polite announcement "4 selected" occurs after 300 ms; ten selection changes within 300 ms give one announcement. A selection set from code to 4 items gives no announcement. Pass: announcement count and text equal.
-- [ ] AC-SLT-10 (pixel check): a selected row differs from an unselected row by fill `secondary_container` and the indicator bar (greyscale render differs), and the focus ring is visible on top of a selected focused row. Pass: pixel regions present.
-- [ ] AC-SLT-11 (token test): selected roles `secondary_container` and `on_secondary_container`; unfocused-container selection `surface_container_highest`; state layer 8 percent on hover; no colour literals. Pass: values and roles equal.
+- [ ] AC-SLT-10 (pixel check): a selected row differs from an unselected row by fill `secondary_container` and the indicator bar (grayscale render differs), and the focus ring is visible on top of a selected focused row. Pass: pixel regions present.
+- [ ] AC-SLT-11 (token test): selected roles `secondary_container` and `on_secondary_container`; unfocused-container selection `surface_container_highest`; state layer 8 percent on hover; no color literals. Pass: values and roles equal.
 - [ ] AC-SLT-12 (contrast script): `on_secondary_container` on `secondary_container` at least 4.5 to 1; the indicator bar against the row at least 3 to 1, in light and dark. Pass: ratios at or above limits.
 - [ ] AC-SLT-13 (scripted input): a press on a selected item of a 3 item selection, released without movement, selects only that item; a press that moves 4 dp or more starts a drag carrying all 3. Pass: sets equal.
 - [ ] AC-SLT-14 (geometry check): the pointer target of a row is its full width and at least 24 dp high at the three densities; the indicator bar adds no width (row content x unchanged by selection, 0.5 dp). Pass: bounds equal.
-- [ ] AC-SLT-15 (scripted input): a `selection_change` event on a virtualised list carries `selection`, `ranges`, `count`, `anchor` and `selection_source`, and the source is `pointer` after a click, `keyboard` after Shift+End and `api` after a programmatic change; no wrapper exposes the field as `source`. Pass: field names and values as stated. Not testable before tre 0.6.12 is released.
+- [ ] AC-SLT-15 (scripted input): a `selection_change` event on a virtualized list carries `selection`, `ranges`, `count`, `anchor` and `selection_source`, and the source is `pointer` after a click, `keyboard` after Shift+End and `api` after a programmatic change; no wrapper exposes the field as `source`. Pass: field names and values as stated. Not testable before tre 0.6.12 is released.
 - [ ] AC-SLT-16 (scripted input, unselectable rows): in a multi list of items A to E with C unselectable, click B then Shift+click D selects {B, D}; a click on C leaves the selection {B, D}, moves focus to C and reports no `selection_change`; ArrowDown from B lands on C (it is not skipped, unlike a disabled row); Ctrl+A selects {A, B, D, E}; Space on C changes nothing; a selection set from code to {B, C, D} gives {B, D}. Pass: sets equal at each step and focus on C after the click and after the arrow key. Corpus case: `unselectable-row-skipped-by-range` in `tess-behavior` (`corpus/pending/list/`) covers the range and click steps; the arrow, Ctrl+A, Space and set-from-code steps have no case yet.
 - [ ] AC-SLT-17 (scripted input, click model of expandable rows): in a tree with a selectable closed branch B (child C): a single click on the label of B selects B, sets the anchor and leaves it closed; a double click on B toggles it (open, then closed on a second double click) and leaves it selected; a single click on the chevron of B toggles it and does not change the selection; with `Selectable` false on B (tess-ui: a Tree parameter and a per-node key, default true) a single click on the label toggles B and nothing is selected, and no `selection_change` is reported; Enter on B still selects and toggles, Space selects without toggling, Left and Right open and close (keyboard unchanged). An accordion header is a label that toggles and never selects: a single click toggles its section once and no `selection_change` is reported. A double click on a leaf changes nothing beyond its selection. Pass: selection, open state and event counts equal after each step.
 
@@ -154,7 +154,7 @@ Rows follow the list and tree heights 40, 32, 24 dp and padding 12, 8, 4 dp ([[S
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/Tree_View.tdl`, `TreeNode_View.tdl`, `tess-ui:docs/components/trees.md`, `tess-ui:docs/guide/lists.md`, `Chip_View.tdl` | partly meets: single select on `Tree` (`Selected`, row `secondary_container`, selection does not follow focus per the Tree note, AC-SLT-8 for single by reading, AC-SLT-11 partly); no multi-select in Tree, NodeGraph or List (AC-SLT-1 to AC-SLT-7, AC-SLT-9, AC-SLT-13 fail, "Not built: selecting several"); no unfocused-container look (AC-SLT-10 partly); no start indicator bar |
-| tess-shell | `tess-shell:src/tess_shell/shipped/List/List_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: single select, selection follows focus on arrow keys (each move is a choice), Home, End, Page keys, type-ahead, disabled skipped (AC-SLT-5 for single); `:selected` gives raised fill plus 2 px `primary` border (more than colour, AC-SLT-10 partly); no multi, no Shift or Ctrl rules (AC-SLT-1 to AC-SLT-4, AC-SLT-6, AC-SLT-9 fail) |
+| tess-shell | `tess-shell:src/tess_shell/shipped/List/List_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: single select, selection follows focus on arrow keys (each move is a choice), Home, End, Page keys, type-ahead, disabled skipped (AC-SLT-5 for single); `:selected` gives raised fill plus 2 px `primary` border (more than color, AC-SLT-10 partly); no multi, no Shift or Ctrl rules (AC-SLT-1 to AC-SLT-4, AC-SLT-6, AC-SLT-9 fail) |
 | tre | `tre:docs/reference/node.md` (`selected`), `tre:docs/guide/nodes-and-layout.md` (virtual list) | partly meets (0.6.12 unreleased, PR 350, reported by tess-re): `virtual_list` has keys since 0.6.11 and a selection model (rule 14) with `selection_mode`, `selection`, `selection_anchor`, `select_all_key`, `select_on_focus`, `unselectable_keys` and the `selection_change` event with `selection_source`; in 0.6.11 `selected` is only a flag and the model is framework code |
 
 Request candidates: multi-select in tess-ui `Tree` and `List` (Shift and Ctrl rules as above) and the shell `List`; virtual list keys are [[UXREQ-002 Virtual list keys and scroll to index]]; routed through the Orchestrator.
@@ -165,8 +165,8 @@ Request candidates: multi-select in tess-ui `Tree` and `List` (Shift and Ctrl ru
 |---|---|---|
 | Shift and Ctrl range and toggle rules, anchor, select all | MD3 gives no multi-select model for lists; desktop file managers and APG define one | none; design choice, [[ADR-0006 MD3 baseline with named Expressive adoptions]] for the MD3 baseline |
 | Shift+Arrow extends a range from the anchor (APG recommended model toggles the next item) | desktop convention; Shift+Space and Ctrl+Space give the toggle forms | none; design choice |
-| Start indicator bar in addition to the `secondary_container` fill | selection must not rest on colour alone | none; [[14 Accessibility Basics]] |
-| Unfocused container selection colour | desktop windows keep a selection while another pane has focus | none |
+| Start indicator bar in addition to the `secondary_container` fill | selection must not rest on color alone | none; [[14 Accessibility Basics]] |
+| Unfocused container selection color | desktop windows keep a selection while another pane has focus | none |
 
 ## Sources
 

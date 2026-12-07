@@ -26,7 +26,7 @@ tess-icons holds Pictogrammers Material Design Icons and Line MD, not Material S
 
 ## Decision
 
-The icon rules (sizes, tinting by colour role, fallback, 24 view box) are independent of the set. The set stays Material Design Icons; the missing weight, fill, grade and optical-size axes are a recorded deviation.
+The icon rules (sizes, tinting by color role, fallback, 24 view box) are independent of the set. The set stays Material Design Icons; the missing weight, fill, grade and optical-size axes are a recorded deviation.
 
 ## Consequences
 

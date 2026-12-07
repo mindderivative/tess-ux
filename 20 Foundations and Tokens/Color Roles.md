@@ -1,23 +1,23 @@
 ---
-title: Colour Roles
+title: Color Roles
 type: foundation
 status: draft
 owner: phil
 created: 2026-11-21
 updated: 2026-11-21
-tags: [foundation, colour, tokens]
-related: ["[[Theme Following the System]]", "[[State Layers]]", "[[Focus Ring]]", "[[Elevation]]", "[[Scrim]]", "[[Typography]]", "[[02 Colour and Theming]]", "[[Existing Tokens]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0005 Theme follows the system]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[Owner Feedback 2026-11-20]]"]
+tags: [foundation, color, tokens]
+related: ["[[Theme Following the System]]", "[[State Layers]]", "[[Focus Ring]]", "[[Elevation]]", "[[Scrim]]", "[[Typography]]", "[[02 Color and Theming]]", "[[Existing Tokens]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0005 Theme follows the system]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[Owner Feedback 2026-11-20]]"]
 depends_on: ["[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
-# Colour Roles
+# Color Roles
 
 > [!info] Summary
-> The 49 Material Design 3 colour roles with light and dark hex values for the baseline seed `#6750A4` at the standard, medium and high contrast levels, the pairing and contrast rules, and the mapping of the shell's 12 flat roles to them. Counterpart: [Material 3 colour roles](https://m3.material.io/styles/color/roles). Chapter-level principles: [[02 Colour and Theming]]. Source of truth in code: see Status in code.
+> The 49 Material Design 3 color roles with light and dark hex values for the baseline seed `#6750A4` at the standard, medium and high contrast levels, the pairing and contrast rules, and the mapping of the shell's 12 flat roles to them. Counterpart: [Material 3 color roles](https://m3.material.io/styles/color/roles). Chapter-level principles: [[02 Color and Theming]]. Source of truth in code: see Status in code.
 
 ## Purpose
 
-Every surface, text, icon and line takes its colour from a named role so that one scheme change (light, dark, contrast level, seed) re-colours the whole application. A literal hex in a view breaks that guarantee and is the cause of owner feedback F1 in [[Owner Feedback 2026-11-20]]: a dark system theme with a white application. The role names are the specification vocabulary ([[ADR-0001 MD3 role names are the specification vocabulary]]).
+Every surface, text, icon and line takes its color from a named role so that one scheme change (light, dark, contrast level, seed) re-colors the whole application. A literal hex in a view breaks that guarantee and is the cause of owner feedback F1 in [[Owner Feedback 2026-11-20]]: a dark system theme with a white application. The role names are the specification vocabulary ([[ADR-0001 MD3 role names are the specification vocabulary]]).
 
 ## Tokens
 
@@ -42,7 +42,7 @@ The baseline scheme is the published scheme for seed `#6750A4`. A role is spelle
 | `primary_fixed_dim` | Dimmer fixed primary | #D0BCFF | #D0BCFF |
 | `on_primary_fixed` | Text on `primary_fixed` and `primary_fixed_dim` | #21005D | #21005D |
 | `on_primary_fixed_variant` | Lower-emphasis text on fixed primary | #4F378B | #4F378B |
-| `secondary` | Less prominent components; Tesserae focus ring colour (see [[Focus Ring]]) | #625B71 | #CCC2DC |
+| `secondary` | Less prominent components; Tesserae focus ring color (see [[Focus Ring]]) | #625B71 | #CCC2DC |
 | `on_secondary` | Text and icons on `secondary` | #FFFFFF | #332D41 |
 | `secondary_container` | Less prominent fill: tonal button, selected navigation item | #E8DEF8 | #4A4458 |
 | `on_secondary_container` | Text and icons on `secondary_container` | #1D192B | #E8DEF8 |
@@ -64,7 +64,7 @@ The baseline scheme is the published scheme for seed `#6750A4`. A role is spelle
 | `on_error_container` | Text and icons on `error_container` | #410E0B | #F9DEDC |
 | `surface_dim` | Surface that stays dimmer than `surface` in both schemes | #DED8E1 | #141218 |
 | `surface` | Default background of windows, panels and pages | #FEF7FF | #141218 |
-| `surface_tint` | Equals `primary`; names the tint colour; Tesserae applies no tint overlay (see [[Elevation]]) | #6750A4 | #D0BCFF |
+| `surface_tint` | Equals `primary`; names the tint color; Tesserae applies no tint overlay (see [[Elevation]]) | #6750A4 | #D0BCFF |
 | `surface_bright` | Surface that stays brighter than `surface` in both schemes | #FEF7FF | #3B383E |
 | `surface_container_lowest` | Lowest-emphasis container, below `surface_container_low` | #FFFFFF | #0F0D13 |
 | `surface_container_low` | Low-emphasis container: elevated card (level 1) | #F7F2FA | #1D1B20 |
@@ -72,7 +72,7 @@ The baseline scheme is the published scheme for seed `#6750A4`. A role is spelle
 | `surface_container_high` | High-emphasis container: dialog, search bar (level 3) | #ECE6F0 | #2B2930 |
 | `surface_container_highest` | Highest-emphasis container: filled text field, segmented controls | #E6E0E9 | #36343B |
 | `on_surface` | Primary text and icons on any surface role | #1D1B20 | #E6E0E9 |
-| `on_surface_variant` | Secondary text and icons on surface roles; default outline-icon colour | #49454F | #CAC4D0 |
+| `on_surface_variant` | Secondary text and icons on surface roles; default outline-icon color | #49454F | #CAC4D0 |
 | `outline` | Component boundaries that must be seen (text field border); 3:1 against `surface` required | #79747E | #938F99 |
 | `outline_variant` | Decorative dividers only; below 3:1 against `surface` (measured 1.62 light, 1.99 dark) | #CAC4D0 | #49454F |
 | `inverse_surface` | Plain tooltip and snackbar container | #322F35 | #E6E0E9 |
@@ -80,8 +80,8 @@ The baseline scheme is the published scheme for seed `#6750A4`. A role is spelle
 | `surface_variant` | Legacy variant surface (kept for compatibility; prefer container roles) | #E7E0EC | #49454F |
 | `background` | Legacy page background (equal to `surface` in the baseline) | #FEF7FF | #141218 |
 | `on_background` | Legacy text on `background` | #1D1B20 | #E6E0E9 |
-| `shadow` | Shadow colour (see [[Elevation]]) | #000000 | #000000 |
-| `scrim` | Scrim colour (see [[Scrim]]) | #000000 | #000000 |
+| `shadow` | Shadow color (see [[Elevation]]) | #000000 | #000000 |
+| `scrim` | Scrim color (see [[Scrim]]) | #000000 | #000000 |
 
 ### Medium and high contrast values
 
@@ -188,7 +188,7 @@ Non-text pairs (measured against `surface` of the same scheme and level):
 | `secondary` on `surface` | 6.13 | 10.91 | 8.84 | 14.37 | 12.54 | 16.36 |
 | `error` on `surface` | 6.21 | 10.89 | 8.66 | 14.62 | 12.44 | 16.47 |
 
-`outline_variant` on `surface` measures 1.62 (light standard) and 1.99 (dark standard). It fails the 3:1 non-text threshold, so it is a decorative divider colour only (Rules 5).
+`outline_variant` on `surface` measures 1.62 (light standard) and 1.99 (dark standard). It fails the 3:1 non-text threshold, so it is a decorative divider color only (Rules 5).
 
 ### Seed generation compared with the published baseline
 
@@ -220,10 +220,10 @@ tess-shell keeps its own 12 roles (`tess-shell:src/tess_shell/shipped/Themes/Def
 | `$color.on_surface_muted` | #9FAEBF / #4A5967 / #FFFFFF | `on_surface_variant` | exact | Secondary text. Disabled content is `on_surface` at 38 percent ([[State Layers]]), not this role. |
 | `$color.primary` | #5B97C9 / #2F6B9A / #8CC4F2 | `primary` | exact | Filled slider, checked toggle. |
 | `$color.on_primary` | #08121C / #FFFFFF / #000000 | `on_primary` | exact |  |
-| `$color.accent` | #4682B4 / inherits / #8CC4F2 | seed colour (input), then `primary` | no role | The desktop accent is an input to scheme generation, not an output role. Until the shell generates a scheme, `accent` stays a shell-only role. #needs-verification (design choice). |
+| `$color.accent` | #4682B4 / inherits / #8CC4F2 | seed color (input), then `primary` | no role | The desktop accent is an input to scheme generation, not an output role. Until the shell generates a scheme, `accent` stays a shell-only role. #needs-verification (design choice). |
 | `$color.error` | #F2958C / #B3261E / #F2958C | `error` | exact | Critical state. |
-| `$color.warning` | #E6BB6A / #8A5A00 / #E6BB6A | custom colour `warning` | extension | MD3 has no warning role. See the extension rule in Rules. |
-| `$color.success` | #8CCB9A / #2E6B34 / #8CCB9A | custom colour `success` | extension | Same rule. |
+| `$color.warning` | #E6BB6A / #8A5A00 / #E6BB6A | custom color `warning` | extension | MD3 has no warning role. See the extension rule in Rules. |
+| `$color.success` | #8CCB9A / #2E6B34 / #8CCB9A | custom color `success` | extension | Same rule. |
 | `$color.outline` | #5F7188 / #7A8896 / #FFFFFF | `outline` | exact | Borders and tracks that must be seen. |
 | `$color.scrim` | #000000 / inherits / inherits | `scrim` | exact | Opacity 0.32 per [[Scrim]]. |
 
@@ -248,40 +248,40 @@ Measured contrast of the shipped shell theme (WCAG formula):
 
 | Extension | Definition | Source |
 |---|---|---|
-| Alpha suffix | `role@N%` is the role colour with alpha N percent (0 to 100). Contrast is measured on the colour composited over its background. | `tess-ui:src/tess_ui/tokens.py` `resolve_color` |
-| Custom colours | A colour outside the 49 roles (warning, success) is a named custom colour with four derived roles: `x`, `on_x`, `x_container`, `on_x_container`, each pair meeting Rules 3. | This note |
-| `on_scrim` | The colour of text and icons drawn over a `scrim` band: `#FFFFFF` in light and dark. MD3 defines `scrim` and no `on_scrim`. Contrast: white over `scrim` at 0.60 over a white image is 5.74 to 1 (AC-CRS-10). | [[ADR-0016 Carousel caption colour]] |
+| Alpha suffix | `role@N%` is the role color with alpha N percent (0 to 100). Contrast is measured on the color composited over its background. | `tess-ui:src/tess_ui/tokens.py` `resolve_color` |
+| Custom colors | A color outside the 49 roles (warning, success) is a named custom color with four derived roles: `x`, `on_x`, `x_container`, `on_x_container`, each pair meeting Rules 3. | This note |
+| `on_scrim` | The color of text and icons drawn over a `scrim` band: `#FFFFFF` in light and dark. MD3 defines `scrim` and no `on_scrim`. Contrast: white over `scrim` at 0.60 over a white image is 5.74 to 1 (AC-CRS-10). | [[ADR-0016 Carousel caption color]] |
 | `syntax.block`, `syntax.key`, `syntax.keyword`, `syntax.string`, `syntax.number`, `syntax.constant`, `syntax.expression`, `syntax.comment`, `syntax.punctuation`, `syntax.error` | Ten colors for source text in a [[Code Editor]]: block names, keys, keywords, strings, numbers, constants, slot expressions, comments, punctuation and invalid tokens. Each has a value per scheme (Dark, Light, High_Contrast) and meets 4.5 to 1 against the editor background `surface` and against the caret line band. The values and the computed ratios are in the Code Editor note, section Dark and light. They are display colors of content: Rule 1 allows syntax highlighting as content; a status color is never the only cue for an error. | [[Code Editor]] |
 
 ## Rules
 
-1. Components take colours from roles by name. A hex literal in a view, stylesheet or module is allowed only for: a user-authored colour, content (image, syntax highlighting, terminal palette), and a brand mark.
-2. A surface colour is always paired with its `on_` role for text and icons placed on it (table of required pairs).
-3. Text and icons meet 4.5:1 against the colour behind them ([WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)); large-scale text (24 px regular or 18.67 px bold and above, being 18 and 14 point) meets 3:1. Non-text parts that identify a component or its state, and focus indicators, meet 3:1 against adjacent colours ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)). Inactive components and pure decoration are exempt.
+1. Components take colors from roles by name. A hex literal in a view, stylesheet or module is allowed only for: a user-authored color, content (image, syntax highlighting, terminal palette), and a brand mark.
+2. A surface color is always paired with its `on_` role for text and icons placed on it (table of required pairs).
+3. Text and icons meet 4.5:1 against the color behind them ([WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)); large-scale text (24 px regular or 18.67 px bold and above, being 18 and 14 point) meets 3:1. Non-text parts that identify a component or its state, and focus indicators, meet 3:1 against adjacent colors ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)). Inactive components and pure decoration are exempt.
 4. At the high contrast level every text pair meets 7:1 ([WCAG 1.4.6](https://www.w3.org/TR/WCAG22/#contrast-enhanced), Tesserae choice for the high level); the measured minimum in the baseline is 9.11 light and 12.27 dark.
 5. `outline` draws boundaries that must be perceived (text field border, switch track outline). `outline_variant` draws dividers that carry no meaning; no information depends on it.
-6. Colour is never the only cue for state, error or action ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)): a second cue (icon, text, shape, position) accompanies it.
+6. Color is never the only cue for state, error or action ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)): a second cue (icon, text, shape, position) accompanies it.
 7. A project with a seed generates all 49 roles for light and dark and for each contrast level from that seed. A project without a seed uses the published baseline tables above and still follows light and dark.
-8. The role set is closed: a project adds colours only as custom colours with the four-role extension, never as one-off hex values.
+8. The role set is closed: a project adds colors only as custom colors with the four-role extension, never as one-off hex values.
 9. Disabled content uses `on_surface` at 38 percent and disabled containers `on_surface` at 12 percent ([[State Layers]]); disabled content is exempt from the contrast rule.
-10. Every surface follows the scheme, not only overlays: the window background, each panel, each row and each popup resolve their colour from roles at the time the scheme changes.
+10. Every surface follows the scheme, not only overlays: the window background, each panel, each row and each popup resolve their color from roles at the time the scheme changes.
 11. A generated scheme is not bit-exact. The scheme is generated by the specified algorithm from the specified seed: Material HCT tonal palettes (material-color-utilities, 2022 role set, the version named in the project's claim). The tables in this note are the reference. Every role of a generated or engine-supplied scheme is within a stated tolerance of the reference table: per channel plus or minus 2 on the 0 to 255 scale, or CIEDE2000 below 1.0. The engine's own baseline scheme (tre, Window scheme) must reach the same table within the same tolerance (a request to tre where it does not; the generated seed #6750A4 gives `surface` #FDF7FF in light and tre's 2021 baseline gives #FFFBFE against the reference #FEF7FF).
-12. `accent` is never used for text. Its measured text contrast on `surface` is 4.38 (Dark) and 3.82 (Light), below the 4.5 of rule 3, and as a pictogram or border (3 to 1) it passes everywhere; text uses `primary` or `on_surface` (shell: `primary`, `on_surface`). Decision: [[ADR-0025 Shell outline and high contrast status colours, accent never text]].
+12. `accent` is never used for text. Its measured text contrast on `surface` is 4.38 (Dark) and 3.82 (Light), below the 4.5 of rule 3, and as a pictogram or border (3 to 1) it passes everywhere; text uses `primary` or `on_surface` (shell: `primary`, `on_surface`). Decision: [[ADR-0025 Shell outline and high contrast status colors, accent never text]].
 
 ## Acceptance criteria
 
 - [ ] AC-COL-1: Token test. For seed `#6750A4`, the scheme generator returns exactly the 49 role names of the Role set table for each of light and dark at each of the standard, medium and high levels, and no value is missing or duplicated. Pass: set of names equals the table, 6 schemes.
-- [ ] AC-COL-2 (token test): a project that claims the baseline fallback returns, for every role in the Role set table, a colour within the tolerance of Rules 11 of the hex in the Light and Dark columns (per channel plus or minus 2, or CIEDE2000 below 1.0), alpha 255. Pass: 98 of 98 values within tolerance.
+- [ ] AC-COL-2 (token test): a project that claims the baseline fallback returns, for every role in the Role set table, a color within the tolerance of Rules 11 of the hex in the Light and Dark columns (per channel plus or minus 2, or CIEDE2000 below 1.0), alpha 255. Pass: 98 of 98 values within tolerance.
 - [ ] AC-COL-3: Contrast script. For every pair in the required-pairs table, in each of the six schemes, the script computes the WCAG ratio from the shipped values. Pass: text pairs at least 4.5 at the standard and medium levels and at least 7 at the high level; the non-text pairs `outline`, `primary`, `secondary`, `error` on `surface` at least 3 at every level. The script output lists each ratio and exits non-zero on a failure.
 - [ ] AC-COL-4: Contrast script over shipped project themes. The same script runs over each project theme file (tess-shell `Default_Theme.tdl` Dark, Light, High_Contrast; each tess-ui app theme with its seed) with the pairs mapped through the shell mapping table. Pass: no text pair under 4.5 and no non-text pair under 3, or the failing pair appears in a recorded exemption list.
-- [ ] AC-COL-5: Token test (static scan). No view stylesheet, module file or Python view code contains a colour literal (`#RRGGBB`, `rgb(`) outside an allow-list of the three exemptions in Rules 1. Pass: scan reports zero hits.
+- [ ] AC-COL-5: Token test (static scan). No view stylesheet, module file or Python view code contains a color literal (`#RRGGBB`, `rgb(`) outside an allow-list of the three exemptions in Rules 1. Pass: scan reports zero hits.
 - [ ] AC-COL-6: Pixel check. Render each top-level surface type of the project with the dark scheme: window background, each panel, list and tree rows, popup. Sample the background pixel of each. Pass: relative luminance below 0.05 for every dark sample and above 0.6 for every light sample (the baseline dark surface roles measure 0.004 to 0.041, the light ones 0.70 to 1.0). This is the check that catches an all-white application under a dark scheme.
-- [ ] AC-COL-7: Token test. Every row of the shell mapping table resolves: each of the 12 shell roles maps to a role named in the Role set table or to a custom colour with the four derived roles. Pass: 12 of 12 documented.
-- [ ] AC-COL-8 (scripted input): Scripted scheme switch. Change the scheme from light to dark at runtime and capture each surface of AC-COL-6. Pass: no sampled surface keeps a light-scheme colour (luminance rule of AC-COL-6) after 200 ms.
-- [ ] AC-COL-9: Contrast script on composited colours. For each role used with an alpha suffix, the ratio is computed on the colour composited over the actual background. Pass: the composited pair meets the threshold of Rules 3.
-- [ ] AC-COL-10: Review. Each colour used for a state or error has a second cue per Rules 6. Pass: reviewer finds none that is colour only.
+- [ ] AC-COL-7: Token test. Every row of the shell mapping table resolves: each of the 12 shell roles maps to a role named in the Role set table or to a custom color with the four derived roles. Pass: 12 of 12 documented.
+- [ ] AC-COL-8 (scripted input): Scripted scheme switch. Change the scheme from light to dark at runtime and capture each surface of AC-COL-6. Pass: no sampled surface keeps a light-scheme color (luminance rule of AC-COL-6) after 200 ms.
+- [ ] AC-COL-9: Contrast script on composited colors. For each role used with an alpha suffix, the ratio is computed on the color composited over the actual background. Pass: the composited pair meets the threshold of Rules 3.
+- [ ] AC-COL-10: Review. Each color used for a state or error has a second cue per Rules 6. Pass: reviewer finds none that is color only.
 - [ ] AC-COL-11 (token test): the scheme generator named in the project's claim, run with seed `#6750A4`, returns every role of the standard light and dark schemes within the tolerance of Rules 11 of the reference table, and the engine baseline scheme does the same. Pass: 98 of 98 values within tolerance for each of the two sources. The check for a JSON dump of a scheme is `python3 tools/compare_scheme.py scheme.json`.
-- [ ] AC-COL-12 (static check): no shipped stylesheet or module of a project uses the shell role `accent` (or its generated seed colour) as a text colour. Pass: zero hits as `Foreground` or text `fill`.
+- [ ] AC-COL-12 (static check): no shipped stylesheet or module of a project uses the shell role `accent` (or its generated seed color) as a text color. Pass: zero hits as `Foreground` or text `fill`.
 
 ## Status in code
 
@@ -291,7 +291,7 @@ Evidence: [[Owner Feedback 2026-11-20]] F1 (dark system theme, white application
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/tokens.py` (`ROLES`, `color_scheme`, `baseline_scheme`, `BASELINE`) | Partly meets. AC-COL-1 meets (49 roles generated, light and dark, contrast level from -1 to 1; only 0 and 1 are used by the app). AC-COL-2 fails: the no-theme scheme overlays 2021 values and differs from the published 2022 baseline in 19 of 49 light roles. Four light `on_*_container` roles are forced to tone 10 (`_TONE_10_LIGHT`), which matches the standard table. AC-COL-3 and AC-COL-4 absent (no contrast script). AC-COL-5 not scanned. AC-COL-6 fails for an App with no `theme_seed` (no scheme, ignores `dark`; the config app now sets one). |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`; schema `color` group | Partly meets. 12 flat roles map as documented above (AC-COL-7 meets in this note). Measured contrast of the shipped Dark, Light and High_Contrast pairs passes the thresholds in the measured table for every text pair (lowest `on_surface_muted` pair 6.70). `accent` on `surface` measures 4.38 dark and 3.82 light: it passes the 3:1 non-text rule and fails 4.5:1, so it must not carry text. AC-COL-3 and AC-COL-4 absent: no script exists (shell vault Accessibility rule 9 asks for it). `$color.scrim` is defined and no surface uses it. |
-| tre | `tre:docs/guide/painting.md`; no role set | Not applicable by design: the engine takes 8-bit sRGB colours and has no roles. Defaults: text fill `(0,0,0,255)`, scroll thumb `#CAC4D0` at 55 percent, initial clear colour `#6750A4`. |
+| tre | `tre:docs/guide/painting.md`; no role set | Not applicable by design: the engine takes 8-bit sRGB colors and has no roles. Defaults: text fill `(0,0,0,255)`, scroll thumb `#CAC4D0` at 55 percent, initial clear color `#6750A4`. |
 
 ## Deviations from Material Design 3
 
@@ -301,4 +301,4 @@ Evidence: [[Owner Feedback 2026-11-20]] F1 (dark system theme, white application
 | Light `on_*_container` roles at tone 10 (2022 scale), not tone 30 (latest token set) | The 2022 role scale is the baseline | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | High contrast level requires 7:1 for every text pair | Tesserae choice, matches WCAG 1.4.6; the measured baseline already meets it | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | `outline_variant` limited to decoration | Its measured contrast is under 3:1 | [[ADR-0001 MD3 role names are the specification vocabulary]] |
-| Custom colours (warning, success) with four derived roles | MD3 defines the extension method but no warning or success role | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Custom colors (warning, success) with four derived roles | MD3 defines the extension method but no warning or success role | [[ADR-0001 MD3 role names are the specification vocabulary]] |

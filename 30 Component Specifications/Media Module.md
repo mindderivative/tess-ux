@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, media]
-related: ["[[Bar]]", "[[Icon Button]]", "[[Button]]", "[[Slider]]", "[[Marquee Text]]", "[[Image]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Icon Button]]", "[[Button]]", "[[Slider]]", "[[Marquee Text]]", "[[Image]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -46,7 +46,7 @@ Control the playing media from the Bar and see the track, artist and player with
 
 | State | Visual change | Token values |
 |---|---|---|
-| Playing, paused, stopped | The play button's glyph changes (`pause` while playing, `play` otherwise) and its name changes (`Pause`, `Play`) | glyph shape, not colour |
+| Playing, paused, stopped | The play button's glyph changes (`pause` while playing, `play` otherwise) and its name changes (`Pause`, `Play`) | glyph shape, not color |
 | Control the player cannot do | That button is disabled (`can_previous`, `can_play_pause`, `can_next`; the slider when `can_seek` is false): label and icon at 38 percent, no hover, no press, no tooltip, no focus | [[State Layers#Disabled scheme|Disabled State]] |
 | Hover, focus, pressed (buttons) | State layers 8, 10, 10 percent and focus ring ([[Button]], [[Icon Button]]) | [[State Layers]] |
 | Title cut | Ellipsis while not scrolling (disabled or reduced motion), full text in the tooltip | [[Marquee Text]] |
@@ -79,7 +79,7 @@ Control containers and icons follow the Sizing table above and [[Icon Button]]; 
 | root | margin | - | N/A: the Bar sets the gap between modules | N/A: as in Default | N/A: as in Default | [[Bar]], [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | root | gap | `space.2` | 4 | 4 | 4 | Sizing table of this note, design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | root | border width | - | 0 | 0 | 0 | [[Bar]], the root draws no border | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| root | border color | - | N/A: the root draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| root | border color | - | N/A: the root draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | root | corner radius | - | N/A: the root draws no surface | N/A: as in Default | N/A: as in Default | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | root | font | - | N/A: the root draws no text; the title sets type | N/A: as in Default | N/A: as in Default | [[Typography]] | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: yes (font_size, font_weight, line_height) |
 | root | icon size | - | N/A: the root holds no icon; the controls do | N/A: as in Default | N/A: as in Default | [[Iconography]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -89,7 +89,7 @@ Control containers and icons follow the Sizing table above and [[Icon Button]]; 
 | control | height | `density.icon_button_container` | 40 | 32 | 28 | [[Icon Button]], [[Spacing and Density]] | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | control | min width | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]]; 48 in a touch context | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | control | min height | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]]; 48 in a touch context | tess-ui: yes (style min_height); tess-shell: yes (Min_Height); tre: yes (min_height) |
-| control | padding | - | N/A: the icon is centred in the square container | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
+| control | padding | - | N/A: the icon is centered in the square container | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
 | control | margin | - | N/A: the root gap spaces the controls | N/A: as in Default | N/A: as in Default | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | control | border width | - | 0 | 0 | 0 | [Material Web icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-icon-button.scss), standard icon button has no outline | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | control | border color | - | N/A: the standard icon button has no border | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
@@ -105,13 +105,13 @@ Control containers and icons follow the Sizing table above and [[Icon Button]]; 
 
 One row, no wrapping. Vertical centring of every part. Title overflow: the Marquee scrolls when wider than `max_width`; with reduced motion the title ends in an ellipsis ([[Marquee Text]], [[10 Layout Overflow and Scrolling]]). When the Bar slot is too narrow the optional parts are switched off by params.
 
-## Behaviour
+## Behavior
 
 - Pointer: click a control calls the player; the icon follows the player's own `PlaybackStatus` signal (the module changes nothing locally). The slider drag sends nothing until release: `On_Released` sends the position once.
 - Keyboard: Tab through Previous, Play, Next, Position; Enter and Space press a button; Left and Right on the slider move by a step ([[Slider]]); a disabled control is skipped.
 - Touch: tap controls; long press shows tooltips.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Tooltips belong to controls: each of Previous, Play, Next has a tooltip equal to its name; the title has one tooltip carrying `Title, Artist (Player), state` (the Marquee's own whole-text tooltip is replaced by it: the module needs a way to override the Marquee tooltip text, a candidate request to tess-shell); the position slider has a tooltip with its value text. The root group has none (today the root carries the tooltip and the Marquee carries its own, so hovering the title shows two competing tooltips: fails AC-TIP-1 and F8). 500 ms, 150 ms grace, keyboard focus immediate, dismissal list as [[Tooltip]]. Icon-only controls name themselves with a tooltip equal to the accessible name ([[Icon Button]], AR-3 in [[Accessibility Rules]]).
 
@@ -125,13 +125,13 @@ The slider handle and the Marquee are the only moving parts. The one-second posi
 
 - Roles: root `GROUP` (holds controls), buttons `BUTTON`, slider `SLIDER` with `value_text`, artwork `IMG` hidden unless named.
 - Names: `Previous`, `Play` or `Pause`, `Next`, `Position`; root name `label` = `Song, Artist (Player), paused`; description = the tooltip.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: with `announce` true a new track is said once, politely, `Track changed: Song, Artist` (`Media_Module.py`); default false. The position tick is never announced ([[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]).
 - Disabled controls are not focusable (AR-7).
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 

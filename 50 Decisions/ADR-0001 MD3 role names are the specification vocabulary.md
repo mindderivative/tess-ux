@@ -27,7 +27,7 @@ Tesserae has two token vocabularies: tess-ui uses the 49 Material Design 3 roles
 
 ## Decision
 
-The specification names colours, type, shape, elevation and motion tokens with MD3 role names only. Each project documents how its names map to them; the shell's 12 roles are listed as a mapping in [[Colour Roles]]. Roles without an MD3 counterpart (warning, success) are recorded as extensions, not as a second vocabulary.
+The specification names colors, type, shape, elevation and motion tokens with MD3 role names only. Each project documents how its names map to them; the shell's 12 roles are listed as a mapping in [[Color Roles]]. Roles without an MD3 counterpart (warning, success) are recorded as extensions, not as a second vocabulary.
 
 ## Consequences
 
@@ -35,5 +35,5 @@ Notes stay project-neutral. The shell keeps its code; an audit checks the mappin
 
 ## Affected notes
 
-- [[Colour Roles]]
+- [[Color Roles]]
 - [[Existing Tokens]]

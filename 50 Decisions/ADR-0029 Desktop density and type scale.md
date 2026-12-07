@@ -28,7 +28,7 @@ Evidence about desktop UI scales, as passed on by the Researcher through the Orc
 - The nearest published desktop switch is Fluent's 40 by 20 px track; MD3 is 52 by 32 dp.
 - MD3 itself offers density (-1 to -3, in steps of 4 dp from the default component height, mainly in the Android and Compose component APIs) and large-screen layout guidance, but no desktop type scale; the Material Web token source gives one size per component.
 
-What was not verified: the macOS values and the MD3 per-component density behaviour (m3.material.io is not readable by tools, so the density page and the per-component density values are `#needs-verification`); the desktop toolkit values above are the Researcher's, not re-measured here. **The Switch sizes below are a design proposal of this decision, not a published value**; Fluent's 40 by 20 is the nearest published form.
+What was not verified: the macOS values and the MD3 per-component density behavior (m3.material.io is not readable by tools, so the density page and the per-component density values are `#needs-verification`); the desktop toolkit values above are the Researcher's, not re-measured here. **The Switch sizes below are a design proposal of this decision, not a published value**; Fluent's 40 by 20 is the nearest published form.
 
 ## Options
 

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, shape, primitive, icon]
-related: ["[[Circle]]", "[[Ring Block]]", "[[Rectangle Block]]", "[[Canvas]]", "[[Iconography]]", "[[Shape]]", "[[Colour Roles]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Iconography]]", "[[Colour Roles]]"]
+related: ["[[Circle]]", "[[Ring Block]]", "[[Rectangle Block]]", "[[Canvas]]", "[[Iconography]]", "[[Shape]]", "[[Color Roles]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Iconography]]", "[[Color Roles]]"]
 aliases: ["Path", "Path Node", "Path block"]
 ---
 
@@ -28,7 +28,7 @@ Draw anything that is a vector outline: an icon, a frame corner, a ring segment,
 ## Anatomy
 
 1. Data: SVG path commands (M, L, H, V, C, S, Q, T, A, Z).
-2. View box: `[min_x, min_y, width, height]` fitted uniformly and centred into the box.
+2. View box: `[min_x, min_y, width, height]` fitted uniformly and centered into the box.
 3. Fill and stroke (`Border_Width` is the stroke; stroke width stays in pixels however the view box scales; round caps and joins).
 4. Trim: `Trim_Start`, `Trim_End` from 0.0 to 1.0 by length over all sub-paths.
 5. Hit shape: `PAINTED` or `BOX`.
@@ -47,7 +47,7 @@ Not applicable: no states of its own; the owning element changes `Fill` or `Bord
 
 ## Tokens used
 
-Fill and stroke: roles ([[Colour Roles]]; an icon takes `on_surface` or the role of its control); icon sizes: 24 dp, 20 dp ([[Spacing and Density]]); motion: [[Motion]].
+Fill and stroke: roles ([[Color Roles]]; an icon takes `on_surface` or the role of its control); icon sizes: 24 dp, 20 dp ([[Spacing and Density]]); motion: [[Motion]].
 
 ## Sizing and density
 
@@ -81,16 +81,16 @@ The icon size follows the Icon Button values of [[Spacing and Density]]. Stroke 
 
 ## Layout and overflow
 
-- The path is fitted into the content box (box minus padding) and centred; it does not stretch.
-- Ink outside the box: strokes are centred on the outline, so a stroke touching the view-box edge is clipped by the node bounds only if a parent clips.
+- The path is fitted into the content box (box minus padding) and centered; it does not stretch.
+- Ink outside the box: strokes are centered on the outline, so a stroke touching the view-box edge is clipped by the node bounds only if a parent clips.
 - Never wraps, never scrolls. A path in a flex row has `Flex_Shrink` 0.
 - Hit testing: default in the shell is `PAINTED` (fill region and stroke); the engine default is `BOX`. A click in the empty middle of a ring or a notch passes through with `PAINTED`.
 
-## Behaviour
+## Behavior
 
 Pointer events if a handler is set; not focusable. Icons inside a button are `hit_testable` false so the button receives the click.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: an icon alone carries no tooltip; its control does ([[ADR-0004 Tooltip rule]]).
 
@@ -113,10 +113,10 @@ Roles per scheme; an icon uses `Foreground`/`Color` roles so it follows the them
 
 ## Acceptance criteria
 
-- [ ] AC-BLK-PTH-1 (geometry check): a 24 by 24 dp Path with `View_Box [0, 0, 24, 24]` and data touching the view-box edges paints inside the 24 by 24 box, centred, at scale 1.0 and 2.0.
+- [ ] AC-BLK-PTH-1 (geometry check): a 24 by 24 dp Path with `View_Box [0, 0, 24, 24]` and data touching the view-box edges paints inside the 24 by 24 box, centered, at scale 1.0 and 2.0.
 - [ ] AC-BLK-PTH-2 (pixel check): `Trim_End: 0.5` on a stroked line paints half of its length (within 1 dp); `Trim_Start: 0.25, Trim_End: 0.75` paints the middle half.
 - [ ] AC-BLK-PTH-3 (scripted input): with `Hit_Shape: PAINTED`, a click in the hollow of a ring path reaches the node behind and a click on its stroke is delivered; with `BOX` both are delivered.
-- [ ] AC-BLK-PTH-4 (token test): fill and stroke colours resolve to role names.
+- [ ] AC-BLK-PTH-4 (token test): fill and stroke colors resolve to role names.
 - [ ] AC-BLK-PTH-5 (AT tree assertion): a Path without `Label` is absent from the tree; with `Label` it has that name.
 - [ ] AC-BLK-PTH-6 (pixel check): under the reduced-motion preference an animated trim jumps to the final value in the first frame.
 - [ ] AC-BLK-PTH-7 (geometry check): stroke width 2 stays 2 dp when the view box is 24 by 24 in a 48 dp box (not 4 dp).

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, layout, primitive]
-related: ["[[FlexBox]]", "[[Grid]]", "[[Spacer]]", "[[ScrollBox]]", "[[Rectangle Block]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[10 Layout Overflow and Scrolling]]", "[[07 Spacing and Density Rules]]", "[[Spacing and Density]]", "[[Shape]]", "[[Colour Roles]]", "[[Elevation]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[FlexBox]]", "[[Grid]]", "[[Spacer]]", "[[ScrollBox]]", "[[Rectangle Block]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[10 Layout Overflow and Scrolling]]", "[[07 Spacing and Density Rules]]", "[[Spacing and Density]]", "[[Shape]]", "[[Color Roles]]", "[[Elevation]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 aliases: ["Box block"]
 ---
@@ -49,7 +49,7 @@ Not applicable: a Box has no interaction states of its own. A Box that raises `O
 
 ## Tokens used
 
-Fill: a role of [[Colour Roles]]; radius: [[Shape]]; shadow: [[Elevation]]; padding and margin: the nine steps of [[Spacing and Density]] (0, 2, 4, 8, 12, 16, 24, 32, 48 dp). A Box carries no literal colour (AR-20 of [[Accessibility Rules]]).
+Fill: a role of [[Color Roles]]; radius: [[Shape]]; shadow: [[Elevation]]; padding and margin: the nine steps of [[Spacing and Density]] (0, 2, 4, 8, 12, 16, 24, 32, 48 dp). A Box carries no literal color (AR-20 of [[Accessibility Rules]]).
 
 ## Sizing and density
 
@@ -64,7 +64,7 @@ Not applicable: a Box has no size of its own and no density-dependent value. Siz
 | container | margin | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | container | gap | - | N/A: all children share cell (1, 1), so no gap exists between them | N/A: same as default | N/A: same as default | [[Spacing and Density]] | tess-ui: yes (style gap); tess-shell: n/a: a Box has no Spacing key, its one grid cell holds every child; tre: yes (gap) |
 | container | border width | - | 0 | 0 | 0 | tess-shell:src/tess_shell/schema/blocks.py | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| container | border color | - | N/A: no border by default; a bordered Box takes a colour role from its owner | N/A: same as default | N/A: same as default | tess-shell:src/tess_shell/schema/blocks.py | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| container | border color | - | N/A: no border by default; a bordered Box takes a color role from its owner | N/A: same as default | N/A: same as default | tess-shell:src/tess_shell/schema/blocks.py | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | container | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | container | font | - | N/A: a Box draws no text; text belongs to its children | N/A: same as default | N/A: same as default | [[Typography]] | tess-ui: n/a: a Container draws no text; tess-shell: n/a: a Box draws no text and has no font key; tre: n/a: a box draws no text |
 | container | icon size | - | N/A: a Box draws no icon; icons are children | N/A: same as default | N/A: same as default | [[Iconography]] | tess-ui: n/a: a Container draws no icon; tess-shell: n/a: a Box draws no icon and has no icon key; tre: n/a: a box draws no icon |
@@ -74,20 +74,20 @@ Box values do not change with density; the owning element chooses padding from t
 
 ## Layout and overflow
 
-- Overflow per axis: clip only when `Clip_Children` is true; otherwise children paint past the Box (an overlay badge needs this). A Box that holds text or controls that may exceed it must either clip, wrap, ellipsise or sit in a [[ScrollBox]] ([[10 Layout Overflow and Scrolling]], overflow rule 1).
+- Overflow per axis: clip only when `Clip_Children` is true; otherwise children paint past the Box (an overlay badge needs this). A Box that holds text or controls that may exceed it must either clip, wrap, ellipsize or sit in a [[ScrollBox]] ([[10 Layout Overflow and Scrolling]], overflow rule 1).
 - Children that hold text have minimum width 0 so the ellipsis can work (chapter 10, Minimum widths).
 - Each child aligns itself with `Align_Self` and the justify key of its cell; nothing stacks automatically.
 - A Box never shows a scrollbar; scrolling is a [[ScrollBox]].
 - Vertical centring of single-line text is done by the owning control, not by the Box ([[10 Layout Overflow and Scrolling]]).
 - Hit testing: a Box is hit inside its rounded corners, also when transparent; `hit_testable=false` makes it transparent to the pointer. A clip does not narrow the hit area in the engine (clipped-away corners still hit).
 
-## Behaviour
+## Behavior
 
 - Pointer: raises the pointer events and `On_Click` only when the module sets a handler; a Box is not focusable by default.
 - Keyboard: none unless `Focusable` is set by the owning element; then Enter and Space fire `click` (engine rule).
 - Touch: none of its own.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: a tooltip belongs to a control, never to a container ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]). A Box opens no overlay.
 
@@ -103,7 +103,7 @@ Not applicable: a tooltip belongs to a control, never to a container ([[ADR-0004
 
 ## Dark and light
 
-Colours are roles and follow the scheme ([[Theme Following the System]]); no hex value in a Box.
+Colors are roles and follow the scheme ([[Theme Following the System]]); no hex value in a Box.
 
 ## Defaults
 
@@ -116,7 +116,7 @@ Padding 0, margin 0, no fill, no border, `Clip_Children` false, role none, all c
 - [ ] AC-BLK-BOX-3 (pixel check): with `Clip_Children: true` and `Corner_Radius` 12, no child pixel lies outside the rounded box; with `Clip_Children: false` a child positioned 8 dp past the edge paints.
 - [ ] AC-BLK-BOX-4 (scripted input): a click at a point inside a transparent Box raises its `On_Click`; a click in the clipped-away corner of a 12 dp radius lands on what is behind; with `hit_testable=false` the click reaches the sibling below.
 - [ ] AC-BLK-BOX-5 (AT tree assertion): an unstyled Box exposes role none and no name; a Box with `A11y_Hidden` is absent from the tree with its subtree.
-- [ ] AC-BLK-BOX-6 (token test): every colour of a Box in the shipped themes resolves to a role name; no literal colour exists in a Box style. Passes at zero literals.
+- [ ] AC-BLK-BOX-6 (token test): every color of a Box in the shipped themes resolves to a role name; no literal color exists in a Box style. Passes at zero literals.
 - [ ] AC-BLK-BOX-7 (pixel check): the border is drawn inside the box: a 2 dp border leaves the laid-out size unchanged in the engine and the shell reserves 2 dp of content inset (content never under the border).
 
 ## Status in code

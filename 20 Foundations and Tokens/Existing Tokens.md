@@ -24,7 +24,7 @@ The tokens and defaults that exist in code today, with values and files, and whe
 
 | Group | tess-ui | tess-shell | tre engine | MD3 |
 |---|---|---|---|---|
-| Colour roles | 49 MD3 roles generated from a seed (baseline seed `#6750A4`), light and dark; no-theme baseline of 24 roles that differs from the generated scheme (primary `#6750A4` against generated `#65558F`) | 12 flat roles (surface, surface_raised, on_surface, on_surface_muted, primary, on_primary, accent, error, warning, success, outline, scrim); dark steel-blue default (accent `#4682B4`); Light and High_Contrast overrides | none (8-bit sRGB, no roles) | tonal palette roles, light, dark, contrast levels standard, medium, high |
+| Color roles | 49 MD3 roles generated from a seed (baseline seed `#6750A4`), light and dark; no-theme baseline of 24 roles that differs from the generated scheme (primary `#6750A4` against generated `#65558F`) | 12 flat roles (surface, surface_raised, on_surface, on_surface_muted, primary, on_primary, accent, error, warning, success, outline, scrim); dark steel-blue default (accent `#4682B4`); Light and High_Contrast overrides | none (8-bit sRGB, no roles) | tonal palette roles, light, dark, contrast levels standard, medium, high |
 | Type scale | 15 MD3 roles; tracking 0 on all (`MD3_TRACKING` present, unused) | 5 roles: caption 12/16, label 13/500/18, body 14/20, title 18/500/24, display 28/36; names reuse MD3 words with other meanings | none; default Roboto 16 px, weight 400; bundled Roboto Regular and Medium | 15 roles with tracking per role |
 | Shape | none 0, extra_small 4, small 8, medium 12, large 16, extra_large 28, full; per-component literals in view stylesheets | 0, 4, 8, 16, 999 (small is 4, equal to MD3 extra small) | per-node radius | extra small 4 to extra large 28, full; Expressive adds larger steps #needs-verification |
 | Elevation | levels 0 to 5 as key plus ambient shadow pairs; no surface-tint overlay; ambient spread non-zero | one shadow scaled by a percentage (`Elevation.Max` `#00000066` in the theme, fallback `#00000040` in code); `Reach 64` kept in code although the vault dropped it | shadow list per node | five levels, tone-based surface containers; tint overlay retired #needs-verification |
@@ -32,9 +32,9 @@ The tokens and defaults that exist in code today, with values and files, and whe
 | Spacing | none; literals in stylesheets (one off-grid Snackbar padding 14) | `$space.step_1` to `step_8` (step_1 is 2 px) | none | no spacing tokens; 4 dp grid and per-component values |
 | Density | none; only `Tree` has `Compact` (40 px rows instead of 56) | none; control heights are literals (Button 32, MenuItem 28, Checkbox 18, Toggle 40 by 22) | none; `touch_target_slop` default 0 | density steps for Android components (0, -1, -2, -3) #needs-verification |
 | Icon sizes | 24 default; Button size s icon 18; two sets with different view boxes (Symbols 0 -960 960 960, MDI 0 0 24 24) | literals per module; fallback icon `mdi:image-broken-variant` | draws paths and SVG only, 24 by 24 view box | 24 dp default; Symbols axes weight, fill, grade, optical size |
-| State layers | hover 8, focus 10, press 10, drag 16 percent; disabled content 38, container 12 percent; keyboard-only focus ring 3 px, 2 px offset, colour `secondary` | none; states change Background, Border_Color or Opacity (hover 0.85, pressed 0.7, disabled 0.5 literals); focus ring `primary`, 2 px | none by design (removed in 0.3.5); supplies `focus_visible` | hover 8, focus 10, press 10, drag 16 percent |
+| State layers | hover 8, focus 10, press 10, drag 16 percent; disabled content 38, container 12 percent; keyboard-only focus ring 3 px, 2 px offset, color `secondary` | none; states change Background, Border_Color or Opacity (hover 0.85, pressed 0.7, disabled 0.5 literals); focus ring `primary`, 2 px | none by design (removed in 0.3.5); supplies `focus_visible` | hover 8, focus 10, press 10, drag 16 percent |
 | Ripple | Material Web timings (press grow 450 ms, fade in 105, minimum press 225, release fade 375); shader option | none | none | ripple pattern |
-| Scrollbar | colour only (`outline`); size owned by the engine | none; wheel scroll only | thumb 4 px, 2 px margin, 32 px minimum, 6 px grab slop, radius 2, fill `#CAC4D0` at 55 percent, no track, no auto-hide | scrollbars are platform concerns |
+| Scrollbar | color only (`outline`); size owned by the engine | none; wheel scroll only | thumb 4 px, 2 px margin, 32 px minimum, 6 px grab slop, radius 2, fill `#CAC4D0` at 55 percent, no track, no auto-hide | scrollbars are platform concerns |
 | Tooltip | 500 ms hover delay (code comment cites Material 3 without a link), immediate on keyboard focus, 150 ms rich grace; radius 4 or 12; literal fonts | `Tooltip` key and Popup with `Tooltip: true`; six modules repeat the same card literals | no timers; layer only | plain and rich tooltips; delays not numeric #needs-verification |
 | Theme following the system | follows OS light and dark; starts dark on macOS and Windows and flips on the first frame | dark by default; Light and Dark blocks exist, Dark block empty | reports the preference | not applicable |
 | High contrast | contrast 0 or 1 only | High_Contrast override, headless tests only | reported, not enforced | contrast levels standard, medium, high |
@@ -52,9 +52,9 @@ The tokens and defaults that exist in code today, with values and files, and whe
 ## Current values: tess-ui
 
 
-Sources: `tess-ui:src/tess_ui/tokens.py`, `tess-ui:src/tess_ui/theme.py`, `tess-ui:src/tess_ui/spec/default_theme.tdl`, `tess-ui:src/tess_ui/interaction.py`, `tess-ui:src/tess_ui/ripple.py`, `tess-ui:src/tess_ui/focusring.py`, `tess-ui:src/tess_ui/controls.py`, `tess-ui:src/tess_ui/screen_transition.py`, `tess-ui:src/tess_ui/composed.py`, `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`, `tess-ui:docs/themes/index.md`. Colour values below were produced by calling `tokens.color_scheme` read-only. MD3 comparisons from memory of the published spec; unsure ones are marked #needs-verification.
+Sources: `tess-ui:src/tess_ui/tokens.py`, `tess-ui:src/tess_ui/theme.py`, `tess-ui:src/tess_ui/spec/default_theme.tdl`, `tess-ui:src/tess_ui/interaction.py`, `tess-ui:src/tess_ui/ripple.py`, `tess-ui:src/tess_ui/focusring.py`, `tess-ui:src/tess_ui/controls.py`, `tess-ui:src/tess_ui/screen_transition.py`, `tess-ui:src/tess_ui/composed.py`, `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`, `tess-ui:docs/themes/index.md`. Color values below were produced by calling `tokens.color_scheme` read-only. MD3 comparisons from memory of the published spec; unsure ones are marked #needs-verification.
 
-### Colour roles
+### Color roles
 
 Generation: `materialyoucolor` SchemeTonalSpot, `spec_version="2021"`, seed to 49 roles, light and dark, contrast level -1..1 (`tess-ui:src/tess_ui/tokens.py` `color_scheme`). Four light `on_*_container` roles are forced to tone 10 (`_TONE_10_LIGHT`). Seed order: `App(theme_seed=)`, custom theme `Seed`, default theme `Seed`; the shipped default theme has no seed. With no seed the baseline palette applies (`baseline_scheme`: seed #6750A4 scheme overlaid with 24 published `BASELINE` values). Values below are the generated scheme for seed #6750A4.
 
@@ -275,7 +275,7 @@ Durations (ms), `tess-ui:src/tess_ui/theme.py` DURATIONS. Formula: short n = 50n
 | pressed | 0.10 | interaction.py:43 PRESSED | MD3: 10% |
 | dragged | 0.16 | interaction.py:43 DRAGGED | MD3: 16% |
 | precedence | dragged, else focused, else hovered | `tess-ui:src/tess_ui/interaction.py:116-122` | |
-| tint | theme `on_surface` by default; controls pass their own | `tess-ui:docs/guide/interaction.md` | MD3: content colour of the component |
+| tint | theme `on_surface` by default; controls pass their own | `tess-ui:docs/guide/interaction.md` | MD3: content color of the component |
 | disabled content | 0.38 | `tess-ui:src/tess_ui/controls.py:47` DISABLED_CONTENT; TextField sheet Opacity 0.38 (`TextField_Stylesheet.tdl:16`) | MD3: 38% |
 | disabled container | 0.12 | controls.py:47 DISABLED_CONTAINER | MD3: 12% |
 | state layer circle (controls) | 40 px | controls.py:46 STATE_LAYER_SIZE | MD3: 40 dp |
@@ -293,7 +293,7 @@ Durations (ms), `tess-ui:src/tess_ui/theme.py` DURATIONS. Formula: short n = 50n
 | --- | --- | --- | --- |
 | width | 3 px | `tess-ui:src/tess_ui/interaction.py:52` RING_WIDTH | MD3: focus indicator thickness 3 dp |
 | offset | 2 px outside the node, follows corners | interaction.py:53 RING_OFFSET | MD3: 2 dp offset |
-| colour | theme `secondary` (controls pass `color("secondary")`) | `tess-ui:src/tess_ui/controls.py:89`, `docs/guide/interaction.md:31` | MD3: `secondary` |
+| color | theme `secondary` (controls pass `color("secondary")`) | `tess-ui:src/tess_ui/controls.py:89`, `docs/guide/interaction.md:31` | MD3: `secondary` |
 | shown when | keyboard focus only (`focus_visible`); click focus shows none | interaction.py header | |
 | gradient mode | `App(focus_ring="gradient")`: sweep through secondary, primary, tertiary; one turn per 3000 ms; 33 ms tick | `tess-ui:src/tess_ui/focusring.py:20-21` | Tesserae-specific; static under reduced motion |
 
@@ -301,7 +301,7 @@ Durations (ms), `tess-ui:src/tess_ui/theme.py` DURATIONS. Formula: short n = 50n
 
 | Token | Value | File | Notes |
 | --- | --- | --- | --- |
-| colour | role `outline` (`scrollbar_fill`) | `tess-ui:src/tess_ui/spec/build.py:697`; `tess-ui:docs/guide/layout.md:472` | MD3 defines no scrollbar spec |
+| color | role `outline` (`scrollbar_fill`) | `tess-ui:src/tess_ui/spec/build.py:697`; `tess-ui:docs/guide/layout.md:472` | MD3 defines no scrollbar spec |
 | width, track, thumb radius, auto-hide, min thumb | absent in tess-ui (engine-owned, tre) | `tess-ui:src/tess_ui/spec/build.py` | see gaps |
 | ScrollView | is a Tab stop (`focusable=True`); keys are engine's | build.py:697 | |
 
@@ -322,15 +322,15 @@ Durations (ms), `tess-ui:src/tess_ui/theme.py` DURATIONS. Formula: short n = 50n
 | --- | --- | --- | --- |
 | Theme file keys | `Seed`, `Dark`, `Colors`, `Styles`, `Components`, `Typography` | `tess-ui:src/tess_ui/schema/tess-ui-theme-schema.json`, `tess-ui:src/tess_ui/spec/tdl_theme.py` | |
 | shell_config fixture theme keys | Color (Surface, Surface_Raised, On_Surface, On_Surface_Muted, Primary, On_Primary, Accent, Error, Warning, Success, Outline, Scrim), Type (Caption 12/400/16, Label 13/500/18, Body 14/400/20, Title 18/500/24, Display 28/400/36), Shape (None 0, Small 4, Medium 8, Large 16, Full 999), Elevation (Reach 64; Max shadow #00000066 y16 blur48), Motion (Duration Short 100, Medium 200, Long 400; Easing Standard, Emphasized), Modes (Light, Dark, High_Contrast, Reduced_Motion) | `tess-ui:apps/shell_config/tests/fixtures/shipped/Themes/Default_Theme.tdl` | tess-shell's own theme vocabulary (steel blue #4682B4, dark base). Differs from tess-ui MD3 tokens; fixture copy, may drift from tess-shell |
-| shell fixture dark colours | Surface #12171D, Surface_Raised #1B222B, On_Surface #E4EAF1, Primary #5B97C9, Error #F2958C, Outline #55657A | same | |
-| shell fixture light colours | Surface #F4F7FA, Surface_Raised #FFFFFF, On_Surface #16202B, Primary #2F6B9A, Error #B3261E, Outline #7A8896 | same, Modes.Light | |
+| shell fixture dark colors | Surface #12171D, Surface_Raised #1B222B, On_Surface #E4EAF1, Primary #5B97C9, Error #F2958C, Outline #55657A | same | |
+| shell fixture light colors | Surface #F4F7FA, Surface_Raised #FFFFFF, On_Surface #16202B, Primary #2F6B9A, Error #B3261E, Outline #7A8896 | same, Modes.Light | |
 | a11y roles | button checkbox radio switch slider progressbar link textbox tab tablist tabpanel menu menuitem dialog alert list listitem tree treeitem heading img group separator none | `tess-ui:src/tess_ui/a11y.py:26-30` | |
 | a11y live | off, polite, assertive | a11y.py LIVE | |
 | a11y extras | pressed invalid description current value_now value_text busy | a11y.py EXTRAS | |
 | widget states in stylesheets | hovered focused focus_visible pressed disabled selected checked expanded error read_only visited | `tess-ui:docs/themes/index.md` (rules) | |
 | sheet narrowing | Variant, Size, Shape, Classes, Name, Part, State | docs/themes/index.md | |
 | Fonts | Roboto, Noto Sans Arabic, Hack Nerd Font Mono bundled; system fonts off unless `App(system_fonts=True)` | `tess-ui:docs/themes/index.md`, `tess-ui:src/tess_ui/app.py:240` | |
-| Scrim | dialog and modal side-sheet scrim is a colour with alpha in the view, not the `scrim` role | `tess-ui:docs/themes/index.md` (Colour values) | The scrim itself is the modal Overlay's (Dialog_Stylesheet.tdl:7); value not found in the sheet. MD3: scrim role at 32% opacity #needs-verification |
+| Scrim | dialog and modal side-sheet scrim is a color with alpha in the view, not the `scrim` role | `tess-ui:docs/themes/index.md` (Color values) | The scrim itself is the modal Overlay's (Dialog_Stylesheet.tdl:7); value not found in the sheet. MD3: scrim role at 32% opacity #needs-verification |
 | Divider | thickness property | `tess-ui:src/tess_ui/views/Divider_Stylesheet.tdl:12` | |
 
 
@@ -340,7 +340,7 @@ Durations (ms), `tess-ui:src/tess_ui/theme.py` DURATIONS. Formula: short n = 50n
 Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and the shipped theme `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`. Token references are written `$group.name`; the schema `tokens` object has six groups: color (12), type (15), shape (5), space (8), elevation (2), motion (5), plus one system token. Modes in the theme: Light, Dark, High_Contrast, Reduced_Motion.
 
 
-### Colour roles
+### Color roles
 
 | Token | Value | File | Notes |
 |---|---|---|---|
@@ -348,16 +348,16 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 | `$color.surface_raised` | `#1B222B` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:16 | A surface above the ground: popups, buttons, tooltips; overridden in mode(s): Light, High_Contrast |
 | `$color.on_surface` | `#E4EAF1` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:17 | Text and icons on a surface; overridden in mode(s): Light, High_Contrast |
 | `$color.on_surface_muted` | `#9FAEBF` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:18 | Secondary text and icons on a surface, and a disabled state; overridden in mode(s): Light, High_Contrast |
-| `$color.primary` | `#5B97C9` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:19 | The main colour of controls: a filled slider, a checked toggle; overridden in mode(s): Light, High_Contrast |
-| `$color.on_primary` | `#08121C` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:20 | Text and icons on the primary colour; overridden in mode(s): Light, High_Contrast |
-| `$color.accent` | `#4682B4` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:21 | The accent colour; DESKTOP follows the desktop's accent; overridden in mode(s): High_Contrast |
+| `$color.primary` | `#5B97C9` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:19 | The main color of controls: a filled slider, a checked toggle; overridden in mode(s): Light, High_Contrast |
+| `$color.on_primary` | `#08121C` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:20 | Text and icons on the primary color; overridden in mode(s): Light, High_Contrast |
+| `$color.accent` | `#4682B4` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:21 | The accent color; DESKTOP follows the desktop's accent; overridden in mode(s): High_Contrast |
 | `$color.error` | `#F2958C` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:22 | An error or a critical state; overridden in mode(s): Light |
 | `$color.warning` | `#E6BB6A` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:23 | A warning or a low state; overridden in mode(s): Light |
 | `$color.success` | `#8CCB9A` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:24 | A success state; overridden in mode(s): Light |
-| `$color.outline` | `#55657A` (the specification asks `#5F7188`, [[ADR-0025 Shell outline and high contrast status colours, accent never text]]) | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:25 | Borders, dividers and tracks; overridden in mode(s): Light, High_Contrast |
-| `$color.scrim` | `#000000` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:26 | The colour laid over what a modal surface covers |
+| `$color.outline` | `#55657A` (the specification asks `#5F7188`, [[ADR-0025 Shell outline and high contrast status colors, accent never text]]) | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:25 | Borders, dividers and tracks; overridden in mode(s): Light, High_Contrast |
+| `$color.scrim` | `#000000` | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:26 | The color laid over what a modal surface covers |
 
-#### Colour mode overrides (Default_Theme.tdl)
+#### Color mode overrides (Default_Theme.tdl)
 
 | Token | Light | High_Contrast | File | Notes |
 |---|---|---|---|---|
@@ -421,7 +421,7 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 | `$motion.duration.medium` | 200 | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:66 | A medium animation, in milliseconds |
 | `$motion.duration.long` | 400 | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:66 | A long animation, in milliseconds |
 | `$motion.easing.standard` | standard | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:67 | The standard curve |
-| `$motion.easing.emphasized` | emphasized | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:67 | The emphasised curve |
+| `$motion.easing.emphasized` | emphasized | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:67 | The emphasized curve |
 | EASINGS.STANDARD | cubic-bezier(0.2, 0.0, 0.0, 1.0) | tess-shell:src/tess_shell/binder/motion.py | Curve behind `$motion.easing.standard` / `Easing: STANDARD` |
 | EASINGS.EMPHASIZED | cubic-bezier(0.05, 0.7, 0.1, 1.0) | tess-shell:src/tess_shell/binder/motion.py | Curve behind `Easing: EMPHASIZED` |
 | EASINGS.LINEAR | linear | tess-shell:src/tess_shell/binder/motion.py | Third enum value |
@@ -483,7 +483,7 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 | Hover (Button) | Border_Color primary | tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl | Rule `Button:hovered`; pressed Background outline |
 | Hover (MenuItem) | Background outline; pressed primary | tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl | Rules |
 | Hover (list, workspace, tray, task items) | Background surface_raised | tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl | Selected adds 2 px border (primary; warning for tray) |
-| Focus ring | shadow, blur 0, offset 0, spread `$space.step_1` (2), colour `$color.primary`; fallback #5B97C9 / 2 | tess-shell:src/tess_shell/model/look.py:140-163 | Built from tokens, only on blocks that take Shadows |
+| Focus ring | shadow, blur 0, offset 0, spread `$space.step_1` (2), color `$color.primary`; fallback #5B97C9 / 2 | tess-shell:src/tess_shell/model/look.py:140-163 | Built from tokens, only on blocks that take Shadows |
 | Scrim | `$color.scrim` #000000, no alpha | tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:26 | Token defined; no use found in shipped code |
 
 ### Other
@@ -492,7 +492,7 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 |---|---|---|---|
 | system `$type.system.font_family` | Roboto (until the portal reports a UI font) | tess-shell:src/tess_shell/schema/look.py (DEFAULT_FONT, SYSTEM_FONT) | Theme that sets it wins; multiple=true |
 | Default stylesheet | Text and SVG take on_surface; Text Font_Size body | tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl:19-26 | Named `Default` |
-| Frame defaults | Thickness None, Margin 0, Corner_Radius 0, Inner_Radius 0, Border Width/Color required | tess-shell:src/tess_shell/schema/blocks.py (Frame root) | Frame colours come from Background/Fill keys, no token |
+| Frame defaults | Thickness None, Margin 0, Corner_Radius 0, Inner_Radius 0, Border Width/Color required | tess-shell:src/tess_shell/schema/blocks.py (Frame root) | Frame colors come from Background/Fill keys, no token |
 | Peek defaults | Size 24, Handle_Opacity 0.6, Trigger HOVER, Handle AUTO | tess-shell:src/tess_shell/schema/blocks.py (Peek root) | Handle_Opacity decided 2026-11-08 |
 | Panel defaults | Layer TOP, Inset 0, Visible true, Content_Fade true, Alignment CENTER, Gap 0 | tess-shell:src/tess_shell/schema/blocks.py (Panel root) |  |
 | Bar defaults | Layer TOP, Gap 0, Reserve true, Keyboard NONE | tess-shell:src/tess_shell/schema/blocks.py (Bar root) |  |
@@ -502,8 +502,8 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 
 ### Differences from tess-ui (tess-ui:docs/themes/index.md)
 
-- Colour roles: shell has 12 flat roles (surface, surface_raised, on_surface, on_surface_muted, primary, on_primary, accent, error, warning, success, outline, scrim). tess-ui follows MD3 roles generated from a seed (baseline seed 6750A4, cited in `tess-ui:docs/themes/index.md`). No role generation, tonal palette, container or inverse roles in the shell.
-- Default look: shell is a dark blue-grey with steel blue accent #4682B4; tess-ui defaults to the MD3 baseline purple.
+- Color roles: shell has 12 flat roles (surface, surface_raised, on_surface, on_surface_muted, primary, on_primary, accent, error, warning, success, outline, scrim). tess-ui follows MD3 roles generated from a seed (baseline seed 6750A4, cited in `tess-ui:docs/themes/index.md`). No role generation, tonal palette, container or inverse roles in the shell.
+- Default look: shell is a dark blue-gray with steel blue accent #4682B4; tess-ui defaults to the MD3 baseline purple.
 - Type: shell has 5 roles (caption 12/16 to display 28/36); MD3 has 15 (display, headline, title, body, label in three sizes). Names reuse MD3 words with different meaning (label 13/500, title 18/500).
 - Shape: shell 0/4/8/16/999; MD3 has extra-small 4, small 8, medium 12, large 16, extra-large 28, full. Shell small=4 equals MD3 extra-small.
 - Elevation: shell has one shadow scaled by percent; MD3 has five levels (surface tint plus shadow).
@@ -519,17 +519,17 @@ Source of truth: `tesserae-shell schema --json` (saved as sh-schema.json) and th
 
 Source: the Tesserae Shell Obsidian vault (design intent). Where the vault records a value as built, the code value was read in tess-shell for comparison; differences are flagged in sv-gaps. "File" is the vault path (prefix `shell-vault:`) that states the value; a `tess-shell:` path is the code that implements it.
 
-### Colour roles
+### Color roles
 
 The vault names the role set (Style Schema, Theme Tokens) and gives a worked example in the dark theme. The shipped values are recorded in the vault only through the M3 build log (D33, as proposed by the code session). Current code values: `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`.
 
 | Token | Value | File | Notes |
 | --- | --- | --- | --- |
-| `color.surface` | vault: role only (example `#1D1B20`); code `#12171D` | `shell-vault:41 TDL Reference/Style Schema.md` (Theme Tokens, example line 92); `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` Color.Surface | Vault example value is Material purple; shipped Default is a blue-grey |
+| `color.surface` | vault: role only (example `#1D1B20`); code `#12171D` | `shell-vault:41 TDL Reference/Style Schema.md` (Theme Tokens, example line 92); `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` Color.Surface | Vault example value is Material purple; shipped Default is a blue-gray |
 | `color.surface_raised` | vault: role only; code `#1B222B` | `shell-vault:41 TDL Reference/Style Schema.md`; `shell-vault:00 Home/M3 Build Log.md` D33 | Used by Button, Toggle, list hover |
-| `color.on_surface` | vault example `#E6E0E9`; code `#E4EAF1` | `shell-vault:41 TDL Reference/Style Schema.md` line 93 | Text and icon colour via the Default stylesheet |
+| `color.on_surface` | vault example `#E6E0E9`; code `#E4EAF1` | `shell-vault:41 TDL Reference/Style Schema.md` line 93 | Text and icon color via the Default stylesheet |
 | `color.on_surface_muted` | vault: role only; code `#9FAEBF` | `shell-vault:41 TDL Reference/Style Schema.md` | Muted network states, shortcut text, disabled fill |
-| `color.primary` | vault example `#D0BCFF`; code `#5B97C9` (steel blue) | `shell-vault:41 TDL Reference/Style Schema.md` D33 | Focus ring colour (tess-shell:src/tess_shell/model/look.py `_RING_COLOR`) |
+| `color.primary` | vault example `#D0BCFF`; code `#5B97C9` (steel blue) | `shell-vault:41 TDL Reference/Style Schema.md` D33 | Focus ring color (tess-shell:src/tess_shell/model/look.py `_RING_COLOR`) |
 | `color.on_primary` | vault: role only; code `#08121C` | `shell-vault:41 TDL Reference/Style Schema.md` | Badge text, checked thumb and mark |
 | `color.accent` | `DESKTOP` form follows portal accent; code `#4682B4` | `shell-vault:41 TDL Reference/Style Schema.md` D34 | Portal default 0.239, 0.682, 0.914 sRGB on this machine (shell-vault:40 Specifications/Integration/Portals.md) |
 | `color.error` | vault: role only; code `#F2958C` | `shell-vault:41 TDL Reference/Style Schema.md` | Badge dot |
@@ -542,8 +542,8 @@ The vault names the role set (Style Schema, Theme Tokens) and gives a worked exa
 | Dark mode | empty override (base is dark) | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` Modes.Dark | Vault D33: base block is the dark look |
 | Theme modes | `Light`, `Dark`, `High_Contrast`, `Reduced_Motion` | `shell-vault:41 TDL Reference/Style Schema.md` | One theme, `Modes` block overrides tokens |
 | Token reference form | `$group.name`, lowercase, matched ignoring case | `shell-vault:41 TDL Reference/Style Schema.md` D16 | |
-| Colour literal | `"#RRGGBBAA"`, alpha last | `shell-vault:41 TDL Reference/Common Keys and Conventions.md` line 106 | |
-| Border and shadow colours in Frame example | `#ffffff22` inner border, `#0b0c0d` background | `shell-vault:40 Specifications/Surfaces/Frame.md` lines 393 to 395 | Illustrative |
+| Color literal | `"#RRGGBBAA"`, alpha last | `shell-vault:41 TDL Reference/Common Keys and Conventions.md` line 106 | |
+| Border and shadow colors in Frame example | `#ffffff22` inner border, `#0b0c0d` background | `shell-vault:40 Specifications/Surfaces/Frame.md` lines 393 to 395 | Illustrative |
 
 ### Type scale
 
@@ -665,11 +665,11 @@ The vault names the role set (Style Schema, Theme Tokens) and gives a worked exa
 | --- | --- | --- | --- |
 | State layer opacity (MD3 8, 10, 12 percent) | absent | none | The vault has no state-layer scale |
 | Style states | `Hovered`, `Pressed`, `Focused`, `Disabled`, plus `Selected`, `Checked` in code | `shell-vault:41 TDL Reference/Style Schema.md`; `tess-shell:src/tess_shell/schema/look.py` line 276 | Selectors `:hovered`, `:pressed`, `:focused`, `:disabled`, `::part` |
-| Disabled opacity | 0.5 (code) | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | Vault says "more than colour" only |
+| Disabled opacity | 0.5 (code) | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | Vault says "more than color" only |
 | Toggle and Checkbox hover and press | opacity 0.85 and 0.7 (code) | same | Not in vault |
 | Peek handle opacity at rest | 0.6, hover raises to 1.0, range 0 to 1 | `shell-vault:40 Specifications/Surfaces/Frame.md`; `tess-shell:src/tess_shell/schema/model.py` line 61 | |
-| Focus ring | one shadow, no blur, no offset, spread; colour `color.primary`, thickness `space.step_1` | `shell-vault:41 TDL Reference/Block Reference.md` Accessibility Defaults; `tess-shell:src/tess_shell/model/look.py` | Vault does not state colour or width |
-| Slider handle | border 2 px in surface colour; hovered muted; pressed 3 px in on_surface (code) | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | |
+| Focus ring | one shadow, no blur, no offset, spread; color `color.primary`, thickness `space.step_1` | `shell-vault:41 TDL Reference/Block Reference.md` Accessibility Defaults; `tess-shell:src/tess_shell/model/look.py` | Vault does not state color or width |
+| Slider handle | border 2 px in surface color; hovered muted; pressed 3 px in on_surface (code) | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | |
 | Selected row | 2 px primary border over `surface_raised` (code) | same | |
 | Tray attention item | 2 px warning border (code) | same | Vault: "selected look with the warning token" |
 
@@ -679,10 +679,10 @@ The vault names the role set (Style Schema, Theme Tokens) and gives a worked exa
 | --- | --- | --- | --- |
 | Text contrast | at least 4.5 to 1 against background in shipped themes | `shell-vault:60 Quality/Accessibility.md` rule 9 | WCAG 1.4.3; to be checked by a script in M4 |
 | Large text, icon and widget edge contrast | at least 3 to 1 | same | WCAG 1.4.11 |
-| Colour not sole cue | required (rule 8) | same | WCAG 1.4.1 |
+| Color not sole cue | required (rule 8) | same | WCAG 1.4.1 |
 | High contrast source | portal `contrast` 1 | `shell-vault:40 Specifications/Integration/Portals.md` | Desktop has no such setting; headless tested only |
 | Reduced motion source | portal `reduced-motion` 1 or `enable-animations` false | same | Combined flag `Appearance.motion_reduced` |
-| Colour scheme source | portal `color-scheme` 0, 1, 2 | same | |
+| Color scheme source | portal `color-scheme` 0, 1, 2 | same | |
 | Tab_Index range | integer 0 to 2 147 483 647 | `shell-vault:40 Specifications/Integration/Focus and Keyboard.md` | |
 | Slider keys | arrows by `Step`; PageUp and PageDown by ten steps; Home and End to `Min` and `Max` | `shell-vault:50 Design System/Standard Modules.md` | |
 | Slider defaults | `Min` 0, `Max` 100, `Step` 1 | same | |
@@ -703,28 +703,28 @@ The vault names the role set (Style Schema, Theme Tokens) and gives a worked exa
 
 ## Current values: tre engine
 
-### Colour roles
+### Color roles
 
-The engine has no colour role system (ARCHITECTURE section 7: engine-md3 removed in 0.3.5, M99). Only the defaults below exist; every other colour is transparent until set.
+The engine has no color role system (ARCHITECTURE section 7: engine-md3 removed in 0.3.5, M99). Only the defaults below exist; every other color is transparent until set.
 
 | Token | Value | File | Notes |
 |---|---|---|---|
-| Colour format | 8-bit straight-alpha sRGB tuple (r, g, b, a) 0-255 | tre:docs/guide/painting.md (Color) | No wide gamut or HDR; gradient interpolation in sRGB |
+| Color format | 8-bit straight-alpha sRGB tuple (r, g, b, a) 0-255 | tre:docs/guide/painting.md (Color) | No wide gamut or HDR; gradient interpolation in sRGB |
 | Default fill of box, path, canvas | transparent | tre:docs/reference/properties.md (Kinds) | |
 | Default text fill (text, text_input) | (0, 0, 0, 255) | tre:crates/engine-py/src/window_events.rs:299-316 | Opaque black, CSS-like |
 | Scroll thumb fill (default) | (0xCA, 0xC4, 0xD0, 0x8C) = #CAC4D0 at 55 percent | tre:crates/engine-render/src/lib.rs:1984 (DEFAULT_SCROLLBAR_FILL) | Comment calls it MD3 outline_variant at 55 percent; overridable by scrollbar_fill |
-| Placeholder fill (default) | text colour at 60 percent | tre:docs/reference/paint.md (Text inputs, scroll views, and terminals) | placeholder_fill overrides |
-| Selection fill, text input and selectable text (default) | text colour at 30 percent | tre:docs/reference/paint.md; tre:docs/guide/text.md | selection_fill overrides |
-| Caret colour (default) | text colour | tre:docs/reference/paint.md | caret_color overrides, animatable |
+| Placeholder fill (default) | text color at 60 percent | tre:docs/reference/paint.md (Text inputs, scroll views, and terminals) | placeholder_fill overrides |
+| Selection fill, text input and selectable text (default) | text color at 30 percent | tre:docs/reference/paint.md; tre:docs/guide/text.md | selection_fill overrides |
+| Caret color (default) | text color | tre:docs/reference/paint.md | caret_color overrides, animatable |
 | Terminal foreground | (0x1C, 0x1B, 0x1F, 0xFF) | tre:crates/engine-core/src/node.rs:~187 (TerminalPalette::default) | |
 | Terminal background | transparent | tre:crates/engine-core/src/node.rs:~188 | |
 | Terminal cursor | (0x1C, 0x1B, 0x1F, 0x80) | tre:crates/engine-core/src/node.rs:~189 | |
 | Terminal selection | (0x1C, 0x1B, 0x1F, 0x4D) | tre:crates/engine-core/src/node.rs:~190 | |
 | Terminal ANSI 16 | (28,28,33) (222,89,89) (140,191,102) (217,178,89) (102,153,230) (191,128,217) (102,191,204) (204,204,209) / bright (102,107,117) (242,115,115) (166,217,128) (242,204,115) (140,178,242) (217,153,242) (140,217,230) (242,242,247) | tre:crates/engine-core/src/node.rs:~166-181 | Dark-on-light foreground with dark-style ANSI set; mismatch noted in gaps |
-| Initial renderer clear colour | (0x67, 0x50, 0xA4, 0xFF) | tre:crates/engine-render/src/lib.rs:74 (INITIAL_COLOR) | MD3 baseline primary purple |
+| Initial renderer clear color | (0x67, 0x50, 0xA4, 0xFF) | tre:crates/engine-render/src/lib.rs:74 (INITIAL_COLOR) | MD3 baseline primary purple |
 | Scrim | absent | tre:docs/reference/layers.md | Engine draws no scrim |
-| Focus ring colour | absent | tre:docs/guide/painting.md | Engine draws no focus ring |
-| Disabled colours | absent | tre:docs/guide/painting.md | disabled styling is the app's |
+| Focus ring color | absent | tre:docs/guide/painting.md | Engine draws no focus ring |
+| Disabled colors | absent | tre:docs/guide/painting.md | disabled styling is the app's |
 | Dark/light scheme | window.get("dark"), event color_scheme; None when unknown | tre:docs/reference/events.md (Window properties) | Signal only |
 | High contrast | window.get("high_contrast"), event high_contrast | tre:docs/reference/events.md | Signal only |
 
@@ -764,7 +764,7 @@ The engine has no colour role system (ARCHITECTURE section 7: engine-md3 removed
 | Token | Value | File | Notes |
 |---|---|---|---|
 | Elevation levels | absent; an elevation level is a shadow list | tre:ARCHITECTURE.md section 7 | |
-| Shadow tuple | (colour, offset_x, offset_y, blur, spread); first on top | tre:docs/guide/painting.md (Shadows) | |
+| Shadow tuple | (color, offset_x, offset_y, blur, spread); first on top | tre:docs/guide/painting.md (Shadows) | |
 | Example raised card | [((0,0,0,77),0,1,2,0), ((0,0,0,38),0,2,6,2)] | tre:docs/guide/painting.md | Doc example, not a default |
 | Focus ring recipe | ((r,g,b,255),0,0,0,3): zero blur, spread 3 | tre:docs/guide/painting.md | Doc example |
 | Blur | node blur (std dev px) and backdrop_blur (px) | tre:docs/reference/paint.md | Animatable |
@@ -789,7 +789,7 @@ The engine has no colour role system (ARCHITECTURE section 7: engine-md3 removed
 | Long press | 500 ms | tre:crates/engine-core/src/gesture.rs:152 | |
 | Tap max duration | 300 ms | tre:crates/engine-core/src/gesture.rs:153 | |
 | Double tap gap | 300 ms | tre:crates/engine-core/src/gesture.rs:154 | |
-| Caret blink | caret_blink ms or None (steady); engine default value not found in code (TextFieldState caret_blink_ms initialised 0) | tre:crates/engine-core/src/node.rs:705,923 | Treat as no blink unless set |
+| Caret blink | caret_blink ms or None (steady); engine default value not found in code (TextFieldState caret_blink_ms initialized 0) | tre:crates/engine-core/src/node.rs:705,923 | Treat as no blink unless set |
 | Resize hold (low latency while resizing) | 400 ms | tre:crates/engine-render/src/present.rs:94 | |
 | Reduced motion | signal only | tre:docs/reference/events.md | |
 | Animatable properties | fill, stroke_color, stroke_width, opacity, blur, backdrop_blur, corner_radius, shadows, translate_x/y, scale, rotation_deg, scroll_offset, path data/trim, svg_time, width/height/min/max, flex_basis, x, y, padding*, margin*, gap*; LayerWindow margins | tre:docs/guide/animation.md; tre:docs/reference/layer-window.md | font_size not animatable |
@@ -830,7 +830,7 @@ The engine has no colour role system (ARCHITECTURE section 7: engine-md3 removed
 | Icon size default | absent; path/svg node sized by width and height | tre:docs/reference/paint.md | Docs example uses 24 px |
 | Icon set viewBox | 24 x 24 | tess-icons:icon-sets/Material-Design-Icons/material-design-icons.json (width, height) | MDI, 7447 icons |
 | Line icon set viewBox | 24 x 24 | tess-icons:icon-sets/Material-Design-Icons/material-line-icons.json | Line MD, 1218 icons |
-| Icon colour | currentColor in set bodies; engine path takes fill or stroke_color | tess-icons:icon-sets/Material-Design-Icons/*.json | Consumer maps currentColor |
+| Icon color | currentColor in set bodies; engine path takes fill or stroke_color | tess-icons:icon-sets/Material-Design-Icons/*.json | Consumer maps currentColor |
 | Path stroke default | caps and joins round; width stays in px under view_box scaling | tre:docs/reference/paint.md | |
 | Max image side | 8192 px | tre:crates/engine-render/src/image_cache.rs:54 | |
 | decode_image default max side | 4096 px | tess-utils:docs/reference.md (Images) | decode_image_file: no limit |
@@ -860,7 +860,7 @@ The engine has no colour role system (ARCHITECTURE section 7: engine-md3 removed
 | Max input region rects | 256 | tre:crates/engine-platform/src/layer_config.rs:152 | |
 | Terminal size range | 1-1000 cols and rows | tre:docs/reference/properties.md | |
 | Caret default width | 1.5 px, shape bar | tre:crates/engine-core/src/node.rs:921 | |
-| Colour parse | tess_utils.parse_color returns tre bytes; alpha float rounds half up (0.3 -> 77) | tess-utils:docs/reference.md (Colour) | |
+| Color parse | tess_utils.parse_color returns tre bytes; alpha float rounds half up (0.3 -> 77) | tess-utils:docs/reference.md (Color) | |
 | Fractional scale | Output.scale_factor float | tre:docs/reference/outputs.md | |
 
 

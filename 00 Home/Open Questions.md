@@ -60,7 +60,7 @@ Decisions for the maintainer, recommendation first, and facts still to verify. A
 |---|---|---|
 | OQ-26 | Window resize border 6 dp against the 24 dp target; splitter dragging alternative | Accepted: [[ADR-0014 Window resize border and splitter alternative]] |
 | OQ-27 | System menu default in borderless windows | Accepted, on by default: [[ADR-0015 System menu default in borderless windows]] |
-| OQ-28 | Carousel caption colour | Accepted, `on_scrim` over `scrim` at 0.60: [[ADR-0016 Carousel caption colour]] |
+| OQ-28 | Carousel caption color | Accepted, `on_scrim` over `scrim` at 0.60: [[ADR-0016 Carousel caption color]] |
 | OQ-29 | Node Graph panning instead of scrollbars | Accepted as a deviation from ADR-0003: [[ADR-0017 Node Graph pans instead of scrolling]] |
 | OQ-30 | Terminal keyboard trap | Accepted, escape chord: [[ADR-0018 Terminal escape chord]] |
 | OQ-31 | Focus chords for banner and snackbar | Accepted as proposed defaults, collision check required: [[ADR-0019 Banner and snackbar focus chords]] |

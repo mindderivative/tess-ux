@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, navigation, status, owner-feedback]
-related: ["[[Toolbar]]", "[[Top App Bar]]", "[[Tabs]]", "[[Pagination]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Snackbar]]", "[[Progress Indicator|Linear Progress Indicator]]", "[[Progress Indicator|Progress Bar]]", "[[Tooltip]]", "[[Dialog]]", "[[Keyboard Navigation]]", "[[Owner Feedback 2026-11-20]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
-depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]"]
+related: ["[[Toolbar]]", "[[Top App Bar]]", "[[Tabs]]", "[[Pagination]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Snackbar]]", "[[Progress Indicator|Linear Progress Indicator]]", "[[Progress Indicator|Progress Bar]]", "[[Tooltip]]", "[[Dialog]]", "[[Keyboard Navigation]]", "[[Owner Feedback 2026-11-20]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
+depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]"]
 ---
 
 # Status Bar
@@ -28,7 +28,7 @@ Tells the user the result of the last action ("Saved", "Check found 2 problems")
 ## Anatomy
 
 1. Container (role `group`, name "Status"), `surface_container`.
-2. Three sections: start (message and notes), centre, end. The centre section is centred on the bar whatever the sides hold.
+2. Three sections: start (message and notes), center, end. The center section is centered on the bar whatever the sides hold.
 3. Note: an icon (optional) and a text, not pressable.
 4. Item: a note with a value that can be pressed; a state layer, a tooltip.
 5. Progress edge: a 4 dp [[Progress Indicator|Linear Progress Indicator]] along the top edge, determinate (0 to 1) or indeterminate.
@@ -39,15 +39,15 @@ Tells the user the result of the last action ("Saved", "Check found 2 problems")
 | Variant | Use | Differences |
 |---|---|---|
 | Message only | a bar that says one thing | one note at the start |
-| Sectioned | context and state items | start, centre and end sections |
+| Sectioned | context and state items | start, center and end sections |
 | With progress | a task is running | progress edge shown, `busy` set |
 
 ## States
 
 | State | Visual change | Token values |
 |---|---|---|
-| Rest | `surface_container` container; text and icons `on_surface_variant` | [[Colour Roles]] |
-| Message is an error | error icon (16 dp) before the text and the text in `error`; the icon is the non-colour carrier | `error` role |
+| Rest | `surface_container` container; text and icons `on_surface_variant` | [[Color Roles]] |
+| Message is an error | error icon (16 dp) before the text and the text in `error`; the icon is the non-color carrier | `error` role |
 | Item hover | state layer 8 percent in `on_surface_variant`, corner 4 dp | [[State Layers]] |
 | Item focus (keyboard) | state layer 10 percent and the focus ring (inward) | [[Focus Ring]] |
 | Item pressed | state layer 10 percent | [[State Layers]] |
@@ -56,7 +56,7 @@ Tells the user the result of the last action ("Saved", "Check found 2 problems")
 
 ## Tokens used
 
-[[Colour Roles]]: container `surface_container`, text and icons `on_surface_variant`, error `error`, progress `primary`. [[Typography]]: `label_small` (11 / 16, weight 500; minimum text size 11 dp). [[Iconography]]: 16 dp icons. [[Spacing and Density]]. [[Motion]]: layer fade.
+[[Color Roles]]: container `surface_container`, text and icons `on_surface_variant`, error `error`, progress `primary`. [[Typography]]: `label_small` (11 / 16, weight 500; minimum text size 11 dp). [[Iconography]]: 16 dp icons. [[Spacing and Density]]. [[Motion]]: layer fade.
 
 ## Sizing and density
 
@@ -69,7 +69,7 @@ The bar's height does not scale with the density level: 24 dp at default, compac
 | dense | 24 dp | `label_small` | 16 dp | 4 dp | 4 dp | 4 dp | 8 dp |
 
 - Heights and paddings are design choices anchored on the tess-ui values (24 dp, 8 dp, 4 dp, gap 16 dp); the dense reductions are Tesserae choices.
-- The text line (16 dp) is centred vertically in the bar by construction (4 dp above and below).
+- The text line (16 dp) is centered vertically in the bar by construction (4 dp above and below).
 - A pressable item's hit area is its width by 24 dp (at least 24 dp by 24 dp); in a touch context 48 dp high, which overlaps the bar edge and is allowed only at the window edge ([[Spacing and Density]]).
 - The progress edge is 4 dp, drawn over the top edge, and adds no height.
 - A project that needs a taller bar (the config app builds 32 dp with 8 dp padding all round) states it in a project ADR; it then fails AC-STB-1 by design.
@@ -86,7 +86,7 @@ Values agree with Sizing and density above; the height does not scale with densi
 | container | margin | - | N/A: the window places the bar along its edge | N/A: same as the default level | N/A: same as the default level | [[Status Bar]] Anatomy | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | container | gap | `space.5`, `space.3` | 16 | 16 | 8 | tess-ui:src/tess_ui/views/StatusBar_Stylesheet.tdl (16), design choice, proposed ADR: status bar paddings per density | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | container | border width | - | 0 | 0 | 0 | [[Status Bar]] Tokens used (no border drawn) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| container | border color | - | N/A: the bar draws no border; the container colour separates it | N/A: same as the default level | N/A: same as the default level | [[Status Bar]] Tokens used | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| container | border color | - | N/A: the bar draws no border; the container color separates it | N/A: same as the default level | N/A: same as the default level | [[Status Bar]] Tokens used | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | container | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | container | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | item and note | padding | `space.2` | 0 4 0 4 | 0 4 0 4 | 0 4 0 4 | tess-ui:src/tess_ui/views/StatusBar_Stylesheet.tdl, design choice, proposed ADR: status bar paddings per density | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
@@ -99,21 +99,21 @@ Values agree with Sizing and density above; the height does not scale with densi
 ## Layout and overflow
 
 - Single line everywhere: every text has `Max_Lines 1` and an ellipsis at its end; the full text is available as a tooltip on that note or item (ADR-0004) and is the item's name ([[10 Layout Overflow and Scrolling]]). A text that shrinks needs `Min_Width 0` on its container.
-- Narrow window: space is taken in this order. First the start message shrinks to an ellipsis, down to 120 dp. Then the centre section drops its items, then the end section drops items from the left. Within a section the author's list order is the priority: the first item is dropped last, the last item first. Dropped items disappear from the bar; their text stays available through the item's own command or a menu in the host. The error message is never dropped before the other items. This is a Tesserae rule; tess-ui has no hiding ("Not built").
+- Narrow window: space is taken in this order. First the start message shrinks to an ellipsis, down to 120 dp. Then the center section drops its items, then the end section drops items from the left. Within a section the author's list order is the priority: the first item is dropped last, the last item first. Dropped items disappear from the bar; their text stays available through the item's own command or a menu in the host. The error message is never dropped before the other items. This is a Tesserae rule; tess-ui has no hiding ("Not built").
 - No wrapping, no scrolling; the bar never paints outside the window and never grows taller.
-- The sections are a grid of `1fr auto 1fr` so the centre section stays centred.
+- The sections are a grid of `1fr auto 1fr` so the center section stays centered.
 
-Config app evidence (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`, container `status_bar`): a horizontal Container with padding 8 and gap 8 holds an error icon (18 dp, only while the status is an error), the status Text (`body_small`, `Live: polite`, `Flex: expand_horizontal`, `Min_Width 0`, colour `error` or `on_surface_variant`) and the shell state Text ("Shell: not asked yet", `Max_Lines 1`, ellipsis). It is not the shipped `StatusBar`. Its height is 32 dp (8 + 16 + 8), the background is the window `surface` (no container colour), the status text has no `Max_Lines` and no ellipsis, and the role is `group` named "Status" with a description.
+Config app evidence (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`, container `status_bar`): a horizontal Container with padding 8 and gap 8 holds an error icon (18 dp, only while the status is an error), the status Text (`body_small`, `Live: polite`, `Flex: expand_horizontal`, `Min_Width 0`, color `error` or `on_surface_variant`) and the shell state Text ("Shell: not asked yet", `Max_Lines 1`, ellipsis). It is not the shipped `StatusBar`. Its height is 32 dp (8 + 16 + 8), the background is the window `surface` (no container color), the status text has no `Max_Lines` and no ellipsis, and the role is `group` named "Status" with a description.
 
-## Behaviour
+## Behavior
 
 - Pointer: a plain note is not interactive. An item with a value presses once on release inside it; hover shows the state layer.
-- Keyboard: pressable items are Tab stops in visual order (start, centre, end), no roving group for the two to four items usually present ([[Keyboard Navigation]]); with five or more pressable items the bar becomes one roving group (arrows, Home, End) #needs-verification as design choice. Enter and Space activate. Notes take no focus.
+- Keyboard: pressable items are Tab stops in visual order (start, center, end), no roving group for the two to four items usually present ([[Keyboard Navigation]]); with five or more pressable items the bar becomes one roving group (arrows, Home, End) #needs-verification as design choice. Enter and Space activate. Notes take no focus.
 - Message lifetime: a message stays until replaced; it is not cleared by a timer. An error message stays at least until the user's next action. A new action's message replaces the old one at once.
 - The bar never takes focus by itself and never steals it when a message changes.
 - Touch: tap on an item.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A note or item that has a tooltip shows it on that note or item only: the control that carries the text, not the bar or the section (ADR-0004, ADR-0011; tess-ui attaches `Tooltip` to the note container). A truncated text always has one with its full text. 500 ms hover, immediate on keyboard focus, dismissed on press or Escape. A pressable item may open a [[Popup]] or [[Menu]] above it ("Go to line"); focus returns to the item on close.
 
@@ -134,7 +134,7 @@ State layer `short3` (150 ms in the Specification; tess-ui 15 ms hover). Message
   7. A message is not the only place where information lives: every result of an action is also visible in the place the action happened (a failing field shows its own error, a failed check lists problems).
 - Name and keys: an item's name is its visible text; the tooltip adds a description, not the only name.
 - Contrast: `on_surface_variant` on `surface_container` at least 4.5 to 1; `error` on `surface_container` at least 4.5 to 1 (11 dp text is small text); icons 3 to 1.
-- Colour is not the only carrier of the error state: the icon and the word differ from a normal message.
+- Color is not the only carrier of the error state: the icon and the word differ from a normal message.
 
 ## Dark and light
 
@@ -147,15 +147,15 @@ Height 24 dp, `surface_container`, `label_small`, `on_surface_variant`, a messag
 ## Acceptance criteria
 
 - [ ] AC-STB-1 (token test): height 24 dp at default, compact and dense; text role `label_small`; icon 16 dp; paddings and gaps equal the Sizing table. Pass: values equal.
-- [ ] AC-STB-2 (geometry check): the text line box is vertically centred in the bar (space above equals space below within 0.5 dp) at scale 1.0 and 2.0, with and without an icon. Pass: offsets within 0.5 dp.
+- [ ] AC-STB-2 (geometry check): the text line box is vertically centered in the bar (space above equals space below within 0.5 dp) at scale 1.0 and 2.0, with and without an icon. Pass: offsets within 0.5 dp.
 - [ ] AC-STB-3 (geometry check): a start message longer than the available width ends with an ellipsis, no text pixel lies outside the bar and a tooltip with the full text shows on that note only; the bar stays 24 dp tall. Pass: ellipsis present, zero pixels outside, tooltip text equals the message.
-- [ ] AC-STB-4 (scripted input): with the window narrowed in steps, the start message shrinks first (not below 120 dp), then centre items drop, then end items drop from the lowest priority; no two items overlap and no item is clipped at any width. Pass: the dropped set equals the rule at each width.
-- [ ] AC-STB-5 (token test): container `surface_container`, text and icons `on_surface_variant`, error text `error`, progress `primary`; no literal colour. Pass: role references.
+- [ ] AC-STB-4 (scripted input): with the window narrowed in steps, the start message shrinks first (not below 120 dp), then center items drop, then end items drop from the lowest priority; no two items overlap and no item is clipped at any width. Pass: the dropped set equals the rule at each width.
+- [ ] AC-STB-5 (token test): container `surface_container`, text and icons `on_surface_variant`, error text `error`, progress `primary`; no literal color. Pass: role references.
 - [ ] AC-STB-6 (scripted input): a pressable item activates once on Enter, once on Space, once on a pointer press and release inside, zero on press, move out and release; a plain note takes no focus; disabled items take no focus or key. Pass: counts equal.
 - [ ] AC-STB-7 (scripted input): announce queue: setting the message to a new text raises one polite announcement with that text only; setting the same text again raises none; ten changes within 500 ms raise at most one announcement per second, the last text included; a progress change from 0.1 to 0.9 raises none; the end message raises one. Pass: queue contents equal.
 - [ ] AC-STB-8 (contrast script): in light, dark and high contrast, `on_surface_variant` and `error` on `surface_container` at least 4.5 to 1; icons at least 3 to 1. Pass: ratios at or above limits.
 - [ ] AC-STB-9 (AT tree assertion): the bar is a `group` named "Status"; each pressable item has role `button` and a name equal to its text; the progress edge has role `progressbar` with its value; `busy` is true while progress or busy shows; the error icon is hidden and the message text contains the word "error". Pass: all equal.
-- [ ] AC-STB-10 (pixel check): in an error message the greyscale render differs from a normal message by the icon and the text, not only by colour. Pass: renders differ in at least one non-colour feature.
+- [ ] AC-STB-10 (pixel check): in an error message the grayscale render differs from a normal message by the icon and the text, not only by color. Pass: renders differ in at least one non-color feature.
 - [ ] AC-STB-11 (geometry check): a pressable item's hit area is at least 24 dp by 24 dp (its width by the bar height) and hit areas do not overlap. Pass: bounds at or above limits.
 - [ ] AC-STB-12 (scripted input): a changed message never moves focus; an error message remains after 10 s with no user action and is replaced by the next action's message at once. Pass: focus owner and text equal.
 
@@ -163,8 +163,8 @@ Height 24 dp, `surface_container`, `label_small`, `on_surface_variant`, a messag
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/StatusBar_View.tdl`, `tess-ui:src/tess_ui/views/StatusBar_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` | partly meets. 24 dp, `label_small`, `surface_container`, `on_surface_variant`, 16 dp icons, padding 8, gap 16 (AC-STB-1, AC-STB-5 meet by reading); three sections with a centred middle; items with a state layer, tooltip and role `button`; 4 dp progress edge; role `group` with `Live: polite` on the whole bar, not on the changed item (AC-STB-7 partly, AC-STB-9 partly); texts have no `Max_Lines` or ellipsis (AC-STB-3 fails); no dropping or hiding of items ("Not built", AC-STB-4 fails); no error state or icon (AC-STB-10 not built); progress has no announcement rule read (AC-STB-7 unmeasured); no density (all levels 24 dp, which meets) |
-| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (container `status_bar`) | partly meets: hand-built, not the shipped `StatusBar`. Polite live text node (AC-STB-7 partly, changed text only because the live attribute is on the status text), error icon plus `error` colour plus text (AC-STB-10 meets), role `group` named "Status" (AC-STB-9 partly); height 32 dp (AC-STB-1 fails), container colour `surface` not `surface_container` (AC-STB-5 fails), status text `body_small` 12 / 16 not `label_small` (AC-STB-1 fails), status text without ellipsis (AC-STB-3 fails), shell state text with ellipsis (meets); no tooltips |
+| tess-ui | `tess-ui:src/tess_ui/views/StatusBar_View.tdl`, `tess-ui:src/tess_ui/views/StatusBar_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` | partly meets. 24 dp, `label_small`, `surface_container`, `on_surface_variant`, 16 dp icons, padding 8, gap 16 (AC-STB-1, AC-STB-5 meet by reading); three sections with a centered middle; items with a state layer, tooltip and role `button`; 4 dp progress edge; role `group` with `Live: polite` on the whole bar, not on the changed item (AC-STB-7 partly, AC-STB-9 partly); texts have no `Max_Lines` or ellipsis (AC-STB-3 fails); no dropping or hiding of items ("Not built", AC-STB-4 fails); no error state or icon (AC-STB-10 not built); progress has no announcement rule read (AC-STB-7 unmeasured); no density (all levels 24 dp, which meets) |
+| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (container `status_bar`) | partly meets: hand-built, not the shipped `StatusBar`. Polite live text node (AC-STB-7 partly, changed text only because the live attribute is on the status text), error icon plus `error` color plus text (AC-STB-10 meets), role `group` named "Status" (AC-STB-9 partly); height 32 dp (AC-STB-1 fails), container color `surface` not `surface_container` (AC-STB-5 fails), status text `body_small` 12 / 16 not `label_small` (AC-STB-1 fails), status text without ellipsis (AC-STB-3 fails), shell state text with ellipsis (meets); no tooltips |
 | tess-shell | none (the shell has module bars; see [[Bar]]) | absent |
 | tre | `tre:docs/guide/accessibility.md` | not applicable: live regions and `announce` exist; no `status` role |
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, audio]
-related: ["[[Bar]]", "[[Icon Button]]", "[[Slider]]", "[[Menu]]", "[[Audio Outputs]]", "[[Volume OSD]]", "[[Popup]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Icon Button]]", "[[Slider]]", "[[Menu]]", "[[Audio Outputs]]", "[[Volume OSD]]", "[[Popup]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -27,7 +27,7 @@ Mute, unmute and change the volume of the default output without opening a setti
 
 ## Anatomy
 
-1. Root: a horizontal box that takes scroll (volume step) and secondary click (outputs). It is a container; it carries no tooltip (see Tooltip and overlay behaviour).
+1. Root: a horizontal box that takes scroll (volume step) and secondary click (outputs). It is a container; it carries no tooltip (see Tooltip and overlay behavior).
 2. Mute button: an icon button, role `BUTTON`, name `Mute` or `Unmute`. Two glyph nodes exist from the start, one shown at a time: normal glyph, muted glyph in `on_surface_muted` (the glyph also changes shape).
 3. Percentage: optional [[Text]] `label_large`.
 4. Volume slider: optional [[Slider]], label `Volume`, value text `40 percent`.
@@ -47,7 +47,7 @@ Mute, unmute and change the volume of the default output without opening a setti
 | State | Visual change | Token values |
 |---|---|---|
 | Rest | Glyph for the output kind and level in `on_surface` | [[Iconography#Icon set|Icons]] |
-| Muted | Glyph shape changes and colour is `on_surface_muted`; the button name becomes `Unmute` | `on_surface_muted` 7.96:1 dark, 6.70:1 light on the surface |
+| Muted | Glyph shape changes and color is `on_surface_muted`; the button name becomes `Unmute` | `on_surface_muted` 7.96:1 dark, 6.70:1 light on the surface |
 | Hover, focus, pressed (mute button) | State layer 8, 10, 10 percent in `on_surface` over the button; focus ring 3 dp, 2 dp offset ([[State Layers]], [[Focus Ring]]) | as [[Icon Button]] |
 | Disabled | Not applicable: the module is never disabled; with no sound server it is hidden | not applicable |
 | Hidden (service absent) | No sound server: `ready` false, the module is hidden. Hidden means `Visible: false` on the root: the module takes no space in the [[Bar]], no spacing is left beside it, no placeholder is drawn and the root is absent from the accessibility tree. | root `Visible: <| ready |>` |
@@ -78,7 +78,7 @@ Container sizes, icon sizes and the 4 dp gap follow the Sizing table above; the 
 | root | margin | - | N/A: the Bar sets the gap between modules | N/A: as in Default | N/A: as in Default | [[Bar]], [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | root | gap | `space.2` | 4 | 4 | 4 | Sizing table of this note, design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | root | border width | - | 0 | 0 | 0 | [[Bar]], the root draws no border | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| root | border color | - | N/A: the root draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| root | border color | - | N/A: the root draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | root | corner radius | - | N/A: the root draws no surface | N/A: as in Default | N/A: as in Default | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | root | font | - | N/A: the root draws no text; the percentage sets type | N/A: as in Default | N/A: as in Default | [[Typography]] | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: yes (font_size, font_weight, line_height) |
 | root | icon size | - | N/A: the root holds no icon; the parts do | N/A: as in Default | N/A: as in Default | [[Iconography]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -86,7 +86,7 @@ Container sizes, icon sizes and the 4 dp gap follow the Sizing table above; the 
 | mute button | height | `density.icon_button_container` | 40 | 32 | 28 | [[Icon Button]], [[Spacing and Density]] | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | mute button | min width | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]]; 48 in a touch context | tess-ui: yes (style min_width); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | mute button | min height | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]]; 48 in a touch context | tess-ui: yes (style min_height); tess-shell: yes (Min_Height); tre: yes (min_height) |
-| mute button | padding | - | N/A: the icon is centred in the square container | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
+| mute button | padding | - | N/A: the icon is centered in the square container | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
 | mute button | margin | - | N/A: the root gap spaces the parts | N/A: as in Default | N/A: as in Default | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | mute button | border width | - | 0 | 0 | 0 | [Material Web icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-icon-button.scss), standard icon button has no outline | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | mute button | border color | - | N/A: the standard icon button has no border | N/A: as in Default | N/A: as in Default | [[Icon Button]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
@@ -104,13 +104,13 @@ Container sizes, icon sizes and the 4 dp gap follow the Sizing table above; the 
 
 One row. Vertical centring of every part in the Bar row ([[10 Layout Overflow and Scrolling]]). The percentage text is at most 4 characters (`100 %`). The module never wraps; when the Bar slot is too narrow the optional parts (slider, percentage) are omitted by params, not truncated.
 
-## Behaviour
+## Behavior
 
 - Pointer: click the mute button toggles mute; scroll over the root steps the volume by `step` percent (5 by default; up for scroll up); secondary click opens [[Audio Outputs]]; drag on the slider sets the volume.
 - Keyboard: Tab to the mute button; Enter and Space toggle mute. Up and Down on the focused mute button change the volume by `step`; Menu key or Shift+F10 opens the outputs menu. These two key paths are required by AR-9 (every pointer action reachable by keyboard) and are not built (see Status in code).
 - Touch: tap toggles mute; long press shows the tooltip; the slider takes a drag.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The tooltip belongs to controls, not to the root group: ADR-0004 says never on a group. Spec: the mute button has one tooltip with the output name, state and volume (`Speakers, muted` or `Speakers, 40 percent`); the slider has its own tooltip `Volume` plus its value; the microphone mark has its own tooltip `Microphone muted`. Hovering the root outside these parts shows nothing. One tooltip at a time; 500 ms, 150 ms grace; keyboard focus shows it at once ([[Tooltip]]). Icon-only controls name themselves with a tooltip equal to the accessible name ([[Icon Button]], AR-3 in [[Accessibility Rules]]).
 
@@ -126,14 +126,14 @@ The slider handle and the volume change have no module animation. Reduced motion
 
 - Roles: root `GROUP` with `Label` (output name) and `Description` (the tooltip text) is accepted because the group holds several controls; mute button `BUTTON`; slider `SLIDER` with `value`, `value_text`, min, max; microphone mark `IMG` with `Label`.
 - Names: `Mute` / `Unmute`; `Volume`; `Microphone muted`.
-- Keys: see Behaviour.
+- Keys: see Behavior.
 - Announcements: with `announce` true the module says mute, unmute and a settled volume, politely (`ctx.announce`); default false (the specification names none). Rules in [[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]; a volume drag announces only the settled value.
-- Muted is shown by glyph shape and colour (WCAG 2.2 SC 1.4.1).
+- Muted is shown by glyph shape and color (WCAG 2.2 SC 1.4.1).
 - Targets: 24 dp minimum at every density.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 
@@ -153,7 +153,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-AUD-4 (scripted input): with the mute button focused, Enter and Space toggle mute once each; Up and Down change the volume by `step`; the Menu key opens the outputs popup and Escape closes it with focus back on the mute button.
 - [ ] AC-MOD-AUD-5 (scripted input): hover the mute button for 500 ms: exactly 1 tooltip layer whose text names the output and the volume; hover the root gap between two parts: 0 layers.
 - [ ] AC-MOD-AUD-6 (static check): no node with role `GROUP` carries a tooltip and no tooltip-bearing node has a tooltip-bearing descendant (AC-TIP-1 of [[Tooltip]]).
-- [ ] AC-MOD-AUD-7 (pixel check): muted differs from unmuted in glyph shape as well as colour in a greyscale render.
+- [ ] AC-MOD-AUD-7 (pixel check): muted differs from unmuted in glyph shape as well as color in a grayscale render.
 - [ ] AC-MOD-AUD-8 (geometry check): the mute button container is 40, 32 and 28 dp square and its icon 24, 20 and 20 dp at default, compact and dense; its hit area is at least 24 dp.
 - [ ] AC-MOD-AUD-9 (scripted input): with `announce` true, muting queues exactly one polite announcement; with it false none.
 - [ ] AC-MOD-AUD-10 (pixel check): the tooltip card equals the plain [[Tooltip]] card; the module `.tdl` holds no card literal.
@@ -163,7 +163,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 
 | Project | Path | Status |
 |---|---|---|
-| tess-shell | `tess-shell:src/tess_shell/shipped/Audio/Audio_Module.tdl`, `Audio_Style.tdl`, `Audio_Module.py` | partly meets: hides without a sound server, mute button names, muted shape plus colour, slider labels and value text, optional announcements (meets AC-MOD-AUD-1 by reading, -2, -7, -9); tooltip is on the group root, not on controls (fails AC-MOD-AUD-5, -6); scroll and secondary click have no key path (fails AC-MOD-AUD-4); mute button is 32 by 32 with a 16 dp icon at every density (fails AC-MOD-AUD-8 at default); tooltip literal (fails AC-MOD-AUD-10). Dimensions: mute button 32 (spec 40/32/28) with icon 16 (spec 24/20/20); slider 160 by 20 (spec length 200/200/160, band 40/32/28); the 4 dp gap, 16 dp microphone mark, percentage 14/500 and zero padding meet the table |
+| tess-shell | `tess-shell:src/tess_shell/shipped/Audio/Audio_Module.tdl`, `Audio_Style.tdl`, `Audio_Module.py` | partly meets: hides without a sound server, mute button names, muted shape plus color, slider labels and value text, optional announcements (meets AC-MOD-AUD-1 by reading, -2, -7, -9); tooltip is on the group root, not on controls (fails AC-MOD-AUD-5, -6); scroll and secondary click have no key path (fails AC-MOD-AUD-4); mute button is 32 by 32 with a 16 dp icon at every density (fails AC-MOD-AUD-8 at default); tooltip literal (fails AC-MOD-AUD-10). Dimensions: mute button 32 (spec 40/32/28) with icon 16 (spec 24/20/20); slider 160 by 20 (spec length 200/200/160, band 40/32/28); the 4 dp gap, 16 dp microphone mark, percentage 14/500 and zero padding meet the table |
 | shell-vault | `shell-vault:40 Specifications/Modules/Audio Module.md` | exists |
 | tess-ui | none | not applicable |
 | tre | none | not applicable |

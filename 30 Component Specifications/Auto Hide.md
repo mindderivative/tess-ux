@@ -5,7 +5,7 @@ status: draft
 owner: phil
 created: 2026-11-21
 updated: 2026-11-21
-tags: [component, behaviour, shell, bar, auto-hide, not-built]
+tags: [component, behavior, shell, bar, auto-hide, not-built]
 related: ["[[Bar]]", "[[Frame]]", "[[Peek]]", "[[Frame#Anatomy|Frame Strip]]", "[[12 Overlays#Motion and reduced motion|Surface Animation]]", "[[Auto Hide|Content Fade]]", "[[Frame#Anatomy|Reserved Space]]", "[[Frame#Anatomy|Input Region]]", "[[Keyboard Navigation|Shortcut Mode]]", "[[11 Interaction#Shortcuts and conflicts|Global Shortcuts]]", "[[Keyboard Navigation]]", "[[Popup]]", "[[Top App Bar]]", "[[Panel and Surface]]", "[[12 Overlays]]", "[[Motion]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 ---
@@ -13,7 +13,7 @@ depends_on: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR
 # Auto Hide
 
 > [!info] Summary
-> Auto hide slides a Bar out past its screen edge after the pointer has left it and brings it back when the pointer touches a thin hover strip on that edge. Tesserae-only behaviour; the nearest Material Design 3 pattern is the Top app bar scroll behaviour (the bar leaves and returns with scrolling, see [Top app bar](https://m3.material.io/components/top-app-bar/overview)). Status: designed and decided, not built; every key is "Not built" in the shell loader. Source of truth in code: see Status in code.
+> Auto hide slides a Bar out past its screen edge after the pointer has left it and brings it back when the pointer touches a thin hover strip on that edge. Tesserae-only behavior; the nearest Material Design 3 pattern is the Top app bar scroll behavior (the bar leaves and returns with scrolling, see [Top app bar](https://m3.material.io/components/top-app-bar/overview)). Status: designed and decided, not built; every key is "Not built" in the shell loader. Source of truth in code: see Status in code.
 
 Auto hide is not an MD3 element. The Top app bar hides on scroll and returns on a reverse scroll (Material Components Android `layout_scrollFlags`, `enterAlways`); a desktop Bar hides on pointer absence and returns on pointer presence at the edge. The decisions below are the owner's of 2026-10-27, amended on 2026-11-21 by [[ADR-0021 Shortcut Mode reveals a hidden Bar]].
 
@@ -101,7 +101,7 @@ Auto hide adds no painted part: the Bar keeps its own values ([[Bar]]). The rows
 - A Bar with a shadow grows by the shadow margin; while hidden the shadow margin is also moved off screen and the input region shrinks to the strip ([[Frame#Anatomy|Input Region]]).
 - Two Bars on one edge hide independently; the compositor orders their zones.
 
-## Behaviour
+## Behavior
 
 - Pointer: the pointer leaving the Bar (body and strip, and any popup the Bar opened) starts the delay; the pointer returning before it ends cancels the hide and the next leave starts a full delay; the pointer on the strip while hidden reveals the Bar.
 - Hide sequence (decided 2026-10-27): slide the Bar out by animating the edge margin (a negative margin slides it past the edge; the compositor accepts it), then set the exclusive zone to 0 when the slide ends.
@@ -113,7 +113,7 @@ Auto hide adds no painted part: the Bar keeps its own values ([[Bar]]). The rows
 - Multi-monitor: each Bar hides on its own monitor; the zone of the others is unchanged.
 - Touch: no hover; a touch context shows the Bar, or reveals it by an edge swipe (not specified; no touch shell target).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A hidden Bar shows no tooltip. A tooltip or popup opened from a module while the Bar is out keeps it out (proposed above); both are separate surfaces ([[Tooltip]], [[Popup]]).
 
@@ -130,11 +130,11 @@ A hidden Bar shows no tooltip. A tooltip or popup opened from a module while the
 - A Bar with a recording or warning indicator that must be seen is not hidden: the author does not set `Auto_Hide: true` for it (a design rule of this note, not a WCAG requirement).
 - Time limit: the delay is an author setting between 0 and a large value; no content is lost when the Bar hides, so WCAG 2.2 SC 2.2.1 does not apply.
 - Reduced motion: see Motion.
-- Keyboard path: see Behaviour; Shortcut Mode reveals a hidden Bar, so AR-9 passes ([[ADR-0021 Shortcut Mode reveals a hidden Bar]]).
+- Keyboard path: see Behavior; Shortcut Mode reveals a hidden Bar, so AR-9 passes ([[ADR-0021 Shortcut Mode reveals a hidden Bar]]).
 
 ## Dark and light
 
-No difference; the Bar's colours follow the scheme ([[Bar]]).
+No difference; the Bar's colors follow the scheme ([[Bar]]).
 
 ## Defaults
 
@@ -150,12 +150,12 @@ No difference; the Bar's colours follow the scheme ([[Bar]]).
 
 Check types follow [[Test Method]]. Criteria AC-AHD-3 to AC-AHD-21 assume a Bar written with `Auto_Hide: true` (the default is off, [[ADR-0022 Bar Auto_Hide default is off]]); AC-AHD-1 and AC-AHD-2 check the default. All criteria currently fail because the feature is not built; the table in Status in code gives the per-key state.
 
-- [ ] AC-AHD-1 (token test, default): a Bar written without `Auto_Hide` has `Auto_Hide` false and `Auto_Hide_Delay` 1000; `Auto_Hide: true` turns the behaviour on and leaves the delay at 1000. Pass: values equal in the shell schema export.
+- [ ] AC-AHD-1 (token test, default): a Bar written without `Auto_Hide` has `Auto_Hide` false and `Auto_Hide_Delay` 1000; `Auto_Hide: true` turns the behavior on and leaves the delay at 1000. Pass: values equal in the shell schema export.
 - [ ] AC-AHD-2 (scripted input, off by default): with no `Auto_Hide` written, or `Auto_Hide: false`, and the pointer away for 60 s the Bar stays visible and the zone is unchanged; with `Auto_Hide: true` the same scenario hides it after the delay. Pass: Bar state visible; zone equal.
 - [ ] AC-AHD-3 (scripted input, delay): with the pointer leaving the Bar at t = 0, for a Bar with `Auto_Hide: true` the slide starts at 1000 ms (one frame tolerance) by default and at 3000 ms with `Auto_Hide_Delay: 3000`; the pointer returning at 900 ms cancels the hide and the next leave starts a full delay. Pass: start times as stated.
 - [ ] AC-AHD-4 (geometry check, hide sequence): during the hide the Bar window size stays unchanged, the edge margin goes to -(thickness - strip) over 200 ms (±1 frame), the zone is the full zone during the slide and 0 after it. Pass: margin and zone samples as stated; the window origin moves only along the edge's perpendicular.
 - [ ] AC-AHD-5 (geometry check, show sequence): on reveal the zone becomes full before the first slide frame and the margin returns to its start value after 200 ms (±1 frame). Pass: zone full at frame 0 of the slide; margin equal at the end.
-- [ ] AC-AHD-6 (scripted input, reflow once): a maximised window receives at most one configure event for a hide and at most one for a show. Pass: counts at most 1 and 1.
+- [ ] AC-AHD-6 (scripted input, reflow once): a maximized window receives at most one configure event for a hide and at most one for a show. Pass: counts at most 1 and 1.
 - [ ] AC-AHD-7 (scripted input, hover strip): while hidden, the input region equals the strip rectangle (full Bar length by the strip depth, ±1 dp); a pointer press 2 dp beyond the strip reaches the window below; a pointer on the strip reveals the Bar within 500 ms. Pass: region size, pass-through and reveal time as stated.
 - [ ] AC-AHD-8 (scripted input, no default key): with no `Reveal_Key` written, no global shortcut for the Bar is registered. Pass: registered shortcut count 0 for the Bar.
 - [ ] AC-AHD-9 (scripted input, keyboard path, ADR-0021): `Enter_Shortcut_Mode` reveals the hidden Bar and keeps it visible while the mode is active; initial focus is on the Frame (or the developer's default focus surface), and one `Next_Focus` per surface in `Tab_Index` order puts focus on the Bar's first focusable module; `Exit_Shortcut_Mode` returns focus to the previous window and restarts the delay. Pass: Bar visible within 300 ms of the mode key; the focus owner right after entering is the Frame, not the Bar; after the `Next_Focus` presses the focus owner is the Bar's first focusable module. Hand check on KWin for the mode's keyboard.
@@ -178,7 +178,7 @@ Check types follow [[Test Method]]. Criteria AC-AHD-3 to AC-AHD-21 assume a Bar 
 |---|---|---|
 | tess-shell | `tess-shell:src/tess_shell/schema/docs.py` ("Not built" for `Auto_Hide`, `Auto_Hide_Delay`, `Visible` of a Bar, `Animation` of a Bar, `Input_Region` of a Bar), `tess-shell:src/tess_shell/schema/blocks.py` (`Reveal_Key` removed, error `removed-key`), `tess-shell:docs/guide/surfaces.md#bar` ("A Bar cannot be hidden by a command or a shortcut") | Absent for Bars: AC-AHD-1 to AC-AHD-19 fail. The building blocks exist for Frame strips and melded Panels (slide by contour, content fade, reduced motion, `Show`, `Hide`, `Toggle` by name in `surfaces/frame.py`); a strip hides only through `Peek`. The Bar placement function already supports a size that never reaches 0 (`surfaces/bar.py`). |
 | shell vault | `shell-vault:40 Specifications/Surfaces/Bar.md` (Auto-hide, decided 2026-10-27), `shell-vault:40 Specifications/Surfaces/Frame.md` | Source design. The vault says on by default; the owner changed that on 2026-11-21 to off by default ([[ADR-0022 Bar Auto_Hide default is off]]). The vault's default delay of 1000 ms is proposed; the hover strip thickness is open. |
-| tess-ui | not applicable | Application windows use the [[Top App Bar]] scroll behaviour, outside the shell. |
+| tess-ui | not applicable | Application windows use the [[Top App Bar]] scroll behavior, outside the shell. |
 | tre | `tre:docs/reference/layer-window.md` | Mechanism only: negative margins accepted on KWin and sway, `exclusive_zone` live through `set()`, margin animation, input region. |
 
 ## Deviations from Material Design 3
@@ -192,7 +192,7 @@ Check types follow [[Test Method]]. Criteria AC-AHD-3 to AC-AHD-21 assume a Bar 
 
 ## Sources
 
-- Top app bar scroll behaviour (`layout_scrollFlags`, `enterAlways`, lift on scroll), Material Components Android: https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md (verified 2026-11-21).
+- Top app bar scroll behavior (`layout_scrollFlags`, `enterAlways`, lift on scroll), Material Components Android: https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md (verified 2026-11-21).
 - Layer-shell protocol (exclusive zone includes margin; negative margins; anchors): https://wayland.app/protocols/wlr-layer-shell-unstable-v1.
 - WCAG 2.2 SC 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ; SC 2.1.1 Keyboard: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html ; SC 2.3.3 Animation from Interactions: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html.
 - Shell: `shell-vault:40 Specifications/Surfaces/Bar.md`, `shell-vault:40 Specifications/Surfaces/Frame.md`, `shell-vault:40 Specifications/Surfaces/Panel.md`; `tess-shell:src/tess_shell/schema/docs.py`, `tess-shell:src/tess_shell/schema/blocks.py`, `tess-shell:docs/guide/surfaces.md#bar` (origin/main, 2026-11-21).

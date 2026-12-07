@@ -33,7 +33,7 @@ The 6 dp window resize border is below the 24 dp minimum pointer target of WCAG 
 
 ## Decision
 
-The window resize border stays 6 dp: the window manager's keyboard resize and the title bar maximise and restore controls are the equivalent control for SC 2.5.8. A splitter offers three ways to resize: drag, double-click to collapse and restore, and a keyboard path (arrow keys, Enter to collapse and restore, Home and End). The keyboard path is required, not optional.
+The window resize border stays 6 dp: the window manager's keyboard resize and the title bar maximize and restore controls are the equivalent control for SC 2.5.8. A splitter offers three ways to resize: drag, double-click to collapse and restore, and a keyboard path (arrow keys, Enter to collapse and restore, Home and End). The keyboard path is required, not optional.
 
 ## Consequences
 

@@ -23,7 +23,7 @@ Applies to every project that draws visual elements and claims to follow the UX 
 
 - The unit is the acceptance criterion `AC-<prefix>-<n>` in a chapter, foundation or component note. A claim, an audit row, a defect and a deviation each cite an AC id.
 - An id is unique across the vault, never renumbered and never reused. A criterion that stops applying is marked `withdrawn` in its note with the date and the reason and stays in the list (vault rule 7: never delete notes).
-- An AC without a marker is a MUST. A criterion that is a SHOULD carries `(SHOULD)` right after the id. MAY behaviour has no criterion unless it is present, and then it follows the stated form ([[01 Principles and Scope]], Conformance language).
+- An AC without a marker is a MUST. A criterion that is a SHOULD carries `(SHOULD)` right after the id. MAY behavior has no criterion unless it is present, and then it follows the stated form ([[01 Principles and Scope]], Conformance language).
 - Each AC names one of the eight test types of [[Test Method]] and a pass condition in numbers. A criterion without a type is a defect of the vault (AC-TM-1).
 - Rules in chapters that carry MUST in capitals and no AC are defects of the vault (AC-PRI-3); a project is audited only against criteria.
 
@@ -85,7 +85,7 @@ The count at the end of an audit is the five numbers; they sum to the number of 
 | Where | What |
 |---|---|
 | The audit note | the row with result `fail`, the issue link and the owner; it is the record of that date |
-| The project's tracker | one issue per failing AC or per defect that fails several, with the AC ids in the title ("AC-TXF-5: text field label is not ellipsised"), a link to the audit, and the label `ux-spec` |
+| The project's tracker | one issue per failing AC or per defect that fails several, with the AC ids in the title ("AC-TXF-5: text field label is not ellipsized"), a link to the audit, and the label `ux-spec` |
 | The `Status in code` table | the failing ids of a `partly meets` row |
 | [[80 Requests]] | a failure that needs something the engine or toolkit does not have becomes a request note `UXREQ-###`, routed through the Orchestrator, never a silent workaround ([[Plan]]) |
 | The next audit | every id that failed is re-run; an id that passes closes its issue and the row records the new evidence |
@@ -100,11 +100,11 @@ A project provides the means to pass or fail each type of [[Test Method]]. The a
 |---|---|---|---|
 | Where tests live | `tests/test_<component>.py`, `tests/test_a11y*.py` | `tests/` with the fakes `fake_kwin`, `fake_dbus`, `fake_input_server`, `fake_portal` and the AT-SPI helper | `crates/*` unit tests and Python binding tests under `tests/` |
 | Environment | `tests/real_session.py` removes the display and bus; software Vulkan (lavapipe); a hand run on the real session needs `TESS_UI_ALLOW_REAL_SESSION=1` | pytest on fakes; surfaces that need KWin use the KWin kits and the "Hand Checks" note | tests choose themselves per `python3 -I tools/tests_for.py`; no full suite without the owner's word |
-| Token test | read stylesheets and token tables (`theme.py`, `tokens.py`, `*_Stylesheet.tdl`); a scan for colour literals | read `Default_Stylesheet.tdl` and `look.py` through the ADR-0001 role mapping | not applicable: tre owns no tokens |
+| Token test | read stylesheets and token tables (`theme.py`, `tokens.py`, `*_Stylesheet.tdl`); a scan for color literals | read `Default_Stylesheet.tdl` and `look.py` through the ADR-0001 role mapping | not applicable: tre owns no tokens |
 | Geometry check | `View` in an `App`, `window.advance(ms)`, `layout_x`, `layout_y`, `layout_width`, `layout_height` | module tests in a headless tre window | engine properties asserted in binding tests (`overflow`, `max_length`, `scroll`) |
 | Pixel check | `window.snapshot()` indexed as RGBA | module snapshots; surface pixels only as hand checks | `window.snapshot()` in binding tests |
 | Contrast script | new, in `tests/` (none exists) | new (none exists; shell accessibility rule 9) | not applicable |
-| Scripted input | `window.simulate` and `advance`; the key-only config-app test | module tests; KWin behaviour is a hand check with a recorded script | `window.simulate` in binding tests |
+| Scripted input | `window.simulate` and `advance`; the key-only config-app test | module tests; KWin behavior is a hand check with a recorded script | `window.simulate` in binding tests |
 | AT tree assertion | `node.get("role")`, `label`, `description`, state flags; `simulate("a11y_action")` | role and state keys of the built tree; real screen reader = hand check, not run today | AccessKit consumer checks and AT-SPI `Announcement` on a private bus |
 | Review | checklists from [[Accessibility Rules]] and the chapter ACs | the same plus the shell vault Hand Checks | the Status in code properties |
 
@@ -112,13 +112,13 @@ Conventions that make evidence resolvable:
 
 - A test that proves an AC carries the AC id in its name or marker (for example `test_ac_txf_5_label_ellipsis`), so an audit can cite it and a script can map ids to tests.
 - A hand check follows the format of [[Test Method]] (id, steps, expected, environment, observed, tester, date) and is cited by id.
-- The project states which environment each result came from; a headless result does not stand for a real-compositor behaviour (KWin popups, grabs, screen readers).
+- The project states which environment each result came from; a headless result does not stand for a real-compositor behavior (KWin popups, grabs, screen readers).
 - The contrast script exists in the project, runs on light, dark and high contrast and exits non-zero when a pair fails (AC-TM-2).
 
 ## Versioning of the specification
 
 - The specification has one version, `MAJOR.MINOR.PATCH`, for the whole vault. While the notes are `draft` the version is `0.x`; `1.0.0` is set by the owner when the first slice is accepted. The version is recorded in the publishing pull request and as a git tag on `main` named `spec-<version>` by the owner or the Orchestrator (bots do not tag, [[ADR-0008 Publishing flow]]) #needs-verification-as-design-choice.
-- MAJOR: a MUST criterion is added, removed or tightened (a stricter number, a new required behaviour), or a token value changes. A claim made under an earlier major is stale until a delta audit.
+- MAJOR: a MUST criterion is added, removed or tightened (a stricter number, a new required behavior), or a token value changes. A claim made under an earlier major is stale until a delta audit.
 - MINOR: a SHOULD criterion is added, a note or an element is added, a criterion is loosened or clarified without changing what passes. An earlier claim stays valid for what it covers.
 - PATCH: wording, links, sources, status tables. No criterion changes.
 - Each note keeps `updated:` and a short change line in its commit; the vault commit hash identifies the exact text a claim was audited against.
@@ -201,7 +201,7 @@ No audit exists in [[70 Adoption]] yet (this note and [[Audit Template]] are the
 - [ ] AC-CON-11 (review): each audit records the routing: the Orchestrator's assignment (message id and date), the project bot, the project commit and the environment. Pass: all four present.
 - [ ] AC-CON-12 (token test): the project has a contrast script that runs on light and dark and exits non-zero when a pair is below its limit (AC-TM-2), and its test names or markers include AC ids for the tests cited as evidence. Pass: exit codes 0 and non-zero respectively; a script maps cited ids to tests with zero misses.
 - [ ] AC-CON-13 (review): hand checks cited as evidence follow the format of [[Test Method]] and name the compositor, scale factor, scheme, tester and date. Pass: zero missing fields.
-- [ ] AC-CON-14 (review): a claim older than the last MAJOR change of a note in its scope carries the label "stale" until a delta audit covers the changed criteria. Pass: reviewer finds zero unlabelled stale claims.
+- [ ] AC-CON-14 (review): a claim older than the last MAJOR change of a note in its scope carries the label "stale" until a delta audit covers the changed criteria. Pass: reviewer finds zero unlabeled stale claims.
 - [ ] AC-CON-15 (review): an audit row that fails because of an engine limit cites a UXREQ id and no project deviation ADR. Pass: reviewer finds zero rows with an engine cause and no UXREQ id.
 
 ## Sources

@@ -12,14 +12,14 @@ depends_on: []
 
 # 10 UX Design Specification
 
-Generalised principles, interaction rules and the chapters of the UX Design Specification. Chapter outline: [[Plan]].
+Generalized principles, interaction rules and the chapters of the UX Design Specification. Chapter outline: [[Plan]].
 
 ## Notes
 
 ### Chapters
 
 - [[01 Principles and Scope]]
-- [[02 Colour and Theming]]
+- [[02 Color and Theming]]
 - [[03 Typography and Text Rules]]
 - [[04 Shape Rules]]
 - [[05 Elevation Rules]]

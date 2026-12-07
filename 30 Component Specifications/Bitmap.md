@@ -23,7 +23,7 @@ Show a raster image that is not an icon, with a defined fit and an accessible al
 ## When to use and not
 
 - Use when: the content is a photograph, cover art or screenshot.
-- Do not use when: the image is an icon or logo that must follow the theme (use an SVG or [[Path Block]], see [[Iconography]]); a flat colour is needed ([[Rectangle Block]]).
+- Do not use when: the image is an icon or logo that must follow the theme (use an SVG or [[Path Block]], see [[Iconography]]); a flat color is needed ([[Rectangle Block]]).
 
 ## Anatomy
 
@@ -35,7 +35,7 @@ Show a raster image that is not an icon, with a defined fit and an accessible al
 
 | Variant | Use | Differences |
 |---|---|---|
-| Contain | cover art whole | `Fit: CONTAIN` (default), empty bars show the parent colour |
+| Contain | cover art whole | `Fit: CONTAIN` (default), empty bars show the parent color |
 | Cover | avatar, banner | `Fit: COVER`, crops |
 | Native size | pixel-exact art | `Fit: NONE`, box sized by pixels |
 
@@ -45,7 +45,7 @@ Not applicable: a Bitmap has no states; `Opacity` fades it.
 
 ## Tokens used
 
-Corner radius from [[Shape]] on the clipping parent (cover art 8 dp, avatar `full`); no colour of its own.
+Corner radius from [[Shape]] on the clipping parent (cover art 8 dp, avatar `full`); no color of its own.
 
 ## Sizing and density
 
@@ -76,11 +76,11 @@ The radius rows belong to the clipping parent, which sets `Clip_Children`; a Bit
 - No wrapping, no scrolling.
 - Hit testing: any image is hit-testable as its box.
 
-## Behaviour
+## Behavior
 
 Pointer events if a handler is set; not focusable.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: an image carries no tooltip; a control around it does.
 
@@ -95,7 +95,7 @@ Not applicable: an image carries no tooltip; a control around it does.
 
 ## Dark and light
 
-No change; a bitmap is not recoloured. A transparent image sits on a role colour that keeps 3 to 1 contrast for its meaningful parts.
+No change; a bitmap is not recolored. A transparent image sits on a role color that keeps 3 to 1 contrast for its meaningful parts.
 
 ## Defaults
 
@@ -103,7 +103,7 @@ No change; a bitmap is not recoloured. A transparent image sits on a role colour
 
 ## Acceptance criteria
 
-- [ ] AC-BLK-BMP-1 (pixel check): a 100 by 50 px image in a 100 by 100 dp Bitmap with `Fit: CONTAIN` paints 100 by 50 dp centred with 25 dp bars; with `COVER` it fills 100 by 100 with the sides cropped; with `FILL` it fills 100 by 100 stretched.
+- [ ] AC-BLK-BMP-1 (pixel check): a 100 by 50 px image in a 100 by 100 dp Bitmap with `Fit: CONTAIN` paints 100 by 50 dp centered with 25 dp bars; with `COVER` it fills 100 by 100 with the sides cropped; with `FILL` it fills 100 by 100 stretched.
 - [ ] AC-BLK-BMP-2 (geometry check): `Fit: NONE` lays out the box at the image pixel size.
 - [ ] AC-BLK-BMP-3 (AT tree assertion): a Bitmap with `Label` exposes role `img` or equivalent with that name; one without is absent.
 - [ ] AC-BLK-BMP-4 (scripted input): a file larger than 8192 px on a side is rejected with an error that names the file and the limit.

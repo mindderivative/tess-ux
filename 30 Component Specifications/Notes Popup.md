@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-04
 updated: 2026-12-04
 tags: [component, popup, shell, module, notes, text-editor]
-related: ["[[Popup]]", "[[Text Editor]]", "[[Text Field]]", "[[Dialog]]", "[[Bar]]", "[[Empty States]]", "[[Keyboard Navigation]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Popup]]", "[[Text Editor]]", "[[Text Field]]", "[[Dialog]]", "[[Bar]]", "[[Empty States]]", "[[Keyboard Navigation]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0029 Desktop density and type scale]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0031 Platform scope, Linux only until the frameworks are stable]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
@@ -23,7 +23,7 @@ A place to jot a note without leaving the current window: click the bar button, 
 
 - Use when: the shell offers a scratch note that is one text, always available from the [[Bar]].
 - Do not use when: the user needs several notes, formatting, search or sync (not in v1); the text must be answered before anything else ([[Dialog]]); the editor belongs in a form ([[Text Editor]]).
-- Not a launcher: it is opened by a press on the bar button, so it can take the keyboard grab ([[Popup]] Tooltip and overlay behaviour).
+- Not a launcher: it is opened by a press on the bar button, so it can take the keyboard grab ([[Popup]] Tooltip and overlay behavior).
 
 ## Anatomy
 
@@ -54,7 +54,7 @@ Written in the style of the shell blocks ([[Popup]]); names and defaults are fix
 | `Autosave_Ms` | integer, ms | 1000 | Idle time after the last change that triggers a save |
 | `Max_Length` | integer, characters | none (no limit) | Longest text the editor accepts |
 
-Where the text is stored is the module's choice and this note does not specify it; the criteria below test behaviour through the module's save event, not a location.
+Where the text is stored is the module's choice and this note does not specify it; the criteria below test behavior through the module's save event, not a location.
 
 ## States
 
@@ -63,7 +63,7 @@ Where the text is stored is the module's choice and this note does not specify i
 | Closed | Nothing exists | not applicable |
 | Open, empty | Placeholder in the editor, status `Saved` | placeholder `on_surface_variant`, status `on_surface_variant` |
 | Open, unchanged | Text in `on_surface`, status `Saved` | text `on_surface`, container `surface_container` |
-| Dirty (changed, not yet saved) | Status reads `Saving`; the text is the cue, no colour change | status `on_surface_variant` |
+| Dirty (changed, not yet saved) | Status reads `Saving`; the text is the cue, no color change | status `on_surface_variant` |
 | Saved | Status reads `Saved` after the save returns | status `on_surface_variant` |
 | Save failed | Status reads `Not saved` and the text stays in the editor; the module retries at the next change or close. The failure text is the cue; announcement is assertive-free (polite, once per burst) | status `error`, with the word as the cue (WCAG 1.4.1) #needs-verification-as-design-choice |
 | Focus (editor) | The editor shows the [[Text Editor]] focus state: outline 2 dp `primary` ([[Focus Ring]]) | `primary` |
@@ -73,7 +73,7 @@ Where the text is stored is the module's choice and this note does not specify i
 
 ## Tokens used
 
-Roles: body `surface_container`, shape `shape.medium` (flyout, [[Popup]]), elevation `elevation.level2`; editor text `on_surface`; placeholder and status `on_surface_variant`; the editor container is the outlined [[Text Field]] variant (outline `outline`, focus `primary`). Text roles by density: editor `body_large`, `body_medium`, `body_dense` ([[ADR-0029 Desktop density and type scale]]); status `body_small`. A status colour is never used for the save text except `error` on failure, and then the word `Not saved` carries the meaning. See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
+Roles: body `surface_container`, shape `shape.medium` (flyout, [[Popup]]), elevation `elevation.level2`; editor text `on_surface`; placeholder and status `on_surface_variant`; the editor container is the outlined [[Text Field]] variant (outline `outline`, focus `primary`). Text roles by density: editor `body_large`, `body_medium`, `body_dense` ([[ADR-0029 Desktop density and type scale]]); status `body_small`. A status color is never used for the save text except `error` on failure, and then the word `Not saved` carries the meaning. See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -111,7 +111,7 @@ Sizes come from the module owner's brief for this note and are design choices #n
 | editor | min height | `target.min` | 24 | 24 | 24 | [[Spacing and Density]], WCAG 2.2 SC 2.5.8 | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Min_Height); tre: n/a: element absent in tre |
 | editor | padding | `density.field_padding_x` | 8 12 8 12 | 6 8 6 8 | 4 8 4 8 | [[Text Editor]], [[Text Field]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Padding); tre: n/a: element absent in tre |
 | editor | border width | - | 1 | 1 | 1 | [[Text Editor]] outlined variant (2 when focused) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
-| editor | border color | `outline` | `outline` | `outline` | `outline` | [[Text Editor]], [[Colour Roles]] (focus `primary`) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| editor | border color | `outline` | `outline` | `outline` | `outline` | [[Text Editor]], [[Color Roles]] (focus `primary`) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | editor | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Text Editor]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | editor | font | `body_large` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], [[ADR-0029 Desktop density and type scale]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | editor | icon size | - | N/A: the editor has no icon | N/A: as in Default | N/A: as in Default | [[Text Editor]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: no icon in the popup; tre: n/a: element absent in tre |
@@ -128,7 +128,7 @@ Sizes come from the module owner's brief for this note and are design choices #n
 - The popup itself never scrolls: only the editor does.
 - The status line is one line: `Saved`, `Saving` or `Not saved`, at most 9 characters, no truncation at the minimum width 240.
 
-## Behaviour
+## Behavior
 
 - Open: the bar button press opens the popup; keyboard focus is in the editor and the caret is at the end of the text (an empty editor: position 0) within one frame; the caret is not selection-extended and no text is selected.
 - Autosave: the text is saved `Autosave_Ms` (default 1000 ms) after the last change; each change restarts the wait (debounce); a save also happens on every close. Nothing is saved when the text is unchanged since the last save. No Save button.
@@ -138,7 +138,7 @@ Sizes come from the module owner's brief for this note and are design choices #n
 - Not resizable in v1: no handle, no resize cursor, no keys. #needs-verification-as-design-choice
 - Touch: tap places the caret; a tap outside closes and saves.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 - The bar button has the module's tooltip (the opener, smallest control, [[ADR-0004 Tooltip rule]]); it does not show while the popup is open ([[Popup]]). The popup itself has none; the editor and status line have none.
 - Overlay: a focused popup window on the shell's popup route ([[Popup]]); at most one popup at a time, so opening the Notes Popup closes another popup.
@@ -157,11 +157,11 @@ Opens and closes with the popup fade of 200 ms ([[ADR-0027 Shell popup and toolt
 - Focus: the editor shows the focus ring of [[Focus Ring]] when it has focus; a popup does not cover the opener (SC 2.4.11, [[Popup]]).
 - Contrast: editor text in `on_surface` on the `surface_container` body at least 4.5:1; placeholder and status text in `on_surface_variant` on the same body at least 4.5:1; editor outline `outline` at least 3:1 (SC 1.4.11); the `error` word `Not saved` at least 4.5:1. All in Light, Dark and High_Contrast.
 - Target size: the editor is far above 24 by 24 dp (`target.min`); the status line is not a control.
-- Colour is not the only cue: `Saved`, `Saving` and `Not saved` are words (SC 1.4.1).
+- Color is not the only cue: `Saved`, `Saving` and `Not saved` are words (SC 1.4.1).
 
 ## Dark and light
 
-Roles only, no literal colour; the scheme follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The contrast criteria hold in all three schemes.
+Roles only, no literal color; the scheme follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The contrast criteria hold in all three schemes.
 
 ## Defaults
 
@@ -184,7 +184,7 @@ Scripted input uses the toolkit's simulated pointer, key events and a fake frame
 - [ ] AC-NTP-1 (scripted input): press the bar button; within one frame (17 ms) the focused node is the editor, the caret index equals the text length (0 for an empty note) and no text is selected. Pass: node id equals the editor and caret equals length.
 - [ ] AC-NTP-2 (scripted input, fake clock): type `a` at t = 0, advance the clock to 999 ms: save event count 0 and status reads `Saving`. Advance to 1000 ms: save event count 1 with the text `a` and status reads `Saved`. Pass: counts 0 then 1.
 - [ ] AC-NTP-3 (scripted input, fake clock): type `a` at t = 0 and `b` at t = 600 ms: at t = 1599 ms save count 0; at t = 1600 ms count 1 with the text `ab`. Pass: one save, 1000 ms after the last change.
-- [ ] AC-NTP-4 (scripted input): with `Autosave_Ms` 250, a change at t = 0 saves at t = 250 ms and not at t = 249 ms. Pass: the key is honoured.
+- [ ] AC-NTP-4 (scripted input): with `Autosave_Ms` 250, a change at t = 0 saves at t = 250 ms and not at t = 249 ms. Pass: the key is honored.
 - [ ] AC-NTP-5 (scripted input, Escape): type `x`, press Escape at t = 100 ms. Pass: the popup is gone within one frame after the fade, a save event with the text `x` occurred before the popup closed, and reopening shows `x`.
 - [ ] AC-NTP-6 (scripted input, outside press): type `x`, press outside the popup at t = 100 ms. Pass: a save with `x` occurred, the popup is closed, the press did not reach the element underneath ([[Popup]] AC-POP-2) and reopening shows `x`.
 - [ ] AC-NTP-7 (scripted input, other close routes): for each of: Tab, Shift+Tab, a press on the bar button (toggle), removal of the opener's monitor: type `x` at t = 0, close at t = 100 ms. Pass: in each case a save with `x` occurred and the next open shows `x`. A text of 5000 characters survives the same four routes unchanged.
@@ -202,7 +202,7 @@ Scripted input uses the toolkit's simulated pointer, key events and a fake frame
 - [ ] AC-NTP-19 (scripted input, motion, ADR-0027): the popup reaches full opacity in 200 ms; with reduced motion on it is instant; the save happens before the fade-out starts. Pass: opacity at 0, 100, 200 ms; save timestamp earlier than the first fade-out frame.
 - [ ] AC-NTP-20 (contrast script): in Light, Dark and High_Contrast: text `on_surface` on `surface_container` at least 4.5:1; `on_surface_variant` on `surface_container` (placeholder, status) at least 4.5:1; `outline` against `surface_container` at least 3:1; the `Not saved` text in `error` at least 4.5:1. Pass: all values above the thresholds.
 - [ ] AC-NTP-21 (scripted input, save failure): with the save failing, type `x`. Pass: the status reads `Not saved`, the text `x` stays in the editor, one polite announcement is queued per burst and the next successful save shows `Saved`.
-- [ ] AC-NTP-22 (review): the module's `.tdl` holds no literal colour, no size literal outside the Dimensions table and no Save or Close button; storage is not asserted by any criterion.
+- [ ] AC-NTP-22 (review): the module's `.tdl` holds no literal color, no size literal outside the Dimensions table and no Save or Close button; storage is not asserted by any criterion.
 
 ## Status in code
 

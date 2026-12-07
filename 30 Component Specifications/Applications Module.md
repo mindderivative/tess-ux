@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, launcher, search, keyboard]
-related: ["[[Launcher]]", "[[Text Field]]", "[[List]]", "[[List Item]]", "[[Search]]", "[[Panel and Surface]]", "[[Selection]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Launcher]]", "[[Text Field]]", "[[List]]", "[[List Item]]", "[[Search]]", "[[Panel and Surface]]", "[[Selection]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -45,7 +45,7 @@ Start an application by typing a few letters and pressing Enter, without leaving
 | Empty query | The first `max_results` applications are listed (the list is built from the cache) | not applicable |
 | Typing | The list narrows; the first row is selected | [[Selection]] |
 | Row hover | Background `surface_raised` (code); spec: state layer 8 percent ([[State Layers]]) | [[List Item]] |
-| Row selected | `surface_raised` fill and a 2 px `primary` border (shape, not colour alone) | primary on surface: 5.76:1 dark, 5.29:1 light |
+| Row selected | `surface_raised` fill and a 2 px `primary` border (shape, not color alone) | primary on surface: 5.76:1 dark, 5.29:1 light |
 | Loading | Before the application list is built (`ready` false) the field shows and the list is empty; the message line is empty (spec: show `Loading applications` as a `status` message, absent in code) | [[Iconography#Fallback icon|Empty and Error States]] |
 | No results | The message line reads `No results`; the list is removed | `on_surface_muted` |
 | Error | `Could not start <name>` on the message line and announced | `on_surface_muted` |
@@ -70,7 +70,7 @@ Roles: `on_surface` (name), `on_surface_muted` (comment, message); type `body_me
 
 ## Dimensions and defaults
 
-Values follow the Sizing table above and [[Text Field]], [[List]] and [[List Item]]; the row vertical padding is `(row height - line boxes) / 2` (one line 20 dp; two lines 20 + 16 dp), so the content is centred by construction. Rows marked design choice carry #needs-verification-as-design-choice. Shape names are MD3 names: `shape.extra_small` is 4 dp, which the shell stylesheet calls `$shape.small`.
+Values follow the Sizing table above and [[Text Field]], [[List]] and [[List Item]]; the row vertical padding is `(row height - line boxes) / 2` (one line 20 dp; two lines 20 + 16 dp), so the content is centered by construction. Rows marked design choice carry #needs-verification-as-design-choice. Shape names are MD3 names: `shape.extra_small` is 4 dp, which the shell stylesheet calls `$shape.small`.
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -102,7 +102,7 @@ Values follow the Sizing table above and [[Text Field]], [[List]] and [[List Ite
 | row | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] (icon to text) | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | row (rest) | border width | - | 0 | 0 | 0 | [[List Item]] | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | row (selected) | border width | - | 2 | 2 | 2 | this note States table; `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` `.list_item:selected` | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| row (selected) | border color | `primary` | `primary` | `primary` | `primary` | this note States table (shape plus fill, not colour alone); [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| row (selected) | border color | `primary` | `primary` | `primary` | `primary` | this note States table (shape plus fill, not color alone); [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | row | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` `.list_item` | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | row | icon size | - | 24 | 20 | 16 | [[Iconography]] (leading icon in a list row), [[List Item]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
 | row | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]], the module Tokens section: no elevation | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
@@ -114,13 +114,13 @@ Values follow the Sizing table above and [[Text Field]], [[List]] and [[List Ite
 
 Name and comment are single lines with an ellipsis (`Overflow: ELLIPSIS`, `Wrap: NONE`); a cut name or comment shows the full text in a tooltip on that text node only when it is cut (a label-level tooltip, allowed by ADR-0004). Vertical centring of icon and text block in the row. At most `max_results` rows: no scrollbar is needed in the default; a larger `max_results` scrolls the list ([[Scrollbar and Scroll Container]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: click a row to start it; the panel closes on a start.
 - Keyboard: the query field keeps focus. Down, Up, Page Down, Page Up move the selection from the field; Enter starts the selected application; Escape clears the field and, with the field empty, hides the Panel. When the Panel shows, the field takes focus and its text is selected. Open the Panel with the shortcut `Meta+Space` (user binding).
 - Touch: tap a row.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltip on a row or on the list (ADR-0004: a row is not a trigger). The only tooltips are on a cut name or comment text, showing the full text. The module opens no overlay itself; it lives in a Panel.
 
@@ -131,13 +131,13 @@ The list narrows in one frame. No animation. Reduced motion: none to remove.
 ## Accessibility
 
 - Roles: query field `TEXTBOX` named by its placeholder (`Search applications`); list `LIST` named `Results`; row `LISTITEM` with state `selected`, named by the application name and the comment (`Firefox, Web Browser`).
-- Keys: as Behaviour; the list is one Tab stop in the pattern of [[List]], but selection moves from the field, so the field remains the only focus.
+- Keys: as Behavior; the list is one Tab stop in the pattern of [[List]], but selection moves from the field, so the field remains the only focus.
 - Announcements: through `ctx.announce`, politely: the selected row (name and comment), `No results`, `Could not start <name>`; selection moves are said after the key repeat settles ([[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]).
 - An active descendant pattern would be the right route for the field-with-list; the engine has no `aria-activedescendant` and the module announces instead (candidate request).
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 
@@ -158,7 +158,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-APP-6 (geometry check): row horizontal padding is 12, 8, 4 dp and icon-to-text gap 8, 8, 4 dp.
 - [ ] AC-MOD-APP-7 (pixel check): a name wider than the row ends with an ellipsis and does not paint past the row; vertical centring within 1 px.
 - [ ] AC-MOD-APP-8 (scripted input): hover the cut name for 500 ms: one tooltip with the full name; hover a row where nothing is cut: 0 tooltips.
-- [ ] AC-MOD-APP-9 (pixel check): the selected row is distinguishable from an unselected row in a greyscale render (border plus fill).
+- [ ] AC-MOD-APP-9 (pixel check): the selected row is distinguishable from an unselected row in a grayscale render (border plus fill).
 - [ ] AC-MOD-APP-10 (contrast script): name, comment, message text against the panel surface at least 4.5:1 in Light, Dark and High_Contrast.
 
 ## Status in code

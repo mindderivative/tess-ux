@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, input, number]
-related: ["[[Text Field]]", "[[Icon Button]]", "[[Form Row]]", "[[Switch]]", "[[Tooltip]]", "[[Validation]]", "[[Forms and Settings]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Text Field]]", "[[Icon Button]]", "[[Form Row]]", "[[Switch]]", "[[Tooltip]]", "[[Validation]]", "[[Forms and Settings]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Text Field]]", "[[Icon Button]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
@@ -23,7 +23,7 @@ The user sets a bounded number (a count, a size in px, a delay in ms, a percenta
 
 - Use when: the value is a number with a known range and a natural step, and the user often adjusts it by small amounts.
 - Do not use when: the range is large and only a rough value matters (use a slider; specified later), the value is one of a few named options (use a [[Menu]]), the value is a free-form identifier or a code that merely looks numeric (use a [[Text Field]]), or the value is a clock time (use [[Time Input]]).
-- A spin box with a visible label above it and supporting or error text under it is the labelled form; a label in a settings row belongs to [[Form Row]].
+- A spin box with a visible label above it and supporting or error text under it is the labeled form; a label in a settings row belongs to [[Form Row]].
 
 ## Anatomy
 
@@ -40,9 +40,9 @@ The user sets a bounded number (a count, a size in px, a delay in ms, a percenta
 | Variant | Use | Differences |
 |---|---|---|
 | Horizontal (buttons at both ends) | default | decrease, field, increase in one row |
-| Labelled field (`SpinBoxField`) | forms and dialogs | adds the label above and the supporting or error line under |
+| Labeled field (`SpinBoxField`) | forms and dialogs | adds the label above and the supporting or error line under |
 | Wrapping | cyclic values (hours, angles) | a step past one bound lands on the other; the buttons never disable; needs both bounds |
-| Vertical (buttons stacked at the field end) | very narrow cells such as table cells | not built in tess-ui (`tess-ui:docs/components/spin-boxes.md`); specified here so a project can build it: increase above decrease, each half the control height, same behaviour |
+| Vertical (buttons stacked at the field end) | very narrow cells such as table cells | not built in tess-ui (`tess-ui:docs/components/spin-boxes.md`); specified here so a project can build it: increase above decrease, each half the control height, same behavior |
 
 ## States
 
@@ -63,7 +63,7 @@ State layers and focus come from [[State Layers]] and [[Focus Ring]]. Buttons ta
 
 ## Tokens used
 
-- Colour: roles as in the State table ([[Colour Roles]]); no literal colour.
+- Color: roles as in the State table ([[Color Roles]]); no literal color.
 - Type: value `body_large` at default density, `body_medium` at compact, `body_dense` at dense; label `label_medium`; supporting text `body_small` ([[Typography]]).
 - Shape: field corners 4 dp (`corner-extra-small`); buttons per [[Icon Button]] ([[Shape]]). The tess-ui field corner is 8 dp (`tess-ui:src/tess_ui/controls.py`, `SpinBox.__init__`); see Status in code.
 - Spacing and density: [[Spacing and Density]].
@@ -80,7 +80,7 @@ The control is as high as a single-line text field and the buttons are icon butt
 
 - The tess-ui default field is 64 by 40 px and the buttons 40 px (`tess-ui:src/tess_ui/controls.py`: `BUTTON = 40.0`, `FIELD = (64.0, 40.0)`); the compact and dense field widths of 56 dp are Tesserae design choices #needs-verification-as-design-choice. The field grows with its content up to the parent; the minimum fits the longest value at the range limits (digits, sign, decimal separator, prefix, suffix) without ellipsis, and a project sets the width from that.
 - Hit area: every part at least 24 by 24 dp (met at all densities); 48 by 48 dp in a touch context ([[Spacing and Density]]).
-- The value is centred vertically by construction, as in [[Text Field]] (AC-DEN-9).
+- The value is centered vertically by construction, as in [[Text Field]] (AC-DEN-9).
 
 ## Dimensions and defaults
 
@@ -107,7 +107,7 @@ The control is a row of decrease button, outlined number field and increase butt
 | decrease and increase button | border color | - | N/A: the standard icon button draws no border | N/A: same as default | N/A: same as default | [[Icon Button]] | tess-ui: no hook (built into SpinBox in controls.py, no style key reaches it); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | decrease and increase button | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]], [[Icon Button]] | tess-ui: no hook (built into SpinBox in controls.py, no style key reaches it); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | decrease and increase button | icon size | `density.icon_button_icon` | 24 | 20 | 20 | [[Spacing and Density]] | tess-ui: no hook (built into SpinBox in controls.py, no style key reaches it); tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
-| decrease and increase button | padding | - | N/A: the icon is centred in the square container, no padding is set | N/A: same as default | N/A: same as default | [[Icon Button]] | tess-ui: no hook (built into SpinBox in controls.py, no style key reaches it); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
+| decrease and increase button | padding | - | N/A: the icon is centered in the square container, no padding is set | N/A: same as default | N/A: same as default | [[Icon Button]] | tess-ui: no hook (built into SpinBox in controls.py, no style key reaches it); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
 | label | font | `label_medium` | 12/16/500/0.5 | 12/16/500/0.5 | 12/16/500/0.5 | [[Typography]], Tokens used section | tess-ui: via Typography_Role on the Text in SpinBoxField_View.tdl; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 | supporting text | font | `body_small` | 12/16/400/0.4 | 12/16/400/0.4 | 12/16/400/0.4 | [[Typography]], Tokens used section | tess-ui: via Typography_Role on the Text in SpinBoxField_View.tdl; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 
@@ -118,7 +118,7 @@ The control is a row of decrease button, outlined number field and increase butt
 - The control never grows past its parent; the field has `min-width: 0` so it shrinks before the buttons do.
 - The control sits in a flex row without `flex: fill` on the field unless the form asks for equal widths ([[Form Row]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: a click on a button steps once; a hold steps again after 400 ms and then every 80 ms until release or until a bound is reached; the click that ends a hold does not step again (`tess-ui:src/tess_ui/controls.py`, `HOLD`, `REPEAT`). The accelerating hold (the longer it is held, the larger the repeat rate) is not built; the spec asks for the repeat interval to fall from 80 ms to 40 ms after 2 s of hold and to 20 ms after 5 s, a design choice #needs-verification-as-design-choice. A press in the field places the caret; the field behaves as a [[Text Field]].
 - Keyboard (focus in the field):
@@ -142,7 +142,7 @@ The control is a row of decrease button, outlined number field and increase butt
 - IME: the field accepts only digits and the allowed characters; composition text that is not numeric is shown while composing and removed on commit if it does not parse. Full-width digits commit as the ASCII digits #needs-verification-as-design-choice. The candidate window follows the caret ([[Text Field]]).
 - Validation hooks: the control reports a refused value (out of range, not a number) as `Error` text; the pattern for when and how errors are shown is in [[Validation]] and the row layout in [[Forms and Settings]]. The control itself never shows an error before the user has committed (Enter, blur or a button) once.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The control opens no overlay. The tooltip belongs to the control that carries the label ([[ADR-0004 Tooltip rule]]): the two step buttons have the tooltips "Decrease" and "Increase" (their accessible names), hover delay as [[Tooltip]]; the field container has none. When the range is not visible, the supporting text states it ("from 0 to 50 kg").
 
@@ -163,7 +163,7 @@ None beyond the button and field state transitions of [[Icon Button]] and [[Text
 
 ## Dark and light
 
-All colours are roles; the control follows the system theme ([[Theme Following the System]]); the contrast criterion runs in both schemes.
+All colors are roles; the control follows the system theme ([[Theme Following the System]]); the contrast criterion runs in both schemes.
 
 ## Defaults
 
@@ -175,7 +175,7 @@ All colours are roles; the control follows the system theme ([[Theme Following t
 ## Acceptance criteria
 
 - [ ] AC-SPN-1 (token test): the control height, button container and button icon equal 40/32/28 dp, 40/32/28 dp and 24/20/20 dp at default, compact, dense; field horizontal padding equals 12/8/8 dp. Pass: values equal.
-- [ ] AC-SPN-2 (geometry check): the decrease button, field and increase button have the same height and their vertical centres coincide within 0.5 dp, at scale 1.0, 1.25 and 2.0; the value's line box is centred in the field with space above and below differing by at most 1 px (AC-DEN-9). Pass: within tolerance.
+- [ ] AC-SPN-2 (geometry check): the decrease button, field and increase button have the same height and their vertical centers coincide within 0.5 dp, at scale 1.0, 1.25 and 2.0; the value's line box is centered in the field with space above and below differing by at most 1 px (AC-DEN-9). Pass: within tolerance.
 - [ ] AC-SPN-3 (geometry check): every part has a hit area of at least 24 by 24 dp (48 by 48 dp in a touch context) and the hit areas of the three parts do not overlap. Pass: sizes at or above the limits, zero overlap area.
 - [ ] AC-SPN-4 (scripted input): with min 0, max 10, step 1, value 5, focus the field and press Up three times, Down once: value 7. Page Up from 7 yields 10 (clamped), Home yields 0, End yields 10. Pass: value after each key equals the expected.
 - [ ] AC-SPN-5 (scripted input): type "42" into a field with max 10 and press Enter: the value stays at its previous value, the field shows the previous formatted text or the error text, and `invalid` is true. Type "7" and press Enter: value 7, no error. Pass: values and flag equal.
@@ -186,7 +186,7 @@ All colours are roles; the control follows the system theme ([[Theme Following t
 - [ ] AC-SPN-10 (AT tree assertion): the field node has role `spinbutton`, a non-empty name equal to the label, numeric value, minimum, maximum and the text value; the `increment` and `decrement` actions change the value by the step; the buttons have role `button` and the names "Decrease" and "Increase". Pass: all properties equal.
 - [ ] AC-SPN-11 (scripted input): the Tab order from the previous control goes to the field and then to the next control; the two step buttons take no Tab stop (unless the project sets them focusable). Pass: focus sequence equals field, next control.
 - [ ] AC-SPN-12 (contrast script): in light and dark, value on container 4.5 to 1 or more, outline and button icons against the surface 3 to 1 or more, the error text 4.5 to 1. Pass: ratios at or above the limits.
-- [ ] AC-SPN-13 (token test): no literal colour in the control's stylesheet; the disabled state uses `on_surface` at 38 percent (content) and 12 percent (outline). Pass: every colour is a role reference.
+- [ ] AC-SPN-13 (token test): no literal color in the control's stylesheet; the disabled state uses `on_surface` at 38 percent (content) and 12 percent (outline). Pass: every color is a role reference.
 - [ ] AC-SPN-14 (geometry check): the field is wide enough to show the longest value at the range limits, with prefix and suffix, without ellipsis, at each density. Pass: text width at most content width.
 - [ ] AC-SPN-15 (geometry check): hover over the field container for 600 ms shows no tooltip; hover over a button for 600 ms shows a tooltip equal to its name ([[ADR-0004 Tooltip rule]]). Pass: zero tooltips on the container, one on each button.
 - [ ] AC-SPN-16 (scripted input): a value of 0.1 + 0.2 reached by stepping shows "0.3" with decimals 1 and the stored value is within 1e-9 of 0.3. Pass: equal.
@@ -195,8 +195,8 @@ All colours are roles; the control follows the system theme ([[Theme Following t
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/controls.py` (`SpinBox`), `tess-ui:src/tess_ui/views/SpinBoxField_View.tdl`, `tess-ui:src/tess_ui/views/SpinBoxField_Stylesheet.tdl` | partly meets: step, bounds, wrap, decimals, prefix, suffix, hold 400 and 80 ms, Page Up and Page Down by ten, AT increment and decrement exist (AC-SPN-4 to AC-SPN-9 meet as documented, unmeasured); fixed 40 px buttons, 64 by 40 px field and 14 px type, no density setting (AC-SPN-1 fails at compact and dense); field role is `textbox` not `spinbutton` (AC-SPN-10 fails); field corner 8 dp instead of 4 dp (AC-SPN-13 token test ok, shape differs); no accelerating hold and no vertical arrangement; Home and End not documented (AC-SPN-4 partial); buttons Tab behaviour not documented (AC-SPN-11 unmeasured); tooltips on the buttons not documented (AC-SPN-15 unmeasured) |
-| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/widgets.py` (`NumberWidget`) | partly meets: numeric keys with range, step and unit are refused with the range text; not built on `SpinBox` in the shipped views found; AC-SPN-5 meets in behaviour |
+| tess-ui | `tess-ui:src/tess_ui/controls.py` (`SpinBox`), `tess-ui:src/tess_ui/views/SpinBoxField_View.tdl`, `tess-ui:src/tess_ui/views/SpinBoxField_Stylesheet.tdl` | partly meets: step, bounds, wrap, decimals, prefix, suffix, hold 400 and 80 ms, Page Up and Page Down by ten, AT increment and decrement exist (AC-SPN-4 to AC-SPN-9 meet as documented, unmeasured); fixed 40 px buttons, 64 by 40 px field and 14 px type, no density setting (AC-SPN-1 fails at compact and dense); field role is `textbox` not `spinbutton` (AC-SPN-10 fails); field corner 8 dp instead of 4 dp (AC-SPN-13 token test ok, shape differs); no accelerating hold and no vertical arrangement; Home and End not documented (AC-SPN-4 partial); buttons Tab behavior not documented (AC-SPN-11 unmeasured); tooltips on the buttons not documented (AC-SPN-15 unmeasured) |
+| tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/widgets.py` (`NumberWidget`) | partly meets: numeric keys with range, step and unit are refused with the range text; not built on `SpinBox` in the shipped views found; AC-SPN-5 meets in behavior |
 | tess-shell | none | absent: no spin box block or module (shipped modules: `Slider`, `TextInput`, no number input) |
 | tre | engine `text_input` with `input_mode` `numeric` or `decimal` (`tre:docs/guide/text.md`) | not applicable (primitive): no spin box node; `input_mode` is kept for a keyboard that can adapt |
 | tess-ui | same files, Dimensions and defaults | differs: field corner radius 8, spec 4 (AC-SPN-13); buttons fixed 40, spec 40/32/28; field fixed 64 by 40, spec 64/56/56 wide and 40/32/28 high (AC-SPN-1); value type 14, spec 16 at default |

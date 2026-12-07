@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, icons, iconography]
-related: ["[[Iconography]]", "[[Spacing and Density]]", "[[07 Spacing and Density Rules]]", "[[03 Typography and Text Rules]]", "[[09 State Feedback Rules]]", "[[02 Colour and Theming]]", "[[14 Accessibility Basics]]", "[[01 Principles and Scope]]", "[[Icon Button]]", "[[Button]]", "[[Tree Node]]", "[[List Item]]", "[[Menu]]", "[[Text Field]]", "[[Tooltip]]", "[[Colour Roles]]", "[[ADR-0007 Icon set and Material Symbols deviation]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
+related: ["[[Iconography]]", "[[Spacing and Density]]", "[[07 Spacing and Density Rules]]", "[[03 Typography and Text Rules]]", "[[09 State Feedback Rules]]", "[[02 Color and Theming]]", "[[14 Accessibility Basics]]", "[[01 Principles and Scope]]", "[[Icon Button]]", "[[Button]]", "[[Tree Node]]", "[[List Item]]", "[[Menu]]", "[[Text Field]]", "[[Tooltip]]", "[[Color Roles]]", "[[ADR-0007 Icon set and Material Symbols deviation]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Iconography]]", "[[ADR-0007 Icon set and Material Symbols deviation]]"]
 ---
 
 # 08 Iconography Rules
 
 > [!info] Summary
-> Chapter-level principles for using icons: when an icon carries meaning, how it pairs with a label, its size per density level, colour by role and accessible names. The sizes, the icon set and the fallback glyph live in [[Iconography]]; this chapter links and copies no value. Material Design 3 baseline: [icons](https://m3.material.io/styles/icons/overview).
+> Chapter-level principles for using icons: when an icon carries meaning, how it pairs with a label, its size per density level, color by role and accessible names. The sizes, the icon set and the fallback glyph live in [[Iconography]]; this chapter links and copies no value. Material Design 3 baseline: [icons](https://m3.material.io/styles/icons/overview).
 
 ## Purpose
 
@@ -21,7 +21,7 @@ An icon saves width and speeds scanning if the user knows it. It costs clarity i
 
 ## Scope
 
-- In scope: icon-with-label and icon-only rules, meaning and consistency, size and alignment rules across components, colour and state, accessible names, decorative icons, fallback.
+- In scope: icon-with-label and icon-only rules, meaning and consistency, size and alignment rules across components, color and state, accessible names, decorative icons, fallback.
 - Out of scope: the set, the view box, size table and fallback glyph ([[Iconography]]), the Material Symbols deviation ([[ADR-0007 Icon set and Material Symbols deviation]]).
 
 ## Principles
@@ -31,8 +31,8 @@ An icon saves width and speeds scanning if the user knows it. It costs clarity i
 3. Every icon-only control has an accessible name and a tooltip with the same text on the control ([[ADR-0004 Tooltip rule]], [[14 Accessibility Basics]]).
 4. A decorative icon is hidden from assistive technology. An icon that repeats the text beside it adds no node to the accessibility tree.
 5. Size follows density. Icon size is a function of the density level and the slot, not of the view ([[Iconography]], [[07 Spacing and Density Rules]]). The painted icon never exceeds its hit area.
-6. One size per row. Icons in one row, list, menu or toolbar have one size; icon and label centre on the same horizontal axis.
-7. Colour is a role. An icon takes the content colour of its parent through a role, never a literal ([[Colour Roles]]), and takes the state of its control ([[09 State Feedback Rules]]).
+6. One size per row. Icons in one row, list, menu or toolbar have one size; icon and label center on the same horizontal axis.
+7. Color is a role. An icon takes the content color of its parent through a role, never a literal ([[Color Roles]]), and takes the state of its control ([[09 State Feedback Rules]]).
 8. An icon is never the only carrier of state. Error, warning, selected and disabled have a second cue: text, shape or position ([[14 Accessibility Basics]]).
 9. A missing icon is visible. An unresolved name shows the fallback glyph and one warning; a blank slot is a defect ([[Iconography]]).
 10. Baseline set only. No project mixes icon sets in one view; Material Design Icons are the set until an ADR changes it ([[ADR-0007 Icon set and Material Symbols deviation]]).
@@ -50,23 +50,23 @@ An icon saves width and speeds scanning if the user knows it. It costs clarity i
 | Status bar and badge row | 16 dp inline icons, always with the text or value that the icon qualifies |
 | Dialog and empty state | one standalone 24 dp icon above the title; text always follows |
 
-A control never uses an icon whose meaning depends on colour alone (a red and a green circle with the same shape).
+A control never uses an icon whose meaning depends on color alone (a red and a green circle with the same shape).
 
 ## Size, alignment and hit area
 
 - Size values per use and density level are in [[Iconography]]; a component note names the use row it follows.
-- The icon is centred in its slot; the slot is centred in the control; the hit area of an icon-only control is the whole control and at least 24 dp ([[07 Spacing and Density Rules]]).
+- The icon is centered in its slot; the slot is centered in the control; the hit area of an icon-only control is the whole control and at least 24 dp ([[07 Spacing and Density Rules]]).
 - At density levels with 20 dp or 16 dp icons the 24-unit glyph scales uniformly; strokes thin by the scale ratio and no optical size exists ([[Iconography]], Deviation from Material Symbols).
 - In a touch context the painted icon keeps its size and the hit area grows to 48 dp.
 
-## Colour and state
+## Color and state
 
 - Default role: `on_surface` for primary actions, `on_surface_variant` for secondary or decorative icons, `on_primary` on a filled primary button, `on_secondary_container` on a tonal control ([[Iconography]]).
-- Disabled: content colour at 38 percent ([[State Layers]]); the state layer sits behind the icon.
+- Disabled: content color at 38 percent ([[State Layers]]); the state layer sits behind the icon.
 - Error and warning: the icon takes the `error` role or the control's error role and is paired with text.
-- Selected: a selected control changes its icon colour role or its icon name to the filled variant; no fill animation exists in the set.
-- A theme switch changes every icon colour; no icon keeps a colour of the old scheme.
-- Multicolour images (application icons, thumbnails) are not tinted ([[Iconography]]).
+- Selected: a selected control changes its icon color role or its icon name to the filled variant; no fill animation exists in the set.
+- A theme switch changes every icon color; no icon keeps a color of the old scheme.
+- Multicolor images (application icons, thumbnails) are not tinted ([[Iconography]]).
 
 ## Where each rule lives
 
@@ -85,10 +85,10 @@ The criteria AC-ICO-1 to AC-ICO-8 are defined in [[Iconography]].
 - [ ] AC-C08-1 (token test): every component note of `30 Component Specifications` that shows an icon names the use row of [[Iconography]] (icon button, list and tree leading, button label, text field, inline) and the icon size per density level equals that row. Pass: zero icons without a row, zero mismatches.
 - [ ] AC-C08-2 (AT tree assertion): in every documented view, every icon-only interactive node has a non-empty accessible name equal to its tooltip text, and every decorative icon is absent from the tree. Pass: zero violations.
 - [ ] AC-C08-3 (scripted input): hover or focus on each icon-only control in a documented view shows a tooltip on that control with the accessible name within the delay of [[Tooltip]]. Pass: all controls.
-- [ ] AC-C08-4 (geometry check): in a row, list, menu or toolbar, all icons have the same painted size and their centres share one vertical coordinate within 1 px with the label centre (AC-ICO-6). Pass: all rows.
+- [ ] AC-C08-4 (geometry check): in a row, list, menu or toolbar, all icons have the same painted size and their centers share one vertical coordinate within 1 px with the label center (AC-ICO-6). Pass: all rows.
 - [ ] AC-C08-5 (geometry check): in a menu or list where some items have an icon, items without one have their label x equal to the labels of those with one. Pass: zero misaligned labels.
-- [ ] AC-C08-6 (token test): a static scan of all stylesheets of a project finds no literal colour on an icon, and one icon name does not map to two different meanings in the project's icon-meaning list. Pass: zero hits.
-- [ ] AC-C08-7 (pixel check): a state shown by an icon (error, warning, selected) differs in a greyscale render from the neutral state by a non-colour feature: shape, text or position ([[14 Accessibility Basics]] AC-A11Y-16). Pass: differs for every state.
+- [ ] AC-C08-6 (token test): a static scan of all stylesheets of a project finds no literal color on an icon, and one icon name does not map to two different meanings in the project's icon-meaning list. Pass: zero hits.
+- [ ] AC-C08-7 (pixel check): a state shown by an icon (error, warning, selected) differs in a grayscale render from the neutral state by a non-color feature: shape, text or position ([[14 Accessibility Basics]] AC-A11Y-16). Pass: differs for every state.
 - [ ] AC-C08-8 (geometry check): painted icon bounds are inside the control's hit area at each density level and in a touch context. Pass: zero icons exceeding.
 
 ## Status in code
@@ -97,7 +97,7 @@ Detail per criterion is in [[Iconography]].
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/icons.py`; `tess-ui:src/tess_ui/views/IconButton_Stylesheet.tdl`; `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl` | Partly meets. Two icon sets with different view boxes; icon button 24 with 20 for size xs and no density levels (AC-C08-1 fails at compact and dense); button size s icon 18 meets; icon colour from roles. |
+| tess-ui | `tess-ui:src/tess_ui/icons.py`; `tess-ui:src/tess_ui/views/IconButton_Stylesheet.tdl`; `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl` | Partly meets. Two icon sets with different view boxes; icon button 24 with 20 for size xs and no density levels (AC-C08-1 fails at compact and dense); button size s icon 18 meets; icon color from roles. |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Icons/mdi.json`; `tess-shell:src/tess_shell/model/icons.py` | Partly meets. Fallback with one warning meets; default Icon size 16 and MenuItem icon 16 are literals, which fail AC-C08-1 at the default level (24 for menu and list). |
 | tre | `tre:docs/reference/paint.md`; `tess-icons` | Not applicable. The engine draws paths and has no icon size default; accessible names and tooltips are the caller's. |
 

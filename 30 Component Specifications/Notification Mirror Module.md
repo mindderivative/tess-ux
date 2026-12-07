@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-07
 updated: 2026-12-07
 tags: [component, module, bar, notification, popup]
-related: ["[[Bar]]", "[[Tray Module]]", "[[Tray Item]]", "[[Battery Module]]", "[[Badge]]", "[[Popup]]", "[[Side Sheet]]", "[[List]]", "[[List Item]]", "[[Button]]", "[[Icon Button]]", "[[Snackbar]]", "[[Banner]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Empty States]]", "[[Notifications]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Focus Ring]]", "[[State Layers]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Tray Module]]", "[[Tray Item]]", "[[Battery Module]]", "[[Badge]]", "[[Popup]]", "[[Side Sheet]]", "[[List]]", "[[List Item]]", "[[Button]]", "[[Icon Button]]", "[[Snackbar]]", "[[Banner]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Empty States]]", "[[Notifications]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Focus Ring]]", "[[State Layers]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0024 Shell tray and task item sizes]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0029 Desktop density and type scale]]"]
 ---
 
@@ -63,7 +63,7 @@ State layers from [[State Layers]]: hover 8, focus 10, pressed 10 percent; disab
 
 ## Tokens used
 
-[[Colour Roles]]: popup `surface_container`; text `on_surface`; body, time, group header, empty text `on_surface_variant`; badge `error` with `on_error`; "Critical" `error`; "Clear list" `primary`; divider `outline_variant`. [[Typography]] per Dimensions. [[Shape]]: popup `shape.medium_large`, bell `shape.full`. [[Elevation]]: popup `elevation.level2`. [[Motion]]: popup fade 200 ms. A color change never stands alone (WCAG 2.2 SC 1.4.1).
+[[Color Roles]]: popup `surface_container`; text `on_surface`; body, time, group header, empty text `on_surface_variant`; badge `error` with `on_error`; "Critical" `error`; "Clear list" `primary`; divider `outline_variant`. [[Typography]] per Dimensions. [[Shape]]: popup `shape.medium_large`, bell `shape.full`. [[Elevation]]: popup `elevation.level2`. [[Motion]]: popup fade 200 ms. A color change never stands alone (WCAG 2.2 SC 1.4.1).
 
 ## Sizing and density
 
@@ -102,7 +102,7 @@ Popup and entry values are Tesserae choices on [[Popup]] and [[List Item]] #need
 | urgency word, time | font | `label_small` | 11/16/500/0.5 | 11/16/500/0.5 | 11/16/500/0.5 | [[List Item]] trailing text, [[Typography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: via type role in the theme (not built); tre: n/a: element absent in tre |
 | dismiss button | height | `density.icon_button_container` | 40 | 32 | 28 | [[Icon Button]], [[Spacing and Density]] | tess-ui: n/a: element absent in tess-ui; tess-shell: via the module style file (not built); tre: n/a: element absent in tre |
 | divider | border width | `md.comp.divider.thickness` | 1 | 1 | 1 | [[List Item]] Layout and overflow (under the header and between groups) | tess-ui: n/a: element absent in tess-ui; tess-shell: via the module style file (not built); tre: n/a: element absent in tre |
-| divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[List Item]], [[Colour Roles]] (decorative only) | tess-ui: n/a: element absent in tess-ui; tess-shell: via the module style file (not built); tre: n/a: element absent in tre |
+| divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[List Item]], [[Color Roles]] (decorative only) | tess-ui: n/a: element absent in tess-ui; tess-shell: via the module style file (not built); tre: n/a: element absent in tre |
 
 ## Event source
 
@@ -129,7 +129,7 @@ The shell's bus layer (`tess-shell:src/tess_shell/services/bus.py`) adds signal 
 - Body text: the characters survive; `b`, `i` and `u` show as bold, italic and underline when the text node can draw runs, else as plain text #needs-verification; the entities `&amp;`, `&lt;`, `&gt;`, `&quot;`, `&apos;` are decoded. Stripped: `a` (the link text stays, the address is dropped, nothing is clickable), `img` (the tag goes, its `alt` text stays), every other tag (the tag goes, the text stays) and the image hints. The summary is plain text.
 - Group key is `app_name`; an empty one uses the `desktop-entry` hint, else "Other". The app icon is `app_icon` (a name or a file path), else the fallback icon ([[Iconography]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: a click on the bell toggles the popup; an outside press closes it and is consumed ([[Popup]]). The dismiss button removes the entry from the shell's list; "Clear list" empties the shell's list. Neither tells Plasma: its tooltip says so ("Clears this list only. Plasma's notifications are not changed").
 - Keyboard: the module is one Tab stop in the Bar (reached through Shortcut Mode, [[Keyboard Navigation]]); Enter or Space opens the popup and focus goes to the newest entry (to the popup when empty). Up and Down move between entries across groups (headers are skipped), Home and End to the first and last; Space or Enter toggles "Show more"; Delete removes the focused entry from the list and focus goes to the next entry (the previous when it was last). Tab goes from an entry to its own controls (expander, dismiss), then on; Tab cycles inside the popup. Escape closes the popup and returns focus to the bell.
@@ -138,7 +138,7 @@ The shell's bus layer (`tess-shell:src/tess_shell/services/bus.py`) adds signal 
 - Order: groups by their newest entry; entries newest first. The `transient` hint (spec: not to be kept in a history) is not listed.
 - Time text: under 1 minute "Just now", then "2 min ago", "3 h ago", "Yesterday", then a short date. It refreshes at each full minute while the popup is open and never while closed.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The bell has one plain tooltip equal to its name ("Notifications, 3 unread"), 500 ms ([[ADR-0004 Tooltip rule]]); none while the popup is open. The time carries the absolute date and time ("Dec 7, 2026, 14:32" in a US locale); keyboard and screen reader users read it in the entry's description. The dismiss button has the tooltip "Remove from list". The popup is a non-modal flyout: focus moves in on open and back to the bell on close; no scrim.
 
@@ -173,7 +173,7 @@ Roles only, no literals; the mode follows the system ([[Theme Following the Syst
 - [ ] AC-NMM-8 (pixel check): each entry shows an urgency icon and the word "Low", "Normal" or "Critical" (absent or invalid hint is "Normal"); a grayscale render tells the three apart by icon and word. Pass: icon names and texts equal.
 - [ ] AC-NMM-9 (scripted input): with a simulated clock the time reads "Just now", "2 min ago", "3 h ago", "Yesterday", a short date; it refreshes at each full minute only while open; the tooltip and the description hold the absolute time. Pass: strings and refresh count equal.
 - [ ] AC-NMM-10 (scripted input): the dismiss button, Delete and "Clear list" change only the shell's list and send no bus message at all (no `CloseNotification`); "Clear list" is disabled with no entries and its tooltip says it clears this list only; after a dismiss focus is on the next entry, the previous when last. Pass: bus log empty, focus owner and tooltip equal.
-- [ ] AC-NMM-11 (scripted input): the bell is one Tab stop; Enter and Space open the popup with focus on the newest entry (the popup when empty); Up, Down, Home, End, Space, Enter, Delete and Tab act as in Behaviour; Escape closes and focus returns to the bell. Pass: focus owner equals at each step.
+- [ ] AC-NMM-11 (scripted input): the bell is one Tab stop; Enter and Space open the popup with focus on the newest entry (the popup when empty); Up, Down, Home, End, Space, Enter, Delete and Tab act as in Behavior; Escape closes and focus returns to the bell. Pass: focus owner equals at each step.
 - [ ] AC-NMM-12 (scripted input): a critical post queues one assertive announcement, a normal post one polite announcement, a repeat none, and emptying the list by the user one polite "No notifications". Pass: queue equals.
 - [ ] AC-NMM-13 (static check): the module has no switch, no action button, no reply field and no toast layer, owns no bus name and calls no method on `org.freedesktop.Notifications`; its only bus use is one monitor connection with the `Notify` rule. Pass: zero matches in the module files and the bus log.
 - [ ] AC-NMM-14 (geometry check): at every density hit areas are at least 24 by 24 dp and do not overlap; the popup lies inside the output with an 8 dp margin, flips under a bottom Bar and is at most 60 percent of the output height with the list scrolling. Pass: bounds at or above limits.

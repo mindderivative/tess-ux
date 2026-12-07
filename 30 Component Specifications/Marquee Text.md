@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, text, motion]
-related: ["[[Text]]", "[[Label]]", "[[Task Item]]", "[[Media Module]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Bar]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Text]]", "[[Label]]", "[[Task Item]]", "[[Media Module]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Bar]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -53,7 +53,7 @@ Fits a long title, such as a window or a track title, into a fixed width in a [[
 
 ## Tokens used
 
-Text colour `on_surface`, type `body_medium` or the role of the parent; no container, no shape, no elevation. Motion values from [[Motion]]: speed and pause are module params, not tokens.
+Text color `on_surface`, type `body_medium` or the role of the parent; no container, no shape, no elevation. Motion values from [[Motion]]: speed and pause are module params, not tokens.
 
 ## Sizing and density
 
@@ -86,14 +86,14 @@ The Marquee is not interactive; the tooltip hover area is the box and is at leas
 
 One line, clipped at the box. The text is measured once the layout is known; it scrolls only when wider than the box (a 0.5 dp tolerance counts as fitting). Vertical centring in the row. Not scrolling and cut: ends with `…` ([[10 Layout Overflow and Scrolling]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: hover shows the whole-text tooltip after 500 ms; spec: hover also pauses the scroll.
 - Keyboard: not focusable; the whole text is the accessible name.
 - Touch: long press shows the tooltip.
 - Timing: one engine animation per leg and one timer per pause; Python runs at the end of a leg, never per frame.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 One tooltip, on the Marquee box (the control), text = the whole text. 500 ms, 150 ms grace, dismissal list of [[Tooltip]]. A control that contains a Marquee (a [[Task Item]], the [[Media Module]] title) must not show a second tooltip for the same area: the Marquee needs an option that turns its own tooltip off inside a tooltip-bearing control, or lets the parent supply the text (candidate request to tess-shell). Today the tooltip is always set (`Tooltip: <| params.Text |>`) and gated only while disabled.
 

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, widget, graph, tesserae-specific]
-related: ["[[Path Block]]", "[[Panel and Surface]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[Drag and Drop]]", "[[Text Selection]]", "[[Accessibility Tree]]", "[[Scrollbar and Scroll Container]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Colour Roles]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[14 Accessibility Basics]]"]
+related: ["[[Path Block]]", "[[Panel and Surface]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[Drag and Drop]]", "[[Text Selection]]", "[[Accessibility Tree]]", "[[Scrollbar and Scroll Container]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Color Roles]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[14 Accessibility Basics]]"]
 ---
 
 # Node Graph
@@ -22,7 +22,7 @@ Show and rearrange a small directed graph (tens of nodes) with the pointer and t
 ## When to use and not
 
 - Use when: relations between items are the content and positions carry meaning to the user.
-- Do not use when: items are a hierarchy ([[Tree]]) or a flat set ([[List]]); the graph holds hundreds of nodes (the widget builds every node, it does not virtualise).
+- Do not use when: items are a hierarchy ([[Tree]]) or a flat set ([[List]]); the graph holds hundreds of nodes (the widget builds every node, it does not virtualize).
 
 ## Anatomy
 
@@ -56,7 +56,7 @@ State layer percentages follow [[ADR-0009 State layer percentages]] and [[ADR-00
 
 ## Tokens used
 
-Viewport `surface_container_low`; node `surface_container_high`; title `surface_container_highest`, text `on_surface`; selection `primary`; edge `outline`; border `outline_variant` ([[Colour Roles]]); radius `medium` ([[Shape]]); title type `title_small` ([[Typography]]); spacing: title padding 12 dp left and right ([[Spacing and Density]]).
+Viewport `surface_container_low`; node `surface_container_high`; title `surface_container_highest`, text `on_surface`; selection `primary`; edge `outline`; border `outline_variant` ([[Color Roles]]); radius `medium` ([[Shape]]); title type `title_small` ([[Typography]]); spacing: title padding 12 dp left and right ([[Spacing and Density]]).
 
 ## Sizing and density
 
@@ -86,9 +86,9 @@ Only the first row differs by density in this spec; the code has a fixed 32 dp. 
 | node | border width | - | 1 | 1 | 1 | [[Node Graph]] | tess-ui: via border_width argument of graph_node (Python only, not the stylesheet); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_width) |
 | node selected | border width | - | 2 | 2 | 2 | [[Node Graph]] | tess-ui: no hook (stroke_width 2.0 is fixed in the graph_node selection effect); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_width) |
 | edge | border width | - | 2 | 2 | 2 | [[Node Graph]] | tess-ui: no hook (stroke_width 2.0 is fixed in node_graph edge drawing); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_width of the edge path) |
-| node | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Colour Roles]] | tess-ui: via border_color argument of graph_node (Python only, not the stylesheet); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color) |
-| node selected | border color | `primary` | `primary` | `primary` | `primary` | [[Colour Roles]] | tess-ui: no hook (the role primary is fixed in the graph_node selection effect); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color) |
-| edge | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: no hook (the role outline is fixed in node_graph edge drawing); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color of the edge path) |
+| node | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Color Roles]] | tess-ui: via border_color argument of graph_node (Python only, not the stylesheet); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color) |
+| node selected | border color | `primary` | `primary` | `primary` | `primary` | [[Color Roles]] | tess-ui: no hook (the role primary is fixed in the graph_node selection effect); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color) |
+| edge | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: no hook (the role outline is fixed in node_graph edge drawing); tess-shell: n/a: element absent in tess-shell; tre: yes (stroke_color of the edge path) |
 | node | corner radius | `shape.medium` | 12 | 12 | 12 | [[Shape]] | tess-ui: no hook (the graph_node spec fixes shape medium and the title rounding 12.0); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | viewport | corner radius | - | N/A: the viewport clips to a rectangle; rounding belongs to the owner | N/A: same as default | N/A: same as default | [[Shape]] | tess-ui: n/a: the viewport clips to a rectangle and the owner rounds; tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | node title | font | `title_small` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via theme type role title_small (the graph_node spec fixes the role); tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
@@ -102,16 +102,16 @@ The title bar height and horizontal padding are the only values that differ by d
 - Overflow: the viewport clips; the content is reached by panning (drag the background, space-drag, arrow keys) and zooming, and the canvas shows no scrollbars ([[ADR-0017 Node Graph pans instead of scrolling]]). This is a recorded deviation from [[ADR-0003 Scrollbar rule]] with this reason: the canvas has no content extent, so there is nothing for a thumb to show. The viewport must still give a cue when nodes lie outside it (candidate: edge indicators or a minimap, not built).
 - `Fit: true` pans and zooms on open so every node shows, never beyond actual size (zoom 1.0), with 24 dp padding.
 - A node label that exceeds the title width truncates with an ellipsis ([[10 Layout Overflow and Scrolling]]); today the title text does not truncate #needs-verification.
-- Edges are drawn in a 20000 by 20000 unit space centred on the origin; nodes beyond about 10000 units from the origin lose their edges (engine and widget limit).
+- Edges are drawn in a 20000 by 20000 unit space centered on the origin; nodes beyond about 10000 units from the origin lose their edges (engine and widget limit).
 
-## Behaviour
+## Behavior
 
 - Pointer: drag the background pans (the pointer is captured); the wheel zooms about the pointer, keeping the graph point under the pointer fixed; drag a node moves it at the current zoom (delta divided by zoom), edges follow; pressing a node selects it, pressing the background clears the selection.
 - Keyboard: Tab focuses nodes in tree order; arrow keys on a focused node move it one `Snap` square or 8 dp; Enter and Space activate nothing. Keyboard pan and zoom are required ([[ADR-0017 Node Graph pans instead of scrolling]]): arrow keys on the focused viewport pan it, plus and minus (with Ctrl) zoom, Home fits to view; the spec also requires Escape to clear the selection. These are not built (fail AC-NGR-5 to 7).
 - Dragging alternative: moving a node by arrow keys satisfies WCAG 2.2 SC 2.5.7 for node moves; panning by drag has the keyboard pan as its alternative (AC-NGR-6, AC-NGR-7), not built today.
 - Touch: not specified; pinch zoom is not built.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable on the viewport. A node with truncated title shows the full label in a tooltip on the title text, not on the node ([[ADR-0004 Tooltip rule]]).
 
@@ -145,7 +145,7 @@ Offset (0, 0), zoom 1.0, `Snap` 0, `Arrows` false, `Fit` false, nothing selected
 - [ ] AC-NGR-7 (scripted input): every action available by background drag or space-drag (pan) and by wheel (zoom) is available by keyboard (WCAG 2.2 SC 2.5.7; [[ADR-0017 Node Graph pans instead of scrolling]]). Pass: offset and zoom reached by keys equal those reached by drag and wheel.
 - [ ] AC-NGR-8 (AT tree assertion): each node exposes role `group`, its label as name and `selected` true when chosen; for each edge the source node's description or `controls` names the target.
 - [ ] AC-NGR-9 (pixel check): the focused node shows the focus ring completely, not clipped by the viewport interior except at the viewport edge; selected node border is 2 dp `primary`.
-- [ ] AC-NGR-10 (token test): all colours resolve to role names listed in Tokens used; zero literals.
+- [ ] AC-NGR-10 (token test): all colors resolve to role names listed in Tokens used; zero literals.
 - [ ] AC-NGR-11 (pixel check): a node whose label is wider than its title bar shows an ellipsis at the end of the label with no ink beyond the title padding.
 - [ ] AC-NGR-12 (scripted input): a press on the background sets the selection to none and a press on a node chooses exactly that node (the `Selected` signal).
 - [ ] AC-NGR-13 (geometry check): the node graph viewport draws no scrollbar and no scrollbar node at any zoom and offset, including when nodes lie outside the viewport (the recorded deviation from [[ADR-0003 Scrollbar rule]], [[ADR-0017 Node Graph pans instead of scrolling]]). Pass: zero scrollbar nodes in the viewport subtree in five zoom and offset cases.
@@ -154,7 +154,7 @@ Offset (0, 0), zoom 1.0, `Snap` 0, `Arrows` false, `Fit` false, nothing selected
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/widgets/media.py` (`node_graph`, `graph_node`), `tess-ui:src/tess_ui/spec/builtin_widgets.py`, `tess-ui:docs/components/node-graph.md` | partly meets: pan, wheel zoom 0.25 to 4.0 with step 1.1, node drag with snap, arrow keys 8 dp or one snap square, edges with optional arrowheads, selection border `primary` and `selected` state, `fit_to_view`, nodes not clipped so the ring shows. Fails AC-NGR-5, 6, 7 (no Escape, no keyboard zoom or pan), 8 (edges hidden, no relation text), 11 (no ellipsis, not verified); not built per the docs: ports and dragging to connect, edge labels, multi-select, minimap, undo, virtualisation. No use found in apps or examples. Dimension difference: title bar height fixed 32 (spec 32, 28, 24 by density). Settable: a stylesheet reaches only `width` and `height` of a NodeGraph or GraphNode, so the title bar height and padding, selected border, edge width and colour, node radius, gap, minimum size and elevation have no hook (project request) |
+| tess-ui | `tess-ui:src/tess_ui/widgets/media.py` (`node_graph`, `graph_node`), `tess-ui:src/tess_ui/spec/builtin_widgets.py`, `tess-ui:docs/components/node-graph.md` | partly meets: pan, wheel zoom 0.25 to 4.0 with step 1.1, node drag with snap, arrow keys 8 dp or one snap square, edges with optional arrowheads, selection border `primary` and `selected` state, `fit_to_view`, nodes not clipped so the ring shows. Fails AC-NGR-5, 6, 7 (no Escape, no keyboard zoom or pan), 8 (edges hidden, no relation text), 11 (no ellipsis, not verified); not built per the docs: ports and dragging to connect, edge labels, multi-select, minimap, undo, virtualization. No use found in apps or examples. Dimension difference: title bar height fixed 32 (spec 32, 28, 24 by density). Settable: a stylesheet reaches only `width` and `height` of a NodeGraph or GraphNode, so the title bar height and padding, selected border, edge width and color, node radius, gap, minimum size and elevation have no hook (project request) |
 | tess-shell | none | not applicable |
 | tre | `tre:docs/guide/painting.md` (Paths), `tre:docs/reference/node.md` (`transform`, `capture_pointer`) | not applicable: the widget is built from boxes, paths and transforms |
 

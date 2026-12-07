@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, communication, badge]
-related: ["[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Anchored Placement]]", "[[Notifications]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
-depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Anchored Placement]]"]
+related: ["[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Anchored Placement]]", "[[Notifications]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Anchored Placement]]"]
 ---
 
 # Badge
@@ -27,7 +27,7 @@ A badge tells the user that an element they can already reach has something new 
 ## Anatomy
 
 1. Mark: a pill container in `error`. With no value it is a dot (small badge); with a value it is a large badge.
-2. Label (large badge only): the count or a few characters in `label_small`, colour `on_error`.
+2. Label (large badge only): the count or a few characters in `label_small`, color `on_error`.
 3. Host: the element the badge sits on (icon, icon button, tab, tray item). The badge is a sibling placed over the host's top end corner ([[Anchored Placement]]).
 
 ## Variants
@@ -48,7 +48,7 @@ A badge is not interactive: it has no hover, focus, pressed or dragged layer and
 | Hidden (count 0 or flag off) | not drawn, takes no room | none |
 | Host disabled | mark at 38 percent opacity so it reads as inactive | opacity 0.38 ([[State Layers]], disabled content) |
 
-Colour is not the only cue: the dot's presence and the pill's digits carry the meaning ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+Color is not the only cue: the dot's presence and the pill's digits carry the meaning ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
 
 ## Tokens used
 
@@ -56,8 +56,8 @@ Colour is not the only cue: the dot's presence and the pill's digits carry the m
 |---|---|---|---|
 | Small container size | `md.comp.badge.size` | 6 dp | [Material Web latest `_md-comp-badge.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-badge.scss) |
 | Large container size | `md.comp.badge.large.size` | 16 dp (height and minimum width) | same |
-| Container colour (both) | `error` | #B3261E light, #F2B8B5 dark | [[Colour Roles]] |
-| Label colour | `on_error` | #FFFFFF light, #601410 dark | [[Colour Roles]] |
+| Container color (both) | `error` | #B3261E light, #F2B8B5 dark | [[Color Roles]] |
+| Label color | `on_error` | #FFFFFF light, #601410 dark | [[Color Roles]] |
 | Label type | `label_small` | 11 dp, line 16, weight 500, tracking 0.5 | [[Typography]] |
 | Shape | `full` | pill | [[Shape]] |
 
@@ -103,16 +103,16 @@ A badge keeps one size at every density level ([[ADR-0002 Desktop density levels
 - Offsets used by tess-ui, from the Material Design 3 guidance #needs-verification (m3.material.io is unreadable by tools): a small badge's left edge is 4 dp inside the host's right edge and its top is on the host's top edge; a large badge's left edge is 12 dp inside the host's right edge and 4 dp above the host's top edge.
 - The badge is clipped by nothing but the window: a host at the window edge keeps the badge inside the window by moving the badge inward, never by clipping the label.
 - Overflow of the label: the count above `max` shows `max` plus `+` (default `99+`); text longer than 4 characters is truncated by the caller, not by the badge, and the badge never wraps or scrolls.
-- Vertical centring: the label line box (16 dp for `label_small`) is centred in the 16 dp height; the digits sit on the centre within 1 px.
+- Vertical centring: the label line box (16 dp for `label_small`) is centered in the 16 dp height; the digits sit on the center within 1 px.
 
-## Behaviour
+## Behavior
 
 - Pointer: none. The badge is hit-test transparent; hovering it hovers the host.
 - Keyboard: none. The badge is never in the Tab order.
 - Touch: none; the host's touch target is unchanged.
 - Updates: a changed count replaces the label at once; no count animation.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A badge carries no tooltip ([[ADR-0004 Tooltip rule]]): the tooltip belongs to the host control, and the host's tooltip text includes the count when the count matters ("Inbox, 3 unread"). A badge opens no overlay.
 
@@ -130,7 +130,7 @@ Appear and disappear are immediate. A project that wants a 100 ms (`short2`) sca
 
 ## Dark and light
 
-Roles only (`error`, `on_error`); the pair keeps at least 4.5 to 1 in both schemes. High contrast uses the high-contrast `error` pair of [[Colour Roles]].
+Roles only (`error`, `on_error`); the pair keeps at least 4.5 to 1 in both schemes. High contrast uses the high-contrast `error` pair of [[Color Roles]].
 
 ## Defaults
 
@@ -138,22 +138,22 @@ No value means small; `max` 99; zero hidden; not anchored unless the caller anch
 
 ## Acceptance criteria
 
-- [ ] AC-BDG-1 (token test): the small badge is 6 by 6 dp with radius `full`; a large badge is 16 dp high with a minimum width of 16 dp, label `label_small` (11 dp), colours `error` and `on_error` (roles, no literals), at all three density levels (same values). Pass: all equal at scale 1.0 and 2.0.
-- [ ] AC-BDG-2 (geometry check): a one-character large badge is 16 by 16 dp; a two-character badge is label width plus 8 dp wide (within 0.5 dp); the label line box is centred vertically within 1 px.
+- [ ] AC-BDG-1 (token test): the small badge is 6 by 6 dp with radius `full`; a large badge is 16 dp high with a minimum width of 16 dp, label `label_small` (11 dp), colors `error` and `on_error` (roles, no literals), at all three density levels (same values). Pass: all equal at scale 1.0 and 2.0.
+- [ ] AC-BDG-2 (geometry check): a one-character large badge is 16 by 16 dp; a two-character badge is label width plus 8 dp wide (within 0.5 dp); the label line box is centered vertically within 1 px.
 - [ ] AC-BDG-3 (geometry check): anchored to a 24 by 24 dp host, a small badge's left edge is 4 dp inside the host's right edge and its top at the host's top; a large badge's left edge is 12 dp inside and its top is 4 dp above (#needs-verification of the source values; the test pins the Tesserae values). Pass: equal within 0.5 dp.
 - [ ] AC-BDG-4 (scripted input): with `max` 99 a count of 99 shows `99`, 100 shows `99+`; a count of 0 draws nothing and takes no layout room; with show-zero set it draws `0`. Pass: the drawn text and the host's layout bounds equal.
 - [ ] AC-BDG-5 (AT tree assertion): the badge node is hidden from the tree (no role, no name); the host's name contains the count text ("3 unread") and is updated within one frame of the count change. Pass: tree walk finds no badge node and the host name equals the expected string.
 - [ ] AC-BDG-6 (contrast script): `on_error` on `error` at least 4.5 to 1 and `error` against each of `surface`, `surface_container` and `surface_container_high` at least 3 to 1, in light, dark and high contrast. Pass: no ratio below the limit (the 3 to 1 mark contrast may fail on some containers: record the exception, #needs-verification).
 - [ ] AC-BDG-7 (scripted input): a pointer press on the badge area activates the host exactly once, the badge takes no focus, and Tab never stops on it. Pass: host event count 1 and the Tab sequence excludes the badge.
 - [ ] AC-BDG-8 (scripted input): with reduced motion on, and with it off, a count change redraws within one frame and the badge has no running animation. Pass: zero animations on the badge node.
-- [ ] AC-BDG-9 (pixel check): with the host disabled the mark is drawn at 38 percent opacity (colour within 2 levels of the composite). Pass: pixel equals.
+- [ ] AC-BDG-9 (pixel check): with the host disabled the mark is drawn at 38 percent opacity (color within 2 levels of the composite). Pass: pixel equals.
 
 ## Status in code
 
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/views/Badge_View.tdl`, `tess-ui:src/tess_ui/views/Badge_Stylesheet.tdl`, `tess-ui:docs/components/badges.md` | partly meets: 6 dp dot and 16 dp pill in `error` with `on_error` in `label_small`, hidden from the screen reader, anchored offsets as in AC-BDG-3 (AC-BDG-1, AC-BDG-3, AC-BDG-5 meet by reading the sheet, unrun); the default `Limit` is 999 and the pill width is 8 + 6 per character, so AC-BDG-4 and AC-BDG-2 fail; no disabled look (AC-BDG-9 fails); literal corner radii 3 and 8 not the `full` token (AC-BDG-1 partly) |
-| tess-shell | `tess-shell:src/tess_shell/shipped/Badge/Badge_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: hidden from assistive technology, `Max` default 99 and `99+` (AC-BDG-4 meets by reading), zero hidden; dot is 8 by 8 and the pill 18 high with 11 px weight 600 text, not 6 and 16 (AC-BDG-1 and AC-BDG-2 fail); the label colour is `on_primary` on an `error` fill, not `on_error` (AC-BDG-6 fails or is unmeasured for the dark scheme); disabled look is opacity 0.5, not 0.38 (AC-BDG-9 fails) |
+| tess-shell | `tess-shell:src/tess_shell/shipped/Badge/Badge_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: hidden from assistive technology, `Max` default 99 and `99+` (AC-BDG-4 meets by reading), zero hidden; dot is 8 by 8 and the pill 18 high with 11 px weight 600 text, not 6 and 16 (AC-BDG-1 and AC-BDG-2 fail); the label color is `on_primary` on an `error` fill, not `on_error` (AC-BDG-6 fails or is unmeasured for the dark scheme); disabled look is opacity 0.5, not 0.38 (AC-BDG-9 fails) |
 | tess-shell (dimensions) | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | dot 8 (spec 6), pill height 18 (spec 16), label 11/600 (spec 11/500): AC-BDG-1 |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/views/Badge_Stylesheet.tdl` | corner radii 3 and 8 as literals (spec `full`, same pixels at 6 and 16): AC-BDG-1 |
 | tre | none: composed from box and text nodes with absolute placement (`tre:docs/guide/nodes-and-layout.md`, Absolute positioning) | not applicable |
@@ -179,7 +179,7 @@ Evidence: [[Gaps and Contradictions]] (shell modules use pixel literals; Badge c
 
 ## Sources
 
-- [Material Web badge tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-badge.scss): `size` 6 px, `large.size` 16 px, colours `error` and `on-error`, label `label-small`, shape `corner-full`. Verified 2026-11-21.
+- [Material Web badge tokens (latest)](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-badge.scss): `size` 6 px, `large.size` 16 px, colors `error` and `on-error`, label `label-small`, shape `corner-full`. Verified 2026-11-21.
 - [Material Components Android BadgeDrawable](https://github.com/material-components/material-components-android/blob/master/docs/components/BadgeDrawable.md): number versus text, `maxNumber`, content description of the host with a number and when the number exceeds the maximum, offsets.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 1.4.1, 1.4.3, 1.4.11, 2.2.2, 2.5.3, 2.5.8.
 - Code: `tess-ui:docs/components/badges.md`, `tess-shell:docs/guide/modules.md` (Badge). The m3.material.io badge page could not be fetched; the placement offsets are tess-ui values #needs-verification.

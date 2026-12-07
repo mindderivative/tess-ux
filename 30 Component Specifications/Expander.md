@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, reveal, motion]
-related: ["[[Accordion]]", "[[Button]]", "[[Popup]]", "[[Dialog]]", "[[Auto Hide|Content Fade]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Accordion]]", "[[Button]]", "[[Popup]]", "[[Dialog]]", "[[Auto Hide|Content Fade]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -50,7 +50,7 @@ Reveals content on demand without leaving the view: a settings section, details 
 
 ## Tokens used
 
-No colour or shape of its own. Duration: the theme's medium duration 200 ms (`$motion.duration.medium`) unless `Duration` is set; easing `standard` (0.2, 0, 0, 1) ([[Motion]]).
+No color or shape of its own. Duration: the theme's medium duration 200 ms (`$motion.duration.medium`) unless `Duration` is set; easing `standard` (0.2, 0, 0, 1) ([[Motion]]).
 
 ## Sizing and density
 
@@ -71,7 +71,7 @@ The Expander is a structural clipping box; current shell values read from `tess-
 | root | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | [[Spacing and Density]]; code sets none | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Padding); tre: n/a: element absent in tre |
 | root | margin | - | N/A: the parent container sets the outer space | N/A: same as the default column | N/A: as in Default | [[Spacing and Density]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Margin); tre: n/a: element absent in tre |
 | body | gap | `space.0` | 0 | 0 | 0 | [[Spacing and Density]]; the Body holds one Content, the content sets its own gaps | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Spacing); tre: n/a: element absent in tre |
-| root | border width | - | 0 | 0 | 0 | [[Expander]] (no colour or shape of its own); code sets none | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
+| root | border width | - | 0 | 0 | 0 | [[Expander]] (no color or shape of its own); code sets none | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | root | border color | - | N/A: the Expander draws no border; border is the content's | N/A: same as the default column | N/A: as in Default | [[Expander]] (Tokens used) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | root | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]]; the clip box is rectangular | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | body | font | - | N/A: the Expander draws no text; the content sets the font | N/A: same as the default column | N/A: as in Default | [[Typography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
@@ -82,14 +82,14 @@ The Expander is a structural clipping box; current shell values read from `tess-
 
 The root clips its children, so content never paints outside while it grows. Overflow of the content follows its own rules ([[10 Layout Overflow and Scrolling]]); a tall content inside a bounded region scrolls in a scroll container. Collapsing does not move the controller button.
 
-## Behaviour
+## Behavior
 
 - Pointer: the controller button toggles; the Expander has no pointer handling of its own.
 - Keyboard: Enter and Space on the controller toggle it; the Expander has no keys and is not focusable. When collapsed, the content takes no focus.
 - Touch: tap the controller.
 - `On_Changed` fires when an opening or closing has finished, with `event.value` true when open; also when the module changed `Expanded`, and at once under reduced motion.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The Expander has no tooltip; a tooltip belongs to the controller button if it is icon-only ([[Tooltip]], ADR-0004). Content inside may carry its own tooltips on its own controls. When the region collapses, a shown tooltip of a control inside it is removed with the control (trigger removal).
 
@@ -107,7 +107,7 @@ The Expander has no tooltip; a tooltip belongs to the controller button if it is
 
 ## Dark and light
 
-No colours of its own; content follows the scheme.
+No colors of its own; content follows the scheme.
 
 ## Defaults
 

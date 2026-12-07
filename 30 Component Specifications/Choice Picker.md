@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, picker, choice, popup, listbox, keyboard]
-related: ["[[Menu]]", "[[Popup]]", "[[Dialog]]", "[[List]]", "[[List Item]]", "[[Button]]", "[[Text Field]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[Font List]]", "[[Icon Picker]]", "[[Colour Picker]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Menu]]", "[[Popup]]", "[[Dialog]]", "[[List]]", "[[List Item]]", "[[Button]]", "[[Text Field]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[Font List]]", "[[Icon Picker]]", "[[Color Picker]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Menu]]", "[[Popup]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]"]
 ---
 
 # Choice Picker
 
 > [!info] Summary
-> A control that shows the current choice on a button and lets the person pick one of a known set of options, each with a label, an optional colour swatch and an optional hint. Material Design 3 counterpart: [Menus](https://m3.material.io/components/menus/overview) used as a select (Material Web `md-outlined-select`). The config app builds it as a modal dialog of option rows; this note specifies the anchored popup form as the target and records the dialog form as built. Source of truth in code: the last section.
+> A control that shows the current choice on a button and lets the person pick one of a known set of options, each with a label, an optional color swatch and an optional hint. Material Design 3 counterpart: [Menus](https://m3.material.io/components/menus/overview) used as a select (Material Web `md-outlined-select`). The config app builds it as a modal dialog of option rows; this note specifies the anchored popup form as the target and records the dialog form as built. Source of truth in code: the last section.
 
 ## Purpose
 
@@ -22,7 +22,7 @@ Choose exactly one value from a closed set (an enum key, a unit, a mode) and see
 ## When to use and not
 
 - Use when: the set is closed, has 2 to about 12 options, and each option may need a hint to explain it.
-- Do not use when: the set is open or long and searchable ([[Autocomplete]], [[Font List]], [[Icon Picker]]); the value is a colour ([[Colour Picker]]); the choices are commands ([[Menu]]); there are 2 options that read as on and off ([[Switch]]).
+- Do not use when: the set is open or long and searchable ([[Autocomplete]], [[Font List]], [[Icon Picker]]); the value is a color ([[Color Picker]]); the choices are commands ([[Menu]]); there are 2 options that read as on and off ([[Switch]]).
 - Over about 12 options the picker adds a search field (filter, specified below); where the control is a field in a form row and the value is a name the person types, use the [[Autocomplete]] instead.
 
 ## Anatomy
@@ -31,7 +31,7 @@ Choose exactly one value from a closed set (an enum key, a unit, a mode) and see
 2. Overlay: anchored [[Popup]] below or above the button (target), or a modal [[Dialog]] with a Cancel action (built).
 3. Filter field (more than 12 options): [[Text Field]] at the top of the overlay.
 4. List: role `listbox` of option rows with a [[Scrollbar and Scroll Container]].
-5. Option row: optional 20 dp colour swatch (4 dp corners, 1 dp `outline`), label (`body_medium`), hint (`body_small`, `on_surface_variant`, at most 2 lines).
+5. Option row: optional 20 dp color swatch (4 dp corners, 1 dp `outline`), label (`body_medium`), hint (`body_small`, `on_surface_variant`, at most 2 lines).
 6. Selected mark: filled row `secondary_container` plus a check icon at the end edge (the check is specified; the fill alone is built).
 7. Empty note "No matches" when the filter finds nothing.
 
@@ -42,7 +42,7 @@ Choose exactly one value from a closed set (an enum key, a unit, a mode) and see
 | Anchored popup | default target; 12 options or fewer | opens at the button, width equals the button width at least |
 | Dialog | options with long hints, narrow windows (built in the config app) | modal, 440 dp wide, maximum 400 dp high, Cancel action |
 | With filter | more than 12 options | filter field with focus on open |
-| With swatch | colour options | a 20 dp swatch before the label |
+| With swatch | color options | a 20 dp swatch before the label |
 | Plain | enum keys without hints, length units | label-only rows, no swatch, no hint; the button may be content-wide |
 | Command chooser | a choice made for a command (Add child, New file type) | the overlay without a button; opened by a command; hands the chosen row to the command; Escape runs nothing |
 
@@ -61,7 +61,7 @@ Choose exactly one value from a closed set (an enum key, a unit, a mode) and see
 
 ## Tokens used
 
-[[Colour Roles]], [[Typography]] (`body_medium`, `body_small`), [[Shape]] (rows 8 dp, popup 12 dp, dialog 28 dp), [[Elevation]] (popup level 2, dialog level 3), [[Spacing and Density]], [[State Layers]], [[Focus Ring]]. Surface of the popup follows [[Menu]].
+[[Color Roles]], [[Typography]] (`body_medium`, `body_small`), [[Shape]] (rows 8 dp, popup 12 dp, dialog 28 dp), [[Elevation]] (popup level 2, dialog level 3), [[Spacing and Density]], [[State Layers]], [[Focus Ring]]. Surface of the popup follows [[Menu]].
 
 ## Sizing and density
 
@@ -89,7 +89,7 @@ The button follows the outlined [[Button]] (heights from the control height; pad
 | Button | padding | `space.6` | 0 16 0 24 | 0 12 0 16 | 0 8 0 12 | [[Button]] Sizing; design choice, [[ADR-0002 Desktop density levels and target sizes]] #needs-verification-as-design-choice | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Button | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Button | border width | - | 1 | 1 | 1 | [[Button]] Variants (outlined) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Button | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Button | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Button | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]], [[Button]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Button | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | `title_dense` 13/18/500/0.1 | [[Button]], [[Typography]]; dense: design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Button chevron | icon size | `density.icon_button_icon` | 24 | 20 | 18 | [[Iconography]], [[Icon Button]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
@@ -111,10 +111,10 @@ The button follows the outlined [[Button]] (heights from the control height; pad
 | Option row | corner radius | `shape.small` | 8 | 8 | 8 | [[Choice Picker]] Tokens used, [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Option label | font | `density.font_body` | `body_medium` 14/20/400/0.25 | `body_medium` 14/20/400/0.25 | `body_dense` 13/18/400/0.25 | [[Choice Picker]] Anatomy part 5, [[Typography]]; dense: design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Option hint | font | `body_small` | 12/16/400/0.4 | 12/16/400/0.4 | 12/16/400/0.4 | [[Choice Picker]] Anatomy part 5, [[Typography]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Colour swatch | height | - | 20 | 20 | 20 | [[Choice Picker]] Anatomy part 5 | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Colour swatch | border width | - | 1 | 1 | 1 | [[Choice Picker]] Anatomy part 5 | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Colour swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Choice Picker]] Anatomy part 5, [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Colour swatch | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Choice Picker]] Anatomy part 5, [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Color swatch | height | - | 20 | 20 | 20 | [[Choice Picker]] Anatomy part 5 | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Color swatch | border width | - | 1 | 1 | 1 | [[Choice Picker]] Anatomy part 5 | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Color swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Choice Picker]] Anatomy part 5, [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Color swatch | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Choice Picker]] Anatomy part 5, [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Selected check | icon size | `density.icon_button_icon` | 24 | 20 | 18 | [[Iconography]] (trailing icon in a list row); compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 
 ## Layout and overflow
@@ -123,9 +123,9 @@ The button follows the outlined [[Button]] (heights from the control height; pad
 - The list scrolls vertically with a visible scrollbar when the content exceeds the popup or dialog maximum height ([[ADR-0003 Scrollbar rule]]); no horizontal scroll.
 - The popup flips above the button when there is no room below; its maximum height is the free window height minus 8 dp margin.
 - The button shows the label of the value on one line with end ellipsis; a value that is not an option shows as text with a warning state and nothing selected.
-- Text and swatch are vertically centred in the row.
+- Text and swatch are vertically centered in the row.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the button opens; a press on a row picks and closes; a press outside or Escape closes without a change.
 - Keyboard. The button opens with Enter, Space or Alt+Down; on open focus is on the selected row, else the first enabled row (or the filter field when present).
@@ -143,7 +143,7 @@ The button follows the outlined [[Button]] (heights from the control height; pad
 - A pick writes the value, calls the change handler once and returns focus to the button.
 - Touch: option rows keep a 48 dp hit area in a touch context.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Tooltips belong to controls only ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]): the button shows the hint of the current option; an option row shows its hint as supporting text, not as a tooltip, so no row carries a tooltip; a truncated label shows its text on the label only. The overlay is a [[Popup]] (anchored) or a modal [[Dialog]] with a [[Scrim]]; Escape closes either ([[12 Overlays]]). Focus returns to the button on close.
 
@@ -156,13 +156,13 @@ The popup fades in 150 ms and out in 100 ms; the dialog follows [[Dialog]] ([[Mo
 - The button has role `button` with `haspopup` listbox, `expanded`, and the name "Label: current option". The list is `listbox` named by the title ("Choose Label") with rows `option`, `selected` for the value, described by the hint (code today: `list` and `listitem`, name only). The filter is a `searchbox`.
 - Selection announcements: moving the cursor announces label, hint and "n of N"; a pick announces "label selected"; filtering announces "n matches" or "No matches" once (role `status`, polite).
 - Keys: the table above; every pointer action has a key equivalent.
-- Contrast: label on `secondary_container` uses `on_secondary_container` at least 4.5:1; hint `on_surface_variant` on the surface at least 4.5:1; the swatch border `outline` at least 3:1 ([[Colour Roles]]).
+- Contrast: label on `secondary_container` uses `on_secondary_container` at least 4.5:1; hint `on_surface_variant` on the surface at least 4.5:1; the swatch border `outline` at least 3:1 ([[Color Roles]]).
 - Target size at least 24 by 24 dp at every density.
 - The value is never carried by the swatch alone: the label names it.
 
 ## Dark and light
 
-Roles only ([[Theme Following the System]]); a swatch shows the resolved colour of the option for the active scheme.
+Roles only ([[Theme Following the System]]); a swatch shows the resolved color of the option for the active scheme.
 
 ## Defaults
 
@@ -175,7 +175,7 @@ The config app has four dropdowns, all closed sets. The Choice Picker is the spe
 | Use | Form | Options | Filter | Notes |
 |---|---|---|---|---|
 | Enum key in Properties (for example `Trigger`, `Animation`) | Choice Picker, anchored popup, button in the [[Form Row]] | the values the schema allows, as written in the file | only above 12 | the option hint is the schema's documentation line for the value (at most 2 lines); the current value shows on the button; "choose" shows while the key is unset and has no default |
-| Length unit beside a number (`px`, `%`, and the like) | Choice Picker, plain, anchored popup, narrow button | the units the key allows | no | no hint; the button is content-wide and at least 56 dp and as high as the neighbouring field; changing the unit keeps the number |
+| Length unit beside a number (`px`, `%`, and the like) | Choice Picker, plain, anchored popup, narrow button | the units the key allows | no | no hint; the button is content-wide and at least 56 dp and as high as the neighboring field; changing the unit keeps the number |
 | Add child (Structure) | Command chooser | the blocks the schema lets the selected block hold | above 12 | no button and no current value; opened by Ctrl+Shift+N, the Edit and Structure menus; returns the chosen block to the command |
 | New file type (Files) | Command chooser | Shell, Module, Style, Stylesheet, Theme, Settings | no | opened by Ctrl+N and the File menu; the name prompt follows ([[Config App Layout]]) |
 
@@ -199,7 +199,7 @@ A command chooser is the overlay of the picker without the button: the same list
 - [ ] AC-CHO-14 (geometry check, plain): a plain picker has no swatch and no hint; its rows are label-only (40, 32, 28 dp); a length-unit picker beside a number field is at least 56 dp wide, as wide as its longest label plus the padding and the chevron, and as high as the field (32 dp at compact). Pass: bounds equal.
 - [ ] AC-CHO-15 (scripted input, command chooser): Ctrl+Shift+N on a selected Structure block, the Edit and Structure menu entry and the Menu key entry each open the chooser with the blocks the schema lets that block hold, with focus on the first enabled row (the filter field when there are more than 12); Enter or a press on a row runs the command with that row's value and closes; Escape or a press outside closes, runs nothing and returns focus to the Structure tree. Pass: layer count, focus owner and command calls equal.
 - [ ] AC-CHO-16 (scripted input, new file type): the File menu and Ctrl+N open the chooser with Shell, Module, Style, Stylesheet, Theme and Settings (no filter); choosing one starts the name prompt for that type; cancelling returns focus to the Files tree and creates nothing. Pass: options, order, focus owner and file count equal.
-- [ ] AC-CHO-17 (geometry check, form by width class): at a window width of 600 dp or more the overlay is the anchored popup; below 600 dp (compact width class) it is the dialog form; a command chooser with no button is anchored to the selected row of its tree, else centred in the window. Pass: overlay rectangles equal.
+- [ ] AC-CHO-17 (geometry check, form by width class): at a window width of 600 dp or more the overlay is the anchored popup; below 600 dp (compact width class) it is the dialog form; a command chooser with no button is anchored to the selected row of its tree, else centered in the window. Pass: overlay rectangles equal.
 - [ ] AC-CHO-18 (AT tree assertion, enum key): the button of an enum key is named by the Form Row label with the current value as its value, has `haspopup` and `expanded`, and each option row has `option` with the value as its name and the schema's documentation line for that value as its description when there is one. Pass: names, descriptions and `selected` equal for a key with 5 values.
 
 ## Status in code

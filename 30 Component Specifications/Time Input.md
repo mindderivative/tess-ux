@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, input, time]
-related: ["[[Time Picker]]", "[[Text Field]]", "[[Spin Box]]", "[[Segmented Button]]", "[[Dialog]]", "[[Form Row]]", "[[Validation]]", "[[Forms and Settings]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Time Picker]]", "[[Text Field]]", "[[Spin Box]]", "[[Segmented Button]]", "[[Dialog]]", "[[Form Row]]", "[[Validation]]", "[[Forms and Settings]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Text Field]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
@@ -60,7 +60,7 @@ Field states are those of the outlined [[Text Field]]; the period selector takes
 
 ## Tokens used
 
-- Colour: roles as above ([[Colour Roles]]).
+- Color: roles as above ([[Color Roles]]).
 - Type: picker numerals `display_medium` (45 on 52 dp); inline numerals `body_large` at default, `body_medium` at compact, `body_dense` at dense; colon in the type role of the numerals ([[Typography]]).
 - Shape: field corners 4 dp; period selector 8 dp (picker, MD3 value #needs-verification) or `corner-full` segments per [[Segmented Button]] ([[Shape]]).
 - Spacing and density: [[Spacing and Density]].
@@ -76,7 +76,7 @@ Field states are those of the outlined [[Text Field]]; the period selector takes
 - The picker variant keeps the MD3 sizes at every density: 96 by 72 dp fields, 12 dp gap in tess-ui (`tess-ui:src/tess_ui/views/TimeInput_View.tdl`: field width 96, Gap 12). The picker lives in a [[Dialog]] where touch use is likely.
 - Inline field width fits two digits plus padding: two digits of `body_large` take about 18 dp, so 48 dp at default; the widths 48, 40, 40 dp are Tesserae design choices #needs-verification-as-design-choice.
 - Hit area at least 24 by 24 dp at every density; 48 by 48 dp in a touch context ([[Spacing and Density]]).
-- Vertical centring by construction, as [[Text Field]] (AC-DEN-9); in the picker the 72 dp field centres the 52 dp line box.
+- Vertical centring by construction, as [[Text Field]] (AC-DEN-9); in the picker the 72 dp field centers the 52 dp line box.
 
 ## Dimensions and defaults
 
@@ -111,10 +111,10 @@ Inline variant values from the Sizing table; the picker variant keeps its own fi
 ## Layout and overflow
 
 - The control is a horizontal row: hour, colon, minute, period selector. It never wraps and never exceeds its parent; the fields have fixed widths because the content is exactly two digits.
-- The numerals are centred in the field (the digits are a fixed-width pair, not prose); the colon is centred on the fields' vertical axis.
+- The numerals are centered in the field (the digits are a fixed-width pair, not prose); the colon is centered on the fields' vertical axis.
 - Content is never truncated: two digits always fit. A narrower parent than the control's minimum scrolls horizontally ([[10 Layout Overflow and Scrolling]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: a press in a field places the caret and selects the two digits; a press on a period segment selects it.
 - Keyboard (focus in the hour or minute field):
@@ -138,7 +138,7 @@ Inline variant values from the Sizing table; the picker variant keeps its own fi
 - IME: only ASCII digits are accepted; full-width digits commit as ASCII #needs-verification-as-design-choice; composition text that is not digits is removed on commit. The candidate window follows the caret ([[Text Field]]).
 - Validation hooks: out-of-range values are refused at entry; incomplete values (an empty field at commit) show an error in the field that is empty. When and how errors appear: [[Validation]] and [[Forms and Settings]].
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The control has no tooltip and opens no overlay ([[ADR-0004 Tooltip rule]]). The labels "Hour" and "Minute" are the visible supporting labels in the picker; in the inline variant they are the accessible names only, and the row label of [[Form Row]] names the group.
 
@@ -157,7 +157,7 @@ None. Digit entry and state changes follow [[Text Field]] (at most 150 ms). Redu
 
 ## Dark and light
 
-All colours are roles; the control follows the system theme ([[Theme Following the System]]); AC-TMI-10 runs in both.
+All colors are roles; the control follows the system theme ([[Theme Following the System]]); AC-TMI-10 runs in both.
 
 ## Defaults
 
@@ -168,7 +168,7 @@ All colours are roles; the control follows the system theme ([[Theme Following t
 ## Acceptance criteria
 
 - [ ] AC-TMI-1 (token test): inline field height equals 40, 32, 28 dp and width 48, 40, 40 dp at default, compact, dense; picker fields are 96 by 72 dp at every density. Pass: values equal.
-- [ ] AC-TMI-2 (geometry check): numerals centre in the field horizontally within 1 dp and vertically with space above and below differing by at most 1 px; the colon's vertical centre equals the fields' within 1 dp, at scale 1.0, 1.25, 2.0. Pass: within tolerance.
+- [ ] AC-TMI-2 (geometry check): numerals center in the field horizontally within 1 dp and vertically with space above and below differing by at most 1 px; the colon's vertical center equals the fields' within 1 dp, at scale 1.0, 1.25, 2.0. Pass: within tolerance.
 - [ ] AC-TMI-3 (scripted input): in a 24-hour input type "2", "5": the second digit is refused and the field shows "2"; type "2", "3": the field shows "23" and `Hour` is 23. Pass: field text and `Hour` equal.
 - [ ] AC-TMI-4 (scripted input): in a 12-hour input type "13": the second digit is refused; type "12" with AM: `Hour` is 0; with PM: `Hour` is 12; switching the period from AM to PM at hour 9 changes `Hour` from 9 to 21. Pass: `Hour` equals the expected values.
 - [ ] AC-TMI-5 (scripted input): type "6" and "0" in the minute field: the zero is refused if the pair is out of range ("60"); "59" is accepted and `Minute` is 59. Pass: field text and `Minute` equal.
@@ -177,7 +177,7 @@ All colours are roles; the control follows the system theme ([[Theme Following t
 - [ ] AC-TMI-8 (scripted input): Escape after editing restores the last committed time; Enter with an empty minute field sets `invalid` on the minute field and leaves `Minute` unchanged. Pass: values and flags equal.
 - [ ] AC-TMI-9 (AT tree assertion): the group has role `group` and a non-empty name; the fields have role `spinbutton` (or `textbox` with min and max where the platform lacks spinbutton), names "Hour" and "Minute", numeric value, minimum, maximum; the period selector exposes "AM" and "PM" with one selected; `increment` and `decrement` actions step by 1. Pass: all properties equal.
 - [ ] AC-TMI-10 (contrast script): in light and dark, numerals on the field container 4.5 to 1 or more; outline and selected period segment against the surface 3 to 1 or more; error text 4.5 to 1. Pass: ratios at or above the limits.
-- [ ] AC-TMI-11 (token test): the control's stylesheet holds no literal colour; the colon is `on_surface`; disabled content is `on_surface` at 38 percent. Pass: every colour is a role reference.
+- [ ] AC-TMI-11 (token test): the control's stylesheet holds no literal color; the colon is `on_surface`; disabled content is `on_surface` at 38 percent. Pass: every color is a role reference.
 - [ ] AC-TMI-12 (geometry check): every field and period segment has a hit area of at least 24 by 24 dp (48 by 48 dp in a touch context); no hit areas overlap. Pass: sizes at or above the limits, zero overlap.
 - [ ] AC-TMI-13 (geometry check): hover over the control for 600 ms shows no tooltip ([[ADR-0004 Tooltip rule]]). Pass: zero tooltips.
 - [ ] AC-TMI-14 (scripted input): with IME composition injected into the hour field, non-digit composition is not inserted and a full-width digit commits as its ASCII digit (record `not testable` where the platform cannot be driven). Pass: field text equals ASCII digits.

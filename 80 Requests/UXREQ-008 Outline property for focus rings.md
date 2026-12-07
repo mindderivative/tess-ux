@@ -17,15 +17,15 @@ depends_on: []
 
 ## Principle
 
-[[ADR-0020 The engine never blocks the design]]: the outline is a node property (width, offset, colour) settable from Python and from a stylesheet rule, with no per-frame Python.
+[[ADR-0020 The engine never blocks the design]]: the outline is a node property (width, offset, color) settable from Python and from a stylesheet rule, with no per-frame Python.
 
 ## Need
 
-`stroke_color` and `stroke_width` draw inside the border box, so the focus ring of [[Focus Ring]] (3 dp wide, 2 dp offset, with a transparent gap) has to be a shadow with spread, which fills the gap with an opaque colour, or an extra node; and a ring is cut by `clip_children` of an ancestor (`tre:docs/guide/painting.md`, strokes inside, shadows with spread). The tess-shell ring today is a 2 px spread with no offset.
+`stroke_color` and `stroke_width` draw inside the border box, so the focus ring of [[Focus Ring]] (3 dp wide, 2 dp offset, with a transparent gap) has to be a shadow with spread, which fills the gap with an opaque color, or an extra node; and a ring is cut by `clip_children` of an ancestor (`tre:docs/guide/painting.md`, strokes inside, shadows with spread). The tess-shell ring today is a 2 px spread with no offset.
 
 ## Request
 
-An `outline` property on any node: width, offset (may be negative for the inward variant) and colour, drawn outside the border box and following the corner radius plus the offset, with a transparent gap. The outline does not affect layout or hit testing, and its paint is not clipped by `clip_children` of the node itself (the clip of an ancestor still applies, so the toolkit keeps scroll padding for the ring).
+An `outline` property on any node: width, offset (may be negative for the inward variant) and color, drawn outside the border box and following the corner radius plus the offset, with a transparent gap. The outline does not affect layout or hit testing, and its paint is not clipped by `clip_children` of the node itself (the clip of an ancestor still applies, so the toolkit keeps scroll padding for the ring).
 
 ## Acceptance
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, list, density]
-related: ["[[List]]", "[[Tree Node]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Typography]]", "[[Iconography]]", "[[Shape]]", "[[Elevation]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0009 State layer percentages]]", "[[Deviations from MD3]]"]
+related: ["[[List]]", "[[Tree Node]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[State Layers]]", "[[Focus Ring]]", "[[Typography]]", "[[Iconography]]", "[[Shape]]", "[[Elevation]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0009 State layer percentages]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0009 State layer percentages]]"]
 ---
 
@@ -62,7 +62,7 @@ State layer role `on_surface`; percentages from [[ADR-0009 State layer percentag
 
 ## Tokens used
 
-[[Colour Roles]] (`surface`, `on_surface`, `on_surface_variant`, `secondary_container`, `on_secondary_container`, `outline_variant`), [[Typography]], [[Shape]] (container shape `none`; a selected or hovered row in a card list may use `small` 8 dp), [[Spacing and Density]], [[Iconography]].
+[[Color Roles]] (`surface`, `on_surface`, `on_surface_variant`, `secondary_container`, `on_secondary_container`, `outline_variant`), [[Typography]], [[Shape]] (container shape `none`; a selected or hovered row in a card list may use `small` 8 dp), [[Spacing and Density]], [[Iconography]].
 
 ## Sizing and density
 
@@ -81,7 +81,7 @@ Heights follow the binding density table for the single-line case ([[ADR-0002 De
 | Leading image size | 56 dp | 48 dp | 40 dp | 56 by 56 dp |
 | Trailing icon size | 24 dp | 20 dp | 20 dp | 24 dp |
 
-The line-height rows give 24 + 20 = 44 for two lines at `default`; with 16 dp padding the height is 60 dp. The three-line height is fixed by the table whether the third line is an overline or a second supporting line (the content is centred in the row). A trailing control or icon button (container 40, 32, 28 dp) fits inside the row at its density; an avatar or image larger than the row content height is not allowed (the row grows to the next line count). The pointer target is the whole row, at least 24 dp tall at every density ([[ADR-0002 Desktop density levels and target sizes]]).
+The line-height rows give 24 + 20 = 44 for two lines at `default`; with 16 dp padding the height is 60 dp. The three-line height is fixed by the table whether the third line is an overline or a second supporting line (the content is centered in the row). A trailing control or icon button (container 40, 32, 28 dp) fits inside the row at its density; an avatar or image larger than the row content height is not allowed (the row grows to the next line count). The pointer target is the whole row, at least 24 dp tall at every density ([[ADR-0002 Desktop density levels and target sizes]]).
 
 ## Dimensions and defaults
 
@@ -116,17 +116,17 @@ Heights are the binding density table for one line and the derived rule of [[Lis
 
 - Leading and trailing parts do not shrink. The text column takes the remaining width with a minimum width of 0.
 - Headline: one line, ellipsis when cut. Supporting text: one line (two in a three-line item with two supporting lines), ellipsis when cut. Overline: one line.
-- Vertical alignment: leading and trailing parts are centred on the row in one- and two-line items; in a three-line item they align to the top of the text column (MD3 behaviour, #needs-verification).
+- Vertical alignment: leading and trailing parts are centered on the row in one- and two-line items; in a three-line item they align to the top of the text column (MD3 behavior, #needs-verification).
 - A divider is inset by the row horizontal padding on both sides (MD3: 16 dp inset at both ends) and is 1 dp thick in `outline_variant`.
 - A row never widens its list: its content truncates; the list scrolls only vertically for long lists ([[List]], [[Scrollbar and Scroll Container]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: press or click activates the row (or selects it when selectable); hover and press show state layers.
 - Keyboard: focus and keys are handled by the [[List]]; Enter activates the focused row, Space selects it.
 - Touch: 48 dp rows in touch contexts; swipe actions are not applicable on desktop and are not specified.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The row has no tooltip. A truncated headline or supporting text shows a tooltip on that text element ([[ADR-0004 Tooltip rule]]); the trailing icon button carries its own label tooltip ([[Icon Button]]). The row itself never carries one.
 
@@ -159,7 +159,7 @@ One line, no leading, no trailing, no divider, not selectable, `default` density
 - [ ] AC-LSI-07: Contrast script. Headline and supporting text reach 4.5 to 1 on the row container and on `secondary_container` in light and dark baseline schemes; icons 3 to 1.
 - [ ] AC-LSI-08: Scripted input. A disabled row ignores click, Enter and Space, shows content at opacity 0.38 and is not a focus stop.
 - [ ] AC-LSI-09: AT tree assertion. Role is `listitem` in a plain list and `option` in a selectable one; name equals headline; description equals supporting text; `aria-selected` exists only in a selectable list.
-- [ ] AC-LSI-10: Geometry check. A divider is 1 dp thick, colour `outline_variant`, inset by the row horizontal padding on both ends.
+- [ ] AC-LSI-10: Geometry check. A divider is 1 dp thick, color `outline_variant`, inset by the row horizontal padding on both ends.
 - [ ] AC-LSI-11: Scripted input. Hovering the row away from a truncated headline shows no tooltip; hovering a truncated headline for 500 ms shows its full text; no tooltip key is set on the row.
 
 ## Status in code
@@ -183,9 +183,9 @@ One line, no leading, no trailing, no divider, not selectable, `default` density
 
 ## Sources
 
-- Material Web list item tokens, https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-list.scss (read 2026-11-21): one, two, three line heights 56, 72, 88 dp; leading and trailing space 16 dp; leading icon 24 dp; avatar 40 dp; image 56 by 56 dp; container shape none; container colour `surface`; label `body-large`, supporting `body-medium`, trailing supporting text and overline `label-small`; disabled label opacity 0.3, icons 0.38; dragged elevation level4; divider leading and trailing space 16 dp.
+- Material Web list item tokens, https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-list.scss (read 2026-11-21): one, two, three line heights 56, 72, 88 dp; leading and trailing space 16 dp; leading icon 24 dp; avatar 40 dp; image 56 by 56 dp; container shape none; container color `surface`; label `body-large`, supporting `body-medium`, trailing supporting text and overline `label-small`; disabled label opacity 0.3, icons 0.38; dragged elevation level4; divider leading and trailing space 16 dp.
 - Layout (gap 16 px, padding top and bottom 12 px from `top-space`, `bottom-space` in `tokens/_md-comp-list-item.scss`): https://github.com/material-components/material-web/blob/main/list/internal/listitem/_list-item.scss and https://github.com/material-components/material-web/blob/main/tokens/_md-comp-list-item.scss.
-- Divider thickness 1 px, colour `outline-variant`: https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-divider.scss.
+- Divider thickness 1 px, color `outline-variant`: https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-divider.scss.
 - State layer values in the Material Web tokens (hover 0.08, focus 0.12, pressed 0.12, dragged 0.16): https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-state.scss; Tesserae uses [[ADR-0009 State layer percentages]].
 - WAI-ARIA listbox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/.
 - Code: `tess-ui:src/tess_ui/views/ListItem_View.tdl`, `ListItem_Stylesheet.tdl` (origin/main c7117cb); `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl`.

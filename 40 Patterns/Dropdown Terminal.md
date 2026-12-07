@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-04
 updated: 2026-12-04
 tags: [pattern, shell, terminal, layer, keyboard]
-related: ["[[Terminal]]", "[[Layer Window]]", "[[Frame]]", "[[Text Selection]]", "[[Scrollbar and Scroll Container]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[14 Accessibility Basics]]", "[[Motion]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[ADR-0018 Terminal escape chord]]", "[[ADR-0021 Shortcut Mode reveals a hidden Bar]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0031 Platform scope, Linux only until the frameworks are stable]]"]
+related: ["[[Terminal]]", "[[Layer Window]]", "[[Frame]]", "[[Text Selection]]", "[[Scrollbar and Scroll Container]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[14 Accessibility Basics]]", "[[Motion]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[ADR-0018 Terminal escape chord]]", "[[ADR-0021 Shortcut Mode reveals a hidden Bar]]", "[[ADR-0027 Shell popup and tooltip fade]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0031 Platform scope, Linux only until the frameworks are stable]]"]
 depends_on: ["[[Terminal]]", "[[Layer Window]]"]
 ---
 
@@ -52,7 +52,7 @@ One quick shell reachable from anywhere with one key, with fixed rules for size,
 - Text, palette and focus ring are those of [[Terminal]]. The panel overlaps the desktop and windows, and moves nothing.
 - Edge margin 8 dp applies to popups, not to this panel: it touches the top and side edges of the output.
 
-## Behaviour
+## Behavior
 
 - Show: the toggle key fades the panel in over 200 ms ([[ADR-0027 Shell popup and tooltip fade]]); no slide, the panel is placed at once and only its opacity changes. With reduced motion it appears instantly ([[Motion]]).
 - Hide: the toggle key hides it (fade 200 ms, instant with reduced motion). Hiding keeps the shell process and the scrollback.
@@ -79,7 +79,7 @@ Toggle key (global); Ctrl+Shift+Escape (leave and hide); Ctrl+Shift+Up and Ctrl+
 
 - [ ] AC-DDT-1 (geometry check): on a 1920 by 1080 dp output with defaults, the shown panel is anchored at y 0, spans 1920 dp, and is 432 dp high; on a 360 dp high output it is 160 dp. Pass: rectangles equal within 1 dp.
 - [ ] AC-DDT-2 (geometry check): with a configured height of 95 percent of a 1080 dp output the panel is 972 dp (90 percent). Pass: height equals 972 dp.
-- [ ] AC-DDT-3 (pixel check): the panel background is the `surface` colour at alpha 1.0 and the bottom border is 1 dp of `outline_variant`; no title bar exists. Pass: sampled pixels equal the role values.
+- [ ] AC-DDT-3 (pixel check): the panel background is the `surface` color at alpha 1.0 and the bottom border is 1 dp of `outline_variant`; no title bar exists. Pass: sampled pixels equal the role values.
 - [ ] AC-DDT-4 (scripted input): Ctrl+Shift+Down then Ctrl+Shift+Up changes the height by 5 percent of the output each press (54 dp at 1080), clamped at 160 dp and 90 percent; dragging the bottom border gives the same clamping. Pass: heights equal.
 - [ ] AC-DDT-5 (scripted input): pressing the toggle key from another window shows the panel with focus in the terminal; pressing it again hides it and the previously focused window has focus. Pass: focus owner after each press equals.
 - [ ] AC-DDT-6 (pixel check): at 100 ms after the show key the panel opacity is between 0.2 and 0.8, at 200 ms plus one frame it is 1.0, and its position never changes (no slide); with reduced motion opacity is 1.0 at the first frame. Pass: sampled opacity and position equal.

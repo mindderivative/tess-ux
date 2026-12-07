@@ -72,7 +72,7 @@ Six tooltip cards repeat one literal block, and five of the six triggers are `GR
 |---|---|---|---|---|---|---|
 | TSH-020 | P1 | OQ-23 closed 2026-11-22: the owner adopted the MD3 state layers for the shell. The shell has no state layers; states change `Background`, `Border_Color` or `Opacity` (Toggle and Checkbox hovered 0.85, pressed 0.7; disabled 0.5 on all widgets) Update (2026-11-22, tess-shell audit against main, schema 1.30): state layers implemented; the 15, 105 and 150 ms fades wait for tre 0.6.12; OQ-23 is closed (the owner adopted the state layers on 2026-11-22). | AC-STL-1, AC-STL-2, AC-STL-3, AC-STL-5, AC-C09-1, AC-C09-2, AC-C09-4 | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl:43-83,121-123` | Owner decides adopt or declare a deviation; do not fix until then | [[State Layers]], [[ADR-0009 State layer percentages]] |
 | TSH-022 | P1 | OQ-23 closed (adopted). Toggle gets the generic focus ring; hover and pressed are opacity, not state layers Update (2026-11-22, tess-shell audit against main, schema 1.30): as TSH-020 (Toggle hover and pressed layers); fades wait for tre 0.6.12. | AC-MOD-TGL-4 | `tess-shell:src/tess_shell/shipped/Toggle/Toggle_Module.tdl`, `Stylesheets/Default_Stylesheet.tdl:57` | Follow TSH-020 | [[Toggle]] |
-| TSH-023 | P2 | Status: in tess-shell PR 152. Task Item minimised shows as opacity 0.5 only, the disabled look | AC-MOD-TIT-7 | `tess-shell:src/tess_shell/shipped/Task_Item/Task_Item_Style.tdl` | Use an icon or text state cue, not the disabled opacity | [[Task Item]] |
+| TSH-023 | P2 | Status: in tess-shell PR 152. Task Item minimized shows as opacity 0.5 only, the disabled look | AC-MOD-TIT-7 | `tess-shell:src/tess_shell/shipped/Task_Item/Task_Item_Style.tdl` | Use an icon or text state cue, not the disabled opacity | [[Task Item]] |
 
 ### Density and sizes
 
@@ -85,28 +85,28 @@ Six tooltip cards repeat one literal block, and five of the six triggers are `GR
 
 | ID | Severity | Finding | Failing ACs | Evidence | Suggested fix | Spec note |
 |---|---|---|---|---|---|---|
-| TSH-042 | P1 | Status: in tess-shell PR 148. No contrast script over the shipped themes exists | AC-COL-3, AC-COL-4, AC-LNC-15, AC-LNC-17 | `tess-shell:docs/design/60 Quality/Accessibility.md` (rule 9 asks for it) | Add a script that checks every role pair in the three modes | [[Colour Roles]], [[Launcher]] |
-| TSH-043 | P1 | Status: in tess-shell PR 148. The token `accent` on `surface` measures 4.38 Dark and 3.82 Light, below the 4.5 text requirement; no shipped file uses `accent` as text (`shipped/`), so it is a token finding. The specification now says accent is never text ([[ADR-0025 Shell outline and high contrast status colours, accent never text]], AC-COL-12); the contrast tool lists the token as a known violation | AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:22` | Keep `accent` to non-text uses or darken the token; lint text uses | [[Colour Roles]] |
-| TSH-090 | P1 | Status: in tess-shell PR 148. Dark `outline` `#55657A` on `surface_raised` measures 2.69 to 1 (Button border, card edge; needs 3 to 1); the specification raises it to `#5F7188` (3.61 on `surface`, 3.21 on `surface_raised`) | AC-COL-4, AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Set Dark `Color.Outline` to `#5F7188` | [[Colour Roles]] |
-| TSH-091 | P1 | Status: in tess-shell PR 148. High_Contrast on a Light scheme leaves `error`, `warning` and `success` at their Light values, which measure 3.21, 3.54 and 3.27 to 1 on the black High_Contrast surface (needs 4.5, 7 at the high level); the specification sets explicit High_Contrast values `#F2958C`, `#E6BB6A`, `#8CCB9A` (9.45, 11.68, 11.12 on black) | AC-COL-4, AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` (High_Contrast block) | Add the three High_Contrast colours | [[Colour Roles]] |
+| TSH-042 | P1 | Status: in tess-shell PR 148. No contrast script over the shipped themes exists | AC-COL-3, AC-COL-4, AC-LNC-15, AC-LNC-17 | `tess-shell:docs/design/60 Quality/Accessibility.md` (rule 9 asks for it) | Add a script that checks every role pair in the three modes | [[Color Roles]], [[Launcher]] |
+| TSH-043 | P1 | Status: in tess-shell PR 148. The token `accent` on `surface` measures 4.38 Dark and 3.82 Light, below the 4.5 text requirement; no shipped file uses `accent` as text (`shipped/`), so it is a token finding. The specification now says accent is never text ([[ADR-0025 Shell outline and high contrast status colors, accent never text]], AC-COL-12); the contrast tool lists the token as a known violation | AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl:22` | Keep `accent` to non-text uses or darken the token; lint text uses | [[Color Roles]] |
+| TSH-090 | P1 | Status: in tess-shell PR 148. Dark `outline` `#55657A` on `surface_raised` measures 2.69 to 1 (Button border, card edge; needs 3 to 1); the specification raises it to `#5F7188` (3.61 on `surface`, 3.21 on `surface_raised`) | AC-COL-4, AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Set Dark `Color.Outline` to `#5F7188` | [[Color Roles]] |
+| TSH-091 | P1 | Status: in tess-shell PR 148. High_Contrast on a Light scheme leaves `error`, `warning` and `success` at their Light values, which measure 3.21, 3.54 and 3.27 to 1 on the black High_Contrast surface (needs 4.5, 7 at the high level); the specification sets explicit High_Contrast values `#F2958C`, `#E6BB6A`, `#8CCB9A` (9.45, 11.68, 11.12 on black) | AC-COL-4, AC-COL-3 | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` (High_Contrast block) | Add the three High_Contrast colors | [[Color Roles]] |
 
 ### Surfaces not built
 
 | ID | Severity | Finding | Failing ACs | Evidence | Suggested fix | Spec note |
 |---|---|---|---|---|---|---|
-| TSH-051 | P1 | Not built, no demand (decision of bot:Orchestrator, 2026-11-22): Bar `Input_Region` and `Exclusive_Zone` are not built (the shell's `reserve` true or false covers the common case and the specification gives the two keys no behaviour beyond the key, so they stay as not-built keys in AC-BAR-17; the rest of TSH-051 is fixed by PR 131; the shell guide still lists both as not built for a Bar, and Panel has `Input_Region`) | AC-BAR-4, AC-BAR-17 | `tess-shell:src/tess_shell/schema/docs.py` | Build `Exclusive_Zone` and `Input_Region` for the Bar | [[Bar]] |
+| TSH-051 | P1 | Not built, no demand (decision of bot:Orchestrator, 2026-11-22): Bar `Input_Region` and `Exclusive_Zone` are not built (the shell's `reserve` true or false covers the common case and the specification gives the two keys no behavior beyond the key, so they stay as not-built keys in AC-BAR-17; the rest of TSH-051 is fixed by PR 131; the shell guide still lists both as not built for a Bar, and Panel has `Input_Region`) | AC-BAR-4, AC-BAR-17 | `tess-shell:src/tess_shell/schema/docs.py` | Build `Exclusive_Zone` and `Input_Region` for the Bar | [[Bar]] |
 | TSH-053 | P1 | Bar and Popup `Animation` not built (no popup show and hide animation) | AC-BAR-17, AC-AHD-13 | `tess-shell:src/tess_shell/schema/docs.py:278,330` | Build `Animation` with the motion tokens and reduced motion | [[Bar]], [[Popup]] |
 | TSH-054 | P1 | OQ-23 closed (adopted); the level model follows. Frame `Elevation`, `Shadows`, `Shadow_Bleed` not built; one shadow list scaled by percent Update (2026-11-22, tess-shell audit against main, schema 1.30): Frame shadow in the ring shader and Elevation levels 1 to 5 implemented; the path build waits for tre 0.6.12. Update: the Frame path variant has its shadow since tess-shell PR 177 (reported, not re-checked). | AC-FRM2-11, AC-PNL-5, AC-ELV-3 | `tess-shell:src/tess_shell/binder/shadow.py`, `schema/docs.py:339-340` | After OQ-23, build the keys | [[Frame]], [[Panel and Surface]], [[Elevation]] |
 | TSH-055 | P2 | Status: partly done: Bar and Panel `Padding` built in tess-shell PR 156 (AC-BAR-22). Still not built: Panel `Exclusive_Zone`, Bar `Text_Rotation`; `Class` is won't do until specified; `Margin` is `Inset`, not a new key | AC-BAR-17, AC-PNL-4 | `tess-shell:src/tess_shell/schema/docs.py:203,275-276,307-310` | Build `Padding` and `Class` first | [[Panel and Surface]], [[Bar]] |
-| TSH-056 | P2 | Status: not started (tess-shell starts it now). Peek handle colour is a literal; handle nodes not exposed; single trigger only | AC-PEK-14, AC-PEK-16, AC-PEK-18 | `tess-shell:src/tess_shell/surfaces/frame.py` (`_handle_colour`), `surfaces/handle.py` | Colour from a role; expose the handle as a named control | [[Peek]], [[Dock]] |
+| TSH-056 | P2 | Status: not started (tess-shell starts it now). Peek handle color is a literal; handle nodes not exposed; single trigger only | AC-PEK-14, AC-PEK-16, AC-PEK-18 | `tess-shell:src/tess_shell/surfaces/frame.py` (`_handle_colour`), `surfaces/handle.py` | Color from a role; expose the handle as a named control | [[Peek]], [[Dock]] |
 | TSH-057 | P2 | The Launcher is a Panel with an output-sized catcher since M7k, so it no longer takes the popup grab. Ordinary focused Popups still use the PopupWindow grab, which steals the keyboard on KWin: popups that need keyboard input fault there. Popup Escape closed by the shell is not verified on KWin | AC-POP-1, AC-POP-6, AC-POP-7 | `tess-shell:src/tess_shell/surfaces/popup.py` (`_key`) | Run the hand checks on KWin for a keyboard Popup and record | [[Popup]] |
 
 ### Theming
 
 | ID | Severity | Finding | Failing ACs | Evidence | Suggested fix | Spec note |
 |---|---|---|---|---|---|---|
-| TSH-061 | P1 | No persistent user override of the scheme; first-frame behaviour with a slow portal not tested | AC-TH-4, AC-TH-5, AC-TH-7 | `tess-shell:src/tess_shell/services/portal.py`, `appearance.py` | Add a settings key for the override | [[Theme Following the System]] |
-| TSH-064 | P2 | The tooltip cards use tokens (`$color.surface_raised`), not hex fallbacks; `Corner_Radius: 8` and `Elevation: 20%` are repeated literals outside the theme Update (2026-11-22, tess-shell audit against main, schema 1.30): partly done (tess-shell audit). | AC-TIP-13 | the six tooltip files | Resolved by TSH-004 | [[Colour Roles]] |
+| TSH-061 | P1 | No persistent user override of the scheme; first-frame behavior with a slow portal not tested | AC-TH-4, AC-TH-5, AC-TH-7 | `tess-shell:src/tess_shell/services/portal.py`, `appearance.py` | Add a settings key for the override | [[Theme Following the System]] |
+| TSH-064 | P2 | The tooltip cards use tokens (`$color.surface_raised`), not hex fallbacks; `Corner_Radius: 8` and `Elevation: 20%` are repeated literals outside the theme Update (2026-11-22, tess-shell audit against main, schema 1.30): partly done (tess-shell audit). | AC-TIP-13 | the six tooltip files | Resolved by TSH-004 | [[Color Roles]] |
 
 ### Accessibility roles
 
@@ -114,7 +114,7 @@ Six tooltip cards repeat one literal block, and five of the six triggers are `GR
 |---|---|---|---|---|---|---|
 | TSH-070 | P1 | held: Orca is not installed on the owner's machine, so this is a hand check. Launcher, announcements and `active_descendant` for the Launcher list are untested | AC-MOD-APP-1, AC-LNC-20 | `tess-shell:docs/design/60 Quality/Accessibility.md`, `docs/design/00 Home/Hand Checks.md` | Run the hand checks when Orca is available | [[Accessibility Tree]], [[Launcher]] |
 | TSH-072 | P2 | Status: not started. There is no Accordion module; Expander is the module. It has no header and no keys of its own, and the controlling Button carries `expanded` | AC-ACC-09 | `tess-shell:src/tess_shell/shipped/Expander/Expander_Module.tdl` | Document the pairing of Expander and Button | [[Expander]] |
-| TSH-073 | P2 | Status: in tess-shell PR 152. Tray attention shows an AttentionIcon cue when the app sends one; otherwise it is colour plus border only | AC-MOD-TRI-7 | `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Style.tdl` | Add a shape cue for items without an AttentionIcon | [[Tray Item]] |
+| TSH-073 | P2 | Status: in tess-shell PR 152. Tray attention shows an AttentionIcon cue when the app sends one; otherwise it is color plus border only | AC-MOD-TRI-7 | `tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Style.tdl` | Add a shape cue for items without an AttentionIcon | [[Tray Item]] |
 
 ### Blocks not built
 
@@ -183,7 +183,7 @@ The owner does not run `main` and skipped these checks (tess-shell's list, repor
 | Launcher scrollbars | [[Launcher]], [[Scrollbar and Scroll Container]] |
 | State layers | [[State Layers]] |
 | Frame shadow | [[Frame]], [[Elevation]] |
-| Minimised cue and tray attention dot | [[Task Item]], [[Tray Item]] |
+| Minimized cue and tray attention dot | [[Task Item]], [[Tray Item]] |
 | Icon sizes 24, 20, 20 | [[Iconography]] |
 | Bar and Panel `Padding` | [[Bar]], [[Panel and Surface]] |
 | Bar `Animation` FADE and NONE | [[Bar]], [[Auto Hide]] |
@@ -211,7 +211,7 @@ These rows wait on a decision or a hook, not on shell work; each carries `held: 
 
 | ID | Finding | Reason |
 |---|---|---|
-| TSH-052 | Bar `Meld` and `Attach_To` not built; Frame `Meld` not built | Won't do (decision of bot:Orchestrator under its UX-vault delegation, 2026-11-22): a Bar in the Frame is a Frame strip (a thick edge with peek and hide); [[Frame]] AC-FRM2-11 and [[Bar]] AC-BAR-17 list `Meld` and `Attach_To` as intentionally not built and the Bar specification gives them no behaviour; the 'not built' wording of AC-BAR-17 stays. |
+| TSH-052 | Bar `Meld` and `Attach_To` not built; Frame `Meld` not built | Won't do (decision of bot:Orchestrator under its UX-vault delegation, 2026-11-22): a Bar in the Frame is a Frame strip (a thick edge with peek and hide); [[Frame]] AC-FRM2-11 and [[Bar]] AC-BAR-17 list `Meld` and `Attach_To` as intentionally not built and the Bar specification gives them no behavior; the 'not built' wording of AC-BAR-17 stays. |
 | TSH-083 | Rectangle block offers no `Hit_Shape` | The [[Rectangle Block]] specification does not offer `Hit_Shape` (it belongs to [[Path Block]]); a Rectangle that must let clicks through is a transparent box. The row was wrong and its AC citation (AC-BLK-RCT-5, a tree assertion) did not test it. |
 
 ## Engine hooks needed
@@ -250,7 +250,7 @@ Counts come from the prose of each `Status in code` row, not from a run. "Meets"
 | [[Peek]] | the built keys (owner KWin check 2026-11-08) | AC-PEK-14, 16, 18 | AC-PEK-3, 17 |
 | [[State Layers]] | none | AC-STL-1, 2, 3, 5 | none |
 | [[Focus Ring]] | none | AC-FOC-1, 2 | none |
-| [[Colour Roles]] | AC-COL-7 | AC-COL-3, 4 | none |
+| [[Color Roles]] | AC-COL-7 | AC-COL-3, 4 | none |
 | [[Keyboard Navigation]] | AC-KBN-1, 5, 7, 17 | AC-KBN-2, 3 | none |
 
 ## Questions for the tess-shell bot

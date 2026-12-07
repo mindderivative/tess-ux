@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, selection, input, chip]
-related: ["[[Button]]", "[[Icon Button]]", "[[Checkbox]]", "[[Radio Button]]", "[[Segmented Button]]", "[[Text Field]]", "[[Tooltip]]", "[[Form Row]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Colour Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Button]]"]
+related: ["[[Button]]", "[[Icon Button]]", "[[Checkbox]]", "[[Radio Button]]", "[[Segmented Button]]", "[[Text Field]]", "[[Tooltip]]", "[[Form Row]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Color Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Button]]"]
 ---
 
 # Chip
@@ -17,7 +17,7 @@ depends_on: ["[[Colour Roles]]", "[[Spacing and Density]]", "[[State Layers]]", 
 
 ## Purpose
 
-Show a small, labelled item the user can act on without leaving the context: run a quick action, narrow a list, review and remove entered tags, or accept a suggestion.
+Show a small, labeled item the user can act on without leaving the context: run a quick action, narrow a list, review and remove entered tags, or accept a suggestion.
 
 ## When to use and not
 
@@ -48,7 +48,7 @@ A chip group (`ChipGroup`) holds chips of one kind: assist and suggestion (`none
 
 ## States
 
-State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). The layer colour is the label colour of the state. Colours from the Material Web chip tokens ([assist](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-assist-chip.scss), [filter](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filter-chip.scss), [input](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-input-chip.scss), [suggestion](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-suggestion-chip.scss)):
+State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). The layer color is the label color of the state. Colors from the Material Web chip tokens ([assist](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-assist-chip.scss), [filter](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filter-chip.scss), [input](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-input-chip.scss), [suggestion](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-suggestion-chip.scss)):
 
 | State | Container | Outline | Label | Icon |
 |---|---|---|---|---|
@@ -63,11 +63,11 @@ State layer percentages come from [[State Layers]] ([[ADR-0009 State layer perce
 | Disabled | `on_surface` at 12 percent if selected, else none | 1 dp `on_surface` at 12 percent | `on_surface` at 38 percent | `on_surface` at 38 percent |
 | Keyboard focus | as the state | as the state | as the state | focus ring 3 dp, offset 2 dp, role `secondary` |
 
-The suggestion label colour is the value of the latest token set; the v0_192 set was not compared #needs-verification. Selection is never shown by colour alone: a selected filter chip shows the check and loses its outline ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+The suggestion label color is the value of the latest token set; the v0_192 set was not compared #needs-verification. Selection is never shown by color alone: a selected filter chip shows the check and loses its outline ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
 
 ## Tokens used
 
-[[Colour Roles]] (roles above), [[Typography]] (`label_large` for the label, `label_medium` for avatar letters), [[Shape]] (container `small` 8 dp, avatar and close `corner-full`), [[Elevation]] (level 1 for elevated), [[Motion]] (colour fade `short3` 150 ms), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]] (roles above), [[Typography]] (`label_large` for the label, `label_medium` for avatar letters), [[Shape]] (container `small` 8 dp, avatar and close `corner-full`), [[Elevation]] (level 1 for elevated), [[Motion]] (color fade `short3` 150 ms), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -83,7 +83,7 @@ Rule ([[ADR-0029 Desktop density and type scale]]): container height is 32 dp at
 
 The compact and dense rows are Tesserae design choices #needs-verification-as-design-choice.
 
-- Pointer target: the whole container, at least 24 by 24 dp at every level ([WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)). In a touch context the hit area is 48 dp high, centred, without overlapping a neighbouring chip's hit area.
+- Pointer target: the whole container, at least 24 by 24 dp at every level ([WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)). In a touch context the hit area is 48 dp high, centered, without overlapping a neighboring chip's hit area.
 - The close button of an input chip has its own hit area: at least 24 dp wide and the full container height, inside the container; the painted icon is smaller than the hit area. The label's hit area ends where the close hit area begins.
 
 ## Dimensions and defaults
@@ -118,11 +118,11 @@ Container, icon, avatar, outline and shape come from the Material Web chip token
 ## Layout and overflow
 
 - The label is one line. A chip is as wide as its parts, with a maximum width of 256 dp; a longer label truncates with an ellipsis at the end ([[10 Layout Overflow and Scrolling]]) and the full label appears in the chip's tooltip.
-- The icon, avatar and close button keep their size and are vertically centred in the container; the label text is centred by its line box (AC-DEN-9 in [[Spacing and Density]]).
+- The icon, avatar and close button keep their size and are vertically centered in the container; the label text is centered by its line box (AC-DEN-9 in [[Spacing and Density]]).
 - A chip group wraps onto new rows; the row gap equals the chip gap. A group never scrolls sideways (a horizontally scrolling group is a separate request) and a chip that is wider than the group truncates its label to the group width.
 - In `input` mode the entry field follows the last chip in the same wrapping flow and takes at least 96 dp.
 
-## Behaviour
+## Behavior
 
 - Pointer: press shows the pressed layer; release inside the chip runs the action once (assist, suggestion), toggles the selection once (filter) or does the input chip's primary action (usually edit or select); leaving before release cancels. A press on the close button of an input chip removes the chip and does not press the chip.
 - Keyboard, one chip: Space and Enter activate the focused chip (a filter chip toggles). Delete or Backspace on a focused input chip removes it. Tesserae rule: Material Web gives no key for removal #needs-verification.
@@ -136,7 +136,7 @@ Container, icon, avatar, outline and shape come from the Material Web chip token
 - Touch: tap on the 48 dp hit area acts like a press.
 - Events: assist and suggestion fire one action event per activation; filter fires one change event per toggle; input fires one removal event per removal and one add event per addition; setting the selection from code raises no event.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Per [[ADR-0004 Tooltip rule]] the tooltip belongs to the control, never to the group.
 
@@ -147,7 +147,7 @@ Per [[ADR-0004 Tooltip rule]] the tooltip belongs to the control, never to the g
 
 ## Motion
 
-Colour and background fade `short3` 150 ms (tess-ui `Chip_Stylesheet.tdl`: `Transition { Background: 150 }`); elevation changes `short4` 200 ms ([[Motion]]). Reduced motion: state changes in one frame ([[14 Accessibility Basics]]).
+Color and background fade `short3` 150 ms (tess-ui `Chip_Stylesheet.tdl`: `Transition { Background: 150 }`); elevation changes `short4` 200 ms ([[Motion]]). Reduced motion: state changes in one frame ([[14 Accessibility Basics]]).
 
 ## Accessibility
 
@@ -171,7 +171,7 @@ Assist variant; outlined (not elevated); density from the container; no icon, no
 - [ ] AC-CHP-1 (token test): container height is 32, 28 and 24 dp, corner 8 dp, outline 1 dp (0 dp selected), icon 18, 16 and 14 dp, avatar 24, 20 and 18 dp, label `label_large`, `label_large`, `title_dense` at the three levels. Pass: all values equal.
 - [ ] AC-CHP-2 (geometry check): padding (16, 12, 8 dp without leading part; 8, 8, 4 dp beside icon, avatar or close), gap between parts (8, 8, 4 dp) and gap between chips (8, 8, 4 dp) at the three levels at scale 1.0 and 2.0. Pass: equal to the dp.
 - [ ] AC-CHP-3 (geometry check): the hit area of every chip is at least 24 by 24 dp at every level; the close button's hit area is at least 24 dp wide and the full container height; in a touch context the chip's hit area is at least 48 dp high; close and label hit areas do not overlap. Pass: measured bounds at or above the limits.
-- [ ] AC-CHP-4 (token test): colours per the States table for the four variants, selected and unselected, and elevated: container, outline width and colour, label, icon, layer opacities 0.08, 0.10, 0.10, disabled label 0.38 and disabled outline 0.12. Pass: values equal.
+- [ ] AC-CHP-4 (token test): colors per the States table for the four variants, selected and unselected, and elevated: container, outline width and color, label, icon, layer opacities 0.08, 0.10, 0.10, disabled label 0.38 and disabled outline 0.12. Pass: values equal.
 - [ ] AC-CHP-5 (scripted input): Space and Enter on a focused assist chip fire one action event; on a filter chip they toggle once and fire one change event; on a disabled chip nothing fires and Tab skips it. Pass: counts and state equal.
 - [ ] AC-CHP-6 (scripted input): in a group of four chips with the second disabled: one Tab stop; Right moves 1 to 3; Left moves back; Home and End go to the first and last enabled chip; no wrap at the ends. Pass: the focused chip equals the expected chip each time.
 - [ ] AC-CHP-7 (scripted input): in `single` mode, moving focus with the arrows chooses the focused chip and unchooses the previous; in `multiple` mode the arrows change focus only and Space toggles. Pass: selection list equals the expected list.
@@ -181,7 +181,7 @@ Assist variant; outlined (not elevated); density from the container; no icon, no
 - [ ] AC-CHP-11 (geometry check): a label wider than 256 dp truncates with an ellipsis and the chip is 256 dp wide; the icon and close button stay inside the container; a group wider than its parent wraps to new rows. Pass: widths and wrap rows equal.
 - [ ] AC-CHP-12 (scripted input): hover the chip 600 ms: exactly its own tooltip (full label when truncated) is visible, no group tooltip; hover the close button: only its tooltip; a press dismisses it. Pass: visible tooltip count and owner equal.
 - [ ] AC-CHP-13 (pixel check): a selected filter chip shows the check in place of the leading icon and has no outline pixels; an unselected one shows a 1 dp outline. Pass: check mask inside the 18 dp icon box; outline pixel counts equal.
-- [ ] AC-CHP-14 (scripted input): with reduced motion on, a selection change completes in one frame. Pass: container fill at its final colour in the first frame after the event.
+- [ ] AC-CHP-14 (scripted input): with reduced motion on, a selection change completes in one frame. Pass: container fill at its final color in the first frame after the event.
 
 ## Status in code
 
@@ -197,14 +197,14 @@ Assist variant; outlined (not elevated); density from the container; no icon, no
 |---|---|---|
 | Container 28 dp at compact and 24 dp at dense (MD3 32 dp); icon 16 and 14 dp (MD3 18 dp); dense label `title_dense` 13/18 | desktop rows; 24 dp keeps the minimum target | [[ADR-0029 Desktop density and type scale]] |
 | Pointer target 24 dp minimum, 48 dp in touch contexts | WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
-| Focus and pressed layer 10 percent; focus ring 3 dp, offset 2 dp, role `secondary` instead of the outline colour change | foundation rule for all controls | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
+| Focus and pressed layer 10 percent; focus ring 3 dp, offset 2 dp, role `secondary` instead of the outline color change | foundation rule for all controls | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Delete or Backspace removes a focused input chip; the close button is not a keyboard stop | desktop keyboard-first use; fewer Tab stops | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 | Single-choice filter chips are `radio` with a `radiogroup`, arrows choose | APG radio group model | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 | Maximum width 256 dp with ellipsis and tooltip | overflow rule of chapter 10 | [[ADR-0004 Tooltip rule]] |
 
 ## Sources
 
-- Material Web chip tokens, latest: [assist](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-assist-chip.scss), [filter](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filter-chip.scss), [input](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-input-chip.scss), [suggestion](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-suggestion-chip.scss): container height 32 px, `corner-small`, icon 18 px, avatar 24 px, outline widths, label and icon colours, disabled opacities 0.38 and 0.12 (verified 2026-11-21).
+- Material Web chip tokens, latest: [assist](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-assist-chip.scss), [filter](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filter-chip.scss), [input](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-input-chip.scss), [suggestion](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-suggestion-chip.scss): container height 32 px, `corner-small`, icon 18 px, avatar 24 px, outline widths, label and icon colors, disabled opacities 0.38 and 0.12 (verified 2026-11-21).
 - [Material Web chip docs](https://github.com/material-components/material-web/blob/main/docs/components/chip.md) and [chip set internals](https://github.com/material-components/material-web/blob/main/chips/internal/chip-set.ts): chip set as toolbar, Left, Right, Home and End keys, soft-disabled, `aria-label` guidance; [`_shared.scss`](https://github.com/material-components/material-web/blob/main/chips/internal/_shared.scss): 48 px touch target (verified).
 - [Material Components Android Chip](https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md): min height 32 dp, min touch target 48 dp.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 1.4.1, 1.4.11, 2.5.8; [WAI-ARIA Authoring Practices radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).

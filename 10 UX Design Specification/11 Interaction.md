@@ -43,7 +43,7 @@ Evidence base: the config app key map (`tess-ui:apps/shell_config/README.md`, ta
 
 ## Global keyboard map
 
-Keys every Tesserae application MUST honour. A project may add keys; it MUST NOT bind these to anything else.
+Keys every Tesserae application MUST honor. A project may add keys; it MUST NOT bind these to anything else.
 
 | Key | Context | Result | Source |
 |---|---|---|---|
@@ -150,7 +150,7 @@ A group is a set of related items that are one Tab stop. Roving focus is the tec
 4. The desktop wins conflicts: a key the desktop already owns is not taken; the action is registered with no key and one warning is logged (`tess-shell:docs/guide/keyboard.md`, "The desktop wins").
 5. Within one scope no two actions share a key. When they do, both lose it and one warning names both (tess-shell rule), and a test of the shortcut table fails.
 6. The Tesserae shortcut vocabulary (design choice, from the config app): Ctrl+S save, Ctrl+Z undo, Ctrl+Y and Ctrl+Shift+Z redo, Ctrl+N new, F2 rename, F5 refresh or run check, Delete remove, Alt+Up and Alt+Down move an item, Ctrl+Shift+letter for application actions that have no common key. Other actions use the same keys with the same meaning in every Tesserae application #needs-verification-as-design-choice.
-7. Every shortcut is shown where its action is shown: in a menu item's shortcut text, and in the tooltip or accessible description of its control (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` puts the key in the label, for example "Add a child block (Ctrl+Shift+N)"; `shell-vault:40 Specifications/Integration/Global Shortcuts.md` shows keys in tooltips). Key names are written with `+` and capitalised: `Ctrl+Shift+N`.
+7. Every shortcut is shown where its action is shown: in a menu item's shortcut text, and in the tooltip or accessible description of its control (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` puts the key in the label, for example "Add a child block (Ctrl+Shift+N)"; `shell-vault:40 Specifications/Integration/Global Shortcuts.md` shows keys in tooltips). Key names are written with `+` and capitalized: `Ctrl+Shift+N`.
 8. Ctrl on Linux and Windows is Cmd on macOS #needs-verification-as-design-choice.
 9. Global shortcuts of the shell work while no shell surface has focus and are registered with the desktop's shortcut service, so the user changes them in System Settings; the file gives only a default (`tess-shell:docs/guide/keyboard.md`).
 10. Chords marked proposed in the global keyboard map (Alt+Shift+B, Alt+Shift+N, Ctrl+Shift+Escape) are defaults, not rules: before a project adopts one it checks it against the shell's shortcut map, the desktop's own keys and each application's map (rules 4 and 5 above and AC-INT-13) and records the result and any replacement chord ([[ADR-0018 Terminal escape chord]], [[ADR-0019 Banner and snackbar focus chords]]). A terminal block keeps one escape chord whatever the project chooses.
@@ -170,7 +170,7 @@ A group is a set of related items that are one Tab stop. Roving focus is the tec
 
 | Aspect | Hover | Keyboard focus |
 |---|---|---|
-| State layer | 8 percent of the content colour ([[State Layers]]) | 10 percent ([[ADR-0013 Focus and pressed state layer 10 percent]]) |
+| State layer | 8 percent of the content color ([[State Layers]]) | 10 percent ([[ADR-0013 Focus and pressed state layer 10 percent]]) |
 | Combined | focus wins: one layer shows, 10 percent, not 18 ([[State Layers]] AC-STL-4) | |
 | Ring | none | 3 dp, offset 2 dp, `secondary`, keyboard focus only ([[Focus Ring]]) |
 | Tooltip | after 500 ms, one at a time | immediately ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]) |
@@ -229,7 +229,7 @@ tre sets the pointer shape per node and descendants inherit it (`tre:docs/refere
 | Text | drag selects; double click a word; triple click a line | Shift+arrows, Ctrl+Shift+arrows by word, Ctrl+A |
 | Activation versus selection | double click or Enter activates (opens) | Enter activates; selection never opens |
 
-A selection is shown by `secondary_container` or the state layer of the component and by a non-colour cue (mark or position) ([[14 Accessibility Basics]] AC-A11Y-16). The chosen item and the focused item are separate; the focus ring marks focus ([[Tree]] AC-TRE-07).
+A selection is shown by `secondary_container` or the state layer of the component and by a non-color cue (mark or position) ([[14 Accessibility Basics]] AC-A11Y-16). The chosen item and the focused item are separate; the focus ring marks focus ([[Tree]] AC-TRE-07).
 
 ## Touch
 
@@ -349,7 +349,7 @@ Rows are test cases: a test drives the input in the given context and compares t
 - [ ] AC-INT-12 (scripted input): a single printable character typed in a focused list does not run an application action. Pass: the application shortcut table contains no entry without a modifier, or the entry has a documented off switch (WCAG 2.2 SC 2.1.4).
 - [ ] AC-INT-13 (token test): the shortcut table of the application (all keys registered by the view and the application) has no duplicate key within one scope and every entry has an action name. Pass: duplicates 0.
 - [ ] AC-INT-14 (scripted input): every shortcut in the table is shown in the tooltip or accessible description of its control, or in a menu item's shortcut text. Pass: strings are present for 100 percent of entries.
-- [ ] AC-INT-15 (scripted input): a key with Ctrl, Alt or Meta held never scrolls a scroll container and never navigates; Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V act in a focused text field. Pass: scroll offset unchanged, clipboard behaviour as expected.
+- [ ] AC-INT-15 (scripted input): a key with Ctrl, Alt or Meta held never scrolls a scroll container and never navigates; Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V act in a focused text field. Pass: scroll offset unchanged, clipboard behavior as expected.
 - [ ] AC-INT-16 (scripted input): pointer cancellation. Press on a button, move the pointer off it, release. Pass: handler calls 0 and the pressed layer is removed within one frame of the release.
 - [ ] AC-INT-17 (pixel check): hover and focus. A control under the pointer shows 8 percent of `on_surface`, the same control under keyboard focus shows 10 percent and the ring, and with both holding shows 10 percent. Pass: composited pixels within 1 per 8-bit channel.
 - [ ] AC-INT-18 (scripted input): disabled. A disabled control takes no focus (Tab skips it), a press on it runs 0 handlers including those of a clickable ancestor, and it shows `default` cursor. Pass: counts 0.
@@ -359,7 +359,7 @@ Rows are test cases: a test drives the input in the given context and compares t
 - [ ] AC-INT-22 (scripted input): drag. A press with a 3 dp move is a click; with a 5 dp move it starts a drag with cursor `grabbing`; Escape during the drag restores the origin with 0 drop calls; the same result is reachable by the documented key sequence. Pass: states and counts equal.
 - [ ] AC-INT-23 (scripted input): selection. In a multi-select list, click selects one, Ctrl+click toggles, Shift+click extends from the anchor, Space toggles, Shift+Down extends; arrows alone change no selection. Pass: the selected sets equal the expectation.
 - [ ] AC-INT-24 (scripted input): touch. A touch held 500 ms in place opens the context menu with no click on lift; moved 12 px it pans and opens nothing. Pass: events observed.
-- [ ] AC-INT-25 (review): every element note's Behaviour section states its keys, and every key is consistent with the global keyboard map. Pass: a reviewer finds zero contradictions; the Menu typeahead window is listed as an open conflict until aligned.
+- [ ] AC-INT-25 (review): every element note's Behavior section states its keys, and every key is consistent with the global keyboard map. Pass: a reviewer finds zero contradictions; the Menu typeahead window is listed as an open conflict until aligned.
 - [ ] AC-INT-26 (review): no action or information is available only on hover, only by double click, only by drag or only by a gesture. Pass: reviewer list empty for each documented view.
 - [ ] AC-INT-27 (review): each chord marked proposed in the global keyboard map has a recorded collision check (shell shortcut map, desktop keys, application map) with the result, or a recorded replacement chord; a terminal block has exactly one reserved escape chord that is not delivered to its program. Pass: record present for 3 of 3 chords; zero unrecorded collisions.
 

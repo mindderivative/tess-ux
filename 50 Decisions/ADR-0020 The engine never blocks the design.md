@@ -17,7 +17,7 @@ depends_on: []
 
 ## Context
 
-The audits found many criteria that tre cannot meet today because the engine hardcodes a visual value or lacks a hook: the scrollbar thumb size and colour, focus ring placement, text alignment, roles. The specifications must not bend to those limits, and a project must not have to write a deviation for something only the engine can change. Evidence: [[Adoption tre]], [[Adoption tess-ui]].
+The audits found many criteria that tre cannot meet today because the engine hardcodes a visual value or lacks a hook: the scrollbar thumb size and color, focus ring placement, text alignment, roles. The specifications must not bend to those limits, and a project must not have to write a deviation for something only the engine can change. Evidence: [[Adoption tre]], [[Adoption tess-ui]].
 
 ## Options
 

@@ -82,11 +82,11 @@ The Grid is planned (see Status in code); these are the values it takes when bui
 - Named lines and template areas are not supported by the engine.
 - Percent-plus-pixel sizes inside a grid are taken of the Grid container, not the cell (engine limit).
 
-## Behaviour
+## Behavior
 
 None of its own. Tab order is children order (row by row for `Auto_Flow: ROW`), which equals reading order only if children are in reading order.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: containers carry no tooltip ([[ADR-0004 Tooltip rule]]).
 

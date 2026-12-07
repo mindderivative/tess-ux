@@ -14,7 +14,7 @@ aliases: ["ScrollBox Block", "Scroll Box"]
 # ScrollBox
 
 > [!info] Summary
-> A ScrollBox is the block form of a scroll container: a clipped viewport that scrolls its one content child along one axis. The behaviour, scrollbar geometry, keys and tokens are defined once in [[Scrollbar and Scroll Container]]; this note records what the block contributes and where the shell falls short. MD3 has no scroll container component. Source of truth in code: see Status in code.
+> A ScrollBox is the block form of a scroll container: a clipped viewport that scrolls its one content child along one axis. The behavior, scrollbar geometry, keys and tokens are defined once in [[Scrollbar and Scroll Container]]; this note records what the block contributes and where the shell falls short. MD3 has no scroll container component. Source of truth in code: see Status in code.
 
 ## Purpose
 
@@ -83,11 +83,11 @@ Scrollbar values do not change with density; they are copied from [[Scrollbar an
 - The focus ring of a child is not clipped by the viewport (the child scrolls into view with ring and gutter inside).
 - Hit testing: the viewport hits within its box; content outside the viewport is not hit.
 
-## Behaviour
+## Behavior
 
 Defined in [[Scrollbar and Scroll Container]]: arrows 40 dp, Page keys one viewport minus 10 percent, Home and End, wheel 40 dp per notch, Shift plus wheel for the horizontal axis; keyboard scroll jumps. `Scroll_Offset` is settable and animatable and clamps to the content range at once.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A scrolling ancestor dismisses an open tooltip inside it ([[ADR-0004 Tooltip rule]]); the ScrollBox itself has no tooltip.
 
@@ -97,7 +97,7 @@ Wheel and key scrolls jump; programmatic offset changes animate with `easing-sta
 
 ## Accessibility
 
-A ScrollBox with overflow and no focusable descendant is a Tab stop with a name so that arrows scroll it; assistive `scroll_into_view` requests are honoured by the engine; focus on a descendant scrolls it into view ([[14 Accessibility Basics]], [[Accessibility Tree]]).
+A ScrollBox with overflow and no focusable descendant is a Tab stop with a name so that arrows scroll it; assistive `scroll_into_view` requests are honored by the engine; focus on a descendant scrolls it into view ([[14 Accessibility Basics]], [[Accessibility Tree]]).
 
 ## Dark and light
 

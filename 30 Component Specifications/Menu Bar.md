@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-28
 updated: 2026-11-28
 tags: [component, menu, keyboard, desktop]
-related: ["[[Menu]]", "[[Menu Item]]", "[[Popup]]", "[[Toolbar]]", "[[Top App Bar]]", "[[Title Bar]]", "[[Application Window]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[11 Interaction]]", "[[12 Overlays]]", "[[Config App Layout]]", "[[UXREQ-004 Accessibility roles]]", "[[UXREQ-011 Menubar role]]", "[[ADR-0029 Desktop density and type scale]]"]
+related: ["[[Menu]]", "[[Menu Item]]", "[[Popup]]", "[[Toolbar]]", "[[Top App Bar]]", "[[Title Bar]]", "[[Application Window]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[11 Interaction]]", "[[12 Overlays]]", "[[Config App Layout]]", "[[UXREQ-004 Accessibility roles]]", "[[UXREQ-011 Menubar role]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Menu]]", "[[ADR-0029 Desktop density and type scale]]"]
 ---
 
@@ -56,7 +56,7 @@ Mnemonics: the mnemonic letter of a title is underlined while the bar is active 
 
 ## Tokens used
 
-Container `surface`; title `on_surface`; state layers `on_surface` ([[State Layers]], [[ADR-0009 State layer percentages]]); item shape `shape.extra_small`; bar has no elevation, a 1 dp divider `outline_variant` under it only when no [[Toolbar]] follows ([[Colour Roles]], [[Shape]], [[Elevation]]). Type: `label_large` at default and compact, `title_dense` at dense ([[Typography]], [[ADR-0029 Desktop density and type scale]]). The menus use the tokens of [[Menu]].
+Container `surface`; title `on_surface`; state layers `on_surface` ([[State Layers]], [[ADR-0009 State layer percentages]]); item shape `shape.extra_small`; bar has no elevation, a 1 dp divider `outline_variant` under it only when no [[Toolbar]] follows ([[Color Roles]], [[Shape]], [[Elevation]]). Type: `label_large` at default and compact, `title_dense` at dense ([[Typography]], [[ADR-0029 Desktop density and type scale]]). The menus use the tokens of [[Menu]].
 
 ## Sizing and density
 
@@ -83,7 +83,7 @@ Compact and dense values follow the density tokens; the bar is a Tesserae elemen
 | bar | margin | - | N/A: the window lays the bar out full width under the title bar | N/A: as in Default | N/A: as in Default | [[Application Window]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | bar | gap | `space.0` | 0 | 0 | 0 | design choice, [[ADR-0029 Desktop density and type scale]] (items abut so the hit areas leave no gaps) | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | bar | border width | - | 1 (bottom, only without a toolbar) | 1 (bottom, only without a toolbar) | 1 (bottom, only without a toolbar) | design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| bar | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Colour Roles]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| bar | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Color Roles]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | bar | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | bar | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | item | height | `density.control_height` | 40 | 32 | 28 | [[Spacing and Density]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
@@ -104,7 +104,7 @@ Compact and dense values follow the density tokens; the bar is a Tesserae elemen
 - A title is one line; a menu label with a mnemonic shows the letter underlined and keeps the full text as its accessible name.
 - Menu placement: a menu opens under its item, start-aligned with the item's start edge, 0 dp gap, its top edge on the bar's bottom edge; it flips above when there is no room below and more above, then slides to stay at least 8 dp inside the window (the popup edge margin of the shell, see [[Popup]]). A submenu opens at its item's end edge and flips to the start side when it does not fit ([[Menu]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: press on a title opens its menu (the press toggles: a press on the open title closes it). Hover on a title only highlights it, until one menu is open; while a menu of the bar is open, hover on another title opens that one at once and closes the first (no delay). Moving to a menu item and onward follows [[Menu]]. A press outside the bar and its menus closes the menu and is consumed.
 - Keyboard, bar active and no menu open:
@@ -121,7 +121,7 @@ Compact and dense values follow the density tokens; the bar is a Tesserae elemen
 - Mnemonics are unique among the titles of one bar and among the entries of one menu (a conflict is a design-time error); a title without a mnemonic works by arrows and type-ahead only.
 - Touch: not specified; use [[Top App Bar]].
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Titles show no tooltip. The menus are non-modal [[Popup]]s: one popup chain at a time, no scrim, focus returns to the title on close ([[12 Overlays]], [[Menu]]). Menu items follow the tooltip rule of [[Menu]].
 
@@ -156,7 +156,7 @@ All roles come from the scheme ([[Theme Following the System]]); the bar and the
 
 ## Acceptance criteria
 
-- [ ] AC-MBR-1 (geometry check, density): the bar is 40, 32 and 28 dp high at default, compact and dense (±0.5); each title's hit area is the whole item, at least 24 by 24 dp; the title line box is centred in the bar within 1 dp (AC-TYP-4).
+- [ ] AC-MBR-1 (geometry check, density): the bar is 40, 32 and 28 dp high at default, compact and dense (±0.5); each title's hit area is the whole item, at least 24 by 24 dp; the title line box is centered in the bar within 1 dp (AC-TYP-4).
 - [ ] AC-MBR-2 (AT tree assertion): the bar has role `menubar` and a name; each title has role `menuitem`, the popup flag, and `expanded` equal to whether its menu is open; each menu has role `menu`; entries have the roles of [[Menu]] AC-MEN-17; a command's shortcut is its exposed key shortcut. Pass: property equality for a bar of three titles.
 - [ ] AC-MBR-3 (scripted input, one Tab stop): Tab from the control before the bar focuses the first title (or the last one used), a second Tab leaves the bar to the next stop; Shift+Tab goes back; the bar is one stop whatever the number of titles. Pass: focus order equals.
 - [ ] AC-MBR-4 (scripted input, arrows): with titles File, Edit (disabled), View and focus on File, Right Arrow focuses View, Right wraps to File, Left wraps to View; Home focuses File and End View. Pass: focused title after each key.
@@ -196,5 +196,5 @@ All roles come from the scheme ([[Theme Following the System]]); the bar and the
 - WAI-ARIA Authoring Practices, menubar pattern (one Tab stop, Left and Right between titles, Down, Up, Enter, Space open, Escape closes, Home, End, printable character): `https://www.w3.org/WAI/ARIA/apg/patterns/menubar/`; navigation menubar example and the menu button pattern: `https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/`.
 - WCAG 2.2 SC 2.1.2 No Keyboard Trap, SC 2.5.8 Target Size (Minimum).
 - Desktop conventions (Alt and F10 activation, Alt+letter mnemonics, underline shown on Alt, hover switching between open menus, shortcuts right-aligned in the item) are those of Windows, KDE and GTK applications and are stated from common desktop practice #needs-verification; per-platform sources were not fetched for this note.
-- Menu behaviour, placement, timing and tokens: [[Menu]], [[Menu Item]]. Shell popup edge margin: [[Popup]].
+- Menu behavior, placement, timing and tokens: [[Menu]], [[Menu Item]]. Shell popup edge margin: [[Popup]].
 - Mnemonic and shortcut text forms: `Ctrl+S` style chords are written as in [[11 Interaction]].

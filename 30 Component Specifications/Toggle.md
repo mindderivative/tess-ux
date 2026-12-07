@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, selection, switch]
-related: ["[[Switch]]", "[[Form Row]]", "[[Focus Ring]]", "[[State Layers]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Existing Tokens]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Switch]]", "[[Form Row]]", "[[Focus Ring]]", "[[State Layers]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Existing Tokens]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -73,12 +73,12 @@ Values follow [[Switch]] (MD3 track 52 by 32 scaled by density).
 | thumb (off) | height | - | 16 | 16 | 14 | [[Switch]]; code 16 | tess-ui: no hook; tess-shell: yes (Height); tre: n/a: element absent in tre |
 | thumb (on) | height | - | 24 | 24 | 21 | [[Switch]]; code 16 | tess-ui: no hook; tess-shell: yes (Height); tre: n/a: element absent in tre |
 | thumb (pressed) | height | - | 28 | 28 | 24 | [[Switch]]; code 16 | tess-ui: no hook; tess-shell: yes (Height); tre: n/a: element absent in tre |
-| root | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | [[Spacing and Density]]; the track fills the root | tess-ui: n/a: the track is centred in the target, no padding; tess-shell: yes (Padding); tre: n/a: element absent in tre |
+| root | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | [[Spacing and Density]]; the track fills the root | tess-ui: n/a: the track is centered in the target, no padding; tess-shell: yes (Padding); tre: n/a: element absent in tre |
 | thumb | margin | - | N/A: the thumb is inset by half the track-handle difference (8 off, 4 on at default), placed by track state | N/A: same as the default column | N/A: as in Default | [[Switch]]; code `Margin [3, 3, 0, 0]` off, `[21, 3, 0, 0]` on | tess-ui: no hook; tess-shell: yes (Margin); tre: n/a: element absent in tre |
 | root | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Switch]] (label gap to track); the label is a separate control, [[Form Row]] | tess-ui: n/a: the switch has no label; tess-shell: yes (Spacing); tre: n/a: element absent in tre |
 | track | border width | - | 2 | 2 | 2 | MD3 switch https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-switch.scss; code 2 | tess-ui: no hook; tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
-| track (off) | border color | `outline` | `outline` | `outline` | `outline` | [[Switch]], [[Colour Roles]]; code `outline` | tess-ui: no hook; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
-| track (on) | border color | `primary` | `primary` | `primary` | `primary` | [[Switch]], [[Colour Roles]]; code `primary` | tess-ui: yes (color=); tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| track (off) | border color | `outline` | `outline` | `outline` | `outline` | [[Switch]], [[Color Roles]]; code `outline` | tess-ui: no hook; tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| track (on) | border color | `primary` | `primary` | `primary` | `primary` | [[Switch]], [[Color Roles]]; code `primary` | tess-ui: yes (color=); tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | track | corner radius | `shape.full` | 16 | 16 | 14 | [[Shape]]; half the track height | tess-ui: no hook; tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | root | font | - | N/A: the Toggle draws no text; the label is a separate control | N/A: same as the default column | N/A: as in Default | [[Typography]] | tess-ui: n/a: the switch draws no text; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | thumb | icon size | - | N/A: the Toggle draws no handle icon; the thumb position and size show the state | N/A: same as the default column | N/A: as in Default | [[Iconography]] | tess-ui: no hook; tess-shell: yes (Width, Height of the SVG block); tre: n/a: element absent in tre |
@@ -88,14 +88,14 @@ Values follow [[Switch]] (MD3 track 52 by 32 scaled by density).
 
 The module is a fixed-size box; vertical centring inside a [[Form Row]] by construction. The label is a separate control with its own tooltip and hit area ([[Form Row]], ADR-0004).
 
-## Behaviour
+## Behavior
 
 - Pointer: press and release on the track flips it once; a press that ends outside cancels.
 - Keyboard: Tab focuses; Space flips and raises `On_Changed` once; Enter does nothing (APG switch pattern: Space toggles).
 - Touch: tap flips; hit area 48 dp high in touch contexts.
 - `Checked` set from the module moves the thumb and raises nothing; the user's flip stays until `Checked` is set to a different value.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip, if any, belongs to the Toggle only, never to its row; hovering the label shows only the label's tooltip ([[Tooltip]], [[Switch]] AC-SWI-8). A click never draws a tooltip and removes a shown one (F9). 500 ms, 150 ms grace.
 
@@ -108,7 +108,7 @@ The thumb and the track ease over the theme's medium duration (200 ms, `$motion.
 - Role: `SWITCH` with state `checked`; name from `Label` (the author must give one or associate the row's label).
 - Keys: Space flips; Enter does nothing.
 - Announcements: the state change is read by the screen reader from `checked`; the module announces nothing itself.
-- Contrast: thumb against track 3:1, track or border against surface 3:1 in off and on ([[Switch]] AC-SWI-7); state is carried by position, not colour alone.
+- Contrast: thumb against track 3:1, track or border against surface 3:1 in off and on ([[Switch]] AC-SWI-7); state is carried by position, not color alone.
 
 ## Dark and light
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, form, settings, owner-feedback]
-related: ["[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Accordion]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[State Layers]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
+related: ["[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Accordion]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[State Layers]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 ---
 
@@ -28,7 +28,7 @@ Make a long list of settings scannable and safe to edit: the user finds a label 
 
 1. Row container: horizontal, full form width.
 2. Label column (the row label names the field it sits beside, so the field inside a Form Row has no label of its own; an external label above a field, [[ADR-0023 Text Field label placement by density]], is for a field outside a row): label text (`body_medium`, up to 2 lines) and marker lines (`label_small`: "required", "modified by file").
-3. Control column: one control per cell, stacked with a 2 dp gap when a setting has several cells (a colour has several channels, a size has width and height).
+3. Control column: one control per cell, stacked with a 2 dp gap when a setting has several cells (a color has several channels, a size has width and height).
 4. Reset button: an [[Icon Button]] with an undo icon at the end of each control row.
 5. Help line (below the controls): the description of the setting.
 6. Error line (below the controls): the message about an invalid value.
@@ -47,7 +47,7 @@ flowchart LR
 | Switch row | boolean | [[Switch]] as the control |
 | Field row | text, number, length | [[Text Field]] |
 | Choice row | one of a set | a tonal or outlined [[Button]] that opens a picker |
-| Multi-cell row | colour, size, spacing | several controls stacked; a column caption in `label_small` per cell |
+| Multi-cell row | color, size, spacing | several controls stacked; a column caption in `label_small` per cell |
 | Group header | section | an [[Accordion]] header, not a row |
 
 ## States
@@ -64,7 +64,7 @@ flowchart LR
 
 ## Tokens used
 
-[[Colour Roles]] (`on_surface`, `on_surface_variant`, `error`), [[Typography]], [[Spacing and Density]]. Control sizes come from the density table; the row adds only the following.
+[[Color Roles]] (`on_surface`, `on_surface_variant`, `error`), [[Typography]], [[Spacing and Density]]. Control sizes come from the density table; the row adds only the following.
 
 ## Sizing and density
 
@@ -112,21 +112,21 @@ Control height, row padding, icon button container and text-field padding are th
 ## Layout and overflow
 
 - Alignment grid: label column at x = row padding; control column at x = label column width + gap; the reset button is at the right end of the control column and its width is reserved in both clean and modified states, so a control never moves when the state changes.
-- The label's first line is vertically centred on the first control line (centre to centre within 0.5 dp). Marker lines follow below the label.
+- The label's first line is vertically centered on the first control line (center to center within 0.5 dp). Marker lines follow below the label.
 - The label wraps at most 2 lines and then ends with an ellipsis; its width never exceeds the label column.
 - The control column has a minimum width of 0 and takes the remaining width. A text field fills it.
 - Narrow forms: when the form content width is below 400 dp, the label sits above the control (stacked), the label column becomes the full width. #needs-verification (design choice).
-- Single-line text fields: the text is left aligned and centred vertically by construction; text line height is centred in the control height at every density (F7). Text padding must not be tuned per font.
+- Single-line text fields: the text is left aligned and centered vertically by construction; text line height is centered in the control height at every density (F7). Text padding must not be tuned per font.
 - The help line and error line sit below the controls and span the control column; opening the help line does not move the focused control. In a form with a Details region ([[Forms and Settings]] rule 16) the row has no help line: the description shows in the region, so focus moves no row.
 - The form sits in a scroll container; it shows a vertical bar when rows exceed the height, and a horizontal bar if the minimum row width exceeds the viewport ([[Scrollbar and Scroll Container]], F6).
 
-## Behaviour
+## Behavior
 
 - Pointer: each control acts on its own; the label is not a control (a click on the label focuses the first control #needs-verification); the reset button restores the default value and the row becomes clean.
 - Keyboard: Tab order is the visual order: first control, further cells, reset button (when enabled), then the next row. The label is never a Tab stop. Shift plus Tab reverses. Enter in a text field commits it. A disabled reset is not a stop. After the reset button is activated, the focus moves to the row's first control (the button becomes disabled, and a disabled button cannot keep focus).
 - Touch: containers use 48 dp controls in touch contexts.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Per [[ADR-0004 Tooltip rule]] and F8:
 
@@ -144,7 +144,7 @@ The help and error lines appear without animation (0 ms) so the focused control 
 - The control's accessible name is the label text; its description is the help text. The label is not a separate focus stop.
 - The reset button name is "Reset {label} to its default".
 - The error line is a live region (polite): the message is announced once when it appears; the control has `invalid` set and the description references the error.
-- Required and modified are exposed as properties (`required`, a "modified" token in the description) and not by colour alone: markers are text.
+- Required and modified are exposed as properties (`required`, a "modified" token in the description) and not by color alone: markers are text.
 - Contrast: label and controls 4.5 to 1; the error text 4.5 to 1 on the surface in light and dark ([[14 Accessibility Basics]]).
 
 ## Dark and light
@@ -158,7 +158,7 @@ Label column per density, help line on focus within, reset button always present
 ## Acceptance criteria
 
 - [ ] AC-FRM-01: Geometry check. In a form of 12 rows, the control column left edge is identical (0.5 dp) for every row, and the label column width equals the table value for the density.
-- [ ] AC-FRM-02: Geometry check. For a single-control row, row height equals the control height (40, 32, 28 dp); the label first line centre is within 0.5 dp of the control centre.
+- [ ] AC-FRM-02: Geometry check. For a single-control row, row height equals the control height (40, 32, 28 dp); the label first line center is within 0.5 dp of the control center.
 - [ ] AC-FRM-03: Geometry check. A label of 200 characters wraps to at most 2 lines, ends with an ellipsis and its right edge does not exceed the label column.
 - [ ] AC-FRM-04: Scripted input (F8). Hovering the label for 500 ms shows one tooltip with the description; hovering the switch, the control, the gap between them and the row background for 2 s shows none; hovering the reset button shows only its own tooltip; two tooltips are never visible at once.
 - [ ] AC-FRM-05: AT tree assertion and static check. No node of role group, row, cell or form carries a tooltip; the only tooltip-bearing nodes of a row are the label and the reset button.
@@ -167,7 +167,7 @@ Label column per density, help line on focus within, reset button always present
 - [ ] AC-FRM-08: Scripted input. Tab order of a two-row form is: row 1 control, row 1 reset (if enabled), row 2 control; Shift plus Tab reverses it; the label is never focused.
 - [ ] AC-FRM-09 (pixel check and AT tree assertion): Pixel and AT check. An invalid value shows an error line in `error` role with an icon below the control column, the control outline in `error`, `invalid` true on the control, and a polite live announcement of the message once.
 - [ ] AC-FRM-10: Pixel check. A required and missing row shows the text "required" under the label in `label_small`, `error` role.
-- [ ] AC-FRM-11: Geometry check (F7). In a single-line field at all densities the text line box centre is within 0.5 dp of the field centre and the text left edge is the horizontal padding (12, 8, 8 dp) from the field edge.
+- [ ] AC-FRM-11: Geometry check (F7). In a single-line field at all densities the text line box center is within 0.5 dp of the field center and the text left edge is the horizontal padding (12, 8, 8 dp) from the field edge.
 - [ ] AC-FRM-12: Geometry check. When the help line appears on focus, the y position of the focused control does not change and the help line lies below the control column.
 - [ ] AC-FRM-13: Pixel check. A disabled row shows label, control and reset at opacity 0.38 and has no focus stops.
 - [ ] AC-FRM-14: Geometry check. At a form content width of 360 dp the label sits above the control and no row has horizontal overflow; at 480 dp the label sits beside it.

@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, action]
-related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Extended Floating Action Button]]", "[[Toolbar]]"]
-depends_on: ["[[Button]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Extended Floating Action Button]]", "[[Toolbar]]"]
+depends_on: ["[[Button]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Floating Action Button
 
 > [!info] Summary
-> The floating action button (FAB) is the one primary action of a view as an icon in a raised container: Material Design 3 [floating action button](https://m3.material.io/components/floating-action-button/overview), in three sizes and four colours. The extended form with a label is [[Extended Floating Action Button]]. Source of truth in code: see Status in code.
+> The floating action button (FAB) is the one primary action of a view as an icon in a raised container: Material Design 3 [floating action button](https://m3.material.io/components/floating-action-button/overview), in three sizes and four colors. The extended form with a label is [[Extended Floating Action Button]]. Source of truth in code: see Status in code.
 
 ## Purpose
 
@@ -30,12 +30,12 @@ Offers the single most important action of a view region (Compose, Add, New) whe
 1. Container: square with rounded corners, raised.
 2. Icon, 24 dp (36 dp at the large size).
 3. Shadow from the elevation level ([[Elevation]]).
-4. State layer in the icon colour ([[State Layers]]).
+4. State layer in the icon color ([[State Layers]]).
 5. Focus ring, keyboard focus only ([[Focus Ring]]).
 
 ## Variants
 
-| Variant | Container | Icon and state layer colour |
+| Variant | Container | Icon and state layer color |
 |---|---|---|
 | Primary | `primary_container` | `on_primary_container` |
 | Secondary | `secondary_container` | `on_secondary_container` |
@@ -50,7 +50,7 @@ State layer percentages from [[State Layers]] and [[ADR-0013 Focus and pressed s
 
 | State | Visual change | Token values |
 |---|---|---|
-| Rest | variant colours, elevation level_3 (6 dp) | `container-elevation` level3 |
+| Rest | variant colors, elevation level_3 (6 dp) | `container-elevation` level3 |
 | Hover | state layer 8 percent; elevation level_4 (8 dp) | `hover-container-elevation` level4 |
 | Focus (keyboard) | state layer 10 percent; elevation level_3; focus ring 3 dp, 2 dp offset, role `secondary` | `focus-container-elevation` level3, [[Focus Ring]] |
 | Pressed | state layer 10 percent; elevation level_3 | `pressed-container-elevation` level3 |
@@ -60,7 +60,7 @@ The disabled FAB is not focusable and takes no pointer or key; the control suppr
 
 ## Tokens used
 
-[[Colour Roles]] (the four variants), [[Shape]] (`medium` 12 dp small, `large` 16 dp medium, `extra_large` 28 dp large), [[Elevation]] (levels 3 and 4), [[Motion]], [[Spacing and Density]], [[Iconography]].
+[[Color Roles]] (the four variants), [[Shape]] (`medium` 12 dp small, `large` 16 dp medium, `extra_large` 28 dp large), [[Elevation]] (levels 3 and 4), [[Motion]], [[Spacing and Density]], [[Iconography]].
 
 ## Sizing and density
 
@@ -75,12 +75,12 @@ Tesserae by density ([[ADR-0002 Desktop density levels and target sizes]]). Defa
 | Large | 96 | 72 | 56 | 36, 28, 24 | 28 dp |
 
 - The container is square; the hit area is the container, at least 24 by 24 dp, and 48 dp in touch contexts (the small size grows its hit area to 48 dp, as Material Web does).
-- The icon is centred in the container both ways (centre offset at most 0.5 dp).
+- The icon is centered in the container both ways (center offset at most 0.5 dp).
 - Position: the FAB sits 16 dp from the end and bottom edges of its view region at default, 12 dp at compact, 8 dp at dense (design choice #needs-verification); it never covers the scrollbar ([[Scrollbar and Scroll Container]]).
 
 ## Dimensions and defaults
 
-Values agree with the Sizing table above. The padding is the remainder around the centred icon, `(size - icon) / 2`; margins, compact and dense sizes are design choices (#needs-verification-as-design-choice).
+Values agree with the Sizing table above. The padding is the remainder around the centered icon, `(size - icon) / 2`; margins, compact and dense sizes are design choices (#needs-verification-as-design-choice).
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Values agree with the Sizing table above. The padding is the remainder around th
 | container (rest, focus, pressed) | elevation | `elevation.level3` | 3 | 3 | 3 | [[Elevation]], [Material Web FAB tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-fab-primary.scss) | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | container (hover) | elevation | `elevation.level4` | 4 | 4 | 4 | [[Elevation]], Material Web `hover-container-elevation` | tess-ui: via stylesheet Rule (State: hovered, Elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | focus ring | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
-| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
+| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 | focus ring | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the container) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
@@ -118,14 +118,14 @@ Values agree with the Sizing table above. The padding is the remainder around th
 - No text: nothing to truncate. Never more than one FAB per region.
 - A region too narrow for the FAB plus its margins moves the action into the toolbar as an [[Icon Button]] #needs-verification (design choice).
 
-## Behaviour
+## Behavior
 
 - Pointer: press shows pressed; release inside activates once; press that ends outside is no click; a press dismisses the tooltip ([[ADR-0004 Tooltip rule]]).
 - Keyboard: the FAB is a Tab stop in reading order after the region content it floats over (it is last in the focus order of its region); Enter and Space activate once; pressed state shows while the key is held.
 - Touch: tap on the hit area.
 - Scroll: a scrolling list may collapse an [[Extended Floating Action Button]]; a plain FAB does not move.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A FAB has an icon only, so it carries a plain tooltip with its accessible name on the FAB itself ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). The FAB menu (a speed dial that opens several actions) is not adopted: use a [[Split Button]] or a [[Menu]] #needs-verification (MD3 expressive FAB menu not verifiable).
 
@@ -152,10 +152,10 @@ Variant primary, size medium, no tooltip text beyond the accessible name. Densit
 
 - [ ] AC-FAB-1 (token test): container sizes 40, 56, 96 dp at default for small, medium, large; compact 32, 48, 72; dense 28, 40, 56; icon sizes equal the Sizing table. Pass: values equal.
 - [ ] AC-FAB-2 (token test): corner radii 12, 16, 28 dp for small, medium, large equal `medium`, `large`, `extra_large` of [[Shape]]. Pass: values equal, no literal.
-- [ ] AC-FAB-3 (token test): each variant's container and icon resolve to the roles in the Variants table. Pass: every colour is a role reference.
+- [ ] AC-FAB-3 (token test): each variant's container and icon resolve to the roles in the Variants table. Pass: every color is a role reference.
 - [ ] AC-FAB-4 (token test): elevation rest level_3, hover level_4, focus level_3, pressed level_3. Pass: values equal.
 - [ ] AC-FAB-5 (token test): state layer opacities 8, 10, 10 percent from [[State Layers]]; disabled icon 38 percent, disabled container 12 percent. Pass: values equal.
-- [ ] AC-FAB-6 (geometry check): the icon box centre is within 0.5 dp of the container centre on both axes at each size and density. Pass: offset at most 0.5 dp.
+- [ ] AC-FAB-6 (geometry check): the icon box center is within 0.5 dp of the container center on both axes at each size and density. Pass: offset at most 0.5 dp.
 - [ ] AC-FAB-7 (scripted input): Tab to the FAB, press Enter then Space: 1 activation each; pointer press and release inside: 1; press, move out, release: 0; disabled: 0 and not focusable. Pass: counts equal.
 - [ ] AC-FAB-8 (AT tree assertion): role `button`, non-empty name equal to the action text, `disabled` set from state. Pass: all equal.
 - [ ] AC-FAB-9 (scripted input): hovering the FAB for the tooltip delay shows a tooltip with the accessible name; a press hides it; no tooltip appears on the region around the FAB ([[ADR-0004 Tooltip rule]]). Pass: tooltip text equals the name, hidden after press.

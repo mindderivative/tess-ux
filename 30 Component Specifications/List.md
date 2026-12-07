@@ -5,7 +5,7 @@ status: draft
 owner: phil
 created: 2026-11-21
 updated: 2026-11-28
-tags: [component, list, keyboard, virtualisation]
+tags: [component, list, keyboard, virtualization]
 related: ["[[List Item]]", "[[Tree]]", "[[Scrollbar and Scroll Container]]", "[[Menu]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[List Item]]", "[[Scrollbar and Scroll Container]]"]
 ---
@@ -13,11 +13,11 @@ depends_on: ["[[List Item]]", "[[Scrollbar and Scroll Container]]"]
 # List
 
 > [!info] Summary
-> A column of [[List Item]] rows that scrolls, with one Tab stop, arrow-key navigation and optional single or multiple selection. Counterpart: Material Design 3 lists (https://m3.material.io/components/lists/overview); keyboard behaviour from the WAI-ARIA listbox pattern. Source of truth in code: the last section.
+> A column of [[List Item]] rows that scrolls, with one Tab stop, arrow-key navigation and optional single or multiple selection. Counterpart: Material Design 3 lists (https://m3.material.io/components/lists/overview); keyboard behavior from the WAI-ARIA listbox pattern. Source of truth in code: the last section.
 
 ## Purpose
 
-Let the user scan, choose and act on a set of like items, with the keyboard first and with long sets handled by virtualisation.
+Let the user scan, choose and act on a set of like items, with the keyboard first and with long sets handled by virtualization.
 
 ## When to use and not
 
@@ -40,7 +40,7 @@ Let the user scan, choose and act on a set of like items, with the keyboard firs
 | Plain | display, role `list` | rows activate but are not chosen |
 | Single select | pick one, role `listbox` | one `aria-selected` row |
 | Multi select | pick several, role `listbox` with `aria-multiselectable` | Space toggles, Shift range keys |
-| Virtualised | more than about 200 rows | only visible rows are built |
+| Virtualized | more than about 200 rows | only visible rows are built |
 | Grouped | sections with sticky headers | a header sticks at the top while its rows scroll |
 
 ## States
@@ -49,13 +49,13 @@ Let the user scan, choose and act on a set of like items, with the keyboard firs
 |---|---|---|
 | Rest | rows at rest | [[List Item]] |
 | Focus within | the focused row shows the ring | [[Focus Ring]] |
-| Empty | empty-state slot (default text "No items", `body_medium`, `on_surface_variant`, centred) | none |
+| Empty | empty-state slot (default text "No items", `body_medium`, `on_surface_variant`, centered) | none |
 | Disabled | all rows disabled | 0.38 |
 | Loading | planned (progress indicator row) | not specified |
 
 ## Tokens used
 
-Row tokens are defined once in [[List Item]]; scrollbar tokens in [[Scrollbar and Scroll Container]]; roles in [[Colour Roles]].
+Row tokens are defined once in [[List Item]]; scrollbar tokens in [[Scrollbar and Scroll Container]]; roles in [[Color Roles]].
 
 ## Sizing and density
 
@@ -91,7 +91,7 @@ The list container sets no row size: rows carry the density values of [[List Ite
 - The container reserves the scrollbar gutter on the end edge when it overflows ([[Scrollbar and Scroll Container]]).
 - Empty state: when the row count is 0 the container shows the empty-state slot (a hook: the app supplies text and an optional icon; a loading state is separate).
 
-## Behaviour
+## Behavior
 
 - Pointer: a single click selects a selectable row; a double click activates it (a row of a list that is not selectable activates on a single click); wheel scrolls; hover per row ([[Selection]] rule 16).
 - Focus: one Tab stop for the whole list (roving). On focus: the selected row if any, otherwise the first row. For a single-select list selection does not follow focus unless the app sets it so; the shell List chooses on arrow keys (a choice per project, stated by the app).
@@ -108,11 +108,11 @@ The list container sets no row size: rows carry the density values of [[List Ite
 | Shift plus Up, Down, Space | multiple select only: extend the selection, toggle |
 
 - A disabled row is passed over by every key.
-- Virtualised: the keys act on the data (row index), not on built rows. Home and End scroll to the first and last row and focus it; the focused row is always built and scrolled into view by the least distance. Rows expose `aria-setsize` and `aria-posinset`. The thumb is draggable ([[Scrollbar and Scroll Container]]).
+- Virtualized: the keys act on the data (row index), not on built rows. Home and End scroll to the first and last row and focus it; the focused row is always built and scrolled into view by the least distance. Rows expose `aria-setsize` and `aria-posinset`. The thumb is draggable ([[Scrollbar and Scroll Container]]).
 - Touch: drag scrolls with fling; swipe actions are not applicable on desktop.
 - Reorder by drag is planned; Alt plus Up and Alt plus Down will move the focused row; not specified further.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Rows carry no tooltip; truncated text carries one on the text ([[List Item]]). A context menu opens at the focused row from the Menu key or Shift plus F10 ([[Menu]]).
 
@@ -123,7 +123,7 @@ None for rows. Scrolling by keys jumps. Reduced motion changes nothing.
 ## Accessibility
 
 - Role `list` (plain) or `listbox` (selectable) with an accessible name from the visible label or heading; the rows are `listitem` or `option`.
-- A virtualised list sets `aria-setsize` and `aria-posinset` on built rows.
+- A virtualized list sets `aria-setsize` and `aria-posinset` on built rows.
 - Group headers: rows are inside an element with role `group` named by the header (APG listbox).
 - An empty list announces its empty text once when it becomes empty.
 
@@ -143,9 +143,9 @@ Plain list, vertical scroll, no dividers, `default` density unless the project s
 - [ ] AC-LST-04: Scripted input. Typing "ba" within 1 s focuses the next row whose text starts with "ba"; after 1 s idle the buffer is empty.
 - [ ] AC-LST-05: Scripted input. Enter activates the focused row; Space chooses it; in a multi select list Space toggles and Shift plus Down extends the selection.
 - [ ] AC-LST-06: Scripted input. A disabled row is skipped by arrows, Home, End and typeahead.
-- [ ] AC-LST-07: Scripted input on a virtualised list of 100000 rows. End focuses row 99999 and scrolls it into view; Home focuses row 0; the focused row stays inside the viewport after every key; at most (viewport rows + 20) rows exist; built rows have `aria-setsize` 100000 and `aria-posinset`.
+- [ ] AC-LST-07: Scripted input on a virtualized list of 100000 rows. End focuses row 99999 and scrolls it into view; Home focuses row 0; the focused row stays inside the viewport after every key; at most (viewport rows + 20) rows exist; built rows have `aria-setsize` 100000 and `aria-posinset`.
 - [ ] AC-LST-08: Geometry check (F6). A list whose rows are wider than the list shows a horizontal bar; a list whose rows exceed the viewport shows a vertical bar; neither shows when content fits.
-- [ ] AC-LST-09: Pixel check. A list with 0 rows shows the empty-state text centred and no rows; the list role and name remain.
+- [ ] AC-LST-09: Pixel check. A list with 0 rows shows the empty-state text centered and no rows; the list role and name remain.
 - [ ] AC-LST-10: Geometry check. Sticky section header stays at the top of the viewport while its rows scroll, and is replaced by the next header when that reaches the top.
 - [ ] AC-LST-11: Scripted input. Shift plus F10 and the Menu key on a focused row emit the context-menu request for that row (applies when a context menu exists).
 - [ ] AC-LST-12: Scripted input. A single click on a row of a selectable list selects it and a double click activates it (the row's primary action) without changing the selection; a click on a row of a list that is not selectable activates it at once and selects nothing; Enter and Space are unchanged. Pass: selection and activation counts after each click ([[Selection]] rule 16).
@@ -165,7 +165,7 @@ Evidence: F6 in [[Owner Feedback 2026-11-20]] and the shell Launcher list. The e
 | Deviation | Reason | ADR |
 |---|---|---|
 | Compact and dense text follow the desktop type scale (body_medium 14/20, body_dense 13/18; title_dense for labels) | Desktop density: text must match 32 and 28 dp controls | [[ADR-0029 Desktop density and type scale]] |
-| Keyboard model from the WAI-ARIA listbox pattern; MD3 defines no list keyboard behaviour | desktop, keyboard first | [[ADR-0010 Document structure of the specifications]] |
+| Keyboard model from the WAI-ARIA listbox pattern; MD3 defines no list keyboard behavior | desktop, keyboard first | [[ADR-0010 Document structure of the specifications]] |
 | Densities per [[List Item]] | desktop | [[ADR-0002 Desktop density levels and target sizes]] |
 | Scrollbar visible, no auto-hide | desktop | [[ADR-0003 Scrollbar rule]] |
 

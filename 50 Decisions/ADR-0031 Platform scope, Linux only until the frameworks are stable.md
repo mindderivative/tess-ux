@@ -29,15 +29,15 @@ The Tesserae projects (tess-ui, tess-shell, tess-re, the libraries) were planned
 
 Option 1, from 2026-12-02.
 
-- **Paused** across every Tesserae project: Windows and macOS in continuous integration, in builds, in releases and in platform behaviour work (and specifications written only for those platforms are not implemented or tested now).
+- **Paused** across every Tesserae project: Windows and macOS in continuous integration, in builds, in releases and in platform behavior work (and specifications written only for those platforms are not implemented or tested now).
 - **Not removed.** The specifications stay platform-neutral where that is cheap: dp units, tokens, density, roles, keyboard rules and the acceptance criteria keep their wording. Criteria and rules that exist only for Windows or macOS stay in the notes, marked `deferred (ADR-0031)`, so the target is not lost.
-- **ADR-0030** keeps its content as the planned target for Windows and macOS (OS window frames; `Borderless` honoured on Linux only). Its Windows and macOS rules are `deferred`: they are not implemented and not tested now. Its Linux rules (the borderless window, the app-drawn title bar, the 6 dp resize border, the system menu) are in force.
+- **ADR-0030** keeps its content as the planned target for Windows and macOS (OS window frames; `Borderless` honored on Linux only). Its Windows and macOS rules are `deferred`: they are not implemented and not tested now. Its Linux rules (the borderless window, the app-drawn title bar, the 6 dp resize border, the system menu) are in force.
 - **Lifting the pause.** Only the owner decides when Windows or macOS work resumes, after tre and the UI frameworks are stable and mature. A lifting decision is a new ADR that supersedes this one and lists what is rebuilt first.
 
 ## Consequences
 
 - A reader sees a "Platform scope" note in [[01 Principles and Scope]], [[Window]], [[Title Bar]] and [[Application Window]]; criteria that need Windows or macOS are marked `deferred (ADR-0031)` and are not counted as failures of a project.
-- Adoption notes do not raise findings for Windows or macOS behaviour while the pause holds.
+- Adoption notes do not raise findings for Windows or macOS behavior while the pause holds.
 - No code change follows from this record in the vault; the projects remove Windows and macOS from their pipelines in their own repositories.
 - Risk: a design choice made for Linux only may be hard on the other platforms later; the platform-neutral wording is the mitigation, and it is the reason the rules are kept and marked, not deleted.
 

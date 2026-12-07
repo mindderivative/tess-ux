@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, overlay, dialog, modal]
-related: ["[[12 Overlays]]", "[[Scrim]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Button]]", "[[Icon Button]]", "[[Text Field]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[12 Overlays]]", "[[Scrim]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Button]]", "[[Icon Button]]", "[[Text Field]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
@@ -40,7 +40,7 @@ Get a decision or acknowledgement before anything else can happen, with minimal 
 
 | Variant | Use | Differences |
 |---|---|---|
-| Basic | Confirmations, short choices | Container `surface_container_high`, shape `extra_large` (28 dp), elevation level 3, centred |
+| Basic | Confirmations, short choices | Container `surface_container_high`, shape `extra_large` (28 dp), elevation level 3, centered |
 | Alert | Blocks until an action is chosen | Basic with Escape and scrim press disabled; role `alertdialog` where the platform has it |
 | Full-screen | Compact windows, multi-field tasks | Container `surface`, shape `none`, elevation level 0, fills the window, header 56 dp |
 
@@ -67,7 +67,7 @@ Get a decision or acknowledgement before anything else can happen, with minimal 
 | Full-screen header | 56 dp, title `title_large` in `on_surface`, header action `label_large` in `primary` |
 | Divider | 1 dp, `outline` |
 
-See [[Colour Roles]], [[Shape]], [[Elevation]], [[Typography]]. Values verified in Sources.
+See [[Color Roles]], [[Shape]], [[Elevation]], [[Typography]]. Values verified in Sources.
 
 ## Sizing and density
 
@@ -108,12 +108,12 @@ Dialog paddings and the 24 dp window inset are not density-scaled (dialogs are r
 
 ## Layout and overflow
 
-- The container is centred in the window. Content taller than the container scrolls inside the container (the headline and actions stay fixed) with a visible scrollbar thumb ([[ADR-0003 Scrollbar rule]]); a divider appears above the actions while content is scrolled, and under the headline when content is scrolled away from the top.
+- The container is centered in the window. Content taller than the container scrolls inside the container (the headline and actions stay fixed) with a visible scrollbar thumb ([[ADR-0003 Scrollbar rule]]); a divider appears above the actions while content is scrolled, and under the headline when content is scrolled away from the top.
 - Actions stack vertically when they do not fit on one row (the sum of their widths plus 8 dp gaps exceeds the width minus 48 dp); none overflows the container horizontally.
 - Headline and supporting text wrap; text in actions is a single line; long labels truncate with an ellipsis and keep the full accessible name.
-- When the window resizes while a dialog is open, the scrim keeps filling the window and the container stays centred and within the limits above.
+- When the window resizes while a dialog is open, the scrim keeps filling the window and the container stays centered and within the limits above.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the scrim dismisses a dismissible dialog with no result; a press inside the container never dismisses it. Input beneath the scrim (presses, hovers, wheel) reaches nothing.
 - Keyboard: on open, focus moves into the dialog (initial focus rule below). Tab and Shift+Tab cycle among the focusable elements of the dialog only; focus never reaches content beneath. Escape closes a dismissible dialog with no result (and returns focus to the opener); on an alert dialog Escape does nothing. Enter on a focused action runs it. Space runs it too.
@@ -122,7 +122,7 @@ Dialog paddings and the 24 dp window inset are not density-scaled (dialogs are r
 - Result: an action closes the dialog and returns the value of the action; dismissal returns no result.
 - Touch: same as pointer; actions have at least 48 dp target in touch contexts ([[ADR-0002 Desktop density levels and target sizes]]).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A dialog is a modal layer: a scrim of its own, one dialog at a time, above every non-modal overlay. Opening a dialog removes any visible tooltip and closes any open [[Popup]]. Tooltips of controls inside the dialog show above it ([[12 Overlays]], z-order). On close, focus returns to the control that was focused when it opened (to the nearest logical element when that control is gone). A dialog does not open from a popup that stays open; the popup closes first.
 
@@ -140,7 +140,7 @@ Material Web's default dialog opens with the dialog sliding down 50 px over 500 
 
 ## Dark and light
 
-All colours are roles ([[Theme Following the System]]). The scrim is `scrim` at 32 percent in both schemes; the container `surface_container_high` is a lighter surface in dark and a slightly darker surface than `surface` in light.
+All colors are roles ([[Theme Following the System]]). The scrim is `scrim` at 32 percent in both schemes; the container `surface_container_high` is a lighter surface in dark and a slightly darker surface than `surface` in light.
 
 ## Defaults
 
@@ -158,7 +158,7 @@ All colours are roles ([[Theme Following the System]]). The scrim is `scrim` at 
 Scripted input follows [[Test Method]] (toolkit key and pointer simulation, frame clock).
 
 - [ ] AC-DLG-1 (pixel check and token test, pixel and token check, container): basic dialog container pixel equals `surface_container_high` of the active scheme (alpha 255), radius 28 dp, elevation level 3; full-screen: `surface`, radius 0, level 0, size equals the window size.
-- [ ] AC-DLG-2 (pixel check, scrim): a window pixel under the scrim equals the underlying pixel blended with `scrim` at 32 percent (±1 per channel) at the four window corners and the centre; after resizing the window by 100 dp both ways, the scrim still covers the whole window.
+- [ ] AC-DLG-2 (pixel check, scrim): a window pixel under the scrim equals the underlying pixel blended with `scrim` at 32 percent (±1 per channel) at the four window corners and the center; after resizing the window by 100 dp both ways, the scrim still covers the whole window.
 - [ ] AC-DLG-3 (geometry check, size): requested widths 100, 312, 900 give container widths 280, 312, 560 dp; a window 300 dp wide gives the full-screen form; container edges are at least 24 dp from the window edges and the maximum height is min(560, window height − 48) dp.
 - [ ] AC-DLG-4 (geometry check, padding): headline top padding 24 dp, side padding 24 dp, icon 24 dp square in `secondary`, actions row padding 16 dp top and 24 dp bottom and sides, gap between actions 8 dp (±0.5 dp).
 - [ ] AC-DLG-5 (token test, type): headline `headline_small` in `on_surface`; supporting text `body_medium` in `on_surface_variant`; action labels `label_large` in `primary`.
@@ -195,9 +195,9 @@ Scripted input follows [[Test Method]] (toolkit key and pointer simulation, fram
 
 - Dialog tokens (container `surface-container-high`, elevation `level3`, shape `corner-extra-large`, headline `headline-small` in `on-surface`, supporting text `body-medium` in `on-surface-variant`, action label `label-large` in `primary`, action state layers in `primary`, icon size 24 px in `secondary`, divider 1 px in `outline`), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-dialog.scss` and `.../v0_192/_md-comp-dialog.scss`.
 - Full-screen dialog tokens (container `surface`, elevation `level0`, shape `corner-none`, header height 56 px, header headline `title-large` in `on-surface`, header action `label-large` in `primary`), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-full-screen-dialog.scss`.
-- Scrim token (colour `scrim`, opacity 0.32), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-scrim.scss`.
+- Scrim token (color `scrim`, opacity 0.32), verified: `https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-scrim.scss`.
 - Layout (min width 280 px, max width and max height `min(560px, 100% - 48px)`, min height 140 px, padding 24 px, headline padding 24 px 24 px 0, actions padding 16 px 24 px 24 px with 8 px gap, right-aligned, dividers on scroll), verified: `https://github.com/material-components/material-web/blob/main/dialog/internal/_dialog.scss`.
-- Behaviour (focus trap on by default, `autofocus` attribute selects the initial focus, `cancel` event on scrim click or Escape, alert type): `https://github.com/material-components/material-web/blob/main/docs/components/dialog.md`.
+- Behavior (focus trap on by default, `autofocus` attribute selects the initial focus, `cancel` event on scrim click or Escape, alert type): `https://github.com/material-components/material-web/blob/main/docs/components/dialog.md`.
 - WAI-ARIA Authoring Practices modal dialog pattern (Tab cycles within, Escape closes, initial focus guidance including least destructive action and a non-tabbable title for long content, focus returns to the invoker, a visible close button): `https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/`.
 - WCAG 2.2 Understanding SC 2.1.2 No Keyboard Trap: `https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html`.
 - The MD3 spec pages (`https://m3.material.io/components/dialogs/specs`) are a script-rendered app and were not readable; the default width 312 dp and the action order come from tess-ui and the Material Web sample markup #needs-verification.

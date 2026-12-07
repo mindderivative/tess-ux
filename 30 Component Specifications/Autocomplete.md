@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-28
 updated: 2026-11-28
 tags: [component, input, combobox, keyboard, desktop]
-related: ["[[Text Field]]", "[[Choice Picker]]", "[[Search]]", "[[Menu]]", "[[Popup]]", "[[Active Descendant]]", "[[List]]", "[[Selection]]", "[[Empty States]]", "[[Font List]]", "[[Icon Picker]]", "[[Colour Picker]]", "[[Form Row]]", "[[Config App Layout]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[Accessibility Tree]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0029 Desktop density and type scale]]"]
+related: ["[[Text Field]]", "[[Choice Picker]]", "[[Search]]", "[[Menu]]", "[[Popup]]", "[[Active Descendant]]", "[[List]]", "[[Selection]]", "[[Empty States]]", "[[Font List]]", "[[Icon Picker]]", "[[Color Picker]]", "[[Form Row]]", "[[Config App Layout]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[Accessibility Tree]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Text Field]]", "[[Popup]]", "[[ADR-0029 Desktop density and type scale]]"]
 ---
 
@@ -31,7 +31,7 @@ Let a person choose one value from a set too long to scan (more than about 12 op
 2. Chevron button (optional): opens and closes the list; not a Tab stop and not read separately; hidden at dense when the field is narrower than 120 dp.
 3. Clear button (optional): empties the field; shown only with text, not a Tab stop.
 4. Popup: an anchored [[Popup]] holding the list, role `listbox`.
-5. Option row: a label, with an optional leading visual (a colour swatch, an icon, a font sample) and an optional hint line; the matched part of the label is emphasised.
+5. Option row: a label, with an optional leading visual (a color swatch, an icon, a font sample) and an optional hint line; the matched part of the label is emphasized.
 6. Empty note: "No matches" when nothing matches ([[Empty States]]).
 7. Status: a polite live region that announces the number of results.
 
@@ -43,7 +43,7 @@ Let a person choose one value from a set too long to scan (more than about 12 op
 | Free | the value may be any text; the list only suggests | the typed text is the value unless an option is accepted |
 | Inline completion (optional) | a prefix match that is unambiguous | the rest of the first match is shown selected after the caret; Strict and Free both |
 
-Row templates (the rows follow the content, the shell of field and popup is the same): label only; label and hint; swatch and label (token, colour); icon and label ([[Icon Picker]]); label in its own font ([[Font List]]).
+Row templates (the rows follow the content, the shell of field and popup is the same): label only; label and hint; swatch and label (token, color); icon and label ([[Icon Picker]]); label in its own font ([[Font List]]).
 
 ## States
 
@@ -66,7 +66,7 @@ The pointer highlight and the keyboard active row are one: moving the pointer on
 
 ## Tokens used
 
-[[Text Field]] (field container, label, helper); [[Menu]] (popup container `surface_container`, elevation level 2, `shape.extra_small`, selected row `secondary_container`); [[State Layers]]; [[Typography]] (`density.font_body` for the field and the rows, `body_small` for the hint) and [[Colour Roles]], [[Shape]], [[Elevation]] as named there.
+[[Text Field]] (field container, label, helper); [[Menu]] (popup container `surface_container`, elevation level 2, `shape.extra_small`, selected row `secondary_container`); [[State Layers]]; [[Typography]] (`density.font_body` for the field and the rows, `body_small` for the hint) and [[Color Roles]], [[Shape]], [[Elevation]] as named there.
 
 ## Sizing and density
 
@@ -91,7 +91,7 @@ Values come from [[Text Field]] and [[Menu]]; the rows and the hint rows are Tes
 | field | margin | - | N/A: the form row places the field | N/A: as in Default | N/A: as in Default | [[Form Row]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | field | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] (text to chevron and clear button) | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | field | border width | - | 1 (2 when focused) | 1 (2 when focused) | 1 (2 when focused) | [[Text Field]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| field | border color | `outline` | `outline` (`primary` focused, `error` invalid) | `outline` (`primary` focused, `error` invalid) | `outline` (`primary` focused, `error` invalid) | [[Text Field]], [[Colour Roles]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| field | border color | `outline` | `outline` (`primary` focused, `error` invalid) | `outline` (`primary` focused, `error` invalid) | `outline` (`primary` focused, `error` invalid) | [[Text Field]], [[Color Roles]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | field | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Text Field]] | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | field | font | `density.font_body` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 | field | icon size | `density.icon_button_icon` | 24 | 20 | 18 | [[Iconography]], [[Spacing and Density]] (chevron and clear) | tess-ui: n/a: component absent, a new view; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
@@ -113,9 +113,9 @@ Values come from [[Text Field]] and [[Menu]]; the rows and the hint rows are Tes
 - The popup opens under the field, start-aligned, at least as wide as the field, and flips above when there is no room below and more above, then slides to stay 8 dp inside the window ([[Popup]], [[Menu]]).
 - More than 8 rows scroll with the scrollbar of [[ADR-0003 Scrollbar rule]]; the active row is scrolled into view by the keys.
 - A label wider than the row ends in an ellipsis; the accessible name keeps the full label. A hint is at most 2 lines.
-- Matching is by containing text, case-insensitive; the matched characters of the label are emphasised (weight 500, not colour alone). Options are shown in the order of the source set, not by relevance, unless the source says otherwise.
+- Matching is by containing text, case-insensitive; the matched characters of the label are emphasized (weight 500, not color alone). Options are shown in the order of the source set, not by relevance, unless the source says otherwise.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press in the field places the caret and, when the field has focus and a list exists, opens it; a press on the chevron toggles it; a press on a row picks it and closes; a press outside closes the popup and keeps the text. Hover on a row makes it the active row.
 - Typing: each change of the text narrows the list at once (no delay) and opens it when closed; with no match the popup shows "No matches". The active row is none while the person types, unless Inline completion is on (then the first match).
@@ -136,7 +136,7 @@ Values come from [[Text Field]] and [[Menu]]; the rows and the hint rows are Tes
 - Empty field: Strict with a required value shows the placeholder; clearing with the clear button leaves the field empty and the value unset (or the default).
 - Touch: rows keep a 48 dp hit area in a touch context.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The field shows a tooltip only for a truncated value ([[Tooltip]]); the chevron button has none (it is not a separate control for assistive technology). The popup is a non-modal [[Popup]]: no scrim, outside press closes and is consumed, focus never leaves the field, one popup at a time.
 
@@ -150,7 +150,7 @@ None required. Where a project animates, open uses a fade of `short3` to `short4
 - The popup has role `listbox` and a name; rows have role `option`, a name equal to the label, a description equal to the hint, and `selected` for the current value only.
 - A polite status announces the count after the list changes, once, after 300 ms of quiet ("12 results", "No matches"), not on every keystroke.
 - Keys follow the APG combobox pattern (Sources); the Home and End keys move the caret because the field is a text input.
-- Contrast: label `on_surface` on the container, selected label on `secondary_container` and hint on `surface_container` at least 4.5:1; the emphasis is weight, not colour.
+- Contrast: label `on_surface` on the container, selected label on `secondary_container` and hint on `surface_container` at least 4.5:1; the emphasis is weight, not color.
 - Target size: field and rows at least 24 dp high; no keyboard trap: Tab and Escape leave.
 
 ## Dark and light

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, action, expressive]
-related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Split Button]]", "[[Segmented Button]]", "[[Menu]]", "[[Toolbar]]", "[[10 Layout Overflow and Scrolling]]"]
-depends_on: ["[[Button]]", "[[Colour Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Split Button]]", "[[Segmented Button]]", "[[Menu]]", "[[Toolbar]]", "[[10 Layout Overflow and Scrolling]]"]
+depends_on: ["[[Button]]", "[[Color Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Button Group
@@ -47,13 +47,13 @@ Each button has the states of [[Button]] (hover 8, focus 10, pressed 10 percent;
 
 | State | Visual change |
 |---|---|
-| Selected button (single, multiple) | toggle colours and shape of [[Button]]; `pressed` true |
-| Pressed button | the pressed button widens by 15 percent and its neighbours give way by the same total width (Android `childSizeChange` 15 percent in pressed state); the group's overall width stays constant (Expressive, #needs-verification for the spec's number) |
+| Selected button (single, multiple) | toggle colors and shape of [[Button]]; `pressed` true |
+| Pressed button | the pressed button widens by 15 percent and its neighbors give way by the same total width (Android `childSizeChange` 15 percent in pressed state); the group's overall width stays constant (Expressive, #needs-verification for the spec's number) |
 | Group disabled | every button disabled; one disabled button does not disable the others |
 
 ## Tokens used
 
-As [[Button]] ([[Colour Roles]], [[Shape]], [[Typography]], [[Elevation]]); [[Spacing and Density]] for the gap; [[Motion]] for the widening.
+As [[Button]] ([[Color Roles]], [[Shape]], [[Typography]], [[Elevation]]); [[Spacing and Density]] for the gap; [[Motion]] for the widening.
 
 ## Sizing and density
 
@@ -67,7 +67,7 @@ Heights are those of [[Button]] ([[ADR-0002 Desktop density levels and target si
 
 - All buttons in a group share one height. A button's width is its content width plus its [[Button]] padding; equal widths (flexible) are an author option.
 - The hit areas never overlap; in a connected group the 2 dp gap is in neither (at least 24 by 24 dp each, the Button rule).
-- The label of each button is vertically centred as in [[Button]].
+- The label of each button is vertically centered as in [[Button]].
 
 ## Dimensions and defaults
 
@@ -88,7 +88,7 @@ The group paints nothing and adds no padding; every button follows [[Button]]. T
 | group container | border width | - | 0 | 0 | 0 | the group draws no border; each button draws its own as [[Button]] | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | button (outlined variant) | border width | - | 1 | 1 | 1 | as [[Button]] | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | group container | border color | - | N/A: the group draws no border; border is the button's | N/A: the group draws no border; border is the button's | N/A: the group draws no border; border is the button's | [[Button Group]] Anatomy | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
-| button (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| button (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | button (standard, and outer corners when connected) | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]] (half the height) | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | button (connected inner corners) | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]]; design choice, [[ADR-0006 MD3 baseline with named Expressive adoptions]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | button label | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height, letter_spacing) |
@@ -97,7 +97,7 @@ The group paints nothing and adds no padding; every button follows [[Button]]. T
 | overflow button | icon size | `density.icon_button_icon` | 24 | 20 | 20 | [[Spacing and Density]], [[Iconography]] | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
 | group container, buttons | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]]; an elevated-variant button rests at level 1 as [[Button]] | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | focus ring (each button) | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
-| focus ring (each button) | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
+| focus ring (each button) | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 | focus ring (each button) | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the button) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
@@ -106,26 +106,26 @@ The group paints nothing and adds no padding; every button follows [[Button]]. T
 - Labels do not wrap: ellipsis per button with the full label as the tooltip on that button.
 - The group never draws outside its region and buttons never overlap.
 
-## Behaviour
+## Behavior
 
 - Pointer: each button as [[Button]]; in `single` a press selects that button (no deselect by pressing the selected one); in `multiple` a press toggles it; in `none` a press runs the action.
 - Keyboard: Tab and Shift+Tab move over the group as follows. `single`: one Tab stop (the selected button, or the first when none), Left and Right (Up and Down in a column) move focus and selection together, wrapping at the ends, skipping disabled buttons; Space selects. `multiple`: each button its own Tab stop (WAI-ARIA toggle button semantics), Enter and Space toggle; the arrows also move focus. `none`: each button its own Tab stop; the arrows do not move focus (ordinary actions). The tess-ui build uses one Tab stop for every mode (design difference, see Status).
 - Touch: tap per button; hit areas 48 dp high in touch contexts.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Tooltips only on a button whose label is truncated or hidden (icon-only buttons need one), never on the group ([[ADR-0004 Tooltip rule]]). The overflow menu is a [[Menu]] ([[Popup]]); focus returns to the overflow button on close.
 
 ## Motion
 
-Pressed widening and neighbour give-way: 100 ms ease; selected shape and colour change `short3` 150 ms #needs-verification; reduced motion: instant.
+Pressed widening and neighbor give-way: 100 ms ease; selected shape and color change `short3` 150 ms #needs-verification; reduced motion: instant.
 
 ## Accessibility
 
 - Role: `single`: `radiogroup` with children `radio` (checked from selection); `multiple`: `group` with children `button` having `pressed`; `none`: `group` with children `button`. The group has a name when the surrounding context does not name it ([WAI-ARIA radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), [button](https://www.w3.org/TR/wai-aria-1.2/#button)).
 - Name of each button: its label; an icon-only button has the label as name ([[Icon Button]] rule).
 - Overflow button: name "More", `haspopup` menu, `expanded`.
-- Selection is exposed by state, not by colour alone: selected buttons also differ by shape (connected) or check (variant dependent), at least 3 to 1 against the unselected container (WCAG 1.4.11).
+- Selection is exposed by state, not by color alone: selected buttons also differ by shape (connected) or check (variant dependent), at least 3 to 1 against the unselected container (WCAG 1.4.11).
 
 ## Dark and light
 
@@ -145,7 +145,7 @@ Mode none, variant filled, size small (40 dp), standard gap, horizontal, not con
 - [ ] AC-BTG-6 (AT tree assertion): `single` exposes `radiogroup` with `radio` children and `checked` equal to the selection; `multiple` exposes `group` with `button` children and `pressed`; `none` exposes `group` with `button` children; names are non-empty. Pass: all equal.
 - [ ] AC-BTG-7 (geometry check): a group narrower than its content shows an overflow button, the hidden buttons are in its menu in order, and no button is clipped. Pass: visible plus menu items equal the item list, clipped pixels 0.
 - [ ] AC-BTG-8 (geometry check): while a button is pressed it widens by 15 percent and the group width changes by at most 1 dp. Pass: width ratio 1.15 ±0.02, group width change at most 1 dp.
-- [ ] AC-BTG-9 (contrast script): light and dark, label on container at least 4.5 to 1; selected against unselected container at least 3 to 1 or a second non-colour cue present. Pass: ratios at or above limits.
+- [ ] AC-BTG-9 (contrast script): light and dark, label on container at least 4.5 to 1; selected against unselected container at least 3 to 1 or a second non-color cue present. Pass: ratios at or above limits.
 - [ ] AC-BTG-10 (scripted input): icon-only buttons show a tooltip with the label on hover; the group itself never shows one; a press hides it. Pass: tooltip text equal.
 - [ ] AC-BTG-11 (review): a view uses a connected group or a segmented button for one kind of choice, not both. Pass: review.
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, surface, shell, launcher, panel, owner-feedback]
-related: ["[[Panel and Surface]]", "[[Popup]]", "[[Dialog]]", "[[Applications Module]]", "[[Text Field]]", "[[List]]", "[[List Item]]", "[[Search]]", "[[12 Overlays#Dismissal|Dismissal]]", "[[11 Interaction#Shortcuts and conflicts|Global Shortcuts]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Bar]]", "[[Volume OSD]]", "[[Layer Window]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Spacing and Density]]", "[[Theme Following the System]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Panel and Surface]]", "[[Popup]]", "[[Dialog]]", "[[Applications Module]]", "[[Text Field]]", "[[List]]", "[[List Item]]", "[[Search]]", "[[12 Overlays#Dismissal|Dismissal]]", "[[11 Interaction#Shortcuts and conflicts|Global Shortcuts]]", "[[Keyboard Navigation]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Bar]]", "[[Volume OSD]]", "[[Layer Window]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Spacing and Density]]", "[[Theme Following the System]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0005 Theme follows the system]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 ---
 
@@ -29,7 +29,7 @@ Find an installed application by typing and start it, from the keyboard alone or
 
 ## Anatomy
 
-1. Panel: floating, centred by the compositor, layer `OVERLAY`, `Keyboard: EXCLUSIVE`, 480 dp wide, height follows the content up to 400 dp.
+1. Panel: floating, centered by the compositor, layer `OVERLAY`, `Keyboard: EXCLUSIVE`, 480 dp wide, height follows the content up to 400 dp.
 2. Container: fill `surface_container` (shell `$color.surface_raised`), corner radius 12 dp, shadow, padding 12 dp.
 3. Text field: placeholder "Search applications", 456 dp wide.
 4. Result list: at most `max_results` rows (8), each a 40 dp row with a 24 dp icon, the application name, and the generic name or comment in a smaller muted line.
@@ -70,7 +70,7 @@ Item states follow [[List Item]]; the text field follows [[Text Field]].
 | Scrim | none: the Launcher is not modal |
 | Motion | none by default: shown and hidden at once |
 
-Roles and shell mapping: [[Colour Roles]]. The 12 dp radius is the MD3 `medium` step ([[Shape]]).
+Roles and shell mapping: [[Color Roles]]. The 12 dp radius is the MD3 `medium` step ([[Shape]]).
 
 ## Sizing and density
 
@@ -100,13 +100,13 @@ The panel is a fixed 480 dp wide at every level and scales with the window scale
 | result row | min height | - | 24 | 24 | 24 | [[Spacing and Density]], WCAG 2.2 SC 2.5.8 | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Min_Height); tre: yes (min_height) |
 | container | padding | `density.row_padding_x` | 12 12 12 12 | 8 8 8 8 | 4 4 4 4 | [[Launcher#Sizing and density]], [[Spacing and Density]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Padding); tre: yes (padding) |
 | result row | padding | `density.row_padding_x` | 0 12 0 12 | 0 8 0 8 | 0 4 0 4 | [[Spacing and Density]] (vertical space comes from centring in the row height) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Padding); tre: yes (padding) |
-| container | margin | - | N/A: the compositor centres the floating panel; the container sets no outer space | N/A: same as default | N/A: same as default | [[Launcher#Layout and overflow]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: a floating Panel is centred by the compositor, no outer space exists; tre: yes (margin) |
+| container | margin | - | N/A: the compositor centers the floating panel; the container sets no outer space | N/A: same as default | N/A: same as default | [[Launcher#Layout and overflow]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: a floating Panel is centered by the compositor, no outer space exists; tre: yes (margin) |
 | container | gap | `space.3`, `space.2` | 8 | 8 | 4 | [[Launcher#Sizing and density]] (gap between field and list) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Spacing); tre: yes (gap) |
 | result row | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] (icon-to-label gap) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Spacing); tre: yes (gap) |
 | container | border width | - | 0 | 0 | 0 | [[Launcher#Tokens used]] (no border on the container) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width in the Panel Style); tre: yes (border_width) |
 | selected row | border width | - | 2 | 2 | 2 | [[Launcher#States]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Width); tre: yes (border_width) |
 | container | border color | - | N/A: the container draws no border | N/A: same as default | N/A: same as default | [[Launcher#Tokens used]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color in the Panel Style); tre: yes (border_color) |
-| selected row | border color | `primary` | `primary` | `primary` | `primary` | [[Launcher#States]], [[Colour Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: yes (border_color) |
+| selected row | border color | `primary` | `primary` | `primary` | `primary` | [[Launcher#States]], [[Color Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Border_Color); tre: yes (border_color) |
 | container | corner radius | `shape.medium` | 12 | 12 | 12 | [[Shape]], [[Launcher#Tokens used]] (shell literal 12) | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius in the Panel Style); tre: yes (corner_radius) |
 | result row | corner radius | - | N/A: rows are rectangular today; no radius is written | N/A: same as default | N/A: same as default | [[Launcher#Tokens used]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | application name | font | `body_medium` | 14/20/400/0.25 | 14/20/400/0.25 | 14/20/400/0.25 | [[Typography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: yes (font_size, font_weight, line_height) |
@@ -118,28 +118,28 @@ The panel is a fixed 480 dp wide at every level and scales with the window scale
 
 - Height: the Panel follows its content (`Height: AUTO`, up to `Max_Height: 400`); a short result list leaves no empty space. A content taller than the maximum is clipped, so the list never has more rows than fit: `max_results` is the limit, not a scroll.
 - Application names and comments are single line and end in an ellipsis at the row's text width (456 minus icon minus padding); they never wrap and never paint outside the container ([[10 Layout Overflow and Scrolling]]).
-- Single-line text is vertically centred in its row ([[Spacing and Density]], AC-DEN-9).
-- The Panel sits where the compositor centres a floating layer surface on the shell's first Monitor; which monitor it opens on in a multi-monitor shell is open (candidate decision).
+- Single-line text is vertically centered in its row ([[Spacing and Density]], AC-DEN-9).
+- The Panel sits where the compositor centers a floating layer surface on the shell's first Monitor; which monitor it opens on in a multi-monitor shell is open (candidate decision).
 
-## Behaviour
+## Behavior
 
 - Opening: `Toggle_Launcher`, `Show_Launcher` or `Toggle` of `Launcher` shows the Panel. The text field takes the keyboard focus and its text is selected, so typing starts a new search. Keyboard is `EXCLUSIVE` because that works on the owner's KWin at once; `ON_DEMAND` gives no keys without a click.
 - Typing narrows the list at once. Every word must match, without case or accents. Rank, best first: start of the name; start of a word of the name; anywhere in the name; start of a word of the generic name or a keyword; anywhere in the generic name, a keyword or the comment. Equal ranks sort by how often the application was started, then by name. An empty query lists the most started first.
 - Keys: Down and Up move the selection and wrap; Page Down and Page Up move by the rows shown and stop at the ends; Enter starts the selected row; Escape clears the field, and with the field empty hides the Panel; the shortcut key toggles it. Focus stays in the text field; the list's selection moves from the field.
 - Pointer: a click on a row starts it; hover does not change the selection (a resting pointer must not fight the keys). A click outside the Panel closes it (owner feedback S2, see below). A click on or around the field does not close it.
 - Starting: the application starts detached from the shell, in a transient user scope `app-<id>-<random>.scope` when `systemd-run --user --scope` works. The shell asks the compositor for an activation token inside the Enter or click so the new window can take focus. The field clears and the Panel hides after a start.
-- Touch: rows are at least 40 dp high; no touch-specific behaviour is specified.
+- Touch: rows are at least 40 dp high; no touch-specific behavior is specified.
 - Multi-monitor: the shipped Launcher belongs to the first Monitor.
 
 ### Owner feedback S1: readable with no stylesheet
 
-The shell Launcher was unreadable on a throwaway config: black text on a dark background, because the empty `Stylesheets` list left the text field and list with the engine's black default ([[Owner Feedback 2026-11-20]] S1). Shell ADR-0022 (accepted 2026-11-21) makes an absent `Appearance.Stylesheets` key mean `[Default]`; an explicit `[]` still means none, and `check` then emits a note when a text field or list is in use. The specification rule: a surface with no project stylesheet still shows a readable look and follows light and dark ([[Theme Following the System]], [[02 Colour and Theming]]).
+The shell Launcher was unreadable on a throwaway config: black text on a dark background, because the empty `Stylesheets` list left the text field and list with the engine's black default ([[Owner Feedback 2026-11-20]] S1). Shell ADR-0022 (accepted 2026-11-21) makes an absent `Appearance.Stylesheets` key mean `[Default]`; an explicit `[]` still means none, and `check` then emits a note when a text field or list is in use. The specification rule: a surface with no project stylesheet still shows a readable look and follows light and dark ([[Theme Following the System]], [[02 Color and Theming]]).
 
 ### Owner feedback S2: click-away and keyboard grab
 
 The first build of click-away closing used a popup grab (`PopupWindow(grab=True)`); on KWin that grab takes the keyboard from an exclusive layer surface, so nothing could be typed (hand check 2026-11-20, reverted). The accepted build is a transparent output-sized window on layer `TOP`, keyboard `none`, below the Panel, present while the Panel is shown. A press on it closes the Launcher and is swallowed (the user clicks again to use what lies below). The `active` event closes the Launcher only when another surface of the shell gains the keyboard after the Launcher had it; a keyboard that is only lost, with nothing gaining it, closes nothing (a seat's last keyboard device going away does that). Scope: a Panel with `Keyboard: EXCLUSIVE`, `Layer: OVERLAY` holding a use of the Applications module. Verified by the owner on real KWin on 2026-11-21 (via the Orchestrator): typing works, a click outside closes, a row click closes, Escape closes, a click on or around the field does not close it. The rules for dismissal in general are in [[Popup]] and [[12 Overlays#Dismissal|Dismissal]].
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The Launcher carries no tooltip; rows are the controls and the row's accessible name carries the name and comment ([[Tooltip]], [[ADR-0004 Tooltip rule]]). The Launcher is an overlay: it sits on layer `OVERLAY`, above windows and above the Bar, takes no scrim, and traps no focus beyond holding the keyboard while shown ([[12 Overlays]]). It is not a dialog: a click outside closes it and does not activate what is below.
 
@@ -155,12 +155,12 @@ The Launcher carries no tooltip; rows are the controls and the row's accessible 
 - Keys: Down, Up, Page Down, Page Up, Enter, Escape as above; the global key opens it ([[Keyboard Navigation]]). Every action is reachable by keyboard.
 - Focus: on open, focus is in the text field; on close, the compositor returns the keyboard to the window that had it.
 - Contrast: `on_surface` on the container 13.23 (dark), 16.46 (light); `on_surface_variant` 7.08 and 7.20; both at least 4.5 to 1. The selected row's border `primary` on the container is at least 3 to 1 in light and dark (the shell pairs against `surface` are 5.76 and 5.29).
-- Selection is shown by shape (a border), not by colour alone.
+- Selection is shown by shape (a border), not by color alone.
 - Target sizes: rows are 40 dp high at default (24 dp at dense, which meets the 24 dp minimum).
 
 ## Dark and light
 
-The container and text resolve from the scheme; the shipped theme's `surface_raised` is `#1B222B` in dark and `#FFFFFF` in light ([[Colour Roles]]). The Default stylesheet carries text and list colours so a shell with no stylesheet key is still readable in both.
+The container and text resolve from the scheme; the shipped theme's `surface_raised` is `#1B222B` in dark and `#FFFFFF` in light ([[Color Roles]]). The Default stylesheet carries text and list colors so a shell with no stylesheet key is still readable in both.
 
 ## Defaults
 
@@ -195,7 +195,7 @@ Check types follow [[Test Method]]. Hand checks on KWin follow the shell's hand-
 - [ ] AC-LNC-15 (contrast script, S1): `on_surface` and `on_surface_variant` on `surface_container` reach 4.5 to 1 in dark, light and high contrast; the selected border `primary` on the container reaches 3 to 1 in each. Pass: 9 of 9 pairs.
 - [ ] AC-LNC-16 (token test, no stylesheet, S1): a shell started with no `Appearance.Stylesheets` key resolves the stylesheet list to `[Default]`; with `Stylesheets: []` it is empty and `check` emits the note `appearance-no-stylesheet` when a text field or list is in use. Pass: list values as stated; note count 1.
 - [ ] AC-LNC-17 (contrast script, no stylesheet, S1): with no `Appearance.Stylesheets` key the Launcher's text field text, placeholder, row text and comment text each reach 4.5 to 1 against their background in dark and light. Pass: 8 of 8 pairs. This is the pixel-level form of owner feedback S1.
-- [ ] AC-LNC-18 (pixel check, hover, state layer): a hovered row differs from the container colour by a state layer of `on_surface` at 8 percent (a pixel check reads a colour distance of at least 3 in each channel from the container). Pass: distance at least 3. Fails today: the hover fill equals the container.
+- [ ] AC-LNC-18 (pixel check, hover, state layer): a hovered row differs from the container color by a state layer of `on_surface` at 8 percent (a pixel check reads a color distance of at least 3 in each channel from the container). Pass: distance at least 3. Fails today: the hover fill equals the container.
 - [ ] AC-LNC-19 (AT tree assertion): the root is a group named "Applications"; the field has a non-empty name and exposes the selected row as active descendant; the list is named "Results"; each row has role list item, state `selected` on exactly one row, and a name of the form "{name}, {comment}"; the icon is hidden. Pass: all properties equal.
 - [ ] AC-LNC-20 (scripted input, announcements): selecting a row sends one polite announcement with the row's name; an empty result list sends "No results"; a failed start sends "Could not start {name}". Pass: announcement count 1 each, politeness polite. Not yet heard with Orca.
 - [ ] AC-LNC-21 (scripted input, reduced motion and animation): the shipped Launcher has no `Animation` and appears in one frame; a custom `Animation { Type: SLIDE }` is instant under reduced motion. Pass: end state on frame 1 in both cases.

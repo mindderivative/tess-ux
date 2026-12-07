@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, overlays, interaction]
-related: ["[[01 Principles and Scope]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Panel and Surface]]", "[[Scrim]]", "[[Elevation]]", "[[Motion]]", "[[Focus Ring]]", "[[Colour Roles]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[01 Principles and Scope]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Owner Feedback 2026-11-20]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Panel and Surface]]", "[[Scrim]]", "[[Elevation]]", "[[Motion]]", "[[Focus Ring]]", "[[Color Roles]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
@@ -75,7 +75,7 @@ A tooltip of a control inside a dialog therefore shows above the dialog and its 
 - The overlay rectangle always lies inside the window or output rectangle.
 - Overlays follow their anchor when it moves with layout; a tooltip instead dismisses when an ancestor scrolls.
 - Overlays larger than the available space are clamped to it and scroll ([[ADR-0003 Scrollbar rule]]); a tooltip never scrolls: it wraps at its maximum width.
-- Corner placements (the centre of the overlay on a corner or centre of the anchor) are explicit exceptions that are not flipped.
+- Corner placements (the center of the overlay on a corner or center of the anchor) are explicit exceptions that are not flipped.
 
 ## Dismissal
 
@@ -103,7 +103,7 @@ Escape closes only the topmost dismissible overlay. A press inside an overlay ne
 
 ## Scrim
 
-Only modal surfaces draw a scrim: colour role `scrim`, opacity 0.32, whole window, below the modal and above everything else; one scrim under the topmost modal. Details and tests: [[Scrim]]. An invisible click-away layer is not a scrim and draws nothing.
+Only modal surfaces draw a scrim: color role `scrim`, opacity 0.32, whole window, below the modal and above everything else; one scrim under the topmost modal. Details and tests: [[Scrim]]. An invisible click-away layer is not a scrim and draws nothing.
 
 ## One overlay at a time
 
@@ -144,7 +144,7 @@ Roles: tooltip layers are hidden from the tree and their text is the trigger's d
 
 Scenario tests follow [[Test Method]]: toolkit key and pointer simulation and the frame clock; items marked manual are hand checks on a real compositor.
 
-- [ ] AC-OVL-1 (scripted input, z-order): open a popup, then a dialog; open a tooltip for a control inside the dialog. Pass: the popup is closed, the layer stack order is dialog above content and tooltip above dialog, and a pixel sample inside the tooltip shows the tooltip container colour.
+- [ ] AC-OVL-1 (scripted input, z-order): open a popup, then a dialog; open a tooltip for a control inside the dialog. Pass: the popup is closed, the layer stack order is dialog above content and tooltip above dialog, and a pixel sample inside the tooltip shows the tooltip container color.
 - [ ] AC-OVL-2 (scripted input, invariant test, one at a time): run a scripted scenario of 200 random pointer moves, key presses, scrolls and openings across triggers, menus and dialogs, sampling the layer stack every frame. Pass: at every frame at most 1 tooltip, at most one popup chain (one parent and one open child per level), at most 1 modal.
 - [ ] AC-OVL-3 (scripted input, Escape order): with a dialog open and a menu opened from it, Escape closes the menu only (dialog still open), the second Escape closes the dialog; with a tooltip also showing, the first Escape closes the tooltip only.
 - [ ] AC-OVL-4 (scripted input, consumed outside press): for a popup and a dismissible dialog, a press on a button beneath runs 0 handlers and dismisses the overlay.
@@ -155,7 +155,7 @@ Scenario tests follow [[Test Method]]: toolkit key and pointer simulation and th
 - [ ] AC-OVL-9 (scripted input, event log, keyboard retention): showing an overlay that takes text input never produces a keyboard-lost event within 500 ms, and typed characters appear in the input; the click-away mechanism is active during the test (manual on KWin).
 - [ ] AC-OVL-10 (pixel check, no scrim for non-modal): opening a menu, a popup and a tooltip leaves the window background pixels unchanged outside the overlay and its shadow ([[Scrim]] AC-SCR-5); a dialog changes them to 0.68 of the original within 2 levels.
 - [ ] AC-OVL-11 (scripted input, window focus): with a tooltip and a popup open, window focus loss closes both within one frame; an open dialog stays open.
-- [ ] AC-OVL-12 (geometry check, route): a menu 200 dp tall opened from a 32 dp high layer-surface bar is fully visible (corner pixels read the container colour); a menu in an application window is inside the window.
+- [ ] AC-OVL-12 (geometry check, route): a menu 200 dp tall opened from a 32 dp high layer-surface bar is fully visible (corner pixels read the container color); a menu in an application window is inside the window.
 - [ ] AC-OVL-13 (scripted input, reduced motion): with reduced motion on, the first frame after opening draws each overlay type complete, and the frame after closing draws none.
 - [ ] AC-OVL-14 (AT tree assertion): each open overlay exposes the roles and names above; a tooltip layer is hidden and its text is the trigger's description; with a dialog open, no node beneath is focusable.
 - [ ] AC-OVL-15 (review): no overlay is the only place where required information appears; a reviewer checks every tooltip text against the control's label and helper text.

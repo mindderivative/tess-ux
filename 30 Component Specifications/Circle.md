@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, shape, primitive]
-related: ["[[Ring Block]]", "[[Rectangle Block]]", "[[Path Block]]", "[[Shape]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Shape]]", "[[Colour Roles]]"]
+related: ["[[Ring Block]]", "[[Rectangle Block]]", "[[Path Block]]", "[[Shape]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Shape]]", "[[Color Roles]]"]
 aliases: ["Circle block"]
 ---
 
@@ -28,7 +28,7 @@ Draw a disc whose size comes from `Diameter`.
 ## Anatomy
 
 1. Disc fill (`Fill`).
-2. Border (`Border_Width`, `Border_Color`), centred on the outline in the engine path stroke.
+2. Border (`Border_Width`, `Border_Color`), centered on the outline in the engine path stroke.
 3. Diameter: one number; `Width` and `Height` are not keys.
 
 ## Variants
@@ -47,7 +47,7 @@ Not applicable: no states of its own; `Fill` changes through `Transition` keys.
 
 ## Tokens used
 
-Fill and border roles ([[Colour Roles]]); no radius (a circle). Diameter from a size the owning element sets; spacing steps from [[Spacing and Density]].
+Fill and border roles ([[Color Roles]]); no radius (a circle). Diameter from a size the owning element sets; spacing steps from [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -80,11 +80,11 @@ Not applicable: the diameter is set by the owner and does not scale with density
 - Never clips, never scrolls.
 - Hit testing: the block is a path with hit shape `PAINTED`: only the disc (and border) takes pointer events; the corners of its box pass through.
 
-## Behaviour
+## Behavior
 
 Pointer events only if a handler is set; not focusable.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: decorative; a status dot that carries meaning belongs to a control that has the tooltip ([[ADR-0004 Tooltip rule]]).
 
@@ -94,7 +94,7 @@ Not applicable: decorative; a status dot that carries meaning belongs to a contr
 
 ## Accessibility
 
-Role none, hidden from assistive technology unless `Label` is set. A dot that is the only carrier of a state (online) has a `Label` and a second cue (text or shape), never colour alone (WCAG 2.2 SC 1.4.1); contrast of the disc against its background at least 3 to 1 when it carries meaning (SC 1.4.11).
+Role none, hidden from assistive technology unless `Label` is set. A dot that is the only carrier of a state (online) has a `Label` and a second cue (text or shape), never color alone (WCAG 2.2 SC 1.4.1); contrast of the disc against its background at least 3 to 1 when it carries meaning (SC 1.4.11).
 
 ## Dark and light
 
@@ -107,7 +107,7 @@ Roles per scheme.
 ## Acceptance criteria
 
 - [ ] AC-BLK-CIR-1 (geometry check): a Circle with `Diameter: 16` lays out 16 by 16 dp and is round: the disc pixels at the four box corners are background.
-- [ ] AC-BLK-CIR-2 (scripted input): a click at the box corner passes to the node behind; a click at the centre is delivered to the Circle.
+- [ ] AC-BLK-CIR-2 (scripted input): a click at the box corner passes to the node behind; a click at the center is delivered to the Circle.
 - [ ] AC-BLK-CIR-3 (token test): `Fill` and `Border_Color` resolve to role names; zero literals.
 - [ ] AC-BLK-CIR-4 (AT tree assertion): a Circle without `Label` is absent from the tree; a meaningful dot has a name and an adjacent text cue.
 - [ ] AC-BLK-CIR-5 (contrast script): a meaningful Circle against its background has at least 3 to 1 in light and dark.

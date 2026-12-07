@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Compare an engine or project colour scheme with the Colour Roles reference table.
+"""Compare an engine or project color scheme with the Color Roles reference table.
 
 Usage: python3 tools/compare_scheme.py scheme.json [vault root] [--json]
 
 scheme.json is {"light": {"primary": "#6750A4", ...}, "dark": {...}} with the 49
-snake_case role names of the Colour Roles note. Standard library only. The
+snake_case role names of the Color Roles note. Standard library only. The
 reference is the standard-contrast light and dark table in
-"20 Foundations and Tokens/Colour Roles.md" (parsed with tools/contrast_check.py).
+"20 Foundations and Tokens/Color Roles.md" (parsed with tools/contrast_check.py).
 
 A role matches when every channel differs by at most 2 on the 0 to 255 scale or
-CIEDE2000 is below 1.0 (Colour Roles, rule 11). The report lists mismatched roles
+CIEDE2000 is below 1.0 (Color Roles, rule 11). The report lists mismatched roles
 with both hex values, the maximum channel difference and the CIEDE2000 value, and
 roles missing on either side. Exit code 1 when any role mismatches or is missing.
 """
@@ -89,7 +89,7 @@ def main(argv: list[str]) -> int:
         return 2
     scheme = json.loads(Path(args[0]).read_text(encoding="utf-8"))
     root = Path(args[1]).resolve() if len(args) > 1 else Path(__file__).resolve().parent.parent
-    ref_all = cc.parse_roles((root / cc.COLOUR_NOTE).read_text(encoding="utf-8"))
+    ref_all = cc.parse_roles((root / cc.COLOR_NOTE).read_text(encoding="utf-8"))
     rows, bad = [], 0
     for mode, key in (("light", "light_std"), ("dark", "dark_std")):
         ref = {k: tuple(round(c * 255) for c in v) for k, v in ref_all[key].items()}

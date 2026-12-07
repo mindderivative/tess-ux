@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [chapter, accessibility]
-related: ["[[01 Principles and Scope]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Colour Roles]]", "[[Focus Ring]]", "[[Motion]]", "[[Spacing and Density]]", "[[Tooltip]]", "[[Popup]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[12 Overlays]]", "[[10 Layout Overflow and Scrolling]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]"]
-depends_on: ["[[Colour Roles]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[ADR-0004 Tooltip rule]]"]
+related: ["[[01 Principles and Scope]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Color Roles]]", "[[Focus Ring]]", "[[Motion]]", "[[Spacing and Density]]", "[[Tooltip]]", "[[Popup]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[12 Overlays]]", "[[10 Layout Overflow and Scrolling]]", "[[Owner Feedback 2026-11-20]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]"]
+depends_on: ["[[Color Roles]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[ADR-0004 Tooltip rule]]"]
 ---
 
 # 14 Accessibility Basics
@@ -46,10 +46,10 @@ Covers what the first slice (tooltip, popup, menu, dialog, panel, scrollbar, tre
 ## Contrast
 
 - Text against its background at least 4.5 to 1 (3 to 1 for large text: 24 dp or 18.66 dp bold) ([WCAG 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum)).
-- Non-text parts (icons, switch track and handle, outlines, focus indicator, scrollbar thumb) at least 3 to 1 against the adjacent colour ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).
-- Pairs are checked per colour role pair in light and dark with the contrast script defined in [[Test Method]]; role pairs and their guarantees are in [[Colour Roles]]. Disabled controls are exempt from the ratio but still distinguishable by more than colour.
-- Colour is never the only carrier: an error shows an icon or text, a selected switch shows handle position, a checked item shows a mark ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
-- The scrollbar thumb colour rule of [[ADR-0003 Scrollbar rule]] is checked against 3 to 1 in AC-A11Y-6; the proposed rest alpha (38 percent of `on_surface_variant`) may fail it on some surfaces #needs-verification.
+- Non-text parts (icons, switch track and handle, outlines, focus indicator, scrollbar thumb) at least 3 to 1 against the adjacent color ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)).
+- Pairs are checked per color role pair in light and dark with the contrast script defined in [[Test Method]]; role pairs and their guarantees are in [[Color Roles]]. Disabled controls are exempt from the ratio but still distinguishable by more than color.
+- Color is never the only carrier: an error shows an icon or text, a selected switch shows handle position, a checked item shows a mark ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+- The scrollbar thumb color rule of [[ADR-0003 Scrollbar rule]] is checked against 3 to 1 in AC-A11Y-6; the proposed rest alpha (38 percent of `on_surface_variant`) may fail it on some surfaces #needs-verification.
 
 ## Target size
 
@@ -73,12 +73,12 @@ Covers what the first slice (tooltip, popup, menu, dialog, panel, scrollbar, tre
 
 - The OS preference is read at start and tracked: tre `window.get("reduced_motion")` and the `reduced_motion` event (0.5.4); `True` when the user asked for less motion, unknown on platforms that cannot say.
 - With the preference on, animation that is not essential is replaced by an immediate state change (WCAG 2.2 SC 2.3.3 Animation from Interactions, AAA; Tesserae adopts it as a MUST): handle slides, label glides, ripple, slide-in surfaces, expand and collapse, caret glide and blink, typing effects flash and fade; the caret is steady; spinners and progress that convey activity may keep moving at no more than 3 flashes per second ([[Motion]]).
-- tess-ui reads the preference for typing effects and caret (`tess-ui:docs/components/text-fields.md`); tess-shell lists the animations that honour it (Toggle, Expander, Marquee, ProgressBar, peek) in `tess-shell:docs/design/60 Quality/Accessibility.md`, tested headless only.
+- tess-ui reads the preference for typing effects and caret (`tess-ui:docs/components/text-fields.md`); tess-shell lists the animations that honor it (Toggle, Expander, Marquee, ProgressBar, peek) in `tess-shell:docs/design/60 Quality/Accessibility.md`, tested headless only.
 
 ## High contrast
 
 - The OS preference is read at start and tracked: tre `window.get("high_contrast")` and the `high_contrast` event (0.5.4).
-- With the preference on, the scheme resolves to the high-contrast scheme of [[Colour Roles]] (text at least 7 to 1 and non-text at least 4.5 to 1 #needs-verification-as-design-choice), outlines are drawn on controls that rest on a similar surface, and elevation shadows are replaced by outlines; no information is lost.
+- With the preference on, the scheme resolves to the high-contrast scheme of [[Color Roles]] (text at least 7 to 1 and non-text at least 4.5 to 1 #needs-verification-as-design-choice), outlines are drawn on controls that rest on a similar surface, and elevation shadows are replaced by outlines; no information is lost.
 - tess-shell tests it headless only (the owner's desktop has no such setting); the portal path reports it where the desktop does.
 
 ## Screen reader support level today
@@ -97,9 +97,9 @@ What the specification requires regardless: roles, names, states and description
 - [ ] AC-A11Y-2: Scripted input. Tab from the first control visits every focusable control once in visual order and returns to the start; no key sequence of Tab, Shift+Tab, arrows, Escape leaves the focus stuck (no trap). Pass: visited sequence equals the expected order list.
 - [ ] AC-A11Y-3: Pixel check. Every focusable control shows a focus indicator under keyboard focus with a ring 3 dp wide at 2 dp offset (text field: 2 dp indicator or outline), and the indicator is not covered by any other layer. Pass: indicator pixels present, none occluded.
 - [ ] AC-A11Y-4: Scripted input. Every action in a documented view is performed by keyboard only; the script drives the view with key events only (the tess-ui test pattern from `docs/guide/shell-config.md`) and reaches each action. Pass: every action's effect observed.
-- [ ] AC-A11Y-5: Contrast script. For every role pair listed in [[Colour Roles]] and every shipped scheme (light, dark, high contrast), text pairs at least 4.5 to 1 (3 to 1 large) and non-text pairs at least 3 to 1. Pass: no pair below the limit.
+- [ ] AC-A11Y-5: Contrast script. For every role pair listed in [[Color Roles]] and every shipped scheme (light, dark, high contrast), text pairs at least 4.5 to 1 (3 to 1 large) and non-text pairs at least 3 to 1. Pass: no pair below the limit.
 - [ ] AC-A11Y-6: Contrast script. The scrollbar thumb at rest, hover and drag (rest alpha per [[ADR-0003 Scrollbar rule]]) against the container surface in light and dark at least 3 to 1. Pass: ratios at or above 3 to 1 or a recorded exception.
-- [ ] AC-A11Y-7: Geometry check. Every interactive node's pointer hit area is at least 24 dp by 24 dp at each density, or a 24 dp circle around its centre meets no other target. Pass: all nodes pass.
+- [ ] AC-A11Y-7: Geometry check. Every interactive node's pointer hit area is at least 24 dp by 24 dp at each density, or a 24 dp circle around its center meets no other target. Pass: all nodes pass.
 - [ ] AC-A11Y-8: Scripted input. Every tooltip shown by hover is also shown by keyboard focus within one frame, and its text is present as description or name on the same node. Pass: tooltip visible and description equal.
 - [ ] AC-A11Y-9: AT tree assertion. Any information shown only in a tooltip is also in the node's description or visible text. Pass: set of tooltip-only strings is empty in the review of each view.
 - [ ] AC-A11Y-10: Scripted input. `announce` sequence: call announce with three texts in one loop turn and read the tre announce queue: order equals call order and the queue length stays at most 16, dropping the oldest when exceeded. Pass: order and length equal.
@@ -108,7 +108,7 @@ What the specification requires regardless: roles, names, states and description
 - [ ] AC-A11Y-13: Scripted input. With `high_contrast` simulated true, the app resolves the high-contrast scheme without restart and AC-A11Y-5 holds for it. Pass: scheme name equals and ratios pass.
 - [ ] AC-A11Y-14: Review. A screen reader pass (Orca, NVDA, VoiceOver) on one view per project: roles, names, states and announcements as in [[Accessibility Rules]]. Pass: the audit records each reader as passed, failed with defects, or "not run".
 - [ ] AC-A11Y-15: Scripted input. Focus moves into a modal dialog on open, returns to the opener on close, and Escape closes the topmost transient layer only. Pass: focus owner equals at each step.
-- [ ] AC-A11Y-16: Pixel check. In a view with a state shown by colour (error, selected, checked, disabled) the same state differs in at least one non-colour feature (icon, shape, text, position). Pass: the greyscale render differs between states.
+- [ ] AC-A11Y-16: Pixel check. In a view with a state shown by color (error, selected, checked, disabled) the same state differs in at least one non-color feature (icon, shape, text, position). Pass: the grayscale render differs between states.
 
 ## Sources
 

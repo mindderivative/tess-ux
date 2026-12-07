@@ -6,18 +6,18 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, input, list, editor, keyboard]
-related: ["[[List]]", "[[List Item]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Menu]]", "[[Colour Picker]]", "[[Choice Picker]]", "[[Form Row]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[List]]", "[[List Item]]", "[[Text Field]]", "[[Switch]]", "[[Icon Button]]", "[[Button]]", "[[Menu]]", "[[Color Picker]]", "[[Choice Picker]]", "[[Form Row]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[List]]", "[[Icon Button]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]"]
 ---
 
 # List Editor
 
 > [!info] Summary
-> An editor for a list of values of one kind (text, number, switch, enum, colour): one row per item with the item's own control and Move up, Move down and Remove buttons, and an Add button under the rows. Material Design 3 has no list editor; the note builds on MD3 [Lists](https://m3.material.io/components/lists/overview), [[Icon Button]] and the matching field controls. Source of truth in code: the last section.
+> An editor for a list of values of one kind (text, number, switch, enum, color): one row per item with the item's own control and Move up, Move down and Remove buttons, and an Add button under the rows. Material Design 3 has no list editor; the note builds on MD3 [Lists](https://m3.material.io/components/lists/overview), [[Icon Button]] and the matching field controls. Source of truth in code: the last section.
 
 ## Purpose
 
-Let a person keep, order, add and remove the values of a list setting (the words of a launcher filter, outputs, palette colours) with the pointer or the keyboard alone.
+Let a person keep, order, add and remove the values of a list setting (the words of a launcher filter, outputs, palette colors) with the pointer or the keyboard alone.
 
 ## When to use and not
 
@@ -28,7 +28,7 @@ Let a person keep, order, add and remove the values of a list setting (the words
 
 1. Group container, named by `Label`.
 2. Rows container (role `list`) with rows (role `listitem`, name "Label n").
-3. Row: item control (text [[Text Field]], number spin box, [[Switch]], enum button opening a [[Menu]], colour swatch opening a [[Colour Picker]] popup), then Move up, Move down and Remove [[Icon Button]]s.
+3. Row: item control (text [[Text Field]], number spin box, [[Switch]], enum button opening a [[Menu]], color swatch opening a [[Color Picker]] popup), then Move up, Move down and Remove [[Icon Button]]s.
 4. Empty note "No items".
 5. Message line (role `alert`): why an edit did nothing (list at its fewest, at its most).
 6. Add [[Button]] (text variant, label `Add_Label`).
@@ -42,7 +42,7 @@ Let a person keep, order, add and remove the values of a list setting (the words
 | Number | sizes, levels | spin box with `Least`, `Most`, `Step`; an `int` stays `int` when the step is whole |
 | Bool | flags | switch writes on change |
 | Enum | a choice per item | button with the label opens a menu of `Choices` |
-| Colour | palette | swatch opens the colour popup ([[Colour Picker]]) |
+| Color | palette | swatch opens the color popup ([[Color Picker]]) |
 | Bounded | `Min_Items`, `Max_Items` | Remove stops at the least, Add stops at the most (0 means no limit) |
 
 ## States
@@ -61,7 +61,7 @@ Let a person keep, order, add and remove the values of a list setting (the words
 
 ## Tokens used
 
-[[Colour Roles]], [[Typography]] (`body_medium`, `label_large`), [[Spacing and Density]], [[State Layers]], [[Focus Ring]]. The editor adds only the empty note (`on_surface_variant`) and the message (`error`); controls keep their own tokens.
+[[Color Roles]], [[Typography]] (`body_medium`, `label_large`), [[Spacing and Density]], [[State Layers]], [[Focus Ring]]. The editor adds only the empty note (`on_surface_variant`) and the message (`error`); controls keep their own tokens.
 
 ## Sizing and density
 
@@ -100,14 +100,14 @@ Hit areas at least 24 by 24 dp at every density ([[ADR-0002 Desktop density leve
 
 ## Layout and overflow
 
-- Row: horizontal, vertically centred, the item control takes the remaining width with minimum width 0 and the three buttons stay at the end edge; a text item truncates its display with an ellipsis only while unfocused ([[10 Layout Overflow and Scrolling]]).
+- Row: horizontal, vertically centered, the item control takes the remaining width with minimum width 0 and the three buttons stay at the end edge; a text item truncates its display with an ellipsis only while unfocused ([[10 Layout Overflow and Scrolling]]).
 - The editor grows with its rows. When the app limits its height, the rows container scrolls vertically with a visible [[Scrollbar and Scroll Container]] ([[ADR-0003 Scrollbar rule]]); there is no horizontal scroll.
 - Moving or removing a row keeps the other rows' identity, so a field being typed in and an open menu are kept.
 
-## Behaviour
+## Behavior
 
-- Writing: a text row writes on Enter or on leaving the field; a spin box, switch, menu and colour picker write on change. An edit writes a new list in which only the edited item differs, and the change handler is called after it. A list the app sets is never rewritten or normalised.
-- Pointer: Move up and Move down swap with the neighbour; Remove deletes; Add appends an item of the kind (empty text, the least number or 0, false, the first choice, black).
+- Writing: a text row writes on Enter or on leaving the field; a spin box, switch, menu and color picker write on change. An edit writes a new list in which only the edited item differs, and the change handler is called after it. A list the app sets is never rewritten or normalized.
+- Pointer: Move up and Move down swap with the neighbor; Remove deletes; Add appends an item of the kind (empty text, the least number or 0, false, the first choice, black).
 - Keyboard. Tab goes through each row's item control, Move up, Move down and Remove, on to the next row, and last to Add.
 
 | Key | Action |
@@ -117,15 +117,15 @@ Hit areas at least 24 by 24 dp at every density ([[ADR-0002 Desktop density leve
 | Enter in a text item | commit the item |
 | Alt+Up, Alt+Down on a focused row control | move the row up or down and keep focus on the same control (not built) |
 | Delete on a focused row control | remove the row and focus the next row, or the previous when last (specified, not built) |
-| Escape | closes an open menu or colour popup |
+| Escape | closes an open menu or color popup |
 | Arrows | the spin box's and the menu's |
 
 - After Remove focus goes to the next row's item control, or the previous when the last row went, or to Add when the list is empty. After Add focus goes to the new row's item control. After a move focus stays on the pressed button of the moved row.
 - Touch: 48 dp hit areas in a touch context; drag to reorder is not built.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
-Tooltips belong to controls only ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]): Move up, Move down and Remove show their labels ("Move up", "Move down", "Remove") after 500 ms of hover and immediately on keyboard focus (the icon button label is its tooltip); the Add button has a text label and no tooltip. The row and the group carry no tooltip. The enum menu is a [[Menu]] and the colour picker a [[Popup]] ([[12 Overlays]]); focus returns to the opening control on close.
+Tooltips belong to controls only ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]): Move up, Move down and Remove show their labels ("Move up", "Move down", "Remove") after 500 ms of hover and immediately on keyboard focus (the icon button label is its tooltip); the Add button has a text label and no tooltip. The row and the group carry no tooltip. The enum menu is a [[Menu]] and the color picker a [[Popup]] ([[12 Overlays]]); focus returns to the opening control on close.
 
 ## Motion
 
@@ -150,7 +150,7 @@ Item kind `text`, `Step` 1, `Min_Items` 0, `Max_Items` 0 (no limit), label "Item
 ## Acceptance criteria
 
 - [ ] AC-LED-1 (geometry check): at default, compact and dense the three icon buttons are 40, 32 and 28 dp square and a text row is 40, 32 and 28 dp high, at scale 1.0 and 2.0; the gap between row controls is 8, 8 and 4 dp.
-- [ ] AC-LED-2 (scripted input): Add on `[a, b]` of kind text yields `[a, b, ""]`; kinds number, bool, enum and colour append the least number or 0, false, the first choice and `#000000`; Add is disabled at `Max_Items`.
+- [ ] AC-LED-2 (scripted input): Add on `[a, b]` of kind text yields `[a, b, ""]`; kinds number, bool, enum and color append the least number or 0, false, the first choice and `#000000`; Add is disabled at `Max_Items`.
 - [ ] AC-LED-3 (scripted input): Move up on row 2 of `[a, b, c]` gives `[b, a, c]`, Move down on row 2 gives `[a, c, b]`; row 1 has Move up disabled and the last row has Move down disabled; the change handler fires once per move.
 - [ ] AC-LED-4 (scripted input): Remove on `[a, b, c]` row 2 gives `[a, c]`; at `Min_Items` it changes nothing and the message line states why.
 - [ ] AC-LED-5 (scripted input): in a text row typing does not write; Enter writes once; leaving the field writes once; an edit writes a new list in which only that item differs.
@@ -168,7 +168,7 @@ Item kind `text`, `Step` 1, `Min_Items` 0, `Max_Items` 0 (no limit), label "Item
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/ListEditor_View.tdl`, `ListEditorRow_View.tdl`, `ListEditor_Stylesheet.tdl`, `tess-ui:src/tess_ui/list_controls.py` (`ListModel`), `tess-ui:docs/components/list-editors.md` | partly meets. Passes AC-LED-2 to 7 and 9 by documented behaviour (not run here). Fails AC-LED-1 (no density), AC-LED-10 (no focus rule), AC-LED-11 (the buttons show their label as tooltip, no run evidence), AC-LED-12, AC-LED-13 (no scroll container in the view), AC-LED-14 |
+| tess-ui | `tess-ui:src/tess_ui/views/ListEditor_View.tdl`, `ListEditorRow_View.tdl`, `ListEditor_Stylesheet.tdl`, `tess-ui:src/tess_ui/list_controls.py` (`ListModel`), `tess-ui:docs/components/list-editors.md` | partly meets. Passes AC-LED-2 to 7 and 9 by documented behavior (not run here). Fails AC-LED-1 (no density), AC-LED-10 (no focus rule), AC-LED-11 (the buttons show their label as tooltip, no run evidence), AC-LED-12, AC-LED-13 (no scroll container in the view), AC-LED-14 |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/views/ListEditor_Stylesheet.tdl` | Differences in [[#Dimensions and defaults]]: row and icon button container 40 at all levels, spec 32 and 28 at compact and dense; icon 24 at all levels, spec 20 at compact and dense; gap between row controls 8 at all levels, spec 4 at dense; gap between rows 8 at all levels, spec 4 at compact and dense (AC-LED-1). Not settable from the project layer (no hook): the gap between row controls and between rows (8, inline in `ListEditorRow_View.tdl` and `ListEditor_View.tdl`) |
 | tess-ui | Not built (component doc) | dragging a row to move it, Alt+arrow keys to move one (a handler cannot yet choose between three calls by the key), items of mixed kinds, items that are themselves lists |
 | tess-shell | `tess-ui:apps/shell_config/src/tess_shell_config/widgets.py` (`ListWidget`) | partly meets: the config app edits list keys through the toolkit editor; turning a TDL list into text and back is the widget's job, not the editor's |

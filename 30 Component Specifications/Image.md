@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, content, image]
-related: ["[[Image|Image Node]]", "[[SVG]]", "[[Video Player]]", "[[Icon Button]]", "[[Iconography]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Loading States]]", "[[Error States]]", "[[Panel and Surface]]", "[[Colour Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[Scrim]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0007 Icon set and Material Symbols deviation]]"]
-depends_on: ["[[Shape]]", "[[Colour Roles]]", "[[Iconography]]"]
+related: ["[[Image|Image Node]]", "[[SVG]]", "[[Video Player]]", "[[Icon Button]]", "[[Iconography]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Loading States]]", "[[Error States]]", "[[Panel and Surface]]", "[[Color Roles]]", "[[Shape]]", "[[Motion]]", "[[Spacing and Density]]", "[[Scrim]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0007 Icon set and Material Symbols deviation]]"]
+depends_on: ["[[Shape]]", "[[Color Roles]]", "[[Iconography]]"]
 ---
 
 # Image
@@ -22,7 +22,7 @@ Show content pictures (a photo, an avatar, a thumbnail, an album cover) predicta
 ## When to use and not
 
 - Use when: the picture is content or an identity mark loaded from a file or bytes (raster).
-- Do not use when: the graphic is a vector icon or illustration that must follow the theme colour (use [[SVG]] or an icon, [[Iconography]]); the pictures are video frames with controls (use [[Video Player]]); the picture is a background texture of a surface (use the surface fill, [[Panel and Surface]]).
+- Do not use when: the graphic is a vector icon or illustration that must follow the theme color (use [[SVG]] or an icon, [[Iconography]]); the pictures are video frames with controls (use [[Video Player]]); the picture is a background texture of a surface (use the surface fill, [[Panel and Surface]]).
 
 ## Anatomy
 
@@ -53,15 +53,15 @@ Clipping shapes. The baseline clip is a corner radius: any token of the scale `n
 | Empty (no source) | placeholder drawn | container `surface_container_highest`, icon `image` in `on_surface_variant` |
 | Loading | placeholder stays; no spinner for a local file | as Empty |
 | Loaded | picture fades in over 200 ms | see Motion |
-| Error | error image: icon `image-broken-variant` centred on `surface_container_highest`, in `on_surface_variant` | [[Iconography]] |
+| Error | error image: icon `image-broken-variant` centered on `surface_container_highest`, in `on_surface_variant` | [[Iconography]] |
 | Pressed / hover / focus | only when the image is interactive (a click handler): the state layer and focus ring of the owning control apply; a plain image has none | [[State Layers]], [[Focus Ring]] |
 | Disabled | not applicable: a picture has no disabled state; an interactive image shows its owner's state | |
 
-An error is not shown by colour only: the broken-picture glyph differs from the placeholder glyph.
+An error is not shown by color only: the broken-picture glyph differs from the placeholder glyph.
 
 ## Tokens used
 
-Colour: `surface_container_highest` for placeholder and error backgrounds, `on_surface_variant` for their glyphs ([[Colour Roles]]). Shape: the corner scale ([[Shape]]). Motion: `short4` 200 ms with `standard` for the fade-in ([[Motion]]). Spacing: none; the box size is set by the owner. Glyph names: Pictogrammers Material Design Icons ([[ADR-0007 Icon set and Material Symbols deviation]]): `image-outline` for the placeholder, `image-broken-variant` for the error. The shell vault says `image-missing`, a name not in the mdi set; code uses `mdi:image-broken-variant` (`tess-shell:src/tess_shell/model/icons.py`) ([[Gaps and Contradictions]]).
+Color: `surface_container_highest` for placeholder and error backgrounds, `on_surface_variant` for their glyphs ([[Color Roles]]). Shape: the corner scale ([[Shape]]). Motion: `short4` 200 ms with `standard` for the fade-in ([[Motion]]). Spacing: none; the box size is set by the owner. Glyph names: Pictogrammers Material Design Icons ([[ADR-0007 Icon set and Material Symbols deviation]]): `image-outline` for the placeholder, `image-broken-variant` for the error. The shell vault says `image-missing`, a name not in the mdi set; code uses `mdi:image-broken-variant` (`tess-shell:src/tess_shell/model/icons.py`) ([[Gaps and Contradictions]]).
 
 ## Sizing and density
 
@@ -99,14 +99,14 @@ The picture size is content set by the owner; only the row avatar and the glyph 
 ## Layout and overflow
 
 - The box size is fixed before loading: loading and the error state never change the layout size (a layout-stability rule: the content around it does not shift).
-- Fit modes: `contain` shows the whole picture inside the box, letterboxed in the box's background; `cover` fills the box and crops the overflow, centred on the picture's centre; `fill` stretches to the box and distorts when the ratios differ; `none` (shell) draws at the picture's own size, clipped to the box. Default `contain`: it never crops content silently. A photo thumbnail uses `cover` by an explicit choice. `fill` is for decorative use only (distortion changes meaning).
+- Fit modes: `contain` shows the whole picture inside the box, letterboxed in the box's background; `cover` fills the box and crops the overflow, centered on the picture's center; `fill` stretches to the box and distorts when the ratios differ; `none` (shell) draws at the picture's own size, clipped to the box. Default `contain`: it never crops content silently. A photo thumbnail uses `cover` by an explicit choice. `fill` is for decorative use only (distortion changes meaning).
 - The picture is turned upright by its EXIF orientation before fitting (tess-ui does).
 - The clip applies after fitting: the picture's corners outside the radius show the box background, not the picture.
 - An overlay text on a picture sits on a `scrim` at 60 percent so it keeps 4.5 to 1 (black at 60 percent over white gives #666666, 5.7 to 1 against white text, computed for this note).
 - The box never scrolls its own content; a picture bigger than the available space is scaled by the fit mode, never clipped by a scrollbar. A scroll container around it is [[Scrollbar and Scroll Container]]'s concern.
 - An animated GIF shows its first frame; no autoplay (an animation of over 5 s needs a pause control, [WCAG 2.2.2](https://www.w3.org/TR/WCAG22/#pause-stop-hide)).
 
-## Behaviour
+## Behavior
 
 - Pointer: a plain image takes no pointer events. An image with a click handler is an interactive control and gets the pointer, focus and keyboard rules of [[Icon Button]] (Enter and Space activate it).
 - Keyboard: a plain image is not in the Tab order.
@@ -115,7 +115,7 @@ The picture size is content set by the owner; only the row avatar and the glyph 
 - Pixels are cached by path and modification time; a changed file reloads on the next show.
 - Paths: a source path is relative to the file that names it and stays inside that directory; an absolute path or one that leaves it is refused (tess-ui).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A plain image has no tooltip. An interactive image carries a tooltip on the image itself ([[ADR-0004 Tooltip rule]]) whose text repeats or adds to its name; never on a parent. An image never opens an overlay by itself.
 
@@ -140,7 +140,7 @@ Reduced motion: the picture appears in one frame; no cross-fade ([[Motion]], rul
 
 ## Dark and light
 
-The picture is the same in both themes. The placeholder and error colours are roles and follow the scheme. The raster `error.png` that the shell ships cannot follow the theme (a light-theme picture on a dark bar); the spec replaces it with the themed glyph.
+The picture is the same in both themes. The placeholder and error colors are roles and follow the scheme. The raster `error.png` that the shell ships cannot follow the theme (a light-theme picture on a dark bar); the spec replaces it with the themed glyph.
 
 ## Defaults
 
@@ -149,8 +149,8 @@ Fit `contain`, radius `none`, decorative (hidden) without an alt, placeholder ic
 ## Acceptance criteria
 
 - [ ] AC-IMG-1 (geometry check): the box size is the owner's size before the picture is read and does not change in the states empty, loading, loaded and error (bounds equal at each); with no owner size the shell default is 96 by 96 dp. Pass: bounds identical in all four states within 0.5 dp.
-- [ ] AC-IMG-2 (pixel check): for a 200 by 100 picture in a 100 by 100 dp box: `contain` draws 100 by 50 dp centred with the box background above and below, `cover` draws the middle 100 by 100 dp of the picture with no letterbox, `fill` draws 100 by 100 dp stretched. Pass: sampled pixels at the letterbox and at the picture's centre match within 2 levels.
-- [ ] AC-IMG-3 (pixel check): in a 64 by 64 dp box with radius `full` the pixel at (1,1) from a corner is the box background and the pixel at the centre of an edge is the picture; with radius `medium` the corner arc has radius 12 dp (within 1 px); with per-corner radii only the named corners are round. Pass: pixels equal at scale 1.0 and 2.0 (as AC-SHP-3).
+- [ ] AC-IMG-2 (pixel check): for a 200 by 100 picture in a 100 by 100 dp box: `contain` draws 100 by 50 dp centered with the box background above and below, `cover` draws the middle 100 by 100 dp of the picture with no letterbox, `fill` draws 100 by 100 dp stretched. Pass: sampled pixels at the letterbox and at the picture's center match within 2 levels.
+- [ ] AC-IMG-3 (pixel check): in a 64 by 64 dp box with radius `full` the pixel at (1,1) from a corner is the box background and the pixel at the center of an edge is the picture; with radius `medium` the corner arc has radius 12 dp (within 1 px); with per-corner radii only the named corners are round. Pass: pixels equal at scale 1.0 and 2.0 (as AC-SHP-3).
 - [ ] AC-IMG-4 (scripted input): with no source the placeholder shows (`surface_container_highest` with the `image-outline` glyph); with a missing file the error image shows (the `image-broken-variant` glyph, different pixels from the placeholder) and exactly one warning is logged for repeated renders; a valid file replaces the placeholder with the picture. Pass: pixel and log-count equal.
 - [ ] AC-IMG-5 (AT tree assertion): an informative image has role `img` and a non-empty name; a decorative image is absent from the tree; an interactive image has role `button` and the action's name; a failed informative image has description "Could not load the image". Pass: tree walk equals the expected list.
 - [ ] AC-IMG-6 (scripted input): with reduced motion off the picture reaches full opacity in 200 ms (within 2 frames); with it on, in the first frame after it is ready. Pass: frame counts equal.

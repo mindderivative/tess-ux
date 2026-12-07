@@ -30,7 +30,7 @@ The Bar `Auto_Hide` default is `false`. A Bar written without `Auto_Hide` is alw
 
 ## Consequences
 
-- The shell default does not change behaviour while `Auto_Hide` is not built; building it adds no surprise for existing configurations.
+- The shell default does not change behavior while `Auto_Hide` is not built; building it adds no surprise for existing configurations.
 - AC-AHD-1 checks the new default; AC-AHD-2 checks both the default and the opt-in; AC-AHD-3 to AC-AHD-21 assume a Bar with `Auto_Hide: true`.
 - The Auto Hide and Bar notes, the deviation register and the shell adoption worklist (TSH-010, TSH-050) carry the change; Shortcut Mode must still reveal a Bar that opted in.
 

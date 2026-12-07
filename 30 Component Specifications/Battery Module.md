@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, status, service]
-related: ["[[Bar]]", "[[Iconography#Icon sizes|Icon]]", "[[Text]]", "[[Iconography#Icon set|Icons]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Roles and accessible names|Accessibility Roles]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Existing Tokens]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Iconography#Icon sizes|Icon]]", "[[Text]]", "[[Iconography#Icon set|Icons]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[14 Accessibility Basics#Roles and accessible names|Accessibility Roles]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Existing Tokens]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -47,14 +47,14 @@ Shows the charge level, the charging state and the time to empty or full from UP
 | Normal | Glyph and text in `on_surface` | the Level box |
 | Low (UPower WarningLevel 3) | Alert glyph with dot (shape change) and glyph and text in `warning` | `warning` on the surface: 10.02:1 dark, 5.51:1 light (measured from `Default_Theme.tdl`) |
 | Critical (WarningLevel 4 and 5) | Alert glyph with dot and glyph and text in `error`; announced once | `error`: 8.11:1 dark, 6.08:1 light |
-| Charging, full, empty, unknown | The glyph changes shape (charging bolt, full battery, `battery-alert-variant-outline`, `battery-unknown`); colour is the text colour | icon table in the shell vault note |
+| Charging, full, empty, unknown | The glyph changes shape (charging bolt, full battery, `battery-alert-variant-outline`, `battery-unknown`); color is the text color | icon table in the shell vault note |
 | Hover, focus, pressed, selected, disabled | Not applicable: no action, not focusable | not applicable |
 | Hidden (service absent) | No UPower on the bus, or `IsPresent` false: the module is hidden. Hidden means `Visible: false` on the root: the module takes no space in the [[Bar]], no spacing is left beside it, no placeholder is drawn and the root is absent from the accessibility tree. The user sees nothing and the Bar closes up; when a battery appears the module shows itself | root `Visible: <| available and present |>` |
 | Loading | Before the first read the module is hidden (`present` false); no spinner | not applicable |
 
 ## Tokens used
 
-Roles: `on_surface` (normal), `warning` and `error` (the shell's extended roles, not MD3 roles; see [[Existing Tokens]]); `label_large` for the percentage; no shape, no elevation. A colour change never stands alone: low and critical also change the glyph shape (WCAG 2.2 SC 1.4.1).
+Roles: `on_surface` (normal), `warning` and `error` (the shell's extended roles, not MD3 roles; see [[Existing Tokens]]); `label_large` for the percentage; no shape, no elevation. A color change never stands alone: low and critical also change the glyph shape (WCAG 2.2 SC 1.4.1).
 
 ## Sizing and density
 
@@ -77,7 +77,7 @@ The module has no action, so the sizes are fixed at every density; type and stat
 | root (hover box) | margin | - | N/A: the Bar sets the gap between modules | N/A: as in Default | N/A: as in Default | [[Bar]], [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | root (hover box) | gap | `space.2` | 4 | 4 | 4 | Sizing table of this note (glyph to percentage), design choice, [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | root (hover box) | border width | - | 0 | 0 | 0 | [[Bar]], the module draws no border | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| root (hover box) | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| root (hover box) | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | root (hover box) | corner radius | - | N/A: the module draws no surface | N/A: as in Default | N/A: as in Default | [[Shape]], this note Tokens section: no shape | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | root (hover box) | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]], this note Tokens section: no elevation | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
 | glyph | icon size | - | 16 | 16 | 16 | [[Iconography]] (inline status icon), `tess-shell:src/tess_shell/shipped/Battery/Battery_Module.tdl` `Glyph` | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -86,16 +86,16 @@ The module has no action, so the sizes are fixed at every density; type and stat
 
 ## Layout and overflow
 
-One line. Vertical centring of the glyph and the text in the row ([[10 Layout Overflow and Scrolling]]). The Root keeps its size from the shown level box so the hover area does not depend on the glyph. No truncation: the text is at most 4 characters (`100 %`). The three level boxes exist from the start and only `Visible` changes (a created box with a coloured icon was left undrawn on KWin, M5b).
+One line. Vertical centring of the glyph and the text in the row ([[10 Layout Overflow and Scrolling]]). The Root keeps its size from the shown level box so the hover area does not depend on the glyph. No truncation: the text is at most 4 characters (`100 %`). The three level boxes exist from the start and only `Visible` changes (a created box with a colored icon was left undrawn on KWin, M5b).
 
-## Behaviour
+## Behavior
 
 - Pointer: hover shows the tooltip; no click action in v1.
 - Keyboard: not focusable; the name and description are read through the accessibility tree.
 - Touch: long press shows the tooltip.
 - Updates: UPower `PropertiesChanged`; the module never polls; a value is sent only when it changes.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 One tooltip, on the content box (the single control of the module). The module is not a group of controls, so the tooltip may stay on the module box; the box carries role `IMG` (never `group`, AC-TIP-1 of [[Tooltip]]). ADR-0004 and ADR-0011 apply (500 ms, 150 ms grace, dismissal list).
 
@@ -113,12 +113,12 @@ No animation (the glyph changes in one frame). Reduced motion has no effect.
 - Name: `Battery 82 percent, discharging` (`label` from the Python); description: the tooltip.
 - Keys: none.
 - Announcements: when the level becomes critical the module says once, politely, `Battery critical, 4 percent, discharging` through `ctx.announce` (`Battery_Module.py` `announcement_text`); no other change is announced; mute and repeat rules in [[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]].
-- Colour is not the only cue: shape of the glyph plus the word in the name.
+- Color is not the only cue: shape of the glyph plus the word in the name.
 - Contrast: text 4.5:1 and glyph 3:1 against the Bar surface in all three schemes.
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three. `warning` is `#E6BB6A` on dark and `#8A5A00` on light; `error` is `#F2958C` and `#B3261E`; high contrast inherits the dark values of both (the theme `High_Contrast` mode sets no `Warning` or `Error`).
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three. `warning` is `#E6BB6A` on dark and `#8A5A00` on light; `error` is `#F2958C` and `#B3261E`; high contrast inherits the dark values of both (the theme `High_Contrast` mode sets no `Warning` or `Error`).
 
 ## Defaults
 
@@ -135,7 +135,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-BAT-3 (scripted input): UPower present with `IsPresent` false then true: the module hides then shows within one loop turn, no restart.
 - [ ] AC-MOD-BAT-4 (scripted input): hover for 500 ms shows one tooltip with the state text; leaving removes it within 150 ms plus one frame; Escape within one frame.
 - [ ] AC-MOD-BAT-5 (static check): exactly one node of the module has a `Tooltip`; none has role `group`; none has a tooltip-bearing descendant.
-- [ ] AC-MOD-BAT-6 (pixel check): low and critical differ from normal in glyph shape (the alert glyph with dot) as well as colour: a greyscale render distinguishes all three.
+- [ ] AC-MOD-BAT-6 (pixel check): low and critical differ from normal in glyph shape (the alert glyph with dot) as well as color: a grayscale render distinguishes all three.
 - [ ] AC-MOD-BAT-7 (contrast script): percentage text in normal, low and critical against the Bar surface is at least 4.5:1 and the glyph at least 3:1 in Light, Dark and High_Contrast.
 - [ ] AC-MOD-BAT-8 (scripted input): with a fake WarningLevel 4: exactly one polite announcement `Battery critical, <n> percent` is queued; repeating the same level queues none.
 - [ ] AC-MOD-BAT-9 (pixel check): the tooltip card equals the plain [[Tooltip]] card; the module's `.tdl` holds no tooltip card literals.
@@ -145,7 +145,7 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 
 | Project | Path | Status |
 |---|---|---|
-| tess-shell | `tess-shell:src/tess_shell/shipped/Battery/Battery_Module.tdl`, `Battery_Style.tdl`, `Battery_Module.py` | partly meets: hides without UPower (meets AC-MOD-BAT-2), colour plus shape (meets AC-MOD-BAT-6), one polite announcement at critical (meets AC-MOD-BAT-8), name and description set; root role is `GROUP` and carries the tooltip (fails AC-MOD-BAT-1 and AC-MOD-BAT-5); tooltip card literal (fails AC-MOD-BAT-9); alert glyph width is 24 literal. Dimensions: hover box height is the content height (20, the percentage line box), spec 24 minimum (fails AC-MOD-BAT-10); glyph 16, alert glyph 24 by 16, gap 4 and font 14/500 meet the table |
+| tess-shell | `tess-shell:src/tess_shell/shipped/Battery/Battery_Module.tdl`, `Battery_Style.tdl`, `Battery_Module.py` | partly meets: hides without UPower (meets AC-MOD-BAT-2), color plus shape (meets AC-MOD-BAT-6), one polite announcement at critical (meets AC-MOD-BAT-8), name and description set; root role is `GROUP` and carries the tooltip (fails AC-MOD-BAT-1 and AC-MOD-BAT-5); tooltip card literal (fails AC-MOD-BAT-9); alert glyph width is 24 literal. Dimensions: hover box height is the content height (20, the percentage line box), spec 24 minimum (fails AC-MOD-BAT-10); glyph 16, alert glyph 24 by 16, gap 4 and font 14/500 meet the table |
 | shell-vault | `shell-vault:40 Specifications/Modules/Battery Module.md` | exists, status draft |
 | tess-ui | none | not applicable |
 | tre | none | not applicable |

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-07
 updated: 2026-12-07
 tags: [component, navigation, breadcrumb, tesserae-specific]
-related: ["[[Link]]", "[[Button]]", "[[Menu]]", "[[Menu Item]]", "[[Tabs]]", "[[Toolbar]]", "[[Top App Bar]]", "[[File Dialog]]", "[[Pagination]]", "[[Navigation Rail]]", "[[Tooltip]]", "[[Icon Button]]", "[[Keyboard Navigation]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[UXREQ-004 Accessibility roles]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]"]
+related: ["[[Link]]", "[[Button]]", "[[Menu]]", "[[Menu Item]]", "[[Tabs]]", "[[Toolbar]]", "[[Top App Bar]]", "[[File Dialog]]", "[[Pagination]]", "[[Navigation Rail]]", "[[Tooltip]]", "[[Icon Button]]", "[[Keyboard Navigation]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[UXREQ-004 Accessibility roles]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Button]]", "[[Menu]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]"]
 ---
 
@@ -54,7 +54,7 @@ State layer percentages from [[State Layers]]: hover 8, focus 10, pressed 10 per
 | Item hover, focus, pressed | state layer 8, 10, 10 percent in the label color; focus shows the ring | [[State Layers]], [[Focus Ring]] |
 | Item disabled | label `on_surface` at 38 percent; no focus, pointer or key; stays in the trail | [[State Layers]] |
 | Current item | label `on_surface` in the prominent weight (label role, 500); no state layer, no ring, no pointer response, default arrow cursor | [[Typography]] |
-| Separator | icon or "/" in `on_surface_variant`; hidden from the accessibility tree | [[Colour Roles]] |
+| Separator | icon or "/" in `on_surface_variant`; hidden from the accessibility tree | [[Color Roles]] |
 | Overflow rest, hover, focus, pressed | as an item; while its menu is open the state layer 10 percent stays | [[Button]] text variant |
 | Truncated item | label ends with "…"; plain tooltip with the full label | [[ADR-0004 Tooltip rule]] |
 
@@ -62,7 +62,7 @@ The current item differs from the links by weight and by being inert and not foc
 
 ## Tokens used
 
-[[Colour Roles]]: `primary` (item and overflow label), `on_surface` (current item), `on_surface_variant` (separator), `secondary` (focus ring). [[Typography]]: items `body_medium` (`body_dense` at dense), current item `label_large` (`title_dense` at dense, [[ADR-0029 Desktop density and type scale]]). [[Shape]]: items `shape.full`. [[Elevation]]: level 0. [[Motion]]: layer fade as [[Button]]. [[Spacing and Density]]: heights, paddings, gap. [[Iconography]]: `chevron_right` at 18 dp (16 dp dense) as the [[Button]] icon.
+[[Color Roles]]: `primary` (item and overflow label), `on_surface` (current item), `on_surface_variant` (separator), `secondary` (focus ring). [[Typography]]: items `body_medium` (`body_dense` at dense), current item `label_large` (`title_dense` at dense, [[ADR-0029 Desktop density and type scale]]). [[Shape]]: items `shape.full`. [[Elevation]]: level 0. [[Motion]]: layer fade as [[Button]]. [[Spacing and Density]]: heights, paddings, gap. [[Iconography]]: `chevron_right` at 18 dp (16 dp dense) as the [[Button]] icon.
 
 ## Sizing and density
 
@@ -103,7 +103,7 @@ Values agree with Sizing and density. Paddings follow [[Button]]; the separator 
 | separator | icon size | - | 18 | 18 | 16 | [[Button]] (icon size), [[Iconography]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
 | separator, path | font | `body_medium` | 14/20/400/0.25 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]]; dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 | focus ring | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]], [[Colour Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]], [[Color Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 
 ## Layout and overflow
 
@@ -114,14 +114,14 @@ Values agree with Sizing and density. Paddings follow [[Button]]; the separator 
 - Right-to-left: the trail order and the chevron mirror ([[14 Accessibility Basics]]); the overflow item keeps its place after the first item.
 - No scrollbar and no horizontal scroll: the overflow menu is the way to the hidden items ([[Menu]]). The [[Tabs]] rule (scroll) does not apply because the trail is a path, not a set of peers.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press and release on a link item or on the overflow item activates it; a press that leaves the item before release does not; the current item and separators take no pointer input; the pointer is a hand over interactive items only. One activation raises one `On_Navigate`.
 - Keyboard ([[Keyboard Navigation]]): every link item and the overflow item is a Tab stop, in trail order (no roving group: a trail is short and the controls are links; this differs from [[Toolbar]] and [[Pagination]]). Enter and Space activate a link item; Enter, Space and Down Arrow on the overflow item open its menu with the first hidden item highlighted. The current item and disabled items are not Tab stops. Arrow keys, Home and End are not bound by the trail.
 - Focus after activation: the trail is rebuilt by the host; if the focused item is now the current item or was removed, focus moves to the nearest remaining link item before it, and when none exists to the next focusable control after the trail (focus is never lost to the window). If the host moves focus into the content it opened, that rule yields to the host.
 - Touch: tap; the overflow item and items have 48 dp hit areas in a touch context.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip is on the item that carries it, never on the trail ([[ADR-0004 Tooltip rule]], [[Tooltip]]): a truncated item shows its full label; the overflow item shows "More items" (it has no label of its own); a short, untruncated item shows none. The overflow item opens one [[Menu]] anchored below it, start-aligned, as [[Menu]] Layout and overflow states: items are the hidden items in trail order, plain [[Menu Item]]s, labels truncated by the Menu's rule with the full name as the accessible name. Choosing an item closes the menu and raises `On_Navigate`; Escape closes the menu and returns focus to the overflow item; Tab closes it and moves focus on ([[Menu]] AC-MEN-11).
 
@@ -134,7 +134,7 @@ None for the trail: a width change collapses or expands items in the same frame,
 - Roles: container `navigation` named "Breadcrumb" (WAI-ARIA [breadcrumb pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/)); the engine has no `navigation` role today, so it is a `group` until [[UXREQ-004 Accessibility roles]] lands; inside, a `list` with one `listitem` per shown item. Link items are role `link` (they go somewhere) even though drawn as text buttons; tess-ui's Button sets `role="button"` unless overridden #needs-verification. The overflow item is a `button` named "More items" with the count of hidden items as its description; its menu is a `menu` of `menuitem`s. Separators are hidden from the tree. The current item is a `listitem` holding the text with `current` set to `page` (the engine has `current`; on a text node #needs-verification).
 - Names: each link is named by its label; a label is the place's name ("Documents", not "Up one level"). A second `navigation` landmark on a page has a different name.
 - Announcements: none for activation or collapse; the destination announces itself.
-- Keys: as Behaviour. Contrast: item and overflow labels on the surface at least 4.5 to 1; the separator icon and focus ring at least 3 to 1 (WCAG 2.2 SC 1.4.3, 1.4.11); disabled is exempt.
+- Keys: as Behavior. Contrast: item and overflow labels on the surface at least 4.5 to 1; the separator icon and focus ring at least 3 to 1 (WCAG 2.2 SC 1.4.3, 1.4.11); disabled is exempt.
 - Target size 24 dp minimum; focus ring 3 dp, 2 dp offset, not clipped ([[Focus Ring]]).
 
 ## Dark and light

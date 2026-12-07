@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, tray]
-related: ["[[Tray Item]]", "[[Tray Menu]]", "[[Bar]]", "[[Popup]]", "[[Menu]]", "[[12 Overlays]]", "[[Scrollbar and Scroll Container]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Tray Item]]", "[[Tray Menu]]", "[[Bar]]", "[[Popup]]", "[[Menu]]", "[[12 Overlays]]", "[[Scrollbar and Scroll Container]]", "[[Iconography#Fallback icon|Empty and Error States]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -84,14 +84,14 @@ The row is transparent and owns only the gap between items; every other size of 
 
 A horizontal row, no wrapping. When the items do not fit the Bar slot the row clips at the slot edge; spec: overflow items move into a Tray overflow popup (not in v1; candidate request). The menu popup is at most 60 percent of the output height and scrolls ([[Scrollbar and Scroll Container]]). Vertical centring.
 
-## Behaviour
+## Behavior
 
 - Pointer: as [[Tray Item]]. The menu opens beside the icon that was clicked (the event carries the icon's rectangle).
 - Keyboard: Tab visits each item; keys per [[Tray Item]]; Left and Right move along the row.
 - Touch: as [[Tray Item]].
 - Updates: from the watcher's and items' signals (`NewIcon`, `NewToolTip`, `NewTitle`, `NewStatus`); no timer.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The row has no tooltip; each [[Tray Item]] has one. The menu is a popup window opened in response to input on a Bar surface, with a focus grab, closed by an outside press, Escape or a pick; focus returns to the item ([[Popup]], [[12 Overlays]]). While a menu is open no item tooltip shows.
 
@@ -102,13 +102,13 @@ No animation. Reduced motion: none to remove.
 ## Accessibility
 
 - Roles: `GROUP` named `Tesserae Shell tray`; items `BUTTON`.
-- Keys: as Behaviour.
+- Keys: as Behavior.
 - Announcements: none. An item whose status changes to `NeedsAttention` changes its name; it is not announced in v1.
 - Targets as [[Tray Item]].
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three.
 
 ## Defaults
 

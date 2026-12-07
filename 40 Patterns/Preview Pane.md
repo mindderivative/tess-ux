@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-27
 updated: 2026-11-27
 tags: [pattern, preview, accessibility]
-related: ["[[40 Patterns]]", "[[Config App Layout]]", "[[Error States]]", "[[Colour Roles]]", "[[Accessibility Tree]]", "[[14 Accessibility Basics]]", "[[Keyboard Navigation]]"]
-depends_on: ["[[Colour Roles]]", "[[14 Accessibility Basics]]"]
+related: ["[[40 Patterns]]", "[[Config App Layout]]", "[[Error States]]", "[[Color Roles]]", "[[Accessibility Tree]]", "[[14 Accessibility Basics]]", "[[Keyboard Navigation]]"]
+depends_on: ["[[Color Roles]]", "[[14 Accessibility Basics]]"]
 ---
 
 # Preview Pane
 
 > [!info] Summary
-> A Preview Pane shows a picture of something the user is editing (a shell, a theme, a layout) next to the editor, redrawn as the data changes. The picture is not a control: it takes no clicks and holds no focus, it is drawn with its own colour scheme, and assistive technology sees one region with a text alternative. Status in code: in progress (decided by the owner for the config app on 2026-11-27, [[Config App Layout]]; not built or re-checked). Material Design 3 has no preview pane.
+> A Preview Pane shows a picture of something the user is editing (a shell, a theme, a layout) next to the editor, redrawn as the data changes. The picture is not a control: it takes no clicks and holds no focus, it is drawn with its own color scheme, and assistive technology sees one region with a text alternative. Status in code: in progress (decided by the owner for the config app on 2026-11-27, [[Config App Layout]]; not built or re-checked). Material Design 3 has no preview pane.
 
 ## Problem
 
@@ -31,9 +31,9 @@ One rule set for any pane that renders a model for looking only, so a project do
 ## Rules
 
 1. Non-interactive. The preview takes no pointer input and no keyboard focus: no node inside it is a Tab stop, a pointer press on it does nothing, and it never starts a drag, a tooltip or a hover state. The pane itself is not a Tab stop of its own; it is reached by F6 only to let a user hear its description (rule 4) and shows the focus ring around the pane then ([[Focus Ring]], [[Keyboard Navigation]]).
-2. Own colour scheme. The picture is drawn with the scheme of the edited data (the shell's theme), never with the application's scheme, and the application's scheme never leaks into it. The pane frame (border, padding, background around the picture) uses the application's roles. Switching the application between light and dark does not change the picture.
-3. One region in the accessibility tree. The pane is one node with role `img` (or `group` named and described when the picture has several named parts), an accessible name ("Shell preview") and a description in words that summarises the picture ("Top bar with 3 modules, desktop with 2 panels"). The nodes inside the picture are hidden from assistive technology. The description changes when the picture changes, and a change is not announced unless the user asked for the preview ([[14 Accessibility Basics]]).
-4. Stale and error state. When the data cannot be drawn (a syntax error, a missing file), the pane keeps the last good picture, dims it (the picture at 38 percent opacity, matching disabled content) and shows over it the message "Preview unavailable: see Problems" with an icon. The message is text, never colour alone. When there never was a good picture, the pane shows the message on the pane background. The description says "Preview unavailable" in that state. The message goes away in the first frame after a draw succeeds.
+2. Own color scheme. The picture is drawn with the scheme of the edited data (the shell's theme), never with the application's scheme, and the application's scheme never leaks into it. The pane frame (border, padding, background around the picture) uses the application's roles. Switching the application between light and dark does not change the picture.
+3. One region in the accessibility tree. The pane is one node with role `img` (or `group` named and described when the picture has several named parts), an accessible name ("Shell preview") and a description in words that summarizes the picture ("Top bar with 3 modules, desktop with 2 panels"). The nodes inside the picture are hidden from assistive technology. The description changes when the picture changes, and a change is not announced unless the user asked for the preview ([[14 Accessibility Basics]]).
+4. Stale and error state. When the data cannot be drawn (a syntax error, a missing file), the pane keeps the last good picture, dims it (the picture at 38 percent opacity, matching disabled content) and shows over it the message "Preview unavailable: see Problems" with an icon. The message is text, never color alone. When there never was a good picture, the pane shows the message on the pane background. The description says "Preview unavailable" in that state. The message goes away in the first frame after a draw succeeds.
 5. Debounce. A change to the data redraws the picture after 300 ms with no further change (the same debounce as selection announcements); a redraw in progress is replaced by the newer one, never queued. The redraw never blocks typing: the editor stays responsive while a draw runs.
 6. Size. The picture scales to fit the pane (keeping aspect ratio) with no scrollbars unless the pane is told to show 1:1; the pane has a minimum size below which it shows the message "Make the pane larger to see the preview" instead of an unreadable picture.
 7. Sync with the editor (selection in the data highlights the part in the picture, and the reverse) is not part of this version: the preview is a one-way picture. A later version adds it with its own criteria.

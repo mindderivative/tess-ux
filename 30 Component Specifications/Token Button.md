@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, selection, tesserae-specific, config-app]
-related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Text Field]]", "[[Menu]]", "[[Popup]]", "[[List]]", "[[List Item]]", "[[Form Row]]", "[[12 Overlays]]", "[[Existing Tokens]]"]
-depends_on: ["[[Button]]", "[[Text Field]]", "[[Popup]]", "[[List]]", "[[Colour Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Button]]", "[[Icon Button]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[Text Field]]", "[[Menu]]", "[[Popup]]", "[[List]]", "[[List Item]]", "[[Form Row]]", "[[12 Overlays]]", "[[Existing Tokens]]"]
+depends_on: ["[[Button]]", "[[Text Field]]", "[[Popup]]", "[[List]]", "[[Color Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Token Button
 
 > [!info] Summary
-> A button that shows the theme token a setting holds (such as `$color.primary`, with a swatch for a colour) and opens a searchable list of tokens in a layer under it. Tesserae-specific: Material Design 3 has no token picker; the spec rests on the MD3 outlined button, the menu surface, the WAI-ARIA menu button and the combobox patterns. Source of truth in code: see Status in code.
+> A button that shows the theme token a setting holds (such as `$color.primary`, with a swatch for a color) and opens a searchable list of tokens in a layer under it. Tesserae-specific: Material Design 3 has no token picker; the spec rests on the MD3 outlined button, the menu surface, the WAI-ARIA menu button and the combobox patterns. Source of truth in code: see Status in code.
 
 ## Purpose
 
@@ -22,13 +22,13 @@ Lets a person point a setting at a token of the theme instead of typing a litera
 ## When to use and not
 
 - Use when: a value is a reference to a design token and the app can list the tokens (the app supplies them as data).
-- Do not use when: the value is a free colour or number (use a colour picker or a [[Text Field]]); the choice is among a handful of fixed options (use a menu button or a [[Segmented Button]]); the list is not a token list.
+- Do not use when: the value is a free color or number (use a color picker or a [[Text Field]]); the choice is among a handful of fixed options (use a menu button or a [[Segmented Button]]); the list is not a token list.
 - The control is built in tess-ui; a project does not hand-roll one.
 
 ## Anatomy
 
 1. Field: an outlined container (1 dp `outline`) with the current value.
-2. Swatch (optional): 24 dp rounded square with a 1 dp `outline` border, shown when the held token is a colour the control knows.
+2. Swatch (optional): 24 dp rounded square with a 1 dp `outline` border, shown when the held token is a color the control knows.
 3. Value text: the token's ref, `body_large` (`body_medium` at compact, `body_dense` at dense); the placeholder ("Choose a token") in `on_surface_variant` while empty.
 4. Chevron icon: 24 dp, `on_surface_variant`, turned over while the layer is open.
 5. Layer: a [[Popup]] anchored below the field, a `surface_container` surface, elevation level_2, with
@@ -40,7 +40,7 @@ Lets a person point a setting at a token of the theme instead of typing a litera
 
 ## Variants
 
-None. The list may hold ungrouped tokens, grouped tokens (each row names its group) and preferred tokens (listed first). A colour token (`Kind` colour, value `#rrggbb` or `#rrggbbaa`) shows a swatch; any other kind shows its value as text. Not built: tree of the dotted names, alias display, preview for kinds other than colour, reading tokens from the theme (the app passes them).
+None. The list may hold ungrouped tokens, grouped tokens (each row names its group) and preferred tokens (listed first). A color token (`Kind` color, value `#rrggbb` or `#rrggbbaa`) shows a swatch; any other kind shows its value as text. Not built: tree of the dotted names, alias display, preview for kinds other than color, reading tokens from the theme (the app passes them).
 
 ## States
 
@@ -61,11 +61,11 @@ State layer on the field in `on_surface` ([[State Layers]]: hover 8, focus 10, p
 
 ## Tokens used
 
-[[Colour Roles]] (`outline`, `on_surface`, `on_surface_variant`, `surface_container`, `surface_container_highest`, `secondary_container`), [[Shape]] (field and row corners: 12 dp in tess-ui; the menu surface uses 4 dp `extra_small`, see Deviations), [[Elevation]] (level_2), [[Typography]], [[Motion]], [[Spacing and Density]].
+[[Color Roles]] (`outline`, `on_surface`, `on_surface_variant`, `surface_container`, `surface_container_highest`, `secondary_container`), [[Shape]] (field and row corners: 12 dp in tess-ui; the menu surface uses 4 dp `extra_small`, see Deviations), [[Elevation]] (level_2), [[Typography]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
-The field takes the height of a [[Text Field]] at each level ([[ADR-0002 Desktop density levels and target sizes]]); rows are two-line list rows. Row, swatch and padding values are design choices modelled on [[List Item]] #needs-verification.
+The field takes the height of a [[Text Field]] at each level ([[ADR-0002 Desktop density levels and target sizes]]); rows are two-line list rows. Row, swatch and padding values are design choices modeled on [[List Item]] #needs-verification.
 
 | Level | Field height | Field padding (sides) | Field swatch | Row height | Row swatch | Row padding (sides) | Layer padding |
 |---|---|---|---|---|---|---|---|
@@ -75,12 +75,12 @@ The field takes the height of a [[Text Field]] at each level ([[ADR-0002 Desktop
 
 - The field is as wide as its form row cell; the layer's width is the `Width` parameter, 240 to 640 dp, default 360, never wider than the window minus 16 dp.
 - Visible rows 3 to 12, default 7; the list is as tall as rows times row height, scrolls when more tokens match and builds only the rows in view plus three at each edge. The layer height never exceeds the space below the field, else it flips above ([[12 Overlays]]).
-- The value text is vertically centred in the field (space above equals space below ±0.5 dp) at every density, as [[Text Field]].
+- The value text is vertically centered in the field (space above equals space below ±0.5 dp) at every density, as [[Text Field]].
 - Hit area: the whole field (at least 24 dp high at every density, 48 dp in touch contexts).
 
 ## Dimensions and defaults
 
-The field follows [[Text Field]] heights; every other value is a design choice modelled on [[List Item]] and on the tess-ui build (#needs-verification-as-design-choice). The field and row corners keep the 12 dp of the build, the swatch corners are scale steps.
+The field follows [[Text Field]] heights; every other value is a design choice modeled on [[List Item]] and on the tess-ui build (#needs-verification-as-design-choice). The field and row corners keep the 12 dp of the build, the swatch corners are scale steps.
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -97,8 +97,8 @@ The field follows [[Text Field]] heights; every other value is a design choice m
 | row (swatch, text, value) | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]]; design choice, proposed ADR for token list row heights | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | field | border width | - | 1 | 1 | 1 | [[Token Button]] Anatomy (the outline stays 1 dp when focused) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | swatch | border width | - | 1 | 1 | 1 | [[Token Button]] Anatomy | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| field | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
-| swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| field | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | layer | border width | - | 0 | 0 | 0 | the layer is a raised surface and draws no outline, [[Token Button]] Anatomy | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | layer | border color | - | N/A: the layer draws no border; elevation separates it | N/A: the layer draws no border; elevation separates it | N/A: the layer draws no border; elevation separates it | [[Token Button]] Anatomy | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | field, row, layer | corner radius | `shape.medium` | 12 | 12 | 12 | [[Shape]]; tess-ui build, [[ADR-0006 MD3 baseline with named Expressive adoptions]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
@@ -113,7 +113,7 @@ The field follows [[Text Field]] heights; every other value is a design choice m
 | field | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | layer | elevation | `elevation.level2` | 2 | 2 | 2 | [[Elevation]], [[Token Button]] Anatomy | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | focus ring (field) | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
-| focus ring (field) | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
+| focus ring (field) | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 | focus ring (field) | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the field) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
@@ -122,7 +122,7 @@ The field follows [[Text Field]] heights; every other value is a design choice m
 - A row's name and detail are one line each with an ellipsis; the value has a maximum width of 120 dp with an ellipsis. Nothing draws outside the row.
 - The list scrolls inside the layer ([[Scrollbar and Scroll Container]]); on open it is scrolled so the held token is visible with the cursor on it.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the field toggles the layer; a press on a row picks it; a press outside or Escape closes the layer without picking.
 - Pick: writes the token's ref to `Value`, calls the pick handler, closes the layer (unless `Close_On_Pick` is false) and returns focus to the field.
@@ -130,7 +130,7 @@ The field follows [[Text Field]] heights; every other value is a design choice m
 - Keyboard: Enter or Down on the field opens the layer and focuses the search field. In the search field Up, Down, Page Up and Page Down move the cursor by a row or by the visible row count, Enter picks the token under the cursor; Left, Right, Home, End and Space belong to the text. Tab moves from the search field to the list, where Up, Down, Page Up, Page Down, Home and End move the cursor, and Enter and Space pick. Escape closes the layer and focus returns to the field. A closed field takes Tab and Shift+Tab as any control.
 - Touch: tap on the field and on rows (rows at least 48 dp high in touch contexts).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The field carries a plain tooltip with the full ref (or the label when empty) when the text is truncated ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). Rows have no tooltips (name, group, doc and value are visible); no tooltip on the layer. The layer is a [[Popup]] ([[12 Overlays]]): it closes on a press outside and on Escape, with no scrim, and focus returns to the field. Opening the layer dismisses the field's tooltip.
 
@@ -156,8 +156,8 @@ Rows 7, width 360, close on pick true, placeholder "Choose a token", label "Toke
 ## Acceptance criteria
 
 - [ ] AC-TKB-1 (token test): field height 40, 32, 28 dp, row height 56, 48, 40 dp, swatch sizes and paddings equal the Sizing table at default, compact, dense. Pass: values equal.
-- [ ] AC-TKB-2 (geometry check): the value text line box is vertically centred in the field (offset at most 0.5 dp) at each density and scale 1.0, 1.25, 2.0; the field hit area is at least 24 dp high (48 in touch). Pass: offset at most 0.5 dp, bounds at or above limits.
-- [ ] AC-TKB-3 (token test): field outline 1 dp `outline`; layer `surface_container` at elevation level_2; held row `secondary_container`; cursor row `surface_container_highest`; no literal colour. Pass: every colour is a role reference.
+- [ ] AC-TKB-2 (geometry check): the value text line box is vertically centered in the field (offset at most 0.5 dp) at each density and scale 1.0, 1.25, 2.0; the field hit area is at least 24 dp high (48 in touch). Pass: offset at most 0.5 dp, bounds at or above limits.
+- [ ] AC-TKB-3 (token test): field outline 1 dp `outline`; layer `surface_container` at elevation level_2; held row `secondary_container`; cursor row `surface_container_highest`; no literal color. Pass: every color is a role reference.
 - [ ] AC-TKB-4 (scripted input): Enter on the closed field opens the layer with the focus in the search field; Down does the same; Escape closes it, focus is on the field and `Value` is unchanged. Pass: focus owner and value equal.
 - [ ] AC-TKB-5 (scripted input): in the search field Down, Up, Page Down, Page Up move the cursor by 1 and by the visible row count; Enter picks the token under the cursor; `Value` equals its ref, the pick handler ran once and the layer closed. Pass: values and counts equal.
 - [ ] AC-TKB-6 (scripted input): the search "prim col" (any order, any case) keeps exactly the tokens whose name, ref, group or doc contain both words; the layer reopens with an empty search and the held token scrolled into view with the cursor on it. Pass: result list equal to the expected list.
@@ -166,7 +166,7 @@ Rows 7, width 360, close on pick true, placeholder "Choose a token", label "Toke
 - [ ] AC-TKB-9 (geometry check): a ref longer than the field shows an ellipsis with no text pixel outside the field; a row with long name, detail or value shows ellipses with no pixel outside the row; the layer lies fully inside the window (flips above when below does not fit). Pass: zero pixels outside, bounds inside.
 - [ ] AC-TKB-10 (contrast script): light and dark, value text on the field at least 4.5 to 1, row value text on row at least 4.5 to 1 (held and unheld), outline and swatch border on the surface at least 3 to 1. Pass: ratios at or above limits.
 - [ ] AC-TKB-11 (scripted input): a press outside closes the layer; hovering a truncated field for the tooltip delay shows a tooltip with the full ref; opening the layer hides it; no row shows a tooltip. Pass: events equal.
-- [ ] AC-TKB-12 (pixel check): a colour token shows a swatch whose centre pixel equals the token's value; a ref unknown to the list shows the text and no swatch; a disabled field is at 38 percent content and 12 percent outline and does not open. Pass: pixel equals, states equal.
+- [ ] AC-TKB-12 (pixel check): a color token shows a swatch whose center pixel equals the token's value; a ref unknown to the list shows the text and no swatch; a disabled field is at 38 percent content and 12 percent outline and does not open. Pass: pixel equals, states equal.
 
 ## Status in code
 

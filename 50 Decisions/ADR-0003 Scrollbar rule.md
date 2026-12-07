@@ -20,7 +20,7 @@ depends_on: []
 
 ## Context
 
-tess-ui styles only the colour; tre draws a 4 px thumb without track or auto-hide; one axis per scroll view; the shell has no scrollbar. Owner feedback F6.
+tess-ui styles only the color; tre draws a 4 px thumb without track or auto-hide; one axis per scroll view; the shell has no scrollbar. Owner feedback F6.
 
 ## Options
 

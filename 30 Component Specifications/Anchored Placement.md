@@ -22,14 +22,14 @@ Place one element relative to another with no tuned coordinates and no lag throu
 
 ## When to use and not
 
-- Use when: a badge, marker or label belongs to a distant element and must clip and order with its neighbours (anchored node); a menu, tooltip or dialog floats over the window (layer).
+- Use when: a badge, marker or label belongs to a distant element and must clip and order with its neighbors (anchored node); a menu, tooltip or dialog floats over the window (layer).
 - Do not use when: the element is a bar or panel at a screen edge ([[Layer Window]]); a popup that hangs off a bar surface ([[Popup Window]]); a normal flow layout works ([[FlexBox]]).
 
 ## Anatomy
 
 1. Anchor: the node placed against (its box through its transform).
 2. Placed node: ordinary child of its own parent (clipped by `clip_children`, ordered by `z_index`, in the parent's Tab order, events bubble to the parent) or a layer.
-3. Placement: `below` (default), `above`, `start`, `end` (outside the anchor, aligned to its start edge), or a point `top_start`, `top_end`, `bottom_start`, `bottom_end`, `center` (the node's centre on that point).
+3. Placement: `below` (default), `above`, `start`, `end` (outside the anchor, aligned to its start edge), or a point `top_start`, `top_end`, `bottom_start`, `bottom_end`, `center` (the node's center on that point).
 4. Offset `(dx, dy)` in the anchor's coordinates (+x toward the end, +y down; scaled with the anchor).
 5. Flip and shift (layers only): when the preferred side lacks room and the opposite has more, the layer flips, then shifts to stay inside the window; points never flip or shift.
 
@@ -69,7 +69,7 @@ Placement draws nothing; the rows give the gaps, offsets and margins it applies 
 | tray menu popup window to anchor | gap | `space.2` | 4 | 4 | 4 | [[Popup]] | tess-ui: n/a: element absent in tess-ui; tess-shell: yes (Gap on the Popup); tre: yes (offset of the PopupWindow) |
 | flip threshold (extra free space the preferred side must keep) | gap | `space.0` | 0 | 0 | 0 | design choice, proposed ADR layer flip threshold, [[Anchored Placement#Anatomy]] (flip when the preferred side lacks room and the opposite has more) | tess-ui: no hook; tess-shell: via Adjust (compositor flip, no threshold); tre: hardcoded in tre (overlay.rs flip rule, slack 0, flip=False turns it off) |
 | placement | border width | - | N/A: placement draws no border; the placed element draws its own | N/A: same as the Default column | N/A: same as the Default column | [[Anchored Placement#Sizing and density]] | tess-ui: n/a: placement draws no border; tess-shell: n/a: placement draws no border; tre: n/a: placement draws no border |
-| placement | border color | - | N/A: placement carries no colour | N/A: same as the Default column | N/A: same as the Default column | [[Anchored Placement#Tokens used]] | tess-ui: n/a: placement carries no colour; tess-shell: n/a: placement carries no colour; tre: n/a: placement carries no colour |
+| placement | border color | - | N/A: placement carries no color | N/A: same as the Default column | N/A: same as the Default column | [[Anchored Placement#Tokens used]] | tess-ui: n/a: placement carries no color; tess-shell: n/a: placement carries no color; tre: n/a: placement carries no color |
 | placement | corner radius | - | N/A: the placed element owns its shape; a clipped badge follows the parent's rounded edge | N/A: same as the Default column | N/A: same as the Default column | [[Shape]] | tess-ui: n/a: the placed element owns its shape; tess-shell: n/a: the placed element owns its shape; tre: n/a: the placed element owns its shape |
 | placement | font | - | N/A: placement draws no text | N/A: same as the Default column | N/A: same as the Default column | [[Typography]] | tess-ui: n/a: placement draws no text; tess-shell: n/a: placement draws no text; tre: n/a: placement draws no text |
 | placement | icon size | - | N/A: placement draws no icon | N/A: same as the Default column | N/A: same as the Default column | [[Iconography]] | tess-ui: n/a: placement draws no icon; tess-shell: n/a: placement draws no icon; tre: n/a: placement draws no icon |
@@ -84,12 +84,12 @@ Placement draws nothing; the rows give the gaps, offsets and margins it applies 
 - If the anchor is removed the node stays where it was.
 - Insets are measured from the parent's edge, not its padding; both edges of an axis with `auto` size stretch the node; a set size wins over the second inset.
 
-## Behaviour
+## Behavior
 
 - Pointer, keyboard, touch: those of the placed element. A layer dismisses on an outside press (not delivered to what lies under) and on Escape; a press inside never dismisses layers below; a submenu is a layer anchored to its item with `placement: end`.
 - Focus: a modal layer moves focus to its first focusable node, Tab stays inside, and closing returns focus to the opener.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip is a layer anchored to its trigger with `placement` above or below and `dismissible: false`, shown on hover after 500 ms and on keyboard focus at once ([[ADR-0004 Tooltip rule]], [[Tooltip]]); it never covers the focused trigger ([[14 Accessibility Basics]]).
 
@@ -111,7 +111,7 @@ Not applicable.
 
 ## Acceptance criteria
 
-- [ ] AC-ANC-1 (geometry check): a 16 by 16 node anchored to a 40 by 40 button with `placement: top_end` and `offset: (-2, 2)` has its centre at the button's top-end corner moved by (-2, +2) dp, within 1 dp.
+- [ ] AC-ANC-1 (geometry check): a 16 by 16 node anchored to a 40 by 40 button with `placement: top_end` and `offset: (-2, 2)` has its center at the button's top-end corner moved by (-2, +2) dp, within 1 dp.
 - [ ] AC-ANC-2 (geometry check): after the button scrolls 100 dp or scales by 2, the anchored node keeps the same relation to the button within 1 dp in the same frame.
 - [ ] AC-ANC-3 (geometry check): a layer anchored `below` a button within 20 dp of the window bottom lands `above` (`layer_placement` above) when more room exists above, and is shifted inside the window horizontally when it would overflow by 30 dp.
 - [ ] AC-ANC-4 (geometry check): a point placement (`top_end`) with the anchor at the window edge is not flipped or shifted.
@@ -127,7 +127,7 @@ Not applicable.
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/composed.py` (anchor and placement for anchored nodes and tooltip layers), `tess-ui:src/tess_ui/overlays.py` (`show_layer`) | partly meets: uses both mechanisms; badge name rule (AC-ANC-9) not verified; dismissal on scroll and activation of tooltips is open in [[Tooltip]]; tooltip and menu layers pass no `offset` to `show_layer`, so their gap, the viewport margin and the flip rule cannot be set from the project layer (project request) |
 | tess-shell | `tess-shell:src/tess_shell/surfaces/popup.py` (`placement` helper for popups) | not applicable to `anchor`: bars use popup windows ([[Popup Window]]) |
-| tre | `tre:docs/guide/nodes-and-layout.md` (Anchored layout), `tre:docs/guide/layers.md`, `tre:crates/engine-core/src/overlay.rs` | meets AC-ANC-1 to 8 by documented behaviour (0.5.7 for anchors, points and offset); the viewport margin and the flip threshold are fixed in the engine (margin 0, slack 0; only `flip=False` changes it), an engine request |
+| tre | `tre:docs/guide/nodes-and-layout.md` (Anchored layout), `tre:docs/guide/layers.md`, `tre:crates/engine-core/src/overlay.rs` | meets AC-ANC-1 to 8 by documented behavior (0.5.7 for anchors, points and offset); the viewport margin and the flip threshold are fixed in the engine (margin 0, slack 0; only `flip=False` changes it), an engine request |
 
 ## Deviations from Material Design 3
 

@@ -32,9 +32,9 @@ One rule set for rows, groups, commit timing, defaults, dirty state and external
 
 1. Layout: one [[Form Row]] per value on a grid: label column, control column, reset button, help line, error line. The label column has the same width in every row of a form (160, 120, 96 dp at default, compact, dense, [[Form Row]]); controls start at the same x. Below 400 dp content width the label stacks above the control.
 2. Groups: related rows sit under a group header, an [[Accordion]] header (role `button`, `expanded`), not a row. The first group is open, Enter or Space on the header toggles it, and the open choice is remembered by group name; a group with a required missing value or a refused value opens by itself unless the user closed it (config app, `tess-ui:apps/shell_config/src/tess_shell_config/form.py`). Group gap 24 dp, row gap 8, 4, 2 dp at default, compact, dense.
-3. Commit timing (decision table): a text or number field commits on Enter or when focus leaves it; a switch, choice, colour or list edit commits at once; nothing is written while the user types ([[Validation]]).
+3. Commit timing (decision table): a text or number field commits on Enter or when focus leaves it; a switch, choice, color or list edit commits at once; nothing is written while the user types ([[Validation]]).
 4. Apply versus live: the form states one mode for the whole page. Live (the config app's "Apply as I edit" on): each commit is written and applied at once and checked. Staged (off, default in the config app): commits change the document in the window only; Save writes; the toolbar shows the dirty state. The mode switch is a [[Switch]] in the toolbar, persisted in the app state (config app `settings.json`), with the shortcut Ctrl+Shift+A and its name in the description. A page that has side effects the user cannot take back (starting a service) is staged with an explicit Apply.
-5. Dirty state: a modified document shows "Unsaved changes" in the status line and the file name in the Files area with a text marker (not only colour); an unsaved row (staged mode) shows its reset button enabled. Leaving with unsaved changes asks: Save, Discard, Cancel in a [[Dialog]], with Cancel the focused action; closing the window does the same.
+5. Dirty state: a modified document shows "Unsaved changes" in the status line and the file name in the Files area with a text marker (not only color); an unsaved row (staged mode) shows its reset button enabled. Leaving with unsaved changes asks: Save, Discard, Cancel in a [[Dialog]], with Cancel the focused action; closing the window does the same.
 6. Defaults and reset: every row has a default (from the schema). A row whose value differs from the default or is set explicitly in the file is modified: its reset button is enabled, otherwise disabled with its width reserved. Reset removes the key or writes the default, is one undo step and moves focus to the row's first control ([[Form Row]]). A page-level "Reset all in this group" is a [[Button]] in the group header that asks for confirmation when more than one row would change, and is one undo step.
 7. Undo: every commit, structure edit and reset is one undo step (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z); undo restores the file bytes it replaced; an undone row returns to its previous value and dirty state; undo history is per file and is dropped on Reload of that file.
 8. Saving: write to a temporary file in the same folder and rename it over the old one; a failed write leaves the old file whole, keeps the user's changes in the window and names the cause ([[Error States]]); the first save of a session copies the old content to a backup folder; opening and saving without change leaves the bytes identical.
@@ -55,7 +55,7 @@ One rule set for rows, groups, commit timing, defaults, dirty state and external
 | Enum, few choices | button opening a list, or radio | choice | yes | none |
 | Number, whole, percent, duration | [[Text Field]] with unit suffix; Up and Down step within the range | Enter or focus leaves | yes | range refusal |
 | Text, path, name | [[Text Field]] (path adds Browse) | Enter or focus leaves | yes | pattern, existence |
-| Colour, icon, font | picker button | pick | yes | none |
+| Color, icon, font | picker button | pick | yes | none |
 | Key chord | record field | key chord complete | yes | chord syntax |
 | List of items | list editor with Add, Move, Remove | each change | yes | length, unique |
 | Block with required keys | Add, Open, Reset buttons | click | yes | required keys |
@@ -97,7 +97,7 @@ Row, control, reset, label column and gap values per density are in [[Form Row]]
 - Each row: control name equals the label, description equals the help text, error line polite ([[Form Row]]).
 - Every action (rows, buttons, menu entries, areas) works from the keyboard alone; Tab order follows the F6 order of [[Config App Layout]] (Files, Structure, Editor, View, Properties, Problems), after the toolbar; F6 cycles areas.
 - Group headers are buttons with `expanded`; the banner is a group named "File changed on disk" with a live text.
-- The dirty state and modified state have text, not colour alone (SC 1.4.1).
+- The dirty state and modified state have text, not color alone (SC 1.4.1).
 - Undo and redo are available by key and by toolbar button with names.
 
 ## Acceptance criteria

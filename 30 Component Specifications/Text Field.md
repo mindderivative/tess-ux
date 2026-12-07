@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-12-03
 tags: [component, input, owner-feedback]
-related: ["[[Owner Feedback 2026-11-20]]", "[[Switch]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
-depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Owner Feedback 2026-11-20]]", "[[Switch]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
+depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Text Field
@@ -58,7 +58,7 @@ Sources for the variant values: [Material Web filled text field tokens](https://
 
 ## States
 
-State layer percentages and the focus ring come from [[State Layers]] and [[Focus Ring]]. A text field does not draw a state layer over its container; MD3 changes the active indicator, the outline and the label colour instead.
+State layer percentages and the focus ring come from [[State Layers]] and [[Focus Ring]]. A text field does not draw a state layer over its container; MD3 changes the active indicator, the outline and the label color instead.
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -70,13 +70,13 @@ State layer percentages and the focus ring come from [[State Layers]] and [[Focu
 | Disabled | input text, label, icons and supporting text `on_surface` at 38 percent; filled container `on_surface` at 4 percent; indicator 1 dp `on_surface` at 38 percent; outlined outline `on_surface` at 12 percent | same files (`disabled-*` tokens) |
 | Read-only | rest look, caret not drawn, selection allowed | design choice, review |
 | Boxed | rest: container `surface`, no border, text `on_surface`; hover: no change except the pointer shape (design choice, [[ADR-0029 Desktop density and type scale]]); focus: border 2 dp `primary`; error: border 2 dp `error`, supporting text `error`; disabled: text and label `on_surface` at 38 percent, container `surface` unchanged, no border | project decision relayed by bot:Orchestrator 2026-12-03, `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` (class `boxed`) #needs-verification-as-design-choice |
-| Placeholder shown | text colour `on_surface_variant` while the field is empty and focused, or has no label | [Material Web text-field](https://github.com/material-components/material-web/blob/main/docs/components/text-field.md) |
+| Placeholder shown | text color `on_surface_variant` while the field is empty and focused, or has no label | [Material Web text-field](https://github.com/material-components/material-web/blob/main/docs/components/text-field.md) |
 
-Selection fill: role `primary` at 30 percent behind the text, text colour unchanged. The role follows Compose Material 3 `rememberTextSelectionColors` (`primary`; MD3 alpha 0.4, https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialTheme.kt; the Material Web text field tokens give the caret colour and no selection colour); the alpha is 30 percent because 40 percent gives body text only 3.74 to 1 on the dark `surface_bright` container (see [[Text Selection]]). The engine draws the text colour at 30 percent for a text input that sets its own fill and the scheme's `secondary_container` otherwise (`tre:docs/guide/text.md`). Caret colour: role `primary` (Material Web `caret-color` token). A project that cannot read these roles keeps the engine default (caret = text colour) and records it in its audit.
+Selection fill: role `primary` at 30 percent behind the text, text color unchanged. The role follows Compose Material 3 `rememberTextSelectionColors` (`primary`; MD3 alpha 0.4, https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MaterialTheme.kt; the Material Web text field tokens give the caret color and no selection color); the alpha is 30 percent because 40 percent gives body text only 3.74 to 1 on the dark `surface_bright` container (see [[Text Selection]]). The engine draws the text color at 30 percent for a text input that sets its own fill and the scheme's `secondary_container` otherwise (`tre:docs/guide/text.md`). Caret color: role `primary` (Material Web `caret-color` token). A project that cannot read these roles keeps the engine default (caret = text color) and records it in its audit.
 
 ## Tokens used
 
-- Colour roles as listed in the State table: [[Colour Roles]].
+- Color roles as listed in the State table: [[Color Roles]].
 - Type: input and label `body_large` (16 dp on 24 dp) at default density; `body_medium` (14 dp on 20 dp) at compact; `body_dense` (13 dp on 18 dp) at dense; floating label and supporting text `body_small` (12 dp on 16 dp). Values: [Material Web typescale tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-typescale.scss). See [[Typography]].
 - Shape: filled top corners 4 dp, bottom square; outlined 4 dp ([[Shape]]).
 - Boxed shape: all corners 8 dp (`shape.small`, [[Shape]]).
@@ -92,7 +92,7 @@ Heights and padding from [[Spacing and Density]] under [[ADR-0002 Desktop densit
 | compact | 32 dp | 8 dp | 20 dp (`body_medium`) | 6 dp |
 | dense | 28 dp | 8 dp | 18 dp (`body_dense`) | 5 dp |
 
-- Vertical centring is by construction: the input area's content box is the line box, and the container centres it (flex centring or equal computed padding). Authors do not tune top and bottom padding by hand. Rule: space above the line box equals space below to within 0.5 dp, at every density and at scale factors 1.0, 1.25 and 2.0 (see AC-TXF-1).
+- Vertical centring is by construction: the input area's content box is the line box, and the container centers it (flex centring or equal computed padding). Authors do not tune top and bottom padding by hand. Rule: space above the line box equals space below to within 0.5 dp, at every density and at scale factors 1.0, 1.25 and 2.0 (see AC-TXF-1).
 - Minimum pointer target: 24 dp high and wide ([WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)), met by 28 dp at dense; 48 dp hit area in touch contexts.
 - Leading and trailing icon containers use the icon button sizes of [[Icon Button]] when pressable (clear, reveal); a decorative icon is 24 dp (20 dp at compact and dense) and takes no pointer.
 - MD3 filled field height is 56 dp: it is the height of the floating label variant at default density (the label rises inside the container). The Tesserae heights above are the height of the field without a floating label, and a recorded deviation from MD3 (see the Deviations table). The tess-ui `TextField` view is 280 px wide by default; a field in a flexible row has a minimum width of 48 dp so it never collapses to zero, per [[10 Layout Overflow and Scrolling]] #needs-verification-as-design-choice.
@@ -114,7 +114,7 @@ Decision: [[ADR-0023 Text Field label placement by density]]. A floating label c
 
 ## Dimensions and defaults
 
-Single-line outlined field unless the Part says filled. Vertical padding is `(height - line height) / 2`, so the line box is centred by construction (AC-TXF-1). The dimensions follow the Sizing table; values not stated there come from the Material Web text field tokens. Rows marked as design choice carry #needs-verification-as-design-choice.
+Single-line outlined field unless the Part says filled. Vertical padding is `(height - line height) / 2`, so the line box is centered by construction (AC-TXF-1). The dimensions follow the Sizing table; values not stated there come from the Material Web text field tokens. Rows marked as design choice carry #needs-verification-as-design-choice.
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -162,7 +162,7 @@ Single-line outlined field unless the Part says filled. Vertical padding is `(he
 - Label: an external label sits above the container with a 4, 4 and 2 dp gap, wraps, and aligns its left edge with the container's left edge; the floating label truncates with an ellipsis and the tooltip rule applies to the label control only; an external label wraps. Supporting text wraps to a second line at most 2 lines, then ellipsis, and its full text is exposed as the accessible description.
 - Character counter: `n / max`, trailing in the supporting row, `body_small`.
 
-## Behaviour
+## Behavior
 
 - Pointer: press places the caret; double-click selects a word; triple-click selects a line; press-drag selects; a press on the trailing clear button clears and keeps focus in the field. Pointer shape over the input area: text I-beam.
 - Keyboard (focused single-line field):
@@ -186,30 +186,30 @@ Single-line outlined field unless the Part says filled. Vertical padding is `(he
 - Max length: counts characters, not bytes; typing and paste are cut at the limit (`tre:docs/guide/text.md`, `max_length`); the counter shows `n / max`.
 - Caret blink: when idle and focused the caret blinks 530 ms on, 530 ms off (the tess-ui `Caret_Blink` default; MD3 gives no value #needs-verification-as-design-choice); a keystroke or click restarts the cycle with the caret solid. Under reduced motion ([[14 Accessibility Basics]]) the caret is steady. The tre engine default is steady (`caret_blink` unset).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The tooltip belongs to the control that carries the label or icon ([[ADR-0004 Tooltip rule]]): the field itself has no tooltip; a trailing icon button has one ([[Icon Button]]); the label of a [[Form Row]] may carry the row's documentation tooltip, never the field container. A text field that suggests values opens a [[Menu]] under the field; focus stays in the field, Up and Down move through suggestions, Escape closes the menu and then, if pressed again, does nothing else. Full tooltip rules: [[Tooltip]].
 
 ## Motion
 
 - Label rise: 150 ms, easing `emphasized` per [[Motion]]; size changes at once where the engine cannot ease a font size (tess-ui, `tess-ui:docs/components/text-fields.md`).
-- Border and indicator colour changes: `short3` (150 ms) at most.
-- Reduced motion: no label glide, no colour fade, steady caret.
+- Border and indicator color changes: `short3` (150 ms) at most.
+- Reduced motion: no label glide, no color fade, steady caret.
 
 ## Accessibility
 
 - Role: `textbox` (single-line and multi-line), `searchbox` for a search field; a password field has role `textbox` with obscured value and the platform password hint ([WAI-ARIA textbox](https://www.w3.org/TR/wai-aria-1.2/#textbox)).
 - Name: the visible label text. An external label is associated: the label node's text is the field's accessible name (tess-ui and tess-shell expose it as the `Label` property; AC-TXF-9). A field with a placeholder and no label uses the placeholder as the name and the shell warns when neither exists.
 - Description: supporting text and error text are the accessible description; the field is invalid (`invalid`) while an error is shown.
-- Required: a required field shows a text cue (an asterisk plus the words in the label or description), not colour only ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+- Required: a required field shows a text cue (an asterisk plus the words in the label or description), not color only ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
 - Error: the error text is a live region, polite, announced once when it appears; the field is not re-announced on every keystroke.
 - States exposed: disabled, read-only, invalid, expanded (when it owns a suggestion popup), multi-line.
-- Focus indicator: 2 dp indicator or outline in `primary`; contrast at least 3 to 1 against the adjacent colour ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)); text 4.5 to 1.
+- Focus indicator: 2 dp indicator or outline in `primary`; contrast at least 3 to 1 against the adjacent color ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)); text 4.5 to 1.
 - See [[14 Accessibility Basics]] and [[Accessibility Rules]].
 
 ## Dark and light
 
-All colours are roles ([[Colour Roles]]); the field has no literal colour. Under dark and light the filled container, outline, label and text are recomputed by the scheme; the field follows the system theme ([[Theme Following the System]]). AC-TXF-11 checks the contrast in both.
+All colors are roles ([[Color Roles]]); the field has no literal color. Under dark and light the filled container, outline, label and text are recomputed by the scheme; the field follows the system theme ([[Theme Following the System]]). AC-TXF-11 checks the contrast in both.
 
 ## Defaults
 
@@ -221,7 +221,7 @@ All colours are roles ([[Colour Roles]]); the field has no literal colour. Under
 ## Acceptance criteria
 
 - [ ] AC-TXF-1: Vertical centring, geometry check. For a single-line field at each density (default, compact, dense) and scale 1.0, 1.25, 2.0, the top of the text line box and the bottom of the text line box lie inside the container with a space above that differs from the space below by at most 0.5 dp. Pass: for 40/32/28 dp, space above equals space below ±0.5 dp (8/6/4 dp for the type roles in Sizing). Owner feedback F7.
-- [ ] AC-TXF-2: Pixel check. In a render of a single-line field with the text "Hg" at compact density, the vertical centre of the glyph bounding box (cap height top to descender bottom) is within 1 px of the vertical centre of the container. Pass: offset at most 1 px.
+- [ ] AC-TXF-2: Pixel check. In a render of a single-line field with the text "Hg" at compact density, the vertical center of the glyph bounding box (cap height top to descender bottom) is within 1 px of the vertical center of the container. Pass: offset at most 1 px.
 - [ ] AC-TXF-3: Token test. The single-line container heights, without a floating label, equal 40, 32 and 28 dp for default, compact, dense and the horizontal paddings equal 12, 8, 8 dp; an external label never changes the container height. Pass: values equal with and without an external label.
 - [ ] AC-TXF-4: Geometry check. Horizontal text alignment: the left edge of the first glyph lies at container left edge plus horizontal padding plus leading icon plus gap if any (±1 px). Pass: within 1 px.
 - [ ] AC-TXF-5: Scripted input and geometry check. Set a single-line field to a string at least 3 times wider than the content box, blur: the rendered text ends with the ellipsis glyph and no pixel of text lies outside the container. Pass: ellipsis present, zero pixels of text beyond the container bounds. Owner feedback F5 class.
@@ -231,21 +231,21 @@ All colours are roles ([[Colour Roles]]); the field has no literal colour. Under
 - [ ] AC-TXF-9: AT tree assertion. The field node has role `textbox` (or `searchbox`), a non-empty name equal to the label text, an accessible description equal to the supporting or error text when present, `invalid` true while an error is shown, `read_only` and `disabled` set from the state, and `obscured` true for a password. Pass: all properties equal.
 - [ ] AC-TXF-10: Scripted input. A read-only field takes focus, allows selection and copy, rejects typing; a disabled field takes no focus and no key. A password field rejects copy and cut. Pass: value unchanged, clipboard unchanged.
 - [ ] AC-TXF-11: Contrast script. In the light and dark scheme the pairs input text on container, label on container, supporting text on surface, error text on surface have contrast at least 4.5 to 1; the active indicator or outline against the surface at least 3 to 1. Pass: ratios at or above the limits.
-- [ ] AC-TXF-12: Token test. The state colours (rest, hover, focus, error, disabled) of the filled and outlined variants resolve to the roles in the State table and no literal colour exists in the field's stylesheet. Pass: every colour property is a role reference.
+- [ ] AC-TXF-12: Token test. The state colors (rest, hover, focus, error, disabled) of the filled and outlined variants resolve to the roles in the State table and no literal color exists in the field's stylesheet. Pass: every color property is a role reference.
 - [ ] AC-TXF-13: Scripted input. A field with `Max_Length` n rejects the (n+1)th character and the counter reads `n / n`. Pass: text length equals n.
 - [ ] AC-TXF-14: Scripted input. IME: an injected pre-edit string shows inline, the candidate rectangle reported to the platform lies inside the window, and a commit inserts the text once. Pass: value and rectangle as stated (engine support dependent: record `not testable` where the platform cannot be driven).
 - [ ] AC-TXF-15: Scripted input and review. With reduced motion set, the caret does not blink and the label does not glide. Pass: caret visible in all frames of a 2 s capture.
 - [ ] AC-TXF-16: Geometry check. No tooltip is bound to the field container, only to the label or to an icon button inside the field ([[ADR-0004 Tooltip rule]]); hover over the container shows none within 600 ms. Pass: zero tooltips.
 - [ ] AC-TXF-17 (geometry check): label placement by density. At compact and dense a field with a label shows the label above the container: label bottom edge to container top edge is 4 dp at compact and 2 dp at dense (plus or minus 0.5 dp), the container height is 32 and 28 dp, and no label pixel lies inside the container. Pass: gaps and heights as stated, also when the floating variant was requested.
-- [ ] AC-TXF-18 (AT tree assertion): the accessible name of a labelled field is the `Label` property in both placements and does not change when the placeholder is shown or hidden; a field with a placeholder and a label exposes the placeholder only as description or hint. Pass: name equals the label text in every state.
-- [ ] AC-TXF-19 (geometry check): at default density the floating label variant has a 56 dp container with the label inside (the label line within the top 16 dp), and the external variant has a 40 dp container with the label above; both keep the input text centred in the space below the label (AC-TXF-1 applies to the input area). Pass: heights 56 and 40; the vertical centring tolerance of AC-TXF-1.
+- [ ] AC-TXF-18 (AT tree assertion): the accessible name of a labeled field is the `Label` property in both placements and does not change when the placeholder is shown or hidden; a field with a placeholder and a label exposes the placeholder only as description or hint. Pass: name equals the label text in every state.
+- [ ] AC-TXF-19 (geometry check): at default density the floating label variant has a 56 dp container with the label inside (the label line within the top 16 dp), and the external variant has a 40 dp container with the label above; both keep the input text centered in the space below the label (AC-TXF-1 applies to the input area). Pass: heights 56 and 40; the vertical centring tolerance of AC-TXF-1.
 - [ ] AC-TXF-20 (contrast script): Boxed boundary contrast. The `surface` container of a Boxed field is measured against the panel role it sits on (in the config app the Properties panel) in the dark and light scheme and the ratio is recorded; WCAG 1.4.11 asks 3 to 1 for the component boundary, and a borderless box depends on its fill alone. Pass: ratio at or above 3 to 1, or the owner accepts the lower ratio as a recorded deviation. Status in code: not run, may fail #needs-verification.
 
 ## Status in code
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/TextField_View.tdl`, `TextField_Stylesheet.tdl` | partly meets: roles for container, indicator, label, icons and error colours match the State table (AC-TXF-12 meets for the TextField view); filled corner 4 dp top, indicator 1 dp rest and 2 dp focus match; disabled is a whole-field 0.38 opacity, not the per-part 4, 12 and 38 percent scheme (AC-TXF-12 fails on disabled); no density setting (AC-TXF-3 fails); suggestions not keyboard-reachable (AC-TXF-7 partial); IME composition not drawn by tess-ui (AC-TXF-14 depends on engine) |
+| tess-ui | `tess-ui:src/tess_ui/views/TextField_View.tdl`, `TextField_Stylesheet.tdl` | partly meets: roles for container, indicator, label, icons and error colors match the State table (AC-TXF-12 meets for the TextField view); filled corner 4 dp top, indicator 1 dp rest and 2 dp focus match; disabled is a whole-field 0.38 opacity, not the per-part 4, 12 and 38 percent scheme (AC-TXF-12 fails on disabled); no density setting (AC-TXF-3 fails); suggestions not keyboard-reachable (AC-TXF-7 partial); IME composition not drawn by tess-ui (AC-TXF-14 depends on engine) |
 | tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (config field, `TextInput` 32 px high, padding 8 left and right) | partly meets: heights equal compact (AC-TXF-3 meets for compact); vertical centring by hand-tuned top and bottom padding because the engine `text_input` has no vertical-align property (AC-TXF-1 and AC-TXF-2 unmeasured; F7 reported failing in the 2026-11-20 demo); ellipsis until focus via engine `overflow` is configurable and not verified in the app (AC-TXF-5, AC-TXF-6 unmeasured) |
 | tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_Stylesheet.tdl` (class `boxed` on `TextInput`: Background `surface`, Corner_Radius 8, Padding 8) | the config app draws the Boxed look today through the class `boxed`; the toolkit key `TextField Variant: boxed` is not built yet (read at origin/main of tess-ui, not run); AC-TXF-20 not run, may fail #needs-verification |
 | tess-shell | `tess-shell:src/tess_shell/shipped/TextInput/TextInput_Module.tdl` | partly meets: role textbox with `Label` else `Placeholder` as name (AC-TXF-9 meets for name), `Read_Only`, `Max_Length`, `Password` keys exist; no density, no error or helper text, no label variants (AC-TXF-3, AC-TXF-11, AC-TXF-12 absent) |

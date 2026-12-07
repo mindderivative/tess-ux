@@ -25,7 +25,7 @@ The role vocabulary of tre is 24 names (`button`, `checkbox`, `radio`, `switch`,
 
 ## Request
 
-Add the roles to the vocabulary and map each to the platform role (AccessKit offers all of them): `radiogroup`, `option`, `listbox`, `toolbar`, `navigation`, `complementary`, `region`, `status`, `grid`, `row`, `gridcell`, `columnheader`. An unknown name keeps raising the existing error. No behaviour changes for the 24 existing names.
+Add the roles to the vocabulary and map each to the platform role (AccessKit offers all of them): `radiogroup`, `option`, `listbox`, `toolbar`, `navigation`, `complementary`, `region`, `status`, `grid`, `row`, `gridcell`, `columnheader`. An unknown name keeps raising the existing error. No behavior changes for the 24 existing names.
 
 ## Acceptance
 

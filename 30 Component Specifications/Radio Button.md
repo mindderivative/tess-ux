@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, selection, input]
-related: ["[[Checkbox]]", "[[Switch]]", "[[Segmented Button]]", "[[Form Row]]", "[[List Item]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Validation]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Colour Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Checkbox]]"]
+related: ["[[Checkbox]]", "[[Switch]]", "[[Segmented Button]]", "[[Form Row]]", "[[List Item]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Validation]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Color Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Checkbox]]"]
 ---
 
 # Radio Button
@@ -28,7 +28,7 @@ Choose exactly one of a small set of mutually exclusive options that the user ne
 
 1. Group: a node with role `radiogroup` and a name (the question), holding two or more radio buttons.
 2. Ring: a 20 dp circle at default (18 dp compact, 16 dp dense), 2 dp wide.
-3. Dot: a 10 dp circle at the centre of the ring, present when chosen.
+3. Dot: a 10 dp circle at the center of the ring, present when chosen.
 4. State layer: a circle of 40 dp, drawn on hover, focus and press per [[State Layers]].
 5. Label: text beside the ring; part of the press target.
 6. Focus ring: around the state layer, keyboard focus only ([[Focus Ring]]).
@@ -37,16 +37,16 @@ Choose exactly one of a small set of mutually exclusive options that the user ne
 
 | Variant | Use | Differences |
 |---|---|---|
-| Labelled | default | label after the ring (before it in right-to-left locales) |
+| Labeled | default | label after the ring (before it in right-to-left locales) |
 | Ring only | in a table or list row | no label; the row name names the radio |
 | Vertical group | default for 3 or more options | one option per row |
 | Horizontal group | two or three short options | options in one row, gap `space.5` (16 dp) |
 
 ## States
 
-State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colours are those of the Material Web radio tokens ([latest `_md-comp-radio-button.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss)):
+State layer percentages come from [[State Layers]] ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colors are those of the Material Web radio tokens ([latest `_md-comp-radio-button.scss`](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss)):
 
-| State | Ring | Dot | State layer (colour, opacity) |
+| State | Ring | Dot | State layer (color, opacity) |
 |---|---|---|---|
 | Unchosen, rest | `on_surface_variant` | none | none |
 | Unchosen, hover and focus | `on_surface` | none | `on_surface`, 8 and 10 percent |
@@ -59,11 +59,11 @@ State layer percentages come from [[State Layers]] ([[ADR-0009 State layer perce
 | Disabled, chosen | `on_surface` at 38 percent | `on_surface` at 38 percent | none |
 | Keyboard focus | as the state | as the state | focus ring 3 dp, offset 2 dp, role `secondary` |
 
-The label is `on_surface`; disabled `on_surface` at 38 percent. Chosen shows a dot, not only a colour ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+The label is `on_surface`; disabled `on_surface` at 38 percent. Chosen shows a dot, not only a color ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
 
 ## Tokens used
 
-[[Colour Roles]] (roles above), [[Shape]] (`corner-full`), [[Motion]], [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]] (roles above), [[Shape]] (`corner-full`), [[Motion]], [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -101,7 +101,7 @@ Ring and dot come from the Material Web radio tokens and component internals; ro
 | group | gap | `space.0` | 0 | 0 | 0 | [[Radio Button]], Sizing and density (rows touch); a horizontal group uses `space.5` (16) | tess-ui: via parent container gap (RadioGroup is a Python helper with no node); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | ring | height | - | 20 | 18 | 16 | [md-comp-radio-button](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss) (icon size 20); compact and dense: design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: no hook (RadioButton.SIZE); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | ring | border width | - | 2 | 2 | 2 | [radio.ts](https://github.com/material-components/material-web/blob/main/radio/internal/radio.ts) | tess-ui: no hook (ring stroke width literal in RadioButton._build); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| ring | border color | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | [md-comp-radio-button](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss) (unchosen rest; `primary` when chosen) | tess-ui: via widget option color (chosen colour) and theme roles on_surface_variant and error; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| ring | border color | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | `on_surface_variant` | [md-comp-radio-button](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss) (unchosen rest; `primary` when chosen) | tess-ui: via widget option color (chosen color) and theme roles on_surface_variant and error; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | ring | corner radius | `shape.full` | 10 | 9 | 8 | [[Shape]] (half of the ring) | tess-ui: no hook (half of RadioButton.SIZE); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | ring | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: no hook (ring is a Python-drawn node with no elevation option); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | dot | height | - | 10 | 9 | 8 | [radio.ts](https://github.com/material-components/material-web/blob/main/radio/internal/radio.ts) (inner radius 5); compact and dense: design choice (proportional to the ring), [[ADR-0029 Desktop density and type scale]] | tess-ui: no hook (RadioButton.DOT); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
@@ -112,12 +112,12 @@ Ring and dot come from the Material Web radio tokens and component internals; ro
 
 ## Layout and overflow
 
-- The ring never shrinks or clips. The label wraps to at most 2 lines, then truncates with an ellipsis; the ring stays centred on the first line.
+- The ring never shrinks or clips. The label wraps to at most 2 lines, then truncates with an ellipsis; the ring stays centered on the first line.
 - A group lays out vertically by default; a horizontal group wraps to a new row when the width runs out and never scrolls sideways.
 - In a [[Form Row]] the group label sits in the label column and the radios in the control column.
 - Nothing paints outside the state layer circle plus the focus ring on press or release.
 
-## Behaviour
+## Behavior
 
 - Pointer: press shows the pressed layer; release inside the ring or label chooses the option; a press on a chosen option does nothing (a radio never unchooses itself); leaving before release cancels. Choosing an option unchooses the previous one in the same group.
 - Keyboard (APG [radio group](https://www.w3.org/WAI/ARIA/apg/patterns/radio/), roving focus):
@@ -131,7 +131,7 @@ Ring and dot come from the Material Web radio tokens and component internals; ro
 - Initial state: a group may start with no radio chosen (a form that forces a choice); it never returns to no choice by user action.
 - Event: one change event on the radio that becomes chosen, after the state changes; arrow movement raises it too, because arrows choose; setting the choice from code raises no event.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Per [[ADR-0004 Tooltip rule]] the tooltip belongs to the control.
 
@@ -142,7 +142,7 @@ Per [[ADR-0004 Tooltip rule]] the tooltip belongs to the control.
 
 ## Motion
 
-Tesserae values (tess-ui `controls.py`): ring colour fade `short3` 150 ms; the dot grows from scale 0 to 1 over `medium1` 250 ms with `emphasized_decelerate` and shrinks over `short3` with `emphasized_accelerate`. Material Web grows the dot over 300 ms with `emphasized_decelerate` and fades the ring colour in 50 ms (`radio/internal/_radio.scss`); Tesserae keeps its durations from [[Motion]]. Reduced motion: the dot appears in one frame ([[14 Accessibility Basics]]).
+Tesserae values (tess-ui `controls.py`): ring color fade `short3` 150 ms; the dot grows from scale 0 to 1 over `medium1` 250 ms with `emphasized_decelerate` and shrinks over `short3` with `emphasized_accelerate`. Material Web grows the dot over 300 ms with `emphasized_decelerate` and fades the ring color in 50 ms (`radio/internal/_radio.scss`); Tesserae keeps its durations from [[Motion]]. Reduced motion: the dot appears in one frame ([[14 Accessibility Basics]]).
 
 ## Accessibility
 
@@ -160,7 +160,7 @@ All roles; follows the scheme ([[Theme Following the System]]). AC-RAD-9 runs in
 
 ## Defaults
 
-Density from the container; vertical group; labelled; first enabled radio in the Tab order when none is chosen; nothing chosen unless the form sets a value.
+Density from the container; vertical group; labeled; first enabled radio in the Tab order when none is chosen; nothing chosen unless the form sets a value.
 
 ## Acceptance criteria
 
@@ -171,9 +171,9 @@ Density from the container; vertical group; labelled; first enabled radio in the
 - [ ] AC-RAD-5 (scripted input): Down and Right choose and focus the next enabled radio, Up and Left the previous, with wrap at both ends, skipping a disabled radio; exactly one radio is chosen after each key and one change event fires per key. Pass: chosen radio, focused radio and event counts equal.
 - [ ] AC-RAD-6 (scripted input): Space on an unchosen focused radio chooses it; Space on the chosen radio changes nothing and fires no event; a pointer press on a chosen radio changes nothing. Pass: state and event counts equal.
 - [ ] AC-RAD-7 (AT tree assertion): the group node has role `radiogroup` and a non-empty name; each radio has role `radio`, a non-empty name, `checked` equal to the state, `disabled` equal to the state and position in set and set size. Pass: all equal.
-- [ ] AC-RAD-8 (token test): state layer opacities 0.08, 0.10, 0.10; layer colours per the States table; disabled ring, dot and label 0.38. Pass: values equal.
+- [ ] AC-RAD-8 (token test): state layer opacities 0.08, 0.10, 0.10; layer colors per the States table; disabled ring, dot and label 0.38. Pass: values equal.
 - [ ] AC-RAD-9 (contrast script): light and dark, unchosen ring, chosen ring and dot, error ring against the surface at least 3 to 1; label at least 4.5 to 1. Pass: ratios at or above the limits.
-- [ ] AC-RAD-10 (pixel check): chosen and unchosen differ by the dot (a filled circle of 10 dp, 9 dp at compact, 8 dp at dense, centred within 0.5 dp in the ring); no painted pixel lies outside the 40 dp layer circle plus the ring. Pass: dot diameter and centre within tolerance, zero stray pixels.
+- [ ] AC-RAD-10 (pixel check): chosen and unchosen differ by the dot (a filled circle of 10 dp, 9 dp at compact, 8 dp at dense, centered within 0.5 dp in the ring); no painted pixel lies outside the 40 dp layer circle plus the ring. Pass: dot diameter and center within tolerance, zero stray pixels.
 - [ ] AC-RAD-11 (scripted input): hover a radio 600 ms: exactly its own tooltip (if any) is visible and no group or row tooltip; a press dismisses it. Pass: visible tooltip count and owner equal.
 - [ ] AC-RAD-12 (scripted input): with reduced motion on, choosing shows the final dot in the first frame after the event. Pass: dot at scale 1.0 in that frame.
 
@@ -181,7 +181,7 @@ Density from the container; vertical group; labelled; first enabled radio in the
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/controls.py` (`RadioButton`, `RadioGroup`), `tess-ui:docs/components/radio-buttons.md` | partly meets: 20 dp ring 2 dp wide, 10 dp dot, 40 dp layer in a 48 dp target, group exclusion, one Tab stop (the chosen, else the first enabled), arrows move choice and focus with wrap and skip disabled, a press on a chosen radio does nothing, label in the target, error colours (AC-RAD-4, AC-RAD-5, AC-RAD-6 meet by reading, unrun). Fails AC-RAD-1 and AC-RAD-2 at compact and dense (no density); the layer colour is `primary` for chosen in every state where the tokens give `on_surface` when pressed (AC-RAD-8); the `RadioGroup` is a Python helper with no node, and TDL radios that share `Group:` have no `radiogroup` node, no group name and no set position (AC-RAD-7); settable: ring, dot and state layer sizes are class constants of `RadioButton` and `STATE_LAYER_SIZE`, with no style or token hook |
+| tess-ui | `tess-ui:src/tess_ui/controls.py` (`RadioButton`, `RadioGroup`), `tess-ui:docs/components/radio-buttons.md` | partly meets: 20 dp ring 2 dp wide, 10 dp dot, 40 dp layer in a 48 dp target, group exclusion, one Tab stop (the chosen, else the first enabled), arrows move choice and focus with wrap and skip disabled, a press on a chosen radio does nothing, label in the target, error colors (AC-RAD-4, AC-RAD-5, AC-RAD-6 meet by reading, unrun). Fails AC-RAD-1 and AC-RAD-2 at compact and dense (no density); the layer color is `primary` for chosen in every state where the tokens give `on_surface` when pressed (AC-RAD-8); the `RadioGroup` is a Python helper with no node, and TDL radios that share `Group:` have no `radiogroup` node, no group name and no set position (AC-RAD-7); settable: ring, dot and state layer sizes are class constants of `RadioButton` and `STATE_LAYER_SIZE`, with no style or token hook |
 | tess-shell | none (`RADIO` is in the focus role list `tess-shell:src/tess_shell/binder/focus.py`; no shipped Radio module) | absent |
 | tre | `tre:docs/reference/node.md` (`role="radio"`, `checked`) | not applicable: the engine has the `radio` role; no `radiogroup` role and no set position or set size property; candidate requests: role `radiogroup`, `pos_in_set` and `set_size` |
 
@@ -191,13 +191,13 @@ Density from the container; vertical group; labelled; first enabled radio in the
 |---|---|---|
 | Row height 40, 32, 28 dp; ring 18 dp at compact and 16 dp at dense; layer 32 and 28 dp | desktop rows | [[ADR-0002 Desktop density levels and target sizes]], [[ADR-0029 Desktop density and type scale]] |
 | Pointer target 24 dp minimum, 48 dp in touch contexts | WCAG 2.2 SC 2.5.8 | [[ADR-0002 Desktop density levels and target sizes]] |
-| Error state in `error` colours | the Material Web radio tokens define none; forms need group validation ([[Validation]]); only the group is exposed as invalid | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
+| Error state in `error` colors | the Material Web radio tokens define none; forms need group validation ([[Validation]]); only the group is exposed as invalid | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
 | Focus and pressed layer 10 percent; ring 3 dp, offset 2 dp | foundation rule | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Group keyboard model of the APG (arrows choose, wrap) | MD3 gives no keyboard rules; APG is the reference | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (convention only) |
 
 ## Sources
 
-- [Material Web radio tokens, latest](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss): icon size 20 px, state layer 40 px, colours `primary`, `on_surface`, `on_surface_variant`, disabled opacity 0.38, pressed layer colours (verified 2026-11-21).
+- [Material Web radio tokens, latest](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-radio-button.scss): icon size 20 px, state layer 40 px, colors `primary`, `on_surface`, `on_surface_variant`, disabled opacity 0.38, pressed layer colors (verified 2026-11-21).
 - [Material Web radio internals](https://github.com/material-components/material-web/blob/main/radio/internal/radio.ts) and [`_radio.scss`](https://github.com/material-components/material-web/blob/main/radio/internal/_radio.scss): circle radii 10, 8 and 5, 48 dp touch target, dot grow 300 ms.
 - [Material Components Android RadioButton](https://github.com/material-components/material-components-android/blob/master/docs/components/RadioButton.md): minimum size `minTouchTargetSize`.
 - [WAI-ARIA Authoring Practices radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/): Tab, Space, arrows with wrap, roving focus (verified 2026-11-21).

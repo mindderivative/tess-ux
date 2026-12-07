@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, containment, card]
-related: ["[[Panel and Surface]]", "[[Button]]", "[[Icon Button]]", "[[List]]", "[[List Item]]", "[[Carousel]]", "[[Dialog]]", "[[Accordion]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[State Layers]]", "[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
+related: ["[[Panel and Surface]]", "[[Button]]", "[[Icon Button]]", "[[List]]", "[[List Item]]", "[[Carousel]]", "[[Dialog]]", "[[Accordion]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[State Layers]]", "[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 ---
 
 # Card
@@ -17,7 +17,7 @@ depends_on: ["[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[State Layers]]
 
 ## Purpose
 
-Group the text, media and actions of one subject (a trip, a file, a device, a recipe) on a surface that separates the group from its neighbours and, when the whole card is pressable, opens that subject.
+Group the text, media and actions of one subject (a trip, a file, a device, a recipe) on a surface that separates the group from its neighbors and, when the whole card is pressable, opens that subject.
 
 ## When to use and not
 
@@ -52,11 +52,11 @@ Elevation levels are those of [[Elevation]] (0, 1, 3, 6, 8, 12 dp for levels 0 t
 | Plain | information, with optional actions | role `group`, not focusable, no state layer |
 | Actionable | the whole card opens one subject | one Tab stop, role `button`, state layers, ripple, Enter and Space activate |
 | Selectable | the card is chosen among several | actionable plus `selected`: container `secondary_container` (outlined: border `outline`) |
-| Draggable | the card is reordered or moved | dragged state; not built, see Behaviour |
+| Draggable | the card is reordered or moved | dragged state; not built, see Behavior |
 
 ## States
 
-State layer colour `on_surface` (all three variants, [Material Web tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filled-card.scss)); opacities hover 8, focus 10, pressed 10, dragged 16 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]). Precedence: dragged, pressed, focused, hovered.
+State layer color `on_surface` (all three variants, [Material Web tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-filled-card.scss)); opacities hover 8, focus 10, pressed 10, dragged 16 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]). Precedence: dragged, pressed, focused, hovered.
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -83,7 +83,7 @@ State layer colour `on_surface` (all three variants, [Material Web tokens](https
 | Outline | 1 dp (`outline-width` 1 px); `outline_variant` at rest |
 | Shadow | role `shadow`, level per state |
 
-See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. The typography roles come from tess-ui; the Material Web card tokens carry no text roles #needs-verification.
+See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. The typography roles come from tess-ui; the Material Web card tokens carry no text roles #needs-verification.
 
 ## Sizing and density
 
@@ -140,33 +140,33 @@ Every value in dp unless stated; the density columns follow [[Card#Sizing and de
 - Actions that do not fit on one row wrap to a second row; none is clipped.
 - Space runs out: below 120 dp the parent switches the layout (one column) rather than squeezing the card.
 
-## Behaviour
+## Behavior
 
 - Pointer: an actionable card activates on release inside it; the hover state layer and the lift show on enter; a press on a plain card does nothing. A press on a button inside a plain card runs that button only.
 - Keyboard: a plain card takes no focus; its buttons take Tab stops in reading order. An actionable card is one Tab stop; Enter and Space activate it; Shift+Tab leaves it. A selectable card toggles `selected` with Space and activates with Enter (the caller decides what `selected` means).
 - Touch: same as pointer; the hit area is 48 by 48 dp at least in a touch context.
 - Drag and swipe: MD3 draws a dragged state and supports swipe to dismiss ([Android guide](https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md), draggable and swipe sections). Tesserae specifies the dragged state (state layer 16 percent, elevation as in Variants) for a card the caller makes draggable; a draggable card also offers the same move by keyboard (a Move action reachable from the keyboard) because pointer drag alone fails WCAG 2.2 SC 2.5.7 Dragging Movements.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A card shows no tooltip of its own: the control is the card only when it is actionable, and then its headline is its visible name. A truncated headline shows a tooltip with the full text on the headline node, not on the card ([[ADR-0004 Tooltip rule]], AC-LAY-5). Buttons and icon buttons in the card carry their own tooltips ([[Button]], [[Icon Button]]). A card opens a [[Dialog]] or a screen when activated; focus returns to the card when that closes.
 
 ## Motion
 
-Background and border colour: 150 ms (`short3`, `standard`); elevation: 200 ms (`short4`, `standard`) ([[Motion]], tess-ui transitions Elevation 200, Background 150). Ripple on press ([[State Layers]]). With reduced motion on, the end state is drawn on the next frame. A drag moves the card with the pointer with no easing.
+Background and border color: 150 ms (`short3`, `standard`); elevation: 200 ms (`short4`, `standard`) ([[Motion]], tess-ui transitions Elevation 200, Background 150). Ripple on press ([[State Layers]]). With reduced motion on, the end state is drawn on the next frame. A drag moves the card with the pointer with no easing.
 
 ## Accessibility
 
 - Role: plain `group` named by the headline; actionable `button` named by the headline (supporting text as description); selectable adds `selected`. A collection of cards sits in a `list` with each card as `listitem` when the order matters.
 - Name: the visible headline; when absent, the first non-empty text; a media-only card needs an explicit label (a picture alone is not a name).
 - Images in media carry a text alternative or are marked decorative ([[Accessibility Rules]] AR-5).
-- Keys: see Behaviour. Announcement: role, name and, for selectable, the selected state.
-- Contrast: `on_surface` and `on_surface_variant` on each container at least 4.5:1 in light and dark ([[Colour Roles]]); the focus ring at least 3:1 against the surface. An actionable outlined card draws its border in `outline_variant`, which measures below 3:1 against `surface` ([[Colour Roles]]); the identity of the control is carried by the ring on focus and the state layer on hover, so a reviewer checks WCAG 2.2 SC 1.4.11 for the actionable outlined case (AC-CRD-14).
+- Keys: see Behavior. Announcement: role, name and, for selectable, the selected state.
+- Contrast: `on_surface` and `on_surface_variant` on each container at least 4.5:1 in light and dark ([[Color Roles]]); the focus ring at least 3:1 against the surface. An actionable outlined card draws its border in `outline_variant`, which measures below 3:1 against `surface` ([[Color Roles]]); the identity of the control is carried by the ring on focus and the state layer on hover, so a reviewer checks WCAG 2.2 SC 1.4.11 for the actionable outlined case (AC-CRD-14).
 - Targets: see Sizing and density.
 
 ## Dark and light
 
-All colours are roles and follow the theme ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). Elevation shadows are the same geometry in both; the tonal container (`surface_container_low`, `surface_container_highest`) carries the separation in dark. The media is theme-independent.
+All colors are roles and follow the theme ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). Elevation shadows are the same geometry in both; the tonal container (`surface_container_low`, `surface_container_highest`) carries the separation in dark. The media is theme-independent.
 
 ## Defaults
 
@@ -193,8 +193,8 @@ All colours are roles and follow the theme ([[Theme Following the System]], [[AD
 - [ ] AC-CRD-10 (AT tree assertion): a plain card has role `group`; an actionable card role `button`; both are named by the headline; a selectable card reports `selected`; a media-only card without a label is reported as a failure.
 - [ ] AC-CRD-11 (contrast script): `on_surface` and `on_surface_variant` on each of the three containers at least 4.5:1 in light and dark; the focus ring at least 3:1 against the card's surrounding surface.
 - [ ] AC-CRD-12 (token test): the disabled state draws the container at 0.38 opacity (outlined: border `outline` at 0.12), content `on_surface` at 0.38, no state layer.
-- [ ] AC-CRD-13 (pixel check): an elevation change completes between 200 ms and 233 ms after hover at 60 Hz; a colour change between 150 ms and 183 ms; with reduced motion on both are complete on the next frame.
-- [ ] AC-CRD-14 (review): an actionable outlined card is identifiable without the border colour alone (ring on focus, state layer on hover, name and role); a reviewer confirms WCAG 2.2 SC 1.4.11 is met or the border uses `outline`.
+- [ ] AC-CRD-13 (pixel check): an elevation change completes between 200 ms and 233 ms after hover at 60 Hz; a color change between 150 ms and 183 ms; with reduced motion on both are complete on the next frame.
+- [ ] AC-CRD-14 (review): an actionable outlined card is identifiable without the border color alone (ring on focus, state layer on hover, name and role); a reviewer confirms WCAG 2.2 SC 1.4.11 is met or the border uses `outline`.
 - [ ] AC-CRD-15 (scripted input): a draggable card shows the dragged state on drag start (state layer 0.16, elevation per Variants) and offers a keyboard move action; pass: the same move completes with no pointer.
 - [ ] AC-CRD-16 (scripted input): an actionable card does not contain a focusable descendant; a build with a Button inside an actionable card is reported (lint).
 
@@ -218,7 +218,7 @@ All colours are roles and follow the theme ([[Theme Following the System]], [[AD
 
 ## Sources
 
-- Material Web card tokens (container colours `surface-container-low`, `surface-container-highest`, `surface`; shape `corner-medium`; elevations rest, hover, focus, pressed, dragged; disabled opacities 0.38 and 0.12; outline 1 px `outline-variant`; icon 24 px `primary`; state layers `on-surface`), verified 2026-11-21: https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-elevated-card.scss, `_md-comp-filled-card.scss`, `_md-comp-outlined-card.scss` (same folder).
+- Material Web card tokens (container colors `surface-container-low`, `surface-container-highest`, `surface`; shape `corner-medium`; elevations rest, hover, focus, pressed, dragged; disabled opacities 0.38 and 0.12; outline 1 px `outline-variant`; icon 24 px `primary`; state layers `on-surface`), verified 2026-11-21: https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-elevated-card.scss, `_md-comp-filled-card.scss`, `_md-comp-outlined-card.scss` (same folder).
 - Material Components Android Card guide (three types, checkable, draggable with accessibility delegate, swipe to dismiss, 8 dp margin advice, 16 dp padding in the sample): https://github.com/material-components/material-components-android/blob/master/docs/components/Card.md
 - Compose Material 3 card, for cross-reference only: https://developer.android.com/develop/ui/compose/components/card
 - WCAG 2.2 SC 2.5.7 Dragging Movements: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html; SC 1.4.11 Non-text Contrast: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html

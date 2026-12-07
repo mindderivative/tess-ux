@@ -74,16 +74,16 @@ The gap row is the spec default for a row of related controls (8, 8, 4); the blo
 ## Layout and overflow
 
 - Shrinking: a child holding text has `Min_Width` 0 and `Flex_Shrink` 1 so it truncates with an ellipsis; icons, switches and buttons keep a fixed minimum equal to their hit area and `Flex_Shrink` 0 ([[10 Layout Overflow and Scrolling]], Minimum widths; AC-LAY-6).
-- Cross-axis alignment: `Align_Items` CENTER places single-line children on a common vertical centre; STRETCH fills the cross axis.
+- Cross-axis alignment: `Align_Items` CENTER places single-line children on a common vertical center; STRETCH fills the cross axis.
 - Overflow per axis: the FlexBox does not clip; content beyond it paints outside unless `Clip_Children` is set; a column that can outgrow its parent goes in a [[ScrollBox]].
 - Wrap: lines break between children, never inside one; the gap applies on both axes.
 - Order follows the children list; `Z_Index` changes paint order only.
 
-## Behaviour
+## Behavior
 
 Pointer, keyboard and touch: none of its own. Tab order follows tree order, not visual order after `Z_Index` or wrapping changes; a FlexBox that reorders visually keeps source order equal to reading order (WCAG 2.2 SC 2.4.3).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: a container never carries a tooltip ([[ADR-0004 Tooltip rule]]).
 
@@ -107,7 +107,7 @@ As [[Box]].
 
 - [ ] AC-BLK-FLX-1 (geometry check): in a horizontal FlexBox of width 200 dp holding a text child of 600 dp natural width, a 24 dp icon and a 40 dp button with gaps of 8 dp, the text child is at most 200 minus 24 minus 40 minus 16 dp wide and the icon and button keep their size (same as AC-LAY-6).
 - [ ] AC-BLK-FLX-2 (geometry check): `Spacing` 8 puts exactly 8 dp between the borders of adjacent children on the main axis and 8 dp between wrapped lines; `Spacing` values outside the nine steps fail the AC-DEN-1 lint.
-- [ ] AC-BLK-FLX-3 (geometry check): with `Align_Items: CENTER`, the vertical centres of children of 24, 32 and 40 dp height differ by at most 1 px.
+- [ ] AC-BLK-FLX-3 (geometry check): with `Align_Items: CENTER`, the vertical centers of children of 24, 32 and 40 dp height differ by at most 1 px.
 - [ ] AC-BLK-FLX-4 (geometry check): with `Flex_Grow` 1 on one child, it takes all free main-axis space and siblings keep their size; with `Flex_Shrink` 0 a child never narrows below its set width.
 - [ ] AC-BLK-FLX-5 (geometry check): with `Wrap: true` and children totalling 500 dp in 200 dp, no child is split and no line is wider than 200 dp.
 - [ ] AC-BLK-FLX-6 (scripted input): Tab visits focusable children in source order for HORIZONTAL, VERTICAL and wrapped layouts.

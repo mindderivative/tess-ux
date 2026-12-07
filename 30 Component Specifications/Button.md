@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, action, owner-feedback]
-related: ["[[Owner Feedback 2026-11-20]]", "[[Icon Button]]", "[[Text Field]]", "[[Switch]]", "[[Form Row]]", "[[Dialog]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
-depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
+related: ["[[Owner Feedback 2026-11-20]]", "[[Icon Button]]", "[[Text Field]]", "[[Switch]]", "[[Form Row]]", "[[Dialog]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
+depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
 ---
 
 # Button
@@ -45,27 +45,27 @@ Starts one action: Save, Apply, Browse, Reset to default. The label names the ac
 | Outlined | none | `primary` | 1 dp `outline` | 0 |
 | Text | none | `primary` | none | 0 |
 
-Elevation levels are those of [[Elevation]]. Toggle form (tess-ui `Toggle`): the colours and shape swap while selected. Values: Material Web token files [filled](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-button.scss), [tonal](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-tonal-button.scss), [elevated](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-elevated-button.scss), [outlined](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-button.scss), [text](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-text-button.scss).
+Elevation levels are those of [[Elevation]]. Toggle form (tess-ui `Toggle`): the colors and shape swap while selected. Values: Material Web token files [filled](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-button.scss), [tonal](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-tonal-button.scss), [elevated](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-elevated-button.scss), [outlined](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-button.scss), [text](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-text-button.scss).
 
 ## States
 
-State layer percentages from [[State Layers]]: hover 8, focus 10, pressed 10 percent; disabled content 38 percent, disabled container 12 percent ([[ADR-0009 State layer percentages]]). The state layer uses the label colour.
+State layer percentages from [[State Layers]]: hover 8, focus 10, pressed 10 percent; disabled content 38 percent, disabled container 12 percent ([[ADR-0009 State layer percentages]]). The state layer uses the label color.
 
 | State | Visual change | Token values |
 |---|---|---|
-| Rest | variant colours | roles |
+| Rest | variant colors | roles |
 | Hover | state layer 8 percent; filled, tonal: elevation 1; elevated: elevation 2 | [[State Layers]], [[Elevation]] |
 | Focus (keyboard) | state layer 10 percent; focus ring 3 dp wide, 2 dp offset, role `secondary` | [[Focus Ring]] |
 | Pressed | state layer 10 percent; shape may square off (Expressive adoption, see Deviations) | [[State Layers]] |
 | Disabled | label and icon `on_surface` at 38 percent; filled, tonal, elevated container `on_surface` at 12 percent and elevation 0; outlined outline `on_surface` at 12 percent | Material Web `disabled-*` tokens |
 | Loading | spinner replaces the leading icon; the button takes no press while it shows; accessible state `busy` | review |
-| Toggle selected | colours and shape swap (tess-ui) | tess-ui stylesheet |
+| Toggle selected | colors and shape swap (tess-ui) | tess-ui stylesheet |
 
 The disabled button is not focusable and takes no pointer or key; the engine `disabled` flag only announces, so the control suppresses input itself (`tre:docs/guide/accessibility.md`).
 
 ## Tokens used
 
-[[Colour Roles]] (variant roles), [[Typography]] (label `label_large`: 14 dp on 20 dp, weight 500; [Material Web typescale](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-typescale.scss)), [[Shape]] (`corner-full`), [[Elevation]], [[Motion]], [[Spacing and Density]].
+[[Color Roles]] (variant roles), [[Typography]] (label `label_large`: 14 dp on 20 dp, weight 500; [Material Web typescale](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-typescale.scss)), [[Shape]] (`corner-full`), [[Elevation]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -80,7 +80,7 @@ Tesserae by density ([[ADR-0002 Desktop density levels and target sizes]]; the c
 | dense | 28 dp | 12 dp | 8, 12 dp | 8 dp | 16 dp | 4 dp |
 
 - Minimum width: 64 dp at default, 48 dp at compact and dense; never below 24 dp by 24 dp pointer target ([WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)); in touch contexts the hit area extends to 48 dp high beyond the container.
-- The label is vertically centred in the container by construction, as for [[Text Field]] (space above and below the label line box equal ±0.5 dp). The shell's frame look failed this on KWin ("text not centred in buttons and panels", `tess-shell:docs/design/40 Specifications/Surfaces/Frame.md`).
+- The label is vertically centered in the container by construction, as for [[Text Field]] (space above and below the label line box equal ±0.5 dp). The shell's frame look failed this on KWin ("text not centered in buttons and panels", `tess-shell:docs/design/40 Specifications/Surfaces/Frame.md`).
 - The button is as wide as its content unless the author sets a width; a text that does not fit follows Layout.
 
 ## Dimensions and defaults
@@ -101,7 +101,7 @@ Values agree with the Sizing table above; compact and dense paddings, minimum wi
 | container | border width | - | 0 | 0 | 0 | [filled button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-button.scss) | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | container (outlined variant) | border width | - | 1 | 1 | 1 | [outlined button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-button.scss) | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | container | border color | - | N/A: filled, tonal, elevated and text variants draw no border | N/A: filled, tonal, elevated and text variants draw no border | N/A: filled, tonal, elevated and text variants draw no border | [[Button]] Variants table | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
-| container (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| container (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | container | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]] (half the height) | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | label | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: no hook; tre: yes (font_size, font_weight, line_height, letter_spacing) |
 | leading icon | icon size | - | 18 | 18 | 16 | [[Iconography]], [[ADR-0002 Desktop density levels and target sizes]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -111,7 +111,7 @@ Values agree with the Sizing table above; compact and dense paddings, minimum wi
 | container (filled, tonal, hover) | elevation | `elevation.level1` | 1 | 1 | 1 | [filled button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-button.scss) | tess-ui: via stylesheet Rule (State: hovered, Elevation); tess-shell: via stylesheet Rule (Selector Button:hovered, Elevation); tre: yes (shadows) |
 | container (elevated, hover) | elevation | `elevation.level2` | 2 | 2 | 2 | [elevated button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-elevated-button.scss) | tess-ui: via stylesheet Rule (State: hovered, Elevation); tess-shell: via stylesheet Rule (Selector Button:hovered, Elevation); tre: yes (shadows) |
 | focus ring | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: via Shadows (spread and offset of the block shadow ring); tre: n/a: tre draws no focus ring |
-| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: via Shadows (colour of the block shadow ring); tre: n/a: tre draws no focus ring |
+| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: via Shadows (color of the block shadow ring); tre: n/a: tre draws no focus ring |
 | focus ring | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the container) | tess-ui: no hook; tess-shell: via Shadows (spread and offset of the block shadow ring); tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
@@ -120,14 +120,14 @@ Values agree with the Sizing table above; compact and dense paddings, minimum wi
 - A row of buttons that runs out of width moves the lowest-emphasis buttons into a [[Menu]] or wraps to the next line; buttons never overlap and never draw outside their container ([[10 Layout Overflow and Scrolling]]).
 - In a [[Dialog]] the actions align to the end, the confirm action last, gap 8 dp.
 
-## Behaviour
+## Behavior
 
 - Pointer: press shows pressed; release inside the container activates once; a press that starts on the button and ends outside is no click; a press dismisses the tooltip ([[ADR-0004 Tooltip rule]]).
 - Keyboard: Tab and Shift+Tab move focus; Enter and Space activate a focused button once; the pressed state shows while the key is held (tess-shell does this, `tess-shell:src/tess_shell/shipped/Button/Button_Module.tdl`); a disabled or loading button takes no key.
 - Default action: Enter on a focused text field in a [[Dialog]] activates the dialog's default button, specified in [[Dialog]].
 - Touch: tap on the 48 dp hit area.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A button whose label is fully visible needs no tooltip; a button with a truncated label or an extra description (shortcut, consequence) carries a plain tooltip on the button itself. Rules: [[Tooltip]] and [[ADR-0004 Tooltip rule]]. A button that opens a [[Menu]] or popup sets `expanded` and returns focus to itself on close.
 
@@ -154,9 +154,9 @@ Variant filled in tess-ui; tess-shell ships one bordered surface-raised look. De
 ## Acceptance criteria
 
 - [ ] AC-BTN-1: Token test. Heights 40, 32, 28 dp at default, compact, dense; paddings, icon sizes and gaps equal the Sizing table. Pass: values equal.
-- [ ] AC-BTN-2: Geometry check. The label line box is vertically centred in the container (space above equals space below ±0.5 dp) at each density and scale 1.0, 1.25, 2.0. Pass: offset at most 0.5 dp.
-- [ ] AC-BTN-3: Pixel check. Rendered label glyph box centre within 1 px of the container centre vertically, for "Hg" and for a one-glyph label. Pass: offset at most 1 px.
-- [ ] AC-BTN-4: Token test. Each variant's container, label, icon and outline resolve to the roles in the Variants table; no literal colour. Pass: every colour is a role reference.
+- [ ] AC-BTN-2: Geometry check. The label line box is vertically centered in the container (space above equals space below ±0.5 dp) at each density and scale 1.0, 1.25, 2.0. Pass: offset at most 0.5 dp.
+- [ ] AC-BTN-3: Pixel check. Rendered label glyph box center within 1 px of the container center vertically, for "Hg" and for a one-glyph label. Pass: offset at most 1 px.
+- [ ] AC-BTN-4: Token test. Each variant's container, label, icon and outline resolve to the roles in the Variants table; no literal color. Pass: every color is a role reference.
 - [ ] AC-BTN-5: Scripted input. Focus, press Enter, then Space: activation count 1 each; pointer press and release inside: 1; press, move out, release: 0; disabled and loading: 0 and no focus (disabled). Pass: counts equal.
 - [ ] AC-BTN-6: Token test. State layer opacities equal the [[State Layers]] tokens (8, 10, 10); disabled label and icon 38 percent, disabled container and outline 12 percent. Pass: values equal.
 - [ ] AC-BTN-7: AT tree assertion. Role `button`, name equal to the label, `disabled`, `busy`, `pressed` and `expanded` set from the state. Pass: all equal.

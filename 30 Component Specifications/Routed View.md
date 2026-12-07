@@ -50,12 +50,12 @@ An application with more than one main area (Notes, Settings, an editor per docu
 | Current screen | Attached, laid out, drawn, in the accessibility tree | not applicable |
 | Hidden screen | Detached from the window and out of the accessibility tree; its state and bindings are kept | not applicable |
 | Transition | Both screens laid over each other (`position: absolute`), the outgoing leaves and the incoming arrives | 90 ms out, 210 ms in, 300 ms total ([[Motion]]) |
-| Back unavailable | The back control is disabled: greyed, skipped by Tab, deaf to clicks | disabled scheme ([[State Layers]]) |
+| Back unavailable | The back control is disabled: grayed, skipped by Tab, deaf to clicks | disabled scheme ([[State Layers]]) |
 | Navigation control, selected destination | Follows the current screen, also after `back()` and `forward()` | see [[Navigation Rail]] |
 
 ## Tokens used
 
-The routed view draws nothing of its own: the screen's background is the view's own (`surface` by default, [[Colour Roles]]). Transition easing: `emphasized_accelerate` for the outgoing screen and `emphasized_decelerate` for the incoming one, `emphasized` for a container transform ([[Motion]]). The navigation control uses its own note's tokens.
+The routed view draws nothing of its own: the screen's background is the view's own (`surface` by default, [[Color Roles]]). Transition easing: `emphasized_accelerate` for the outgoing screen and `emphasized_decelerate` for the incoming one, `emphasized` for a container transform ([[Motion]]). The navigation control uses its own note's tokens.
 
 ## Sizing and density
 
@@ -88,7 +88,7 @@ The routed view has no size of its own, so the rows give the content region it f
 - During a transition both screens are laid over each other at the origin of the region; afterwards the outgoing screen is detached and both nodes are put back as they were (position, x, y).
 - A narrow window may collapse the navigation control (rail to drawer or bar) by window size class ([[10 Layout Overflow and Scrolling]]); the current screen does not change.
 
-## Behaviour
+## Behavior
 
 - Navigation: `navigate(name, **params)` pushes a history entry and drops the forward entries; `navigate_to(route)` does the same from a route string; `show(name)` is a jump that replaces the current entry and calls no hook; navigating to the entry already showing (same screen, same params) does nothing; going back or forward restores each step's params.
 - Back: `back()` goes to the entry before and returns `False`, doing nothing, when there is none; `forward()` goes to the entry `back()` left. `can_go_back` and `can_go_forward` are signals a back control binds to.
@@ -99,7 +99,7 @@ The routed view has no size of its own, so the rows give the content region it f
 - Params: a route reads params from its path (`notes/{id:int}`); the screen reads them as `app.params`; the ViewModel gets `on_navigated(params)` before the screen shows, on every `navigate`, `back` and `forward`; if it raises, nothing changes.
 - Focus on a screen change (Tesserae rule): when a navigation control caused the change (a rail destination, a tab), keyboard focus stays on that control; for any other cause (a link, a button, `navigate_to`, a deep link) focus moves to the new screen's initial control, the first focusable control unless the screen names one; on back or forward focus returns to the control that had focus when that entry was left, if it is still present, else the initial control. The focus ring shows only after a key press ([[Focus Ring]]). This follows WCAG 2.2 SC 2.4.3 Focus Order.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 - A back control that is an icon button shows a tooltip "Back" on the control only (500 ms, immediate on keyboard focus: [[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]); a disabled back control shows it too.
 - A screen change closes open tooltips and menus (they dismiss on scroll, press and focus loss; a navigation is all three) ([[Tooltip]], [[Menu]]).
@@ -124,7 +124,7 @@ The routed view has no size of its own, so the rows give the content region it f
 
 ## Dark and light
 
-No colours of its own. During a container transform and a fade through both screens draw in the same scheme; a scheme change during a transition finishes it first.
+No colors of its own. During a container transform and a fade through both screens draw in the same scheme; a scheme change during a transition finishes it first.
 
 ## Defaults
 
@@ -168,7 +168,7 @@ No colours of its own. During a container transform and a fade through both scre
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Routes, history, guards and back rules exist (MD3 states destinations only) | an application with many screens needs addressing and back behaviour | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Routes, history, guards and back rules exist (MD3 states destinations only) | an application with many screens needs addressing and back behavior | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Alt+Left and Alt+Right and mouse side buttons go back and forward | desktop convention; MD3 has the Android system back gesture | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Focus placement and screen announcement on a screen change | keyboard-first and screen-reader use; MD3 does not state them | [[ADR-0001 MD3 role names are the specification vocabulary]] |
 | Fade through 300 ms (90 out, 210 in) from [[Motion]] | an MD3 transition pattern with Tesserae timings | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
@@ -176,7 +176,7 @@ No colours of its own. During a container transform and a fade through both scre
 ## Sources
 
 - MD3 navigation rail (destinations), the nearest counterpart; the page is a script-rendered app and returns no text: https://m3.material.io/components/navigation-rail/overview
-- Android principles of navigation (back stack and back behaviour; page fetched, but no value was read from it, so no number in this note depends on it) #needs-verification: https://developer.android.com/guide/navigation/principles
+- Android principles of navigation (back stack and back behavior; page fetched, but no value was read from it, so no number in this note depends on it) #needs-verification: https://developer.android.com/guide/navigation/principles
 - WCAG 2.2 SC 2.4.3 Focus Order (verified 2026-11-21): https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html
 - WCAG 2.2 SC 4.1.3 Status Messages (verified 2026-11-21): https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
 - tess-ui: `tess-ui:docs/components/routed-views.md`, `tess-ui:docs/guide/apps-and-screens.md` (Navigation and history, Routes and deep links), `tess-ui:src/tess_ui/screen_transition.py`; motion tokens in [[Motion]].

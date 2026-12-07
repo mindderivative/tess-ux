@@ -7,7 +7,7 @@ Standard library only. Exit code 1 when a stated ratio differs from the
 recomputed ratio by more than 0.05, or a pair falls below its required limit.
 
 Sources read:
-  - "20 Foundations and Tokens/Colour Roles.md": the role table (light and dark
+  - "20 Foundations and Tokens/Color Roles.md": the role table (light and dark
     standard), the medium and high contrast table, the required-pairs tables
     (six schemes), the shell 12-role table and its measured pairs;
   - every other note: lines of the form `A` on|over|against `B` with a stated
@@ -23,7 +23,7 @@ import re
 import sys
 from pathlib import Path
 
-COLOUR_NOTE = "20 Foundations and Tokens/Colour Roles.md"
+COLOR_NOTE = "20 Foundations and Tokens/Color Roles.md"
 SCHEMES = ["light_std", "dark_std", "light_med", "dark_med", "light_high", "dark_high"]
 TOLERANCE = 0.05
 SURFACES = ["surface", "surface_dim", "surface_bright", "surface_container_lowest", "surface_container_low",
@@ -144,43 +144,43 @@ def parse_shell(text: str):
     return shell, pairs
 
 
-def check_colour_note(root: Path, rep: Report):
-    path = root / COLOUR_NOTE
+def check_color_note(root: Path, rep: Report):
+    path = root / COLOR_NOTE
     if not path.exists():
-        rep.add("setup", "error", COLOUR_NOTE, "Colour Roles note not found")
+        rep.add("setup", "error", COLOR_NOTE, "Color Roles note not found")
         return None, {}
     text = path.read_text(encoding="utf-8")
     roles = parse_roles(text)
     for s in SCHEMES:
         if len(roles[s]) < 40:
-            rep.add("setup", "error", COLOUR_NOTE, f"scheme {s}: only {len(roles[s])} roles parsed")
+            rep.add("setup", "error", COLOR_NOTE, f"scheme {s}: only {len(roles[s])} roles parsed")
     n_std = len(roles["light_std"])
-    rep.add("setup", "info", COLOUR_NOTE, f"parsed roles: " + ", ".join(f"{s} {len(roles[s])}" for s in SCHEMES))
+    rep.add("setup", "info", COLOR_NOTE, f"parsed roles: " + ", ".join(f"{s} {len(roles[s])}" for s in SCHEMES))
     rows = parse_pair_tables(text)
-    rep.add("setup", "info", COLOUR_NOTE, f"required-pairs rows parsed: {len(rows)}")
+    rep.add("setup", "info", COLOR_NOTE, f"required-pairs rows parsed: {len(rows)}")
     for ln, a, b, nontext, vals in rows:
         for s, stated in zip(SCHEMES, vals):
             if a not in roles[s] or b not in roles[s]:
-                rep.add("pairs", "error", f"{COLOUR_NOTE}:{ln}", f"{a} on {b} [{s}]: role missing from the role tables")
+                rep.add("pairs", "error", f"{COLOR_NOTE}:{ln}", f"{a} on {b} [{s}]: role missing from the role tables")
                 continue
             got = ratio(roles[s][a], roles[s][b])
             if abs(got - stated) > TOLERANCE:
-                rep.add("pairs", "error", f"{COLOUR_NOTE}:{ln}", f"{a} on {b} [{s}]: stated {stated:.2f}, computed {got:.2f}")
+                rep.add("pairs", "error", f"{COLOR_NOTE}:{ln}", f"{a} on {b} [{s}]: stated {stated:.2f}, computed {got:.2f}")
             limit = 3.0 if nontext else (7.0 if s.endswith("high") else 4.5)
             if got + 1e-9 < limit:
-                rep.add("pairs", "error", f"{COLOUR_NOTE}:{ln}", f"{a} on {b} [{s}]: computed {got:.2f} is below the limit {limit}")
+                rep.add("pairs", "error", f"{COLOR_NOTE}:{ln}", f"{a} on {b} [{s}]: computed {got:.2f} is below the limit {limit}")
     # outline_variant claim
     for s, claim in (("light_std", 1.62), ("dark_std", 1.99)):
         got = ratio(roles[s]["outline_variant"], roles[s]["surface"])
         if abs(got - claim) > TOLERANCE:
-            rep.add("pairs", "error", COLOUR_NOTE, f"outline_variant on surface [{s}]: stated {claim}, computed {got:.2f}")
+            rep.add("pairs", "error", COLOR_NOTE, f"outline_variant on surface [{s}]: stated {claim}, computed {got:.2f}")
     # shell table
     shell, spairs = parse_shell(text)
-    rep.add("setup", "info", COLOUR_NOTE, f"shell roles parsed: {len(shell)}; shell pair rows: {len(spairs)}")
+    rep.add("setup", "info", COLOR_NOTE, f"shell roles parsed: {len(shell)}; shell pair rows: {len(spairs)}")
     for ln, a, b, nontext, vals in spairs:
         for k, (scheme, stated) in enumerate(zip(["Dark", "Light", "High_Contrast"], vals)):
             if a not in shell or b not in shell:
-                rep.add("shell", "error", f"{COLOUR_NOTE}:{ln}", f"{a} on {b}: shell role missing")
+                rep.add("shell", "error", f"{COLOR_NOTE}:{ln}", f"{a} on {b}: shell role missing")
                 break
             fa, fb = shell[a][k], shell[b][k]
             inherited = False
@@ -193,11 +193,11 @@ def check_colour_note(root: Path, rep: Report):
             got = ratio(hex_rgb(fa), hex_rgb(fb))
             note = " (inherited value taken from Dark)" if inherited else ""
             if abs(got - stated) > TOLERANCE:
-                rep.add("shell", "warn" if inherited else "error", f"{COLOUR_NOTE}:{ln}",
+                rep.add("shell", "warn" if inherited else "error", f"{COLOR_NOTE}:{ln}",
                         f"{a} on {b} [{scheme}]: stated {stated:.2f}, computed {got:.2f}{note}")
             limit = 3.0 if nontext else 4.5
             if got + 1e-9 < limit:
-                rep.add("shell", "warn" if inherited else "error", f"{COLOUR_NOTE}:{ln}", f"{a} on {b} [{scheme}]: computed {got:.2f} is below the limit {limit}{note}")
+                rep.add("shell", "warn" if inherited else "error", f"{COLOR_NOTE}:{ln}", f"{a} on {b} [{scheme}]: computed {got:.2f} is below the limit {limit}{note}")
     return roles, shell
 
 
@@ -230,7 +230,7 @@ def scan_notes(root: Path, roles, rep: Report, shell):
                 continue
             if in_fence or "|---" in line:
                 continue
-            if rel == COLOUR_NOTE and 150 <= i + 1 <= 250:
+            if rel == COLOR_NOTE and 150 <= i + 1 <= 250:
                 continue  # pair tables are checked as tables
             matches = list(PAIR.finditer(line))
             if not matches:
@@ -275,7 +275,7 @@ def scan_notes(root: Path, roles, rep: Report, shell):
                         where = f"{rel}:{i + 1}"
                         for val, scheme in stated:
                             if alpha_seg:
-                                continue  # a composited alpha colour, not the plain pair
+                                continue  # a composited alpha color, not the plain pair
                             n_stated += 1
                             if scheme == "light":
                                 ok = abs(rl - val) <= TOLERANCE
@@ -324,13 +324,13 @@ def computed_extras(root: Path, roles, rep: Report):
             if surf == "surface" and s in stated and abs(got - stated[s]) > TOLERANCE:
                 sev, msg = "error", msg + f"; the Scrollbar note states {stated[s]}"
             rep.add("thumb", sev, "computed", msg)
-    # scrim band: on_scrim is not a Colour Roles role; ADR-0016 names it, taken as white
+    # scrim band: on_scrim is not a Color Roles role; ADR-0016 names it, taken as white
     scrim = roles["light_std"]["scrim"]
-    for label, img in (("white image", (1, 1, 1)), ("mid-grey image", (0.5, 0.5, 0.5)), ("black image", (0, 0, 0))):
+    for label, img in (("white image", (1, 1, 1)), ("mid-gray image", (0.5, 0.5, 0.5)), ("black image", (0, 0, 0))):
         band = composite(scrim, 0.60, img)
         got = ratio((1, 1, 1), band)
         sev = "info" if got >= 4.5 else "error"
-        rep.add("scrim", sev, "computed", f"on_scrim (taken as #FFFFFF; not a role in Colour Roles) over scrim at 0.60 on a {label}: {got:.2f}"
+        rep.add("scrim", sev, "computed", f"on_scrim (taken as #FFFFFF; not a role in Color Roles) over scrim at 0.60 on a {label}: {got:.2f}"
                 + ("" if got >= 4.5 else " (below 4.5)"))
     band = composite(scrim, 0.60, (1, 1, 1))
     got = ratio((1, 1, 1), band)
@@ -382,7 +382,7 @@ def main(argv: list[str]) -> int:
     as_json = "--json" in argv
     root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
     rep = Report()
-    roles, shell = check_colour_note(root, rep)
+    roles, shell = check_color_note(root, rep)
     if roles is not None and roles["light_std"]:
         scan_notes(root, roles, rep, shell)
         computed_extras(root, roles, rep)

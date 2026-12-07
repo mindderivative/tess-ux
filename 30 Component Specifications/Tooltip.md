@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, overlay, tooltip, owner-feedback]
-related: ["[[12 Overlays]]", "[[Popup]]", "[[Owner Feedback 2026-11-20]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[Switch]]", "[[Icon Button]]", "[[Colour Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Spacing and Density]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[12 Overlays]]", "[[Popup]]", "[[Owner Feedback 2026-11-20]]", "[[Scrollbar and Scroll Container]]", "[[Form Row]]", "[[Switch]]", "[[Icon Button]]", "[[Color Roles]]", "[[Elevation]]", "[[Shape]]", "[[Typography]]", "[[Spacing and Density]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0009 State layer percentages]]"]
 ---
 
@@ -55,13 +55,13 @@ A tooltip gives the name or a short explanation of one control (icon button, swi
 
 | Part | Plain | Rich |
 |---|---|---|
-| Container colour | `inverse_surface` | `surface_container` |
-| Text colour | `inverse_on_surface` | supporting text `on_surface_variant`; subhead `on_surface_variant`; action label `primary` |
+| Container color | `inverse_surface` | `surface_container` |
+| Text color | `inverse_on_surface` | supporting text `on_surface_variant`; subhead `on_surface_variant`; action label `primary` |
 | Shape | `extra_small` (4 dp) | `medium` (12 dp) |
 | Elevation | level 0 | level 2 (3 dp in MD3 elevation numbers) |
 | Type | `body_small` (12/16) | subhead `title_small` (14/20), text `body_medium` (14/20), actions `label_large` (14/20) |
 
-Roles: [[Colour Roles]]. Shape: [[Shape]]. Elevation: [[Elevation]]. Type: [[Typography]]. All values verified in Sources.
+Roles: [[Color Roles]]. Shape: [[Shape]]. Elevation: [[Elevation]]. Type: [[Typography]]. All values verified in Sources.
 
 ## Sizing and density
 
@@ -81,7 +81,7 @@ A tooltip is never a pointer target except a rich tooltip and its actions; the 2
 
 ## Dimensions and defaults
 
-Tooltip geometry does not change with density, so the three columns are equal. Plain and rich rows are labelled by part. Maximum width: plain 200, rich 320.
+Tooltip geometry does not change with density, so the three columns are equal. Plain and rich rows are labeled by part. Maximum width: plain 200, rich 320.
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -108,11 +108,11 @@ Tooltip geometry does not change with density, so the three columns are equal. P
 ## Layout and overflow
 
 - Text wraps at the maximum width. Height grows; there is no truncation and no horizontal overflow. Text never extends past the container (the container is sized by the text).
-- Placement: `below` the trigger by default, aligned to the trigger start; `above`, `start`, `end` are allowed. When the preferred side lacks room and the opposite side has more, the tooltip flips; then it shifts to stay inside the window. The container always lies completely inside the window (or, in a layer-surface host such as a bar, completely inside the output, see Tooltip and overlay behaviour).
+- Placement: `below` the trigger by default, aligned to the trigger start; `above`, `start`, `end` are allowed. When the preferred side lacks room and the opposite side has more, the tooltip flips; then it shifts to stay inside the window. The container always lies completely inside the window (or, in a layer-surface host such as a bar, completely inside the output, see Tooltip and overlay behavior).
 - Corner placements (`top_start`, `top_end`, `bottom_start`, `bottom_end`, `center`) are not flipped and are a tess-ui extension; the spec rule on clipping still holds.
 - A tooltip needs no scrollbar: its content is short by definition. Content that would exceed the window height is a sign the content belongs in a [[Popup]] flyout or [[Dialog]].
 
-## Behaviour
+## Behavior
 
 - Pointer: the delay timer starts when the pointer enters the trigger (any descendant included) and is cancelled when the pointer leaves it. At 500 ms of continuous hover the tooltip shows. The tooltip is removed 150 ms after the pointer leaves the trigger, unless the pointer enters the tooltip in that time (next item). Pointer press on the trigger removes it and no tooltip shows again until the pointer has left and re-entered the trigger or keyboard focus arrives.
 - Blank text: the text is stripped of all white space (spaces, tabs, newlines and non-breaking spaces) before it is tested; an empty or whitespace-only text renders no tooltip at all: no card, no delay or grace timer, no accessible description. The test runs each time the text changes, so a text that becomes blank while the tooltip shows removes it in the same frame (AC-TIP-24).
@@ -121,7 +121,7 @@ Tooltip geometry does not change with density, so the three columns are equal. P
 - Touch: a long press on the trigger shows the tooltip; it is removed after 1500 ms or on the next touch outside it #needs-verification (1500 ms is the Compose M3 non-persistent duration; official MD3 duration not readable).
 - One tooltip at a time: showing one removes every other.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 This section is the rule set of [[ADR-0004 Tooltip rule]] stated per owner feedback item.
 
@@ -150,7 +150,7 @@ No enter or exit animation is required. Where a project animates, enter and exit
 
 ## Dark and light
 
-Colours resolve from the active colour scheme ([[Theme Following the System]]). The plain tooltip is the inverse of the surface: light box in the dark scheme, dark box in the light scheme. This is MD3 behaviour, not a bug: the container is opaque, so F1 ("all white except tooltips") concerned the rest of the app, not the tooltip ([[Owner Feedback 2026-11-20]]).
+Colors resolve from the active color scheme ([[Theme Following the System]]). The plain tooltip is the inverse of the surface: light box in the dark scheme, dark box in the light scheme. This is MD3 behavior, not a bug: the container is opaque, so F1 ("all white except tooltips") concerned the rest of the app, not the tooltip ([[Owner Feedback 2026-11-20]]).
 
 ## Defaults
 
@@ -178,17 +178,17 @@ The fake clock is the frame-driven clock of the toolkit test window (in tess-ui 
 - [ ] AC-TIP-8 (scripted input, lifetime): with a tooltip shown, (a) remove the trigger from the tree, (b) hide the trigger, (c) send window focus loss. Advance one frame after each. Pass: layer count 0 after each.
 - [ ] AC-TIP-9 (scripted input, one at a time): move the pointer from trigger A to a non-nested trigger B with A's tooltip shown, sampling the layer count on every frame for 1200 ms. Pass: the count is never greater than 1 on any sampled frame, and after 500 ms on B the only layer is B's. Also: keyboard focus moving from A to B shows B and removes A within one frame.
 - [ ] AC-TIP-10 (scripted input, F9): click (pointer down and up) on a switch with the pointer staying in place for 1500 ms. Pass: zero tooltip layers at every sampled frame after the press. Mouse-click focus produces no tooltip; Tab to the switch shows its tooltip within one frame.
-- [ ] AC-TIP-11 (pixel check, opaque container, F9): for a plain and a rich tooltip, in light and dark schemes, read the pixel at the container's left padding area (a pixel with no glyph) and at the container's centre-top padding. Pass: both pixels equal the container role colour of the active scheme (`inverse_surface` plain, `surface_container` rich) with alpha 255. A tooltip node whose container fill alpha is below 255 fails.
+- [ ] AC-TIP-11 (pixel check, opaque container, F9): for a plain and a rich tooltip, in light and dark schemes, read the pixel at the container's left padding area (a pixel with no glyph) and at the container's center-top padding. Pass: both pixels equal the container role color of the active scheme (`inverse_surface` plain, `surface_container` rich) with alpha 255. A tooltip node whose container fill alpha is below 255 fails.
 - [ ] AC-TIP-12 (contrast script): in light and dark schemes, contrast of `inverse_on_surface` on `inverse_surface` at least 4.5:1; of `on_surface_variant` on `surface_container` at least 4.5:1; of `primary` on `surface_container` at least 4.5:1. Pass: all six values meet the ratio.
 - [ ] AC-TIP-13 (token test, geometry): plain tooltip container: radius 4 dp, horizontal padding 8 dp, vertical padding 4 dp, min height 24 dp, max width 200 dp, no shadow, type `body_small`, gap to trigger 4 dp. Rich: radius 12 dp, horizontal padding 16 dp, max width 320 dp, elevation level 2, subhead `title_small`, text `body_medium`, action `label_large` in `primary`, action min height 36 dp. Pass: each measured value equals the specified value ±0.5 dp.
 - [ ] AC-TIP-14 (geometry check, wrapping): with a text of 400 characters, the plain tooltip width is 200 dp, its height grows, and the text bounding box lies inside the container padding box (no overflow). Pass: container width at most 200 dp (320 dp rich) and text box within container.
 - [ ] AC-TIP-15 (geometry check, clipping, F9): place the trigger at each of the four window edges and four corners (trigger 24 dp square touching the edge) and show its tooltip. Pass: the tooltip container rectangle is inside the window rectangle in all 8 cases, and its gap to the trigger is 4 dp when no flip or shift was needed.
-- [ ] AC-TIP-16 (geometry check, layer-surface host): for a trigger in a bar window 32 dp high, show a tooltip 24 dp high plus gap that does not fit in the bar. Pass: the tooltip is fully visible (a pixel check at its four corners reads the container colour) and is shown through the popup-window route, not clipped by the bar surface.
+- [ ] AC-TIP-16 (geometry check, layer-surface host): for a trigger in a bar window 32 dp high, show a tooltip 24 dp high plus gap that does not fit in the bar. Pass: the tooltip is fully visible (a pixel check at its four corners reads the container color) and is shown through the popup-window route, not clipped by the bar surface.
 - [ ] AC-TIP-17 (scripted input, grace, plain and rich): for each variant, tooltip shown; pointer leaves the trigger and enters the tooltip within 150 ms: layer count stays 1 and stays 1 while the pointer rests on the tooltip. Pointer leaves the trigger and does not enter: layer count 0 by 150 ms plus one frame. Pointer leaves the tooltip: layer count 0 by 150 ms plus one frame. Pointer returning to the trigger within 150 ms keeps the tooltip. A click at a tooltip's position does not reach the element underneath (hit test returns the tooltip node).
 - [ ] AC-TIP-18 (scripted input, rich keyboard path): Tab to the trigger of a rich tooltip with two actions; Tab again focuses action 1; Tab focuses action 2; Shift+Tab returns to action 1; Enter on action 1 runs its handler once and removes the tooltip; Escape (in a fresh run) removes the tooltip and focus is on the trigger. Pass: the focused node id after each key equals the expected one and the handler count is 1.
 - [ ] AC-TIP-19 (AT tree assertion): for every control with a tooltip, the accessibility tree node has `description` equal to the tooltip text, or `label` equal to it when the control has no other visible or programmatic label. Pass: zero controls without it. A tooltip layer node is `a11y_hidden`.
 - [ ] AC-TIP-20 (review): no tooltip carries information that is not available elsewhere (label, description, helper text). Pass: a reviewer finds no violation in the project's tooltip list.
-- [ ] AC-TIP-21 (pixel check, scheme): in light and dark schemes the plain tooltip container pixel equals the active scheme's `inverse_surface`, taken from the scheme object, not from a literal. A tooltip drawn with a colour literal fails (token test: zero colour literals in the tooltip builder).
+- [ ] AC-TIP-21 (pixel check, scheme): in light and dark schemes the plain tooltip container pixel equals the active scheme's `inverse_surface`, taken from the scheme object, not from a literal. A tooltip drawn with a color literal fails (token test: zero color literals in the tooltip builder).
 - [ ] AC-TIP-22 (scripted input, touch): long press on a trigger shows the tooltip; with no further touch it is removed at 1500 ms plus one frame; a touch outside it removes it within one frame #needs-verification.
 - [ ] AC-TIP-23 (scripted input, reduced motion): with reduced motion on, the first frame after the 500 ms delay draws the tooltip at full opacity and the frame after leave draws none.
 - [ ] AC-TIP-24 (scripted input, blank text): a tooltip whose text is empty, only spaces, only tabs or newlines, or only non-breaking spaces (U+00A0, after stripping all Unicode white space) is not rendered: after 600 ms of hover and after keyboard focus the layer count is 0, no card is drawn, no hover timer or grace timer is left running, and the trigger has no accessible description from it; the same text with one visible character ("Save") shows one tooltip after 500 ms. Pass: for the inputs "", "   ", "\t\n", "\u00a0 \u00a0" and "Save", layer count 0, 0, 0, 0 and 1, description empty in the first four, timers idle in the first four.
@@ -201,7 +201,7 @@ The fake clock is the frame-driven clock of the toolkit test window (in tess-ui 
 | tess-shell | `tess-shell:src/tess_shell/surfaces/popup.py` (`hover`, `_open_tooltip`, `_arm_exit`), `tess-shell:src/tess_shell/schema/blocks.py` (Popup, Tooltip key), module tooltips in `tess-shell:src/tess_shell/shipped/Clock/Clock_Module.tdl` and five more | Partly meets. Delay 500 ms and exit delay 200 ms (AC-TIP-3 meets the delay; the exit delay of 200 ms differs from the 150 ms grace of [[ADR-0011 Tooltip hover grace for all tooltips]], so AC-TIP-4 and AC-TIP-17 fail until it is 150 ms and the tooltip is hoverable), tooltip is a popup window so it is not clipped by the bar (AC-TIP-16 meets by design, not verified on KWin), `Tooltip` key on any block (AC-TIP-1 not enforced). Absent: keyboard focus path (hover only), Escape, scroll dismissal, press dismissal (decision D64: a tooltip stays open on a press), one-at-a-time is met (one popup at a time, `current`). Card literals repeated in six modules, `Elevation: 20%`, `Corner_Radius: 8`, `surface_raised`; not the plain tooltip look (AC-TIP-13, AC-TIP-21 fail). |
 | tre | `tre:docs/reference/layers.md`, `tre:docs/guide/layers.md` (Tooltips and snackbars) | Not applicable as a component: the engine has no tooltip primitive, timers for delay, or placement beyond layer flip and shift. Layers are clipped to the host window; `show_layer(..., dismissible=False)` leaves closing to the app. AC-TIP-1 for a tooltip on a label `Text` needs a tre hook: a text node is not hit-testable today (tre request P2, approved by the Orchestrator 2026-11-21). |
 
-Evidence: [[Owner Feedback 2026-11-20]] F2 (no scroll or leave handling visible in `_wire_tooltips`: leave exists for the trigger node, but nested nodes and scroll do not remove a showing tip), F8 (`pointer_enter` fires per subtree in tre, so a tooltip on a container is entered by hovering any descendant, which is a likely cause of the whole-row tooltips [INFERENCE]; the toolkit does not prevent a tooltip on a row), F9 (the cause of a tooltip text without background is not located in `_show_tip`, which always sets a fill; candidates [INFERENCE]: a mouse-click focus event without `focus_visible` showing a tip at once, a layer not hidden by `_hide_tip`, a stale layer; AC-TIP-10 and AC-TIP-11 pin the required behaviour).
+Evidence: [[Owner Feedback 2026-11-20]] F2 (no scroll or leave handling visible in `_wire_tooltips`: leave exists for the trigger node, but nested nodes and scroll do not remove a showing tip), F8 (`pointer_enter` fires per subtree in tre, so a tooltip on a container is entered by hovering any descendant, which is a likely cause of the whole-row tooltips [INFERENCE]; the toolkit does not prevent a tooltip on a row), F9 (the cause of a tooltip text without background is not located in `_show_tip`, which always sets a fill; candidates [INFERENCE]: a mouse-click focus event without `focus_visible` showing a tip at once, a layer not hidden by `_hide_tip`, a stale layer; AC-TIP-10 and AC-TIP-11 pin the required behavior).
 
 ## Deviations from Material Design 3
 
@@ -225,4 +225,4 @@ Evidence: [[Owner Feedback 2026-11-20]] F2 (no scroll or leave handling visible 
 - WCAG 2.1 SC 1.4.13 Content on Hover or Focus (dismissible, hoverable, persistent): `https://www.w3.org/WAI/WCAG21/Understanding/content-on-hover-or-focus.html`.
 - WAI-ARIA Authoring Practices tooltip pattern (Escape dismisses, focus stays on the trigger, tooltip does not receive focus, remains open while the cursor is over the trigger or the tooltip): `https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/`.
 - tre layers (placement flip and shift, `dismissible=False`, layer clipped to window): `tre:docs/reference/layers.md`, `tre:docs/reference/layer-window.md`.
-- Shell tooltip behaviour (500 ms enter, 200 ms exit, tooltip popup is not focusable): `shell-vault:40 Specifications/Surfaces/Popup.md`.
+- Shell tooltip behavior (500 ms enter, 200 ms exit, tooltip popup is not focusable): `shell-vault:40 Specifications/Surfaces/Popup.md`.

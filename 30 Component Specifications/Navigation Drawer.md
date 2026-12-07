@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, navigation, drawer, modal, landmark]
-related: ["[[Navigation Rail]]", "[[Side Sheet]]", "[[Scrim]]", "[[Dialog]]", "[[List]]", "[[List Item]]", "[[Tree]]", "[[Divider]]", "[[Badge]]", "[[Icon Button]]", "[[Top App Bar]]", "[[Routed View]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Navigation Rail]]", "[[Side Sheet]]", "[[Scrim]]", "[[Dialog]]", "[[List]]", "[[List Item]]", "[[Tree]]", "[[Divider]]", "[[Badge]]", "[[Icon Button]]", "[[Top App Bar]]", "[[Routed View]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Scrim]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 ---
 
@@ -49,7 +49,7 @@ Material Web [navigation-drawer tokens](https://github.com/material-components/m
 
 ## States
 
-State layer colour and content colours follow the Material Web tokens (above): active destination `on_secondary_container`; inactive destination content `on_surface_variant`, and `on_surface` on hover, focus and pressed (state layer `on_surface`, pressed layer `on_secondary_container`). Opacities: hover 8, focus 10, pressed 10 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]).
+State layer color and content colors follow the Material Web tokens (above): active destination `on_secondary_container`; inactive destination content `on_surface_variant`, and `on_surface` on hover, focus and pressed (state layer `on_surface`, pressed layer `on_secondary_container`). Opacities: hover 8, focus 10, pressed 10 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]).
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -70,13 +70,13 @@ State layer colour and content colours follow the Material Web tokens (above): a
 | Container | per Variants |
 | Section heading | `title_small`, `on_surface_variant` |
 | Destination label | `label_large`; `on_surface_variant` inactive, `on_secondary_container` active |
-| Destination icon | 24 dp; same colours as the label |
+| Destination icon | 24 dp; same colors as the label |
 | Active indicator | `secondary_container`, shape `full` (pill) |
 | Badge | `label_large`, `on_surface_variant` inactive, `on_secondary_container` active |
 | Divider | 1 dp, `outline` |
 | Scrim | `scrim` at 0.32 |
 
-See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
+See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -99,7 +99,7 @@ Destination height, paddings and gaps follow the density level ([[ADR-0002 Deskt
 - Hit area: the full pill (at least 24 dp high at every level; the smallest pill is 32 dp); in a touch context the hit area grows to 48 dp high and the painted pill does not.
 - The pill corner is `full` (half its height) at every density.
 
-## Window size class behaviour
+## Window size class behavior
 
 Size classes are defined in [[Spacing and Density]] (compact below 600 dp, medium 600 to 839, expanded 840 to 1199, large 1200 to 1599, extra-large 1600 and up); the pane rules are in [[10 Layout Overflow and Scrolling]]. A boundary value belongs to the larger class. Density is independent of the class.
 
@@ -129,7 +129,7 @@ Values agree with Sizing and density above; compact and dense values are Tessera
 | container | margin | - | N/A: the content region sets the outer space | N/A: same as the default level | N/A: same as the default level | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | container | gap | - | N/A: destinations stack edge to edge; each pill carries its own height | N/A: same as the default level | N/A: same as the default level | [[Navigation Drawer]] Sizing and density | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | container | border width | - | 0 | 0 | 0 | https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-drawer.scss | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| container | border color | - | N/A: the container draws no border; the standard drawer meets the content at a change of colour | N/A: same as the default level | N/A: same as the default level | https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-drawer.scss | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| container | border color | - | N/A: the container draws no border; the standard drawer meets the content at a change of color | N/A: same as the default level | N/A: same as the default level | https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-drawer.scss | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | container, standard | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | container, modal | corner radius | `shape.large` | 16 | 16 | 16 | [[Shape]], end corners only | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | container, standard | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: yes (style elevation); tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
@@ -153,12 +153,12 @@ Values agree with Sizing and density above; compact and dense values are Tessera
 ## Layout and overflow
 
 - The destination column scrolls vertically when destinations do not fit, with a visible scrollbar thumb ([[ADR-0003 Scrollbar rule]]); the header and the footer slot stay fixed. A focused destination scrolls into view with its ring visible (AC-LAY-14).
-- Labels are one line with an end ellipsis; the badge is never truncated and keeps its width; the label shrinks first ([[10 Layout Overflow and Scrolling]], AC-LAY-6). The full label is the accessible name and the tooltip text. Vertically centred: the icon, label and badge are centred in the pill height (space above and below differ by at most 1 px, AC-LAY-2).
+- Labels are one line with an end ellipsis; the badge is never truncated and keeps its width; the label shrinks first ([[10 Layout Overflow and Scrolling]], AC-LAY-6). The full label is the accessible name and the tooltip text. Vertically centered: the icon, label and badge are centered in the pill height (space above and below differ by at most 1 px, AC-LAY-2).
 - Section headings are one line with ellipsis; a heading is not focusable and not a link.
 - The drawer is full height of its region; a modal drawer is never taller than the window.
 - Space runs out: below 256 dp the drawer is not allowed (the width is clamped).
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on a destination chooses it; a press on the scrim closes a modal drawer and is consumed ([[Scrim]] rule 4); a press inside the drawer never closes it except on a destination. Hover shows the state layer.
 - Keyboard, destinations: the destination list is one Tab stop; focus enters on the selected destination, else the first enabled one. Up and Down Arrow move focus to the previous and next enabled destination (no wrap; headings, dividers and disabled destinations are skipped); Home and End move to the first and last. Enter and Space choose the focused destination. Selection does not follow focus: moving focus never changes the screen. Tab leaves the list to the next control (footer, then main content); Shift+Tab goes back to the header controls.
@@ -167,7 +167,7 @@ Values agree with Sizing and density above; compact and dense values are Tessera
 - Touch: a swipe from the start edge opens a modal drawer and a swipe toward the edge closes it (MD3); the same actions are reachable by button and keyboard; hit areas are 48 dp high in a touch context.
 - A modal drawer closes any open [[Popup]] and removes any tooltip when it opens ([[12 Overlays]]).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A destination shows a plain tooltip only when its label is truncated: the tooltip carries the full label and its trigger is the destination (the control), after 500 ms of hover or at once on keyboard focus, with a 150 ms grace over the pointer move onto it ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). Headings and dividers have none. The modal drawer is a modal layer: one scrim under the topmost modal, above every non-modal overlay ([[12 Overlays]], [[Scrim]]); a [[Dialog]] opened from it closes it first. A standard drawer is page layout, not a layer, and draws no scrim.
 
@@ -175,21 +175,21 @@ A destination shows a plain tooltip only when its label is truncated: the toolti
 
 - Standard: the width eases between 0 and its value in 250 ms (`medium1`) with `standard` easing (tess-ui `Transition { Width: 250 }`); content keeps its final width and is clipped while the width changes.
 - Modal: the scrim fades in 500 ms and out 150 ms, linear ([[Scrim]]); the drawer slides in from the start edge over 400 ms (`medium4`) with `emphasized_decelerate` and out over 200 ms (`short4`) with `emphasized_accelerate` (Tesserae choice; MD3 slide durations are not published as tokens #needs-verification).
-- Destination selection: the pill colour changes in 150 ms (`short3`, `standard`).
+- Destination selection: the pill color changes in 150 ms (`short3`, `standard`).
 - Reduced motion: every change above completes on the next frame ([[Motion]] rule 4).
 
 ## Accessibility
 
-- Role: the destination list is a landmark `navigation` named "Navigation" (or the app's label); each destination is a `link` named by its label with `current` set to `page` when it is the destination of the screen showing (`true` or `location` for non-page destinations). A modal drawer's layer is a `dialog` named "Navigation" that contains the `navigation`. A heading is a `heading` (or a labelled group) and a divider a `separator`. tre has no `navigation` role: the engine's `group` named "Navigation" stands in until it does (candidate request in the summary).
+- Role: the destination list is a landmark `navigation` named "Navigation" (or the app's label); each destination is a `link` named by its label with `current` set to `page` when it is the destination of the screen showing (`true` or `location` for non-page destinations). A modal drawer's layer is a `dialog` named "Navigation" that contains the `navigation`. A heading is a `heading` (or a labeled group) and a divider a `separator`. tre has no `navigation` role: the engine's `group` named "Navigation" stands in until it does (candidate request in the summary).
 - Name: the visible label (AR-3); a badge is read as part of the name ("Inbox, 24"); the heading text names its group.
-- Keys: see Behaviour. A visible control reaches every drawer action (open button, close).
+- Keys: see Behavior. A visible control reaches every drawer action (open button, close).
 - Modal: content beneath is inert while open #needs-verification (engine tree); Escape and the scrim are the exit (WCAG 2.2 SC 2.1.2).
-- Contrast: `on_surface_variant` on `surface` and on `surface_container_low`, `on_secondary_container` on `secondary_container`, `on_surface_variant` on `surface_container_low` each at least 4.5:1 in light and dark; the pill against the surface needs no 3:1 because the label carries the state; the ring 3:1 ([[Colour Roles]]).
+- Contrast: `on_surface_variant` on `surface` and on `surface_container_low`, `on_secondary_container` on `secondary_container`, `on_surface_variant` on `surface_container_low` each at least 4.5:1 in light and dark; the pill against the surface needs no 3:1 because the label carries the state; the ring 3:1 ([[Color Roles]]).
 - Announcement: choosing a destination announces the new page through the routed view; opening a modal drawer announces role and name.
 
 ## Dark and light
 
-All colours are roles and follow the theme ([[Theme Following the System]]). The standard drawer is `surface` in both; the modal drawer `surface_container_low` with level 1 shadow is lighter than `surface` in dark. The scrim is `scrim` at 0.32 in both. A frosted variant exists in tess-ui (the container at 72 percent with a 20 dp backdrop blur); it is a project effect, not a MD3 surface, and it changes no contrast rule: the text contrast is measured against the worst content blurred beneath.
+All colors are roles and follow the theme ([[Theme Following the System]]). The standard drawer is `surface` in both; the modal drawer `surface_container_low` with level 1 shadow is lighter than `surface` in dark. The scrim is `scrim` at 0.32 in both. A frosted variant exists in tess-ui (the container at 72 percent with a 20 dp backdrop blur); it is a project effect, not a MD3 surface, and it changes no contrast rule: the text contrast is measured against the worst content blurred beneath.
 
 ## Defaults
 
@@ -206,7 +206,7 @@ All colours are roles and follow the theme ([[Theme Following the System]]). The
 ## Acceptance criteria
 
 - [ ] AC-NDR-1 (token test): standard container `surface`, level 0; modal container `surface_container_low`, level 1, corner 16 dp on the end corners and 0 on the others; active indicator `secondary_container` with half-height corners.
-- [ ] AC-NDR-2 (token test): destination label `label_large`, icon 24 dp (20 at compact and dense); inactive colours `on_surface_variant`, active `on_secondary_container` (icon, label, badge); active label weight 700; heading `title_small` in `on_surface_variant`; divider 1 dp `outline`.
+- [ ] AC-NDR-2 (token test): destination label `label_large`, icon 24 dp (20 at compact and dense); inactive colors `on_surface_variant`, active `on_secondary_container` (icon, label, badge); active label weight 700; heading `title_small` in `on_surface_variant`; divider 1 dp `outline`.
 - [ ] AC-NDR-3 (geometry check): at each density a destination pill is 56, 40, 32 dp high, the pill is inset 12, 8, 4 dp from the container edge (width 336 in a 360 dp container at default), padding start 16, 12, 8 and end 24, 16, 8, icon-to-label gap 12, 8, 4 (scale factors 1.0 and 2.0).
 - [ ] AC-NDR-4 (token test): width requests of 100, 300, 900 dp give 256, 300, 360 dp.
 - [ ] AC-NDR-5 (geometry check): at window widths 599, 600, 679, 680, 839, 840, 1199, 1200 dp with a 360 dp drawer and a default project policy, a standard drawer is shown only where the class table allows it and window width minus drawer width is at least 320 dp; elsewhere the drawer is modal.
@@ -228,7 +228,7 @@ All colours are roles and follow the theme ([[Theme Following the System]]). The
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/NavigationDrawer_View.tdl`, `NavigationDrawerModal_View.tdl`, `NavigationDrawerPanel_View.tdl`, `NavigationDrawerItem_View.tdl`, `NavigationDrawerScreens_View.tdl` and the matching `_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` (`navigation_drawer`), `tess-ui:docs/components/navigation-drawer.md`, tests `tess-ui:tests/test_navigation_drawer.py` | Partly meets. Meets AC-NDR-1 (standard `surface`; modal `surface_container_low`, level 1, 16 px corners on the right, tested), AC-NDR-2 in part (56 px pill, 24 px icon, 28 px corners, `label_large`, selected `secondary_container`, tested; heading `title_small`; label weight is not prominent when active), AC-NDR-4 (width held 256 to 360, tested), AC-NDR-9 and AC-NDR-10 in part (modal layer: Escape, scrim press, Tab inside, focus return; a destination closes it, tested), AC-NDR-12 in part (destinations are `link` with `current` page, tested; list is `group` named Navigation; modal layer is `dialog` named Navigation; no `navigation` role in the engine), AC-NDR-14 (a long list scrolls, tested). Fails AC-NDR-3 (no density levels: 56 px at every setting), AC-NDR-5 and AC-NDR-6 (no size-class switching or collapse to a rail; the caller chooses), AC-NDR-7 (arrow keys move focus and also choose the destination: `On_Focus_Enter` writes `Selected`; no Home and End, not verified), AC-NDR-11 (scrim is a baked-in colour, AC-SCR-3 fails), AC-NDR-16 (the modal drawer does not slide in, stated "not built"), AC-NDR-18 (opener `expanded` not set). Frosted variant is a tess-ui addition. Not used by any app or example |
+| tess-ui | `tess-ui:src/tess_ui/views/NavigationDrawer_View.tdl`, `NavigationDrawerModal_View.tdl`, `NavigationDrawerPanel_View.tdl`, `NavigationDrawerItem_View.tdl`, `NavigationDrawerScreens_View.tdl` and the matching `_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` (`navigation_drawer`), `tess-ui:docs/components/navigation-drawer.md`, tests `tess-ui:tests/test_navigation_drawer.py` | Partly meets. Meets AC-NDR-1 (standard `surface`; modal `surface_container_low`, level 1, 16 px corners on the right, tested), AC-NDR-2 in part (56 px pill, 24 px icon, 28 px corners, `label_large`, selected `secondary_container`, tested; heading `title_small`; label weight is not prominent when active), AC-NDR-4 (width held 256 to 360, tested), AC-NDR-9 and AC-NDR-10 in part (modal layer: Escape, scrim press, Tab inside, focus return; a destination closes it, tested), AC-NDR-12 in part (destinations are `link` with `current` page, tested; list is `group` named Navigation; modal layer is `dialog` named Navigation; no `navigation` role in the engine), AC-NDR-14 (a long list scrolls, tested). Fails AC-NDR-3 (no density levels: 56 px at every setting), AC-NDR-5 and AC-NDR-6 (no size-class switching or collapse to a rail; the caller chooses), AC-NDR-7 (arrow keys move focus and also choose the destination: `On_Focus_Enter` writes `Selected`; no Home and End, not verified), AC-NDR-11 (scrim is a baked-in color, AC-SCR-3 fails), AC-NDR-16 (the modal drawer does not slide in, stated "not built"), AC-NDR-18 (opener `expanded` not set). Frosted variant is a tess-ui addition. Not used by any app or example |
 | tess-shell | none | Absent. The shell has no navigation drawer; its destinations are Workspaces ([[Workspaces Module]]) and the Launcher ([[Popup]]); a drawer would be a Panel with exclusive keyboard (not a promise) |
 | tre | `tre:docs/reference/layers.md`, `tre:docs/reference/node.md` | Mechanism only: modal layer with blocked input, first-focusable focus, Tab inside, `dismiss` on outside press and Escape, no scrim, no slide; `current` state exists; roles `navigation`, `complementary`, `region` do not exist |
 
@@ -237,7 +237,7 @@ All colours are roles and follow the theme ([[Theme Following the System]]). The
 | Deviation | Reason | ADR |
 |---|---|---|
 | Destination height, paddings and width per density level (56, 40, 32 dp) | desktop information density; MD3 gives the 56 dp touch size | [[ADR-0002 Desktop density levels and target sizes]] |
-| Scrim 0.32 for the modal drawer; the Material Web drawer token is 0.4 with colour `neutral-variant20` | one scrim value and role for every modal surface | [[Scrim]] |
+| Scrim 0.32 for the modal drawer; the Material Web drawer token is 0.4 with color `neutral-variant20` | one scrim value and role for every modal surface | [[Scrim]] |
 | Selection does not follow focus; Enter or Space chooses | a screen change per arrow press is disruptive; WAI-ARIA APG tabs allow selection to follow focus only when the panel loads instantly | [[14 Accessibility Basics]] |
 | Standard and modal choice follows window size class and the 320 dp pane minimum | desktop layout chapter; MD3 and Android advise standard on tablet and desktop, modal on mobile | [[10 Layout Overflow and Scrolling]] |
 | Home, End, Arrow keys and Escape specified | desktop keyboard-first use; MD3 documents no keyboard model (Android advises an Escape handler) | [[14 Accessibility Basics]] |
@@ -247,7 +247,7 @@ All colours are roles and follow the theme ([[Theme Following the System]]). The
 
 ## Sources
 
-- Material Web navigation drawer tokens (container width 360 px, indicator 336 by 56 px, `corner-full` indicator, standard `surface` level 0, modal `surface-container-low` level 1, `corner-large-end`, headline `title-small` `on-surface-variant`, label `label-large`, icon 24 px, divider `outline`, active and inactive colours, hover 8, focus 10, pressed 10 percent, drawer scrim opacity 0.4), verified 2026-11-21: https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-drawer.scss
+- Material Web navigation drawer tokens (container width 360 px, indicator 336 by 56 px, `corner-full` indicator, standard `surface` level 0, modal `surface-container-low` level 1, `corner-large-end`, headline `title-small` `on-surface-variant`, label `label-large`, icon 24 px, divider `outline`, active and inactive colors, hover 8, focus 10, pressed 10 percent, drawer scrim opacity 0.4), verified 2026-11-21: https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-drawer.scss
 - Material Components Android Navigation Drawer guide (standard on tablet and desktop, modal blocks interaction with a scrim, Escape handler advice, 48 dp open and close targets, item icon 24 dp, corner 16 dp): https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationDrawer.md
 - WAI-ARIA APG navigation landmark and landmark regions (links, current page, unique labels): https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html, https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
 - APG modal dialog pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/

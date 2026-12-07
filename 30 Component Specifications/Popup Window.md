@@ -88,13 +88,13 @@ The popup window adds only a transparent shadow margin around the body and fixes
 - A body taller than the available space either flips, slides or is cut by the compositor; content that can exceed a maximum height scrolls inside the popup ([[ScrollBox]]); a fixed popup size cannot grow, so a popup whose content changes is closed and reopened.
 - `resize_x` or `resize_y` resize the body; the input region is not rescaled and must be set again from the `configure` size.
 
-## Behaviour
+## Behavior
 
 - Pointer: an outside click on another application or the desktop dismisses it and the click is the popup's, not delivered underneath; a click in the shadow margin follows `input_region` (`geometry` lets it pass through); a click on another window of the same application is delivered there and does not dismiss, so the opener listens and closes.
 - Keyboard: with `grab` the popup has the keyboard; Escape dismisses and focus returns to the opener; arrows move within a menu ([[Menu]]); closing a popup closes its submenus.
 - Touch: as pointer.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tooltip is a popup; one tooltip at a time; dismissed on pointer leave after 150 ms grace, Escape, scroll of an ancestor, activation, trigger removal and window focus loss ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]). A popup opens only from a user action that gives an input serial.
 
@@ -124,7 +124,7 @@ Roles per scheme; the body is opaque ([[ADR-0004 Tooltip rule]]).
 - [ ] AC-PPW-6 (scripted input): a tooltip popup opens 500 ms after hover and at once on keyboard focus; it stays open while the pointer moves from trigger to tooltip and closes 150 ms after the pointer left both.
 - [ ] AC-PPW-7 (AT tree assertion): a menu popup exposes role `menu` with `menuitem` children and focus is on the first item or the opener-defined item.
 - [ ] AC-PPW-8 (scripted input): a popup with no parent that is open fails with reason `failed` and no surface remains.
-- [ ] AC-PPW-9 (pixel check): the body is opaque: no pixel of the body area has alpha below 255 at the container colour.
+- [ ] AC-PPW-9 (pixel check): the body is opaque: no pixel of the body area has alpha below 255 at the container color.
 - [ ] AC-PPW-10 (geometry check): a popup that has a shadow is placed with at least 8 dp between its body and every output edge, and a flip happens before the body would cross that margin; a popup without a shadow may touch the edge. Pass: the distance is 8 dp or more in all four cases.
 
 ## Status in code
@@ -133,7 +133,7 @@ Roles per scheme; the body is opaque ([[ADR-0004 Tooltip rule]]).
 |---|---|---|
 | tess-shell | `tess-shell:src/tess_shell/surfaces/popup.py` (a `PopupWindow` per open, measured in a headless window, one open at a time, tooltips as popups with `Enter_Delay` and `Exit_Delay`), `tess-shell:src/tess_shell/surfaces/popup_measure.py` | partly meets: tooltip exit delay 200 ms in the shell against 150 ms in ADR-0011 (fails AC-PPW-6, #needs-verification of the shipped value); the other criteria not verified; the 8 dp body to output edge margin cannot be set (no key; the compositor adjusts by `Adjust`), a project request |
 | tess-ui | `tess-ui:src/tess_ui/overlays.py`, `tess-ui:src/tess_ui/composed.py` | not applicable: tess-ui popups are layers inside its window |
-| tre | `tre:docs/reference/layer-window.md` (`PopupWindow`), `tre:docs/guide/menus-from-a-bar.md`, `tre:crates/engine-py/src/popup_window.rs` | meets by documented behaviour; `geometry` since 0.6.3 and `input_region` since 0.6.5; settings fixed after creation; a keyboard-exclusive panel cannot be a popup (no grab without a serial); the output edge margin is not settable (the compositor flips and slides to the edge, margin 0), an engine request |
+| tre | `tre:docs/reference/layer-window.md` (`PopupWindow`), `tre:docs/guide/menus-from-a-bar.md`, `tre:crates/engine-py/src/popup_window.rs` | meets by documented behavior; `geometry` since 0.6.3 and `input_region` since 0.6.5; settings fixed after creation; a keyboard-exclusive panel cannot be a popup (no grab without a serial); the output edge margin is not settable (the compositor flips and slides to the edge, margin 0), an engine request |
 
 ## Deviations from Material Design 3
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-12-07
 updated: 2026-12-07
 tags: [component, table, data, keyboard, selection, virtualization]
-related: ["[[List]]", "[[Tree]]", "[[Grid]]", "[[File Dialog]]", "[[Checkbox]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Divider]]", "[[Progress Indicator]]", "[[Splitter]]", "[[Selection]]", "[[Empty States]]", "[[Loading States]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0032 Resize handle hit region of 4 px]]", "[[UXREQ-002 Virtual list keys and scroll to index]]", "[[UXREQ-003 Accessibility set size, position, mixed, orientation and modal]]", "[[UXREQ-004 Accessibility roles]]"]
+related: ["[[List]]", "[[Tree]]", "[[Grid]]", "[[File Dialog]]", "[[Checkbox]]", "[[Scrollbar and Scroll Container]]", "[[Tooltip]]", "[[Divider]]", "[[Progress Indicator]]", "[[Splitter]]", "[[Selection]]", "[[Empty States]]", "[[Loading States]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[ADR-0032 Resize handle hit region of 4 px]]", "[[UXREQ-002 Virtual list keys and scroll to index]]", "[[UXREQ-003 Accessibility set size, position, mixed, orientation and modal]]", "[[UXREQ-004 Accessibility roles]]"]
 depends_on: ["[[Scrollbar and Scroll Container]]", "[[Checkbox]]", "[[Selection]]", "[[Spacing and Density]]", "[[ADR-0032 Resize handle hit region of 4 px]]"]
 ---
 
@@ -53,10 +53,10 @@ State layers use role `on_surface` at the percentages of [[State Layers]]: hover
 
 | State | Visual change | Token values |
 |---|---|---|
-| Header rest | fill `surface_container`, title `on_surface_variant`, divider under the header and a 1 dp divider between header cells, both `outline_variant` | [[Colour Roles]] |
-| Header sorted | title `on_surface`, indicator `on_surface` (ascending: `arrow_upward`, descending: `arrow_downward`); the indicator is the non-color cue | [[Colour Roles]], [[Iconography]] |
+| Header rest | fill `surface_container`, title `on_surface_variant`, divider under the header and a 1 dp divider between header cells, both `outline_variant` | [[Color Roles]] |
+| Header sorted | title `on_surface`, indicator `on_surface` (ascending: `arrow_upward`, descending: `arrow_downward`); the indicator is the non-color cue | [[Color Roles]], [[Iconography]] |
 | Header sortable, hover or focus, unsorted | preview of the ascending indicator in `on_surface_variant`; state layer | [[State Layers]] |
-| Row rest | fill `surface`, text `on_surface`, divider `outline_variant` | [[Colour Roles]] |
+| Row rest | fill `surface`, text `on_surface`, divider `outline_variant` | [[Color Roles]] |
 | Row hover, pressed | state layer over the whole row | 8, 10 percent |
 | Cell focus (keyboard) | focus ring drawn inset inside the cell so a clipping container does not cut it, plus a 10 percent layer on the cell | [[Focus Ring]] (inset ring #needs-verification) |
 | Row selected | fill `secondary_container`, text `on_secondary_container`, a start indicator bar in `primary` 3 dp at default and compact, 2 dp at dense | [[Selection]] rule 12 |
@@ -68,7 +68,7 @@ State layers use role `on_surface` at the percentages of [[State Layers]]: hover
 
 ## Tokens used
 
-[[Colour Roles]] as in States. [[Typography]]: body cells `density.font_body` (`body_large` 16/24, `body_medium` 14/20, `body_dense` 13/18); header titles `label_large` at default, `title_small` at compact, `title_dense` at dense ([[ADR-0029 Desktop density and type scale]]). [[Shape]]: rectangular, `shape.none`. [[Elevation]]: level 0 (the sticky header is separated by its divider, not a shadow). [[Motion]]: layer fade `short3`. [[Spacing and Density]].
+[[Color Roles]] as in States. [[Typography]]: body cells `density.font_body` (`body_large` 16/24, `body_medium` 14/20, `body_dense` 13/18); header titles `label_large` at default, `title_small` at compact, `title_dense` at dense ([[ADR-0029 Desktop density and type scale]]). [[Shape]]: rectangular, `shape.none`. [[Elevation]]: level 0 (the sticky header is separated by its divider, not a shadow). [[Motion]]: layer fade `short3`. [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -111,11 +111,11 @@ Row, header and padding values come from `density.*` tokens; the minimum column 
 | body cell | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] (icon to text) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | body cell | icon size | - | 24 | 20 | 20 | [[Iconography]], [[Tree Node]] (same icon sizes) | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
 | row divider | border width | - | 1 | 1 | 1 | [[Divider]] | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| row divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Colour Roles]], [[Divider]] (decorative; the row boundary is also carried by the row height) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| row divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Color Roles]], [[Divider]] (decorative; the row boundary is also carried by the row height) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | selection bar | min width | - | 3 | 3 | 2 | [[Selection]] rule 12 | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | resize handle | min width | - | 4 | 4 | 4 | [[ADR-0032 Resize handle hit region of 4 px]] (hit region; 48 in a touch context) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | resize handle | border width | - | 2 | 2 | 2 | [[ADR-0032 Resize handle hit region of 4 px]] (visible line) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| resize handle | border color | `outline` | `outline` | `outline` | `outline` | [[ADR-0032 Resize handle hit region of 4 px]], [[Colour Roles]] (dimmed to 40 percent at rest) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| resize handle | border color | `outline` | `outline` | `outline` | `outline` | [[ADR-0032 Resize handle hit region of 4 px]], [[Color Roles]] (dimmed to 40 percent at rest) | tess-ui: yes (style key, planned); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | empty text | font | `body_medium` | 14/20/400/0.25 | 14/20/400/0.25 | 13/18/400/0.25 | [[Empty States]], [[Typography]], [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 
 ## Layout and overflow
@@ -126,7 +126,7 @@ Row, header and padding values come from `density.*` tokens; the minimum column 
 - Width: a column takes `Width`; resizing sets it and clamps it to its minimum; an unset trailing column fills the free width. Columns never hide by themselves in a narrow window; the table scrolls.
 - Virtual: with `Virtual: true` the rows are a vertical virtual list; the header is a sibling above it in the same horizontal scroller. Today a `virtual_list` is vertical only, so the two-axis combination needs [[UXREQ-001 Two-axis scroll view with the specified scrollbar]] and [[UXREQ-002 Virtual list keys and scroll to index]] #needs-verification.
 
-## Behaviour
+## Behavior
 
 - Pointer: a click on a sortable header cell cycles the sort of that column: none, ascending, descending, none; a click on another column starts at ascending and clears the first; one column is sorted at a time. A click on a row selects it per [[Selection]] rule 5 (plain click, Ctrl, Shift, Ctrl plus Shift); a click on a row checkbox toggles that row and sets the anchor; a double click activates the row (`On_Activate`, as in [[List]]); a header click never selects. Drag the 4 px region of a header edge to resize (cursor `col_resize`, [[ADR-0032 Resize handle hit region of 4 px]]); the width follows the pointer, clamps at the column minimum and `On_Column_Resize` fires once on release. A press that starts on the region never sorts.
 - Focus: the table is one Tab stop with a roving cell; Tab enters on the last focused cell, else the first cell of the header row. Focus and selection are separate ([[Selection]] rule 1).
@@ -148,7 +148,7 @@ Row, header and padding values come from `density.*` tokens; the minimum column 
 - Selection is stored by row key (`Row_Key`), not by built row; select all with 100000 rows builds no extra rows. The header checkbox selects every row of the data set (not only the built rows) and is mixed when some are selected.
 - Touch: the row is the target at 48 dp; a horizontal drag scrolls; the resize handle region is 48 dp.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A cell or header title that is truncated shows a tooltip with its full text, on the text of that cell and nowhere else; 500 ms after the pointer rests, immediately on keyboard focus of the cell; one at a time; dismissed by pointer leave, any key that moves focus, a press, scroll of the table, Escape and window focus loss ([[ADR-0004 Tooltip rule]], [[Tooltip]]). Rows, the header row and the sort indicator carry no tooltip; a text that fits shows none. The table opens no overlay; a context menu is not specified.
 
@@ -163,7 +163,7 @@ The layer fade is `short3` (150 ms); the sort indicator flips with a 150 ms rota
 - Sort state: the sorted `columnheader` exposes ascending or descending (ARIA `aria-sort`), the others none or no value. The engine has no property for it (searched `tre:crates/engine-core/src/access.rs`, `tre:docs/reference/node.md`): candidate request to tre, a `sort` property on a node (none, ascending, descending), in the style of [[UXREQ-003 Accessibility set size, position, mixed, orientation and modal]], also column count and column index for a virtual table #needs-verification (AccessKit offers a sort direction on a column header). Until then the header `description` says "sorted ascending" or "sorted descending".
 - Rows: the grid carries `set_size` (the row count, not only the built rows) and each row `pos_in_set`; the engine derives both for a virtual list (UXREQ-003). Selected rows say `selected`; a `MULTIPLE` grid says multiselectable ([[Selection]] AC-SLT-8).
 - Announcements (polite): a sort change says once "Sorted by {title}, ascending" (or "descending", "Not sorted"); a set from code says nothing; a selection change of several rows says the count once, debounced 300 ms ([[Selection]] rule 13); an empty result after a filter says the empty text once ([[Empty States]]); loading sets `busy` ([[Loading States]]) ([[14 Accessibility Basics]]).
-- Keys as in Behaviour. Contrast: titles and cell text at least 4.5 to 1 on their fills; the sort indicator and the handle line at least 3 to 1 (WCAG 2.2 SC 1.4.3, 1.4.11); dividers are decorative. The selection never rests on color alone ([[Selection]] rule 12, SC 1.4.1). The resize handle is the only target below 24 dp and has the keyboard equivalent.
+- Keys as in Behavior. Contrast: titles and cell text at least 4.5 to 1 on their fills; the sort indicator and the handle line at least 3 to 1 (WCAG 2.2 SC 1.4.3, 1.4.11); dividers are decorative. The selection never rests on color alone ([[Selection]] rule 12, SC 1.4.1). The resize handle is the only target below 24 dp and has the keyboard equivalent.
 
 ## Dark and light
 

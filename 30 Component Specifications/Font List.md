@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, picker, font, list, search, keyboard]
-related: ["[[List]]", "[[List Item]]", "[[Text Field]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Icon Picker]]", "[[Choice Picker]]", "[[Typography]]", "[[Typography#Rules|Desktop Font]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[List]]", "[[List Item]]", "[[Text Field]]", "[[Popup]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Icon Picker]]", "[[Choice Picker]]", "[[Typography]]", "[[Typography#Rules|Desktop Font]]", "[[Spacing and Density]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[List]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]"]
 ---
 
 # Font List
 
 > [!info] Summary
-> A searchable, virtualised list of the installed font families, each row drawn in its own face where the engine can draw it, inline or behind a button in a popup. Material Design 3 has no font picker; the note builds on the MD3 outlined text field, [Menus](https://m3.material.io/components/menus/overview) and [[List]]. Source of truth in code: the last section.
+> A searchable, virtualized list of the installed font families, each row drawn in its own face where the engine can draw it, inline or behind a button in a popup. Material Design 3 has no font picker; the note builds on the MD3 outlined text field, [Menus](https://m3.material.io/components/menus/overview) and [[List]]. Source of truth in code: the last section.
 
 ## Purpose
 
@@ -57,7 +57,7 @@ Let a person choose one font family for something they configure (a terminal, a 
 
 ## Tokens used
 
-[[Colour Roles]], [[Shape]] (12 dp rows and layer), [[Elevation]] (level 2), [[Typography]] (`body_large` rows, face from the family), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]], [[Shape]] (12 dp rows and layer), [[Elevation]] (level 2), [[Typography]] (`body_large` rows, face from the family), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -84,7 +84,7 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 | Trigger | padding | `space.6` | 0 16 0 24 | 0 12 0 16 | 0 8 0 12 | [[Button]] Sizing; design choice, [[ADR-0002 Desktop density levels and target sizes]] #needs-verification-as-design-choice | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | gap | `density.icon_label_gap` | 8 | 8 | 4 | [[Spacing and Density]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | border width | - | 1 | 1 | 1 | [[Button]] Variants (outlined) | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
-| Trigger | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
+| Trigger | border color | `outline` | `outline` | `outline` | `outline` | [[Button]] Variants, [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]], [[Button]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | 13/18/500/0.1 | [[Button]], [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
 | Trigger chevron | icon size | - | 18 | 18 | 16 | [[Iconography]] (icon next to a button label) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell (only the tess-ui config app uses it); tre: n/a: element absent in tre |
@@ -110,9 +110,9 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 - Vertical scroll only, visible scrollbar when more than `Rows` families match ([[ADR-0003 Scrollbar rule]]); the scrollbar thumb is draggable.
 - The list is virtual: it builds the rows in view plus three past each edge, so seven thousand families open at once. It opens scrolled so that the value shows, cursor on it.
 - The trigger shows one line with end ellipsis; the chevron stays at the end edge.
-- Text is vertically centred in the row.
+- Text is vertically centered in the row.
 
-## Behaviour
+## Behavior
 
 - Search: keeps families whose name contains every typed word, in any order, without regard to case; a name that starts with the first word comes first.
 - Pointer: a press picks; the wheel scrolls; pressing the trigger again, Escape or a press outside closes the popup.
@@ -135,7 +135,7 @@ The trigger follows the outlined [[Button]] (heights from the control height; pa
 - A pick writes `Value`, calls `On_Change` once and closes a popup unless `Close_On_Pick` is false.
 - Touch: rows keep the 48 dp hit area in a touch context; drag scrolls.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The trigger shows a tooltip with the full family name when the name is truncated (500 ms hover, immediate on keyboard focus; [[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]). A truncated row shows its name on the name text only. No tooltip on the layer, the search field or the list container. The layer is a [[Popup]] ([[12 Overlays]]): focus moves to the search field on open and back to the trigger on close; Escape and an outside press close it.
 
@@ -148,7 +148,7 @@ The layer fades in 150 ms and out in 100 ms ([[Motion]]); reduced motion 0 ms. S
 - The picker is a `group` named by `Label` (default "Font"). The trigger is a `button` named "Font: family" with `expanded`. The list is a `listbox` (code today: `list` named "Font families") of `option` rows (code: `listitem`) each named by its family and `selected` for the value. The search is a `searchbox` with the same label.
 - Keys: the table above.
 - Announcements: moving the cursor announces the family and "n of N"; a pick announces "family selected"; a search that finds nothing announces "No fonts match" once (role `alert`, polite); the fallback text field announces its reason.
-- Contrast: row name on `secondary_container` uses `on_secondary_container` at least 4.5:1; the trigger border `outline` at least 3:1 against `surface` ([[Colour Roles]]).
+- Contrast: row name on `secondary_container` uses `on_secondary_container` at least 4.5:1; the trigger border `outline` at least 3:1 against `surface` ([[Color Roles]]).
 - Target size: at least 24 by 24 dp at every density.
 - A row shown in a decorative face stays legible: the accessible name is the plain family string, and the face is not the only carrier of the name.
 
@@ -173,15 +173,15 @@ Inline, `Rows` 8, `Width` 280, label "Font", placeholder "Choose a font", `Close
 - [ ] AC-FNT-9 (scripted input): with no font enumerator the picker shows a text field and a reason and no list; typing a name writes `Value`.
 - [ ] AC-FNT-10 (scripted input): a search that matches nothing shows the empty note and announces it once.
 - [ ] AC-FNT-11 (scripted input): a tooltip on the trigger appears after 500 ms hover when its text is truncated, none over the layer background or the search field, and Escape, a press or a scroll removes it.
-- [ ] AC-FNT-12 (review): the status of each Not built item (sample sentence, favourites, recent families, grouping, weights and styles, system fonts the engine cannot draw in their own face) is recorded in this note.
+- [ ] AC-FNT-12 (review): the status of each Not built item (sample sentence, favorites, recent families, grouping, weights and styles, system fonts the engine cannot draw in their own face) is recorded in this note.
 
 ## Status in code
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/FontList_View.tdl`, `FontListPanel_View.tdl`, `FontList_Stylesheet.tdl`, `FontListPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/font_controls.py`, `tess-ui:src/tess_ui/font_families.py`, `tess-ui:docs/components/font-lists.md` | partly meets. Passes AC-FNT-2, 3, 4, 5, 7, 9, 10 by documented behaviour. Fails AC-FNT-1 (trigger 48, row 40 at every level), AC-FNT-6 in part (`list` and `listitem` roles), AC-FNT-11 (no tooltip on the trigger) |
+| tess-ui | `tess-ui:src/tess_ui/views/FontList_View.tdl`, `FontListPanel_View.tdl`, `FontList_Stylesheet.tdl`, `FontListPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/font_controls.py`, `tess-ui:src/tess_ui/font_families.py`, `tess-ui:docs/components/font-lists.md` | partly meets. Passes AC-FNT-2, 3, 4, 5, 7, 9, 10 by documented behavior. Fails AC-FNT-1 (trigger 48, row 40 at every level), AC-FNT-6 in part (`list` and `listitem` roles), AC-FNT-11 (no tooltip on the trigger) |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/views/FontList_Stylesheet.tdl` | Differences in [[#Dimensions and defaults]]: trigger minimum 48 at all levels, spec 40, 32 and 28; list row 40 at all levels, spec 32 and 24 at compact and dense (AC-FNT-1); layer padding 8 at dense, spec 4; width 280 at dense, spec 240. Not settable from the project layer (no hook): the trigger gap 8 and chevron 24, panel gap 8, row height `Item_Height` 40 and row padding 12, which are inline in `FontList_View.tdl` and `FontListPanel_View.tdl` |
-| tess-ui | Not built (component doc) | sample sentence in each row, favourites or recently used families, grouping by foundry or script, weights and styles of a family, system fonts the engine cannot draw (listed in the ordinary face) |
+| tess-ui | Not built (component doc) | sample sentence in each row, favorites or recently used families, grouping by foundry or script, weights and styles of a family, system fonts the engine cannot draw (listed in the ordinary face) |
 | tess-shell | `tess-ui:apps/shell_config/src/tess_shell_config/widgets.py` (`FontWidget`), `Main_View.tdl` | partly meets: the config app uses the popup variant; same gaps as tess-ui |
 | tre | none | not applicable |
 

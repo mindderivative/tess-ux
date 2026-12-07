@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, action, owner-feedback]
-related: ["[[Owner Feedback 2026-11-20]]", "[[Button]]", "[[Tooltip]]", "[[Text Field]]", "[[Form Row]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Shape]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0007 Icon set and Material Symbols deviation]]", "[[ADR-0009 State layer percentages]]"]
-depends_on: ["[[Colour Roles]]", "[[Iconography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Tooltip]]"]
+related: ["[[Owner Feedback 2026-11-20]]", "[[Button]]", "[[Tooltip]]", "[[Text Field]]", "[[Form Row]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Shape]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0007 Icon set and Material Symbols deviation]]", "[[ADR-0009 State layer percentages]]"]
+depends_on: ["[[Color Roles]]", "[[Iconography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Tooltip]]"]
 ---
 
 # Icon Button
@@ -49,17 +49,17 @@ State layer percentages from [[State Layers]] (hover 8, focus 10, pressed 10 per
 
 | State | Visual change | Token values |
 |---|---|---|
-| Rest | variant colours above | roles |
-| Hover | state layer over the container in the icon colour at 8 percent | [[State Layers]] |
+| Rest | variant colors above | roles |
+| Hover | state layer over the container in the icon color at 8 percent | [[State Layers]] |
 | Focus (keyboard) | state layer 10 percent plus focus ring 3 dp, 2 dp offset, role `secondary` | [[State Layers]], [[Focus Ring]] |
 | Pressed | state layer 10 percent; shape may square off (Expressive, see Deviations) | [[State Layers]] |
-| Selected (toggle) | selected colours above; selected icon if given | roles |
+| Selected (toggle) | selected colors above; selected icon if given | roles |
 | Disabled | icon `on_surface` at 38 percent; filled and tonal container `on_surface` at 12 percent; outlined border `on_surface` at 12 percent | Material Web `disabled-*` tokens |
 | Loading | not applicable; use a [[Button]] with loading | none |
 
 ## Tokens used
 
-[[Colour Roles]] (variant roles above), [[Shape]] (`corner-full` round; 12 dp square form is an Expressive adoption), [[Motion]] (state layer 15 ms at most in tess-ui; icon morph 200 ms; reduced motion switches at once), [[Spacing and Density]], [[Iconography]].
+[[Color Roles]] (variant roles above), [[Shape]] (`corner-full` round; 12 dp square form is an Expressive adoption), [[Motion]] (state layer 15 ms at most in tess-ui; icon morph 200 ms; reduced motion switches at once), [[Spacing and Density]], [[Iconography]].
 
 ## Sizing and density
 
@@ -74,7 +74,7 @@ Tesserae by density ([[ADR-0002 Desktop density levels and target sizes]], [[Spa
 | dense | 28 dp | 18 dp | 28 dp (at least 24 dp) | 48 dp |
 
 - Pointer target never falls below 24 dp by 24 dp ([WCAG 2.2 SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)).
-- In touch contexts the hit area extends to 48 dp beyond the container (centred, transparent), and must not overlap another control's hit area; where neighbours are closer than 48 dp the hit areas split the gap at the midpoint.
+- In touch contexts the hit area extends to 48 dp beyond the container (centered, transparent), and must not overlap another control's hit area; where neighbors are closer than 48 dp the hit areas split the gap at the midpoint.
 - Width kinds (narrow and wide, from MD3 Expressive) are allowed as named adoptions only; the default width equals the height.
 - Gap between adjacent icon buttons: 4 dp at default and compact, 2 dp at dense, unless a [[Spacing and Density]] row says otherwise.
 
@@ -94,28 +94,28 @@ Values agree with the Sizing table above. The padding is the margin around the i
 | container | border width | - | 0 | 0 | 0 | [filled icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-filled-icon-button.scss) | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | container (outlined variant) | border width | - | 1 | 1 | 1 | [outlined icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-outlined-icon-button.scss) | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | container | border color | - | N/A: standard, filled and tonal variants draw no border | N/A: standard, filled and tonal variants draw no border | N/A: standard, filled and tonal variants draw no border | [[Icon Button]] Variants table | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
-| container (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| container (outlined variant) | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | container (round form) | corner radius | `shape.full` | 20 | 16 | 14 | [[Shape]] (half the height) | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | container (square form) | corner radius | `shape.medium` | 12 | 12 | 12 | [[Shape]], Expressive adoption, [[ADR-0006 MD3 baseline with named Expressive adoptions]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | container | font | - | N/A: the icon button shows no text; the label is only the name and tooltip | N/A: the icon button shows no text; the label is only the name and tooltip | N/A: the icon button shows no text; the label is only the name and tooltip | [[Icon Button]] Anatomy | tess-ui: n/a: the element shows no text; tess-shell: n/a: the element shows no text; tre: n/a: the element shows no text |
 | icon | icon size | `density.icon_button_icon` | 24 | 20 | 18 | [[Spacing and Density]], [[Iconography]], [[ADR-0029 Desktop density and type scale]] (dense 20 to 18) | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
 | container | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]]; the icon button tokens define no elevation | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
 | focus ring | border width | - | 3 | 3 | 3 | [[Focus Ring]] | tess-ui: no hook; tess-shell: via Shadows (spread and offset of the block shadow ring); tre: n/a: tre draws no focus ring |
-| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring colour argument; tess-shell: via Shadows (colour of the block shadow ring); tre: n/a: tre draws no focus ring |
+| focus ring | border color | `secondary` | `secondary` | `secondary` | `secondary` | [[Focus Ring]] | tess-ui: via App(focus_ring=) ring color argument; tess-shell: via Shadows (color of the block shadow ring); tre: n/a: tre draws no focus ring |
 | focus ring | margin | - | 2 2 2 2 | 2 2 2 2 | 2 2 2 2 | [[Focus Ring]] (offset outside the container) | tess-ui: no hook; tess-shell: via Shadows (spread and offset of the block shadow ring); tre: n/a: tre draws no focus ring |
 
 ## Layout and overflow
 
-The container never shrinks below its size, never clips its icon, and never draws a tooltip inside its own box. In a toolbar that runs out of width the toolbar scrolls or overflows into a [[Menu]] (toolbar rule, later); the icon buttons never overlap. In a [[Form Row]] the icon button sits at the row's end, aligned to the vertical centre.
+The container never shrinks below its size, never clips its icon, and never draws a tooltip inside its own box. In a toolbar that runs out of width the toolbar scrolls or overflows into a [[Menu]] (toolbar rule, later); the icon buttons never overlap. In a [[Form Row]] the icon button sits at the row's end, aligned to the vertical center.
 
-## Behaviour
+## Behavior
 
 - Pointer: press shows the pressed state; release inside the container activates once; leaving before release cancels; a press dismisses the tooltip ([[ADR-0004 Tooltip rule]]).
 - Keyboard: Tab focuses; Enter and Space activate (Space on key up, Enter on key down is allowed; the activation happens once); a toggle flips `selected`; a disabled icon button takes no focus and no key.
 - Touch: tap on the 48 dp hit area activates.
 - Long press: shows the tooltip in touch contexts; no other meaning.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 An icon-only button MUST have a tooltip, whose text equals its accessible name (WCAG 2.5.3 label in name is satisfied by construction). Per [[ADR-0004 Tooltip rule]]: plain tooltip, 500 ms hover delay, immediate on keyboard focus (not on mouse-click focus), dismissed on pointer leave, Escape, scroll of any ancestor, press or activation, removal, window focus loss; the tooltip is opaque (`inverse_surface`, `inverse_on_surface`) and clipped to the window ([[Tooltip]]). The tooltip belongs to the button, never to its row or toolbar.
 
@@ -129,12 +129,12 @@ State layer fade at most 15 ms in tess-ui (hover), 100 ms in MD3 (`short2`); ico
 - Name: required. The name is a verb phrase or the glyph's meaning ("Reset", "Browse", "Show password"). An icon button with no name fails AC-ICB-5; the shell warns at load for an unnamed icon-only Button (`tess-shell:src/tess_shell/shipped/Button/Button_Module.tdl`).
 - The icon is hidden from assistive technology (decorative) because the name carries the meaning.
 - State: disabled; pressed for toggles; expanded when it opens a [[Menu]].
-- Contrast: icon against container or surface at least 3 to 1 ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)); selected and unselected differ in more than colour (shape, icon swap or container).
+- Contrast: icon against container or surface at least 3 to 1 ([WCAG 1.4.11](https://www.w3.org/TR/WCAG22/#non-text-contrast)); selected and unselected differ in more than color (shape, icon swap or container).
 - Focus: ring visible, not clipped.
 
 ## Dark and light
 
-All roles; follows the scheme ([[Theme Following the System]]). The outlined selected colours (`inverse_surface`) invert with the scheme; AC-ICB-8 runs in both.
+All roles; follows the scheme ([[Theme Following the System]]). The outlined selected colors (`inverse_surface`) invert with the scheme; AC-ICB-8 runs in both.
 
 ## Defaults
 
@@ -143,14 +143,14 @@ Variant standard; container and icon by the container's density; hit area equal 
 ## Acceptance criteria
 
 - [ ] AC-ICB-1: Token test. Container 40/32/28 dp and icon 24/20/18 dp at default, compact, dense. Pass: values equal.
-- [ ] AC-ICB-2: Geometry check. The pointer hit area is at least 24 dp by 24 dp at every density; in the touch context at least 48 dp by 48 dp, centred on the container, extending beyond it. Pass: bounds at or above the limits.
-- [ ] AC-ICB-3: Geometry check. The icon is centred in the container (±0.5 dp) and never clipped by it. Pass: offsets within tolerance, zero clipped icon pixels.
+- [ ] AC-ICB-2: Geometry check. The pointer hit area is at least 24 dp by 24 dp at every density; in the touch context at least 48 dp by 48 dp, centered on the container, extending beyond it. Pass: bounds at or above the limits.
+- [ ] AC-ICB-3: Geometry check. The icon is centered in the container (±0.5 dp) and never clipped by it. Pass: offsets within tolerance, zero clipped icon pixels.
 - [ ] AC-ICB-4: Scripted input. Focus, press Enter and separately Space: activation count 1 each; pointer press, drag out, release: count 0; disabled: no focus, count 0. Pass: counts equal.
 - [ ] AC-ICB-5: AT tree assertion. Role `button`, non-empty name, `pressed` set for a toggle, `disabled` set when disabled, icon child hidden. Pass: all equal. A review of every icon button in the project's views confirms no unnamed icon button.
 - [ ] AC-ICB-6: Scripted input. Hover for 600 ms shows a tooltip whose text equals the accessible name; press dismisses it; Tab focus shows it at once; Escape dismisses it. Pass: visibility at each step equals the [[Tooltip]] rule.
 - [ ] AC-ICB-7: Token test. State layer opacities equal the [[State Layers]] tokens; disabled icon 38 percent, disabled container 12 percent. Pass: values equal.
 - [ ] AC-ICB-8: Contrast script. In light and dark, icon on container 3 to 1 or more for each variant, selected and unselected, and icon against surface for the standard variant. Pass: ratios at or above the limit.
-- [ ] AC-ICB-9: Pixel check. A toggle in selected and unselected state differs in shape, icon or container, not colour alone: the two renders differ in at least one non-colour feature (alpha-independent edge map). Pass: edge maps differ.
+- [ ] AC-ICB-9: Pixel check. A toggle in selected and unselected state differs in shape, icon or container, not color alone: the two renders differ in at least one non-color feature (alpha-independent edge map). Pass: edge maps differ.
 - [ ] AC-ICB-10: Geometry check. Two icon buttons in a row do not overlap hit areas in the touch context. Pass: intersection area zero.
 
 ## Status in code
@@ -183,7 +183,7 @@ Evidence: F8 (the reset button showed the row tooltip) in [[Owner Feedback 2026-
 
 ## Sources
 
-- [Material Web icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-icon-button.scss) and the filled, tonal and outlined files in the same folder: container 40 px, icon 24 px, state layer 40 px, disabled icon 0.38, disabled container 0.12, colours per variant.
+- [Material Web icon button tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-icon-button.scss) and the filled, tonal and outlined files in the same folder: container 40 px, icon 24 px, state layer 40 px, disabled icon 0.38, disabled container 0.12, colors per variant.
 - [Material Web touch target](https://github.com/material-components/material-web/blob/main/button/internal/_touch-target.scss): 48 px.
 - [Material Components Android IconButton](https://github.com/material-components/material-components-android/blob/master/docs/components/IconButton.md): 48 dp touch target and the `contentDescription` requirement for icon-only buttons.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/): SC 1.4.11, 2.5.3, 2.5.8.

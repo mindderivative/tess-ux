@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [foundation, shape, tokens]
-related: ["[[Elevation]]", "[[Colour Roles]]", "[[Focus Ring]]", "[[Tooltip]]", "[[Menu]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[Deviations from MD3]]"]
+related: ["[[Elevation]]", "[[Color Roles]]", "[[Focus Ring]]", "[[Tooltip]]", "[[Menu]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 ---
 
@@ -98,7 +98,7 @@ The shell names `small` and `medium` mean one step less than the MD3 names of th
 
 - [ ] AC-SHP-1: Token test. The theme returns `none` 0, `extra_small` 4, `small` 8, `medium` 12, `large` 16, `extra_large` 28 and `full` greater than or equal to 9999. Pass: 7 of 7 exact.
 - [ ] AC-SHP-2: Geometry check. For each row of the Radius of elements table, render the element and read the container's corner radius from the layout tree. Pass: equals the table value (pill: half the shorter side).
-- [ ] AC-SHP-3: Pixel check. For a 40 by 40 dp box with radius `full`, the pixel at (1,1) from the corner is the background and the pixel at the centre of the left edge is the container colour. Pass: both hold at scale 1.0 and 2.0.
+- [ ] AC-SHP-3: Pixel check. For a 40 by 40 dp box with radius `full`, the pixel at (1,1) from the corner is the background and the pixel at the center of the left edge is the container color. Pass: both hold at scale 1.0 and 2.0.
 - [ ] AC-SHP-4: Token test (static scan). No view stylesheet sets `Corner_Radius` to a number that is not in the baseline scale, except in the allow-list of Rules 1. Pass: zero hits outside the allow-list.
 - [ ] AC-SHP-5: Geometry check. A child larger than its rounded parent is clipped at the parent's corner. Pass: the child pixel at the corner outside the radius equals the background.
 - [ ] AC-SHP-6: Token test. The 7 shell shape tokens (`none`, `small`, `medium`, `medium_large`, `large`, `extra_large`, `full`) equal the mapping table values (0, 4, 8, 12, 16, 28, 999). Pass: 7 of 7.

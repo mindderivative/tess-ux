@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [foundation, elevation, tokens]
-related: ["[[Colour Roles]]", "[[Shape]]", "[[Scrim]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
-depends_on: ["[[Colour Roles]]"]
+related: ["[[Color Roles]]", "[[Shape]]", "[[Scrim]]", "[[Tooltip]]", "[[Popup]]", "[[Menu]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+depends_on: ["[[Color Roles]]"]
 ---
 
 # Elevation
@@ -17,14 +17,14 @@ depends_on: ["[[Colour Roles]]"]
 
 ## Purpose
 
-Elevation separates a layer from the layer below. Since the 2022 role scale, MD3 expresses it with a shadow and a tonal container colour (a surface container role), not with a primary-colour tint blended into the surface.
+Elevation separates a layer from the layer below. Since the 2022 role scale, MD3 expresses it with a shadow and a tonal container color (a surface container role), not with a primary-color tint blended into the surface.
 
 ## Tokens
 
 ### Levels, shadows and containers
 
 - Level dp values: [md-sys-elevation v0_192](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-sys-elevation.scss) (level 0 to 5 are 0, 1, 3, 6, 8, 12 dp).
-- Shadow geometry: the Material Web elevation implementation [elevation/internal/_elevation.scss](https://github.com/material-components/material-web/blob/main/elevation/internal/_elevation.scss) draws two shadows per level (a key shadow at 30 percent opacity and an ambient shadow at 15 percent opacity, shadow colour the role `shadow`). The table evaluates its formulas for level 0 to 5 (the "level" there is the index 0 to 5, not the dp value).
+- Shadow geometry: the Material Web elevation implementation [elevation/internal/_elevation.scss](https://github.com/material-components/material-web/blob/main/elevation/internal/_elevation.scss) draws two shadows per level (a key shadow at 30 percent opacity and an ambient shadow at 15 percent opacity, shadow color the role `shadow`). The table evaluates its formulas for level 0 to 5 (the "level" there is the index 0 to 5, not the dp value).
 - Container mapping: the component token files listed below. The official page [m3.material.io/styles/elevation/tokens](https://m3.material.io/styles/elevation/tokens) could not be fetched. The mapping for level 4 and 5 is not in any component token file read and is a design choice.
 
 | Level | Elevation (dp) | Key shadow x / y / blur / spread (dp), black at 30 percent | Ambient shadow x / y / blur / spread (dp), black at 15 percent | Tonal container role |
@@ -36,7 +36,7 @@ Elevation separates a layer from the layer below. Since the 2022 role scale, MD3
 | `level_4` | 8 | 0 / 2 / 3 / 0 | 0 / 6 / 10 / 4 | `surface_container_highest` #needs-verification (design choice) |
 | `level_5` | 12 | 0 / 4 / 4 / 0 | 0 / 8 / 12 / 6 | `surface_container_highest` #needs-verification (design choice) |
 
-Shadow colour is the role `shadow` ([[Colour Roles]]), `#000000` in both schemes. Shadows are drawn in the dark scheme too.
+Shadow color is the role `shadow` ([[Color Roles]]), `#000000` in both schemes. Shadows are drawn in the dark scheme too.
 
 ### Elements and their level
 
@@ -67,7 +67,7 @@ A surface rendered in its own layer window (a popup, a tooltip, a shell panel) d
 
 ### Tint overlay
 
-None. The generated role `surface_tint` equals `primary` and names the tint colour of the retired overlay; it is not applied. Android states that surface colours with an elevation overlay were replaced by the tonal surface container roles ([Android Color guide](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md), "Using Surface with Elevation Overlay").
+None. The generated role `surface_tint` equals `primary` and names the tint color of the retired overlay; it is not applied. Android states that surface colors with an elevation overlay were replaced by the tonal surface container roles ([Android Color guide](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md), "Using Surface with Elevation Overlay").
 
 ### Mapping of the tess-shell elevation tokens
 
@@ -76,10 +76,10 @@ tess-shell has no levels. It has one maximum shadow and a percentage: `$elevatio
 ## Rules
 
 1. An element has one elevation level. The level sets its shadow and, for a surface container, its container role; both come from the tables above.
-2. No tint is blended into any surface. A container at level N draws exactly its container role colour.
+2. No tint is blended into any surface. A container at level N draws exactly its container role color.
 3. Shadows follow the container shape ([[Shape]]) and use the role `shadow`.
 4. A layer window reserves at least the margin in the margin table for its level, on every side, and the shadow is not clipped by the window edge.
-5. An overlay that has an elevation draws its shadow and container together. No overlay is drawn without a container colour ([[Tooltip]] rule on opaque containers).
+5. An overlay that has an elevation draws its shadow and container together. No overlay is drawn without a container color ([[Tooltip]] rule on opaque containers).
 6. Elevation changes with state (hover, press) are listed by each element note; a change animates with the `short4` duration ([[Motion]]).
 7. A modal surface sits above its scrim ([[Scrim]]); the scrim has no elevation.
 
@@ -87,7 +87,7 @@ tess-shell has no levels. It has one maximum shadow and a percentage: `$elevatio
 
 - [ ] AC-ELV-1: Token test. The theme returns elevation dp 0, 1, 3, 6, 8, 12 for `level_0` to `level_5`. Pass: 6 of 6 exact.
 - [ ] AC-ELV-2: Token test. For each level 1 to 5 the shadow list equals the table: two shadows, key first, with the listed y, blur, spread and alpha 0.30 / 0.15 (alpha tolerance 1/255). Pass: 10 of 10 shadows equal.
-- [ ] AC-ELV-3: Pixel check. Render a level 3 dialog container on a `surface` background and sample its inner area away from content. Pass: the sampled colour equals `surface_container_high` within 1 per channel in light and in dark, and does not equal `surface_container_high` blended with `primary` (no tint).
+- [ ] AC-ELV-3: Pixel check. Render a level 3 dialog container on a `surface` background and sample its inner area away from content. Pass: the sampled color equals `surface_container_high` within 1 per channel in light and in dark, and does not equal `surface_container_high` blended with `primary` (no tint).
 - [ ] AC-ELV-4: Pixel check. Sample the pixel 2 dp outside the bottom edge of a level 2 menu on a `surface` background. Pass: it is darker than `surface` (shadow present) and the pixel 40 dp outside equals `surface`.
 - [ ] AC-ELV-5: Geometry check. For a popup layer window at each level, the transparent margin measured from the window edge to the container edge is at least the margin table value on all four sides. Pass: 4 of 4 sides.
 - [ ] AC-ELV-6: Pixel check. The shadow of a level 5 element in a layer window is not clipped: the rendered shadow alpha at the window edge is at most 1/255. Pass.

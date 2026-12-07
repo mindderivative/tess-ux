@@ -14,14 +14,14 @@ aliases: ["Application window"]
 # Application Window
 
 > [!info] Summary
-> The Application Window is the engine's top-level OS window: a node tree, a minimum size, optional framework-drawn title bar and borders, and events for size, scale, colour scheme and activity. This note states what the UX specification requires of it. MD3 describes content adapting to a window by window size classes, not the window itself ([Window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes)). The tess-ui `Window` view is the [[Window]] note; the title bar is [[Title Bar|Window Title Bar]].
+> The Application Window is the engine's top-level OS window: a node tree, a minimum size, optional framework-drawn title bar and borders, and events for size, scale, color scheme and activity. This note states what the UX specification requires of it. MD3 describes content adapting to a window by window size classes, not the window itself ([Window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes)). The tess-ui `Window` view is the [[Window]] note; the title bar is [[Title Bar|Window Title Bar]].
 
 > [!warning] Platform scope
 > From 2026-12-02 Tesserae specifies and tests Linux only ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]). The Windows and macOS statements of this note ([[ADR-0030 OS window frames on Windows and macOS]]) are the planned target and are `deferred`.
 
 ## Purpose
 
-Give applications a predictable frame: a size that adapts by class, a minimum that never hides content, a drag and resize behaviour a keyboard user can match, and a state the UX can read.
+Give applications a predictable frame: a size that adapts by class, a minimum that never hides content, a drag and resize behavior a keyboard user can match, and a state the UX can read.
 
 ## When to use and not
 
@@ -94,20 +94,20 @@ The window root is the only painted part the engine owns; title bar, window cont
 - Overflow of the window: content scrolls inside panes; the window never scrolls.
 - Overlays are clipped to the window.
 
-## Behaviour
+## Behavior
 
 - Pointer: a primary press on a drag region (not on an interactive node) moves the window; double-click within 500 ms and 4 px toggles maximize; on Linux an undecorated window also resizes by a press within `resize_border` of an edge, and the cursor shows the matching resize cursor. On Windows and macOS the OS frame handles move and resize.
 - Keyboard: Tab order and focus ring per [[14 Accessibility Basics]]; Alt+F4 or the OS shortcut closes; closing fires `close_requested`, which a handler may cancel (unsaved changes ask with a [[Dialog]]). On Windows, Alt+Space opens the OS window menu.
 - Drag and resize have keyboard equivalents through the OS window menu (move, size) on Windows and macOS; on Linux an undecorated window offers none and needs in-app commands, otherwise it fails the equivalent rule (WCAG 2.2 SC 2.5.7 for dragging, and SC 2.1.1).
 - Touch: the OS moves and resizes.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable on the window. Overlays inside it follow [[12 Overlays]]; losing window focus dismisses tooltips ([[ADR-0004 Tooltip rule]]).
 
 ## Motion
 
-Window show, maximise and resize animation belongs to the OS. Inside, the window itself does not animate; reduced motion is read through `get("reduced_motion")` ([[14 Accessibility Basics]]).
+Window show, maximize and resize animation belongs to the OS. Inside, the window itself does not animate; reduced motion is read through `get("reduced_motion")` ([[14 Accessibility Basics]]).
 
 ## Accessibility
 
@@ -118,7 +118,7 @@ Window show, maximise and resize animation belongs to the OS. Inside, the window
 
 ## Dark and light
 
-Follows the system scheme at start where the platform tells it (Linux portal known at start; macOS and Windows after the first frame) ([[Theme Following the System]]). The Windows OS title bar colour follows the system theme unless the engine sets it #needs-verification.
+Follows the system scheme at start where the platform tells it (Linux portal known at start; macOS and Windows after the first frame) ([[Theme Following the System]]). The Windows OS title bar color follows the system theme unless the engine sets it #needs-verification.
 
 ## Defaults
 
@@ -141,9 +141,9 @@ Size 480 by 200 in the engine, so the project sets its own; decorations on; resi
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/spec/window.py`, `tess-ui:src/tess_ui/appwindows.py`, `tess-ui:src/tess_ui/tokens.py` (width and height classes), `tess-ui:docs/components/window.md` | partly meets: size classes meet AC-APW-1; `Title`, `Borderless` (honoured on Linux only, ignored with one logged warning on Windows and macOS: [[ADR-0030 OS window frames on Windows and macOS]]), `Min_Width`, `Min_Height`, `Remember`; second windows and modal dimming layer; no native menu bar; minimum size set per view, floor not enforced (AC-APW-2 not verified); keyboard path for undecorated Linux windows not verified (AC-APW-10) |
+| tess-ui | `tess-ui:src/tess_ui/spec/window.py`, `tess-ui:src/tess_ui/appwindows.py`, `tess-ui:src/tess_ui/tokens.py` (width and height classes), `tess-ui:docs/components/window.md` | partly meets: size classes meet AC-APW-1; `Title`, `Borderless` (honored on Linux only, ignored with one logged warning on Windows and macOS: [[ADR-0030 OS window frames on Windows and macOS]]), `Min_Width`, `Min_Height`, `Remember`; second windows and modal dimming layer; no native menu bar; minimum size set per view, floor not enforced (AC-APW-2 not verified); keyboard path for undecorated Linux windows not verified (AC-APW-10) |
 | tess-shell | none | not applicable: the shell draws layer surfaces ([[Layer Window]]); its settings app is a tess-ui window |
-| tre | `tre:docs/reference/window.md`, `tre:crates/engine-platform/src/lib.rs` | meets AC-APW-3 to 5, 7 by documented behaviour; `min_width` and `min_height` grow the window except where tiled; `parent`, `modal` and centring on a parent are not provided (winit); Wayland gives no window position |
+| tre | `tre:docs/reference/window.md`, `tre:crates/engine-platform/src/lib.rs` | meets AC-APW-3 to 5, 7 by documented behavior; `min_width` and `min_height` grow the window except where tiled; `parent`, `modal` and centring on a parent are not provided (winit); Wayland gives no window position |
 
 ## Deviations from Material Design 3
 

@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-12-03
 tags: [component, containment, splitter, keyboard, accessibility]
-related: ["[[Dock]]", "[[Dock Panel]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[State Layers]]", "[[Focus Ring]]", "[[Colour Roles]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Dock]]", "[[Dock Panel]]", "[[Panel and Surface]]", "[[Scrollbar and Scroll Container]]", "[[Tree]]", "[[State Layers]]", "[[Focus Ring]]", "[[Color Roles]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0032 Resize handle hit region of 4 px]]"]
 ---
 
@@ -28,7 +28,7 @@ A user resizes two adjacent panes (a file tree beside an editor, a list above a 
 
 1. First pane (the primary pane).
 2. Handle: a focusable, invisible hit region 4 px wide (side by side) or 4 px high (stacked) along the split axis, as long as the splitter on the cross axis ([[ADR-0032 Resize handle hit region of 4 px]]). The gutter between the panes is 4 px, the same as the region.
-3. Line: a 2 px line centred in the hit region, role `outline`, dimmed to 40 percent opacity at rest #needs-verification-as-design-choice. There is no grip (the 4 by 48 dp grip is withdrawn by [[ADR-0032 Resize handle hit region of 4 px]]).
+3. Line: a 2 px line centered in the hit region, role `outline`, dimmed to 40 percent opacity at rest #needs-verification-as-design-choice. There is no grip (the 4 by 48 dp grip is withdrawn by [[ADR-0032 Resize handle hit region of 4 px]]).
 4. Second pane.
 
 In this note the terms are "side by side" (panes left and right, handle vertical) and "stacked" (panes top and bottom, handle horizontal). The APG calls the handle of a side-by-side splitter a vertical splitter.
@@ -92,8 +92,8 @@ The gutter costs 4 px of layout between the panes. tess-ui has 16 dp today and t
 | Handle | gap | - | 4 | 4 | 4 | [[ADR-0032 Resize handle hit region of 4 px]] (the gutter between the panes; design choice: it equals the hit region) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Handle | border width | - | 0 | 0 | 0 | [[Splitter]] Tokens used (background transparent, no outline) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Handle | border color | - | N/A: the handle draws no border; the line is a fill | N/A: same as default | N/A: same as default | [[Splitter]] Tokens used | tess-ui: n/a: the default is N/A so the element has no such value; tess-shell: n/a: the default is N/A so the element has no such value; tre: n/a: the default is N/A so the element has no such value |
-| Line | border width | - | 2 | 2 | 2 | [[ADR-0032 Resize handle hit region of 4 px]] (the line is a 2 px fill centred in the hit region; design choice) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
-| Line | border color | `outline` | `outline` at 40 percent at rest, full strength on pointer-over, keyboard focus and drag | `outline`, as in Default | `outline`, as in Default | [[ADR-0032 Resize handle hit region of 4 px]] (the 40 percent rest value is a design choice #needs-verification-as-design-choice), [[Colour Roles]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Line | border width | - | 2 | 2 | 2 | [[ADR-0032 Resize handle hit region of 4 px]] (the line is a 2 px fill centered in the hit region; design choice) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
+| Line | border color | `outline` | `outline` at 40 percent at rest, full strength on pointer-over, keyboard focus and drag | `outline`, as in Default | `outline`, as in Default | [[ADR-0032 Resize handle hit region of 4 px]] (the 40 percent rest value is a design choice #needs-verification-as-design-choice), [[Color Roles]] | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Line | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]], [[ADR-0032 Resize handle hit region of 4 px]] (a straight 2 px line) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Pane | min width | - | 120 | 120 | 120 | [[Splitter]] Sizing (default minimum pane size, side by side) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
 | Pane | min height | - | 120 | 120 | 120 | [[Splitter]] Sizing (stacked) | tess-ui: no hook; tess-shell: n/a: element absent in tess-shell; tre: n/a: element absent in tre |
@@ -107,9 +107,9 @@ The gutter costs 4 px of layout between the panes. tess-ui has 16 dp today and t
 - A pane is never smaller than its minimum (`Min_First`, `Min_Second`, in dp). When the splitter is shorter than `Min_First` + handle + `Min_Second` the splitter's own minimum applies, which the window minimum or the parent pane enforces ([[Window]]); the panes never overlap and never paint outside their bounds (panes clip their children).
 - A window resize keeps the proportion (`Position`) and then clamps to the minimums.
 - A pane scrolls its own content by the scrollbar rule ([[ADR-0003 Scrollbar rule]]); the handle has no scrollbar.
-- The line is centred in the hit region and spans the cross axis; it is clipped by the splitter, not drawn outside it.
+- The line is centered in the hit region and spans the cross axis; it is clipped by the splitter, not drawn outside it.
 
-## Behaviour
+## Behavior
 
 - Pointer: press on the handle captures the pointer; the first pane's edge follows the pointer so that the handle's middle is under it, clamped to the minimums, updating every frame (live resize, no ghost line). The pointer capture continues outside the handle. Release ends it. Hovering shows `col_resize` for a handle that moves left and right (side by side) or `row_resize` for one that moves up and down (stacked). Double click toggles collapse when `Collapsible` (closes the first pane, a second double click reopens it at the previous position).
 - Keyboard (WAI-ARIA APG window splitter, verified): the handle is a Tab stop.
@@ -127,7 +127,7 @@ The gutter costs 4 px of layout between the panes. tess-ui has 16 dp today and t
 - Touch: drag the handle; the hit region is 48 dp in a touch context.
 - Per [[ADR-0014 Window resize border and splitter alternative]] a splitter offers three ways to resize: drag, double click to collapse and restore, and a keyboard path (arrow keys, Enter to collapse and restore, Home and End). The keyboard path is required (WCAG 2.2 SC 2.1.1) and, with the double-click collapse, is the single-pointer alternative to dragging (WCAG 2.2 SC 2.5.7). A splitter without the keyboard path fails AC-SPL-15.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The handle shows no tooltip by default; the line and the cursor identify it and the accessible name carries the purpose. A project may add a tooltip on the handle only (never on a pane): [[ADR-0004 Tooltip rule]]. The splitter opens no overlay. While a drag is in progress no tooltip shows (a press removes it).
 
@@ -141,14 +141,14 @@ The handle shows no tooltip by default; the line and the cursor identify it and 
 - Role: `separator` (a focusable separator is a widget in ARIA 1.1; the APG window splitter uses it). The engine has the role `separator` since 0.5.6, exposed as a splitter that AT-SPI and UIA read as a separator (`tre:docs/reference/node.md`). tess-ui uses the role `slider` instead (see Status in code).
 - Name: `Label`, default "Resize panes"; a project gives a name that says what resizes (for example "Resize the sidebar"). If the first pane has a visible label, the label names the handle.
 - Value: `value` is the first pane's share (0 to 1), `value_min` 0 (the first pane at its minimum), `value_max` 1 (the first pane at its maximum), `value_step` 0.05; the APG states aria-valuenow, aria-valuemin and aria-valuemax and `aria-controls` referring to the first pane; the engine has no controls relation #needs-verification.
-- Keys: as in Behaviour; no key is captured while the handle is not focused.
+- Keys: as in Behavior; no key is captured while the handle is not focused.
 - Announcements: a change of value is announced as the new value by the AT from the value update; no live region. A collapse announces the new value.
 - Contrast: the line at full strength at least 3:1 (WCAG 2.2 SC 1.4.11) against `surface` and the pane backgrounds; focus ring `secondary` at least 3:1. The dimmed rest line is not the only cue: the pane edge and the cursor identify the handle #needs-verification.
 - Target size: the desktop hit region is 4 px, below the 24 by 24 dp minimum of WCAG 2.2 SC 2.5.8; the keyboard path (AC-SPL-15, [[ADR-0014 Window resize border and splitter alternative]]) is the equivalent control that justifies it ([[ADR-0032 Resize handle hit region of 4 px]]). 48 dp in a touch context.
 
 ## Dark and light
 
-All colours are roles and follow the scheme. The line `outline` is a mid-tone role: its contrast with the pane backgrounds is checked in both schemes (AC-SPL-12).
+All colors are roles and follow the scheme. The line `outline` is a mid-tone role: its contrast with the pane backgrounds is checked in both schemes (AC-SPL-12).
 
 ## Defaults
 
@@ -164,7 +164,7 @@ All colours are roles and follow the scheme. The line `outline` is a mid-tone ro
 
 ## Acceptance criteria
 
-- [ ] AC-SPL-1 (geometry check): the handle's hit region, read from the engine hit test, is 4 px along the split axis (48 dp in a touch context) and spans the whole splitter on the cross axis; the visible line is 2 px thick, centred in the region within 0.5 dp; the gutter between the panes is 4 px. Pass at default, compact and dense, scale 1.0 and 2.0.
+- [ ] AC-SPL-1 (geometry check): the handle's hit region, read from the engine hit test, is 4 px along the split axis (48 dp in a touch context) and spans the whole splitter on the cross axis; the visible line is 2 px thick, centered in the region within 0.5 dp; the gutter between the panes is 4 px. Pass at default, compact and dense, scale 1.0 and 2.0.
 - [ ] AC-SPL-2 (scripted input): Tab focuses the handle; in a side-by-side splitter Right Arrow increases `Position` by 0.05 and Left Arrow decreases it by 0.05, Up and Down do nothing; in a stacked splitter Down and Up do, Left and Right do not. Pass: `Position` after each key equals the expected value to 6 decimals, clamped to the minimums.
 - [ ] AC-SPL-3 (scripted input): Home sets the first pane to its minimum size (0 when collapsible), End sets it to the largest allowed size (the second pane at its minimum); the value is `value_min` and `value_max` respectively. Pass: pane sizes in dp equal the minimums.
 - [ ] AC-SPL-4 (scripted input): on a `Collapsible` splitter Enter on the focused handle collapses the first pane (size 0), a second Enter restores the position held before the collapse (to 6 decimals), including when `Min_First` is greater than 0. Pass: positions before, after the first and after the second Enter.
@@ -172,7 +172,7 @@ All colours are roles and follow the scheme. The line `outline` is a mid-tone ro
 - [ ] AC-SPL-6 (geometry check): after dragging, Home, End and a window resize, the first pane is at least `Min_First` and the second at least `Min_Second` (default 120 dp each, 0 for a collapsed pane); panes do not overlap; no pane content paints outside the pane. Pass: pane rectangles in dp, over the three actions.
 - [ ] AC-SPL-7 (scripted input): a press on the handle then moves outside the handle (to 300 dp beyond it) keep resizing (pointer captured); the handle's middle is under the pointer, clamped; release ends the drag; a `pointer_cancel` ends it and leaves the position as it was. Pass: `Position` after each of three runs.
 - [ ] AC-SPL-8 (pixel check): the line is `outline` at 40 percent opacity when the pointer is not over the hit region, the handle has no keyboard focus and no drag runs; at 100 percent with the pointer over the region, with keyboard focus and while dragging (within 2 channel values of the blend); no hover or pressed state layer is drawn; a keyboard-focused handle draws the 3 dp ring in `secondary` at 2 dp offset; a pointer press draws no ring. Pass in light and dark.
-- [ ] AC-SPL-9 (token test): the pointer cursor over the handle follows its orientation: `col_resize` for a handle that moves left and right (side by side), `row_resize` for one that moves up and down (stacked); the line fill is role `outline`; no colour literal in the splitter builder. Pass: property equality and zero literals.
+- [ ] AC-SPL-9 (token test): the pointer cursor over the handle follows its orientation: `col_resize` for a handle that moves left and right (side by side), `row_resize` for one that moves up and down (stacked); the line fill is role `outline`; no color literal in the splitter builder. Pass: property equality and zero literals.
 - [ ] AC-SPL-10 (AT tree assertion): the handle node has role `separator` and a name equal to `Label` (default "Resize panes"); `value` equals `Position`, `value_min` 0, `value_max` 1, `value_step` 0.05; `value` updates in the frame of each change. Increment, decrement and set_value actions change `Position` by 0.05, minus 0.05 and to the set value, clamped. Pass: property equality and action results.
 - [ ] AC-SPL-11 (scripted input): `Position`, bound to a signal, is written by user moves (drag, keys, AT actions) and not by layout or window resizes; `on_change` hears each user move once and no programmatic set. Pass: write counts over a 5-step run.
 - [ ] AC-SPL-12 (contrast script): the full-strength line `outline` against `surface`, `surface_container` and every pane background role used in the project is at least 3:1 in light and dark; focus ring `secondary` against the handle's background is at least 3:1; the dimmed rest line is not the only cue because the pane edge and the cursor identify the handle #needs-verification. Pass: all pairs.
@@ -199,7 +199,7 @@ All colours are roles and follow the scheme. The line `outline` is a mid-tone ro
 
 ## Sources
 
-- WAI-ARIA Authoring Practices window splitter pattern (verified 2026-11-21: role `separator`, aria-valuenow, aria-valuemin, aria-valuemax, aria-controls on the primary pane, label by aria-labelledby or aria-label; keys Left, Right, Up, Down, Enter to collapse and restore, optional Home, End, F6): https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
+- WAI-ARIA Authoring Practices window splitter pattern (verified 2026-11-21: role `separator`, aria-valuenow, aria-valuemin, aria-valuemax, aria-controls on the primary pane, label by aria-labeledby or aria-label; keys Left, Right, Up, Down, Enter to collapse and restore, optional Home, End, F6): https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 - Compose Material 3 `DragHandleSizes` (size, pressedSize, draggedSize exist; the dp values were not readable from the fetched page; the 4 by 48 grip derived from it is withdrawn by ADR-0032): https://developer.android.com/reference/kotlin/androidx/compose/material3/DragHandleSizes
 - WCAG 2.2 SC 2.5.7 Dragging Movements (verified): https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
 - WCAG 2.2 SC 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html

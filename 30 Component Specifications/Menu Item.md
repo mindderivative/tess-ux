@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, module, menu]
-related: ["[[Menu]]", "[[Divider|Menu Separator]]", "[[Audio Outputs]]", "[[Tray Menu]]", "[[Popup]]", "[[12 Overlays]]", "[[List Item]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[State Layers]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Menu]]", "[[Divider|Menu Separator]]", "[[Audio Outputs]]", "[[Tray Menu]]", "[[Popup]]", "[[12 Overlays]]", "[[List Item]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[State Layers]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
 # Menu Item
 
 > [!info] Summary
-> A Menu Item is one row of a [[Menu]]: an icon, the text, a key hint, an arrow when it opens a submenu, or a rule when it is a separator. It is the shell module behind the [menu item](https://m3.material.io/components/menus/overview) of Material Design 3. This note records the module; row geometry, keys and popup behaviour are specified once in [[Menu]]. Source of truth in code: see the last section.
+> A Menu Item is one row of a [[Menu]]: an icon, the text, a key hint, an arrow when it opens a submenu, or a rule when it is a separator. It is the shell module behind the [menu item](https://m3.material.io/components/menus/overview) of Material Design 3. This note records the module; row geometry, keys and popup behavior are specified once in [[Menu]]. Source of truth in code: see the last section.
 
 ## Purpose
 
@@ -54,7 +54,7 @@ Gives one command or choice in a menu a place, a name and an optional shortcut h
 
 ## Tokens used
 
-Roles and shape as [[Menu]]: row corner `small` 4 dp (code), text `label_large` or `body_medium`, icon colour `on_surface_variant`.
+Roles and shape as [[Menu]]: row corner `small` 4 dp (code), text `label_large` or `body_medium`, icon color `on_surface_variant`.
 
 ## Sizing and density
 
@@ -80,10 +80,10 @@ Roles and shape as [[Menu]]: row corner `small` 4 dp (code), text `label_large` 
 | root | border width | - | 0 | 0 | 0 | MD3 menu item https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-menu-item.scss; code sets none | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
 | root | border color | - | N/A: a row has no border; the state is a fill | N/A: same as the default column | N/A: as in Default | MD3 menu item https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-menu-item.scss | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | rule | border width | - | 1 | 1 | 1 | [[Menu Item]] (Anatomy 6, 1 dp rule), [[Divider]] | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: n/a: element absent in tre |
-| rule | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]]; code `MenuItem::rule` fill `outline` | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
+| rule | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]]; code `MenuItem::rule` fill `outline` | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: n/a: element absent in tre |
 | root | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Menu Item]] (Tokens used, 4 dp); code `$shape.small` | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: n/a: element absent in tre |
 | label | font | `label_large` | 14/20/500/0.1 | `label_large` 14/20/500/0.1 | `title_dense` 13/18/500/0.1 | [[ADR-0029 Desktop density and type scale]] (default column: MD3 `label_large`); code body 14/20/400 | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
-| shortcut | font | `label_large` | 14/20/500/0.1 | `label_large` 14/20/500/0.1 | `title_dense` 13/18/500/0.1 | [[ADR-0029 Desktop density and type scale]], same type as the label; colour `on_surface_muted` | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
+| shortcut | font | `label_large` | 14/20/500/0.1 | `label_large` 14/20/500/0.1 | `title_dense` 13/18/500/0.1 | [[ADR-0029 Desktop density and type scale]], same type as the label; color `on_surface_muted` | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: n/a: element absent in tre |
 | icon, arrow | icon size | `density.icon_button_icon` | 24 | 20 | 18 | [[Menu]], [[ADR-0029 Desktop density and type scale]] (dense 18, was 20); code 16 | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: n/a: element absent in tre |
 | root | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]]; the Menu container carries the elevation | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: n/a: element absent in tre |
 
@@ -91,13 +91,13 @@ Roles and shape as [[Menu]]: row corner `small` 4 dp (code), text `label_large` 
 
 One line. The label has `Flex_Grow` and ends with an ellipsis when the row is narrower than the text; the hint never truncates before the label. Vertical centring of all parts in the row ([[10 Layout Overflow and Scrolling]]).
 
-## Behaviour
+## Behavior
 
 - Pointer: hover lights, click runs the action and closes the whole menu; a click on a submenu row opens the submenu and runs nothing.
 - Keyboard: the row is not a Tab stop; the Menu's keys move the lit row and run it ([[Menu]]); Right opens a submenu, Left closes it.
 - Touch: tap runs; a submenu opens on tap.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltip on a row (ADR-0004: a row is never a trigger). The label carries the full text when cut. A submenu is a popup parented to the row's popup ([[Popup]], [[12 Overlays]]).
 
@@ -115,7 +115,7 @@ No animation required; the lit row changes in one frame. Reduced motion: none to
 
 ## Dark and light
 
-Colours follow the scheme ([[Theme Following the System]]); the hover and pressed fills use `outline` and `primary` in all modes.
+Colors follow the scheme ([[Theme Following the System]]); the hover and pressed fills use `outline` and `primary` in all modes.
 
 ## Defaults
 

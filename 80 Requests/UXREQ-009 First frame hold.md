@@ -27,7 +27,7 @@ depends_on: []
 
 ## Request
 
-A window feature that defers the first present until the application calls `ready()` on the window or N ms pass, whichever comes first (property on the window, for example `first_frame_hold_ms`, default 0, so no existing window changes). Until then the window shows nothing (not mapped, or a single uniform colour the application sets); after `ready()` or the timeout the first present is the application's current tree. A window with the hold off behaves as today.
+A window feature that defers the first present until the application calls `ready()` on the window or N ms pass, whichever comes first (property on the window, for example `first_frame_hold_ms`, default 0, so no existing window changes). Until then the window shows nothing (not mapped, or a single uniform color the application sets); after `ready()` or the timeout the first present is the application's current tree. A window with the hold off behaves as today.
 
 ## Acceptance
 

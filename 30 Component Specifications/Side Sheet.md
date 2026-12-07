@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, containment, overlay, sheet, modal]
-related: ["[[Dialog]]", "[[Scrim]]", "[[Navigation Drawer]]", "[[Navigation Rail]]", "[[Panel and Surface]]", "[[Panel and Surface#Variants|Attached Panel]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Popup]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Dialog]]", "[[Scrim]]", "[[Navigation Drawer]]", "[[Navigation Rail]]", "[[Panel and Surface]]", "[[Panel and Surface#Variants|Attached Panel]]", "[[Icon Button]]", "[[Button]]", "[[Tooltip]]", "[[Popup]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Scrim]]", "[[Dialog]]", "[[12 Overlays]]", "[[Spacing and Density]]", "[[ADR-0002 Desktop density levels and target sizes]]"]
 ---
 
@@ -73,7 +73,7 @@ Edge: start or end. The default is the end edge. A standard sheet takes its edge
 | Scrim | `scrim` at 0.32 ([[Scrim]]) |
 | Focus ring | `secondary`, 3 dp, 2 dp offset ([[Focus Ring]]) |
 
-See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
+See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -94,7 +94,7 @@ Width is a layout setting, held between 256 and 400 dp (the Material Web docked 
 - The width range 256 to 400 holds at every density; compact and dense only change the default.
 - Hit area of header buttons: at least 24 by 24 dp at every level; 48 by 48 dp in a touch context.
 
-## Window size class behaviour
+## Window size class behavior
 
 The size classes are those of [[Spacing and Density]] (compact below 600 dp, medium 600 to 839, expanded 840 to 1199, large 1200 to 1599, extra-large 1600 and up); pane rules are in [[10 Layout Overflow and Scrolling]]. A boundary value belongs to the larger class. Density does not change with the class.
 
@@ -105,7 +105,7 @@ The size classes are those of [[Spacing and Density]] (compact below 600 dp, med
 | expanded (840 to 1199) | inline, if the main content keeps at least 320 dp | as set |
 | large, extra-large | inline, if the main content keeps at least 320 dp | as set |
 
-If the main content would drop below 320 dp (the pane minimum of [[10 Layout Overflow and Scrolling]]), a standard sheet is shown as a modal sheet. The class is re-evaluated on each resize; an open standard sheet that no longer fits becomes modal in place (focus moves into it and the scrim appears), and a modal sheet that now fits does not turn into a standard one on its own (the user reopens it). The compact and medium rules are Tesserae design choices modelled on MD3 pane guidance #needs-verification.
+If the main content would drop below 320 dp (the pane minimum of [[10 Layout Overflow and Scrolling]]), a standard sheet is shown as a modal sheet. The class is re-evaluated on each resize; an open standard sheet that no longer fits becomes modal in place (focus moves into it and the scrim appears), and a modal sheet that now fits does not turn into a standard one on its own (the user reopens it). The compact and medium rules are Tesserae design choices modeled on MD3 pane guidance #needs-verification.
 
 ## Dimensions and defaults
 
@@ -140,21 +140,21 @@ Side-sheet header, padding and gap values are Tesserae choices #needs-verificati
 
 - The sheet is full height of its region. Content scrolls vertically with a visible scrollbar thumb ([[ADR-0003 Scrollbar rule]]); the header and the actions stay fixed.
 - A standard sheet is clipped while it opens and closes (its width animates); content does not reflow during the animation: it keeps the final width and is clipped by the container.
-- Headline: one line, end ellipsis, full text as name and tooltip (AC-LAY-3 to AC-LAY-5 apply); vertically centred in the header height.
+- Headline: one line, end ellipsis, full text as name and tooltip (AC-LAY-3 to AC-LAY-5 apply); vertically centered in the header height.
 - Content wider than the sheet does not scroll sideways: the sheet wraps text and forms keep one column; a table or code block inside scrolls on its own horizontal axis.
 - When a modal sheet is taller than the window, the content area is the scroll region; the sheet never exceeds the window height.
 - Space runs out: below 256 dp the sheet is not allowed; the parent chooses the modal form.
 
-## Behaviour
+## Behavior
 
 - Pointer: the close button closes the sheet; the back button runs the caller's back handler. Modal: a press on the scrim closes a dismissible sheet and is consumed ([[Scrim]] rule 4); a press inside the sheet never closes it; input beneath the scrim reaches nothing. Standard: the main content stays fully interactive.
-- Keyboard, modal: on open, focus moves into the sheet to the element marked initial focus, else the first focusable element in tab order (the back or close button, or first content control). Tab and Shift+Tab cycle inside the sheet only (focus trap with exit). Escape closes a dismissible sheet and returns focus to the control that opened it; a non-dismissible sheet ignores Escape and the scrim press but still closes by its close button or an action ([[Dialog]] alert behaviour). Enter and Space run the focused button.
+- Keyboard, modal: on open, focus moves into the sheet to the element marked initial focus, else the first focusable element in tab order (the back or close button, or first content control). Tab and Shift+Tab cycle inside the sheet only (focus trap with exit). Escape closes a dismissible sheet and returns focus to the control that opened it; a non-dismissible sheet ignores Escape and the scrim press but still closes by its close button or an action ([[Dialog]] alert behavior). Enter and Space run the focused button.
 - Keyboard, standard: no focus trap. When the user opens it with a control, focus moves to its first focusable element; when a program opens it, focus stays where it is. Tab order puts the sheet after the main content when it is at the end edge and before it when at the start edge. Escape inside a closable standard sheet closes it and returns focus to the opener; when the opener is gone, focus goes to the main content's first focusable element.
 - Closing a standard sheet while focus is inside moves focus to the opener (never to the document start).
 - Touch: a modal sheet can be dragged toward its edge to dismiss; the same dismiss is reachable by keyboard and button (WCAG 2.2 SC 2.5.7). Hit areas 48 by 48 dp at least in a touch context.
 - A modal sheet closes any open [[Popup]] and removes any tooltip when it opens ([[12 Overlays]], z-order).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The header buttons (Back, Close) carry plain tooltips with their names ([[Icon Button]], [[ADR-0004 Tooltip rule]]); a truncated headline shows a tooltip on the headline node. The sheet itself shows no tooltip. A modal sheet is a modal layer: one scrim under the topmost modal, above every non-modal overlay; tooltips of controls inside it show above it ([[12 Overlays]]). A standard sheet is part of the page layout, not a layer: it never draws a scrim and menus and popups opened from it layer above it normally.
 
@@ -168,14 +168,14 @@ The header buttons (Back, Close) carry plain tooltips with their names ([[Icon B
 
 - Role: standard sheet `complementary` named by its headline (supporting content); when the sheet is the main task of its pane (an editor the user works in, not supplementary) it is `region` named by the headline. Modal sheet `dialog`, named by the headline, modal. tre has none of `complementary` or `region` (its role list ends at `group`, `separator`): the sheet is a `group` with the headline as name until the engine adds the roles ([[Accessibility Rules]] AR-2; candidate request in the summary).
 - Name: the headline; a sheet without a headline needs an explicit label.
-- Keys: see Behaviour. Focus ring on every focusable element ([[Focus Ring]]); never clipped by the sheet's scroll container (the ring extends 5 dp beyond the border box, AC-LAY-14).
+- Keys: see Behavior. Focus ring on every focusable element ([[Focus Ring]]); never clipped by the sheet's scroll container (the ring extends 5 dp beyond the border box, AC-LAY-14).
 - Modal: content beneath is inert (not focusable, hidden from assistive technology while open) #needs-verification for the engine tree. Escape and the visible close button are the exit (WCAG 2.2 SC 2.1.2).
 - Announcement: opening a modal sheet announces role and name; closing a standard sheet announces nothing; the opener's expanded state is updated (`expanded` true or false on the opener).
-- Contrast: `on_surface_variant` on `surface` and on `surface_container_low` at least 4.5:1 in light and dark; ring 3:1 ([[Colour Roles]]).
+- Contrast: `on_surface_variant` on `surface` and on `surface_container_low` at least 4.5:1 in light and dark; ring 3:1 ([[Color Roles]]).
 
 ## Dark and light
 
-All colours are roles ([[Theme Following the System]]). The scrim is `scrim` at 0.32 in both schemes. In dark, `surface_container_low` is a lighter tone than `surface`, which separates the modal sheet from the dimmed content.
+All colors are roles ([[Theme Following the System]]). The scrim is `scrim` at 0.32 in both schemes. In dark, `surface_container_low` is a lighter tone than `surface`, which separates the modal sheet from the dimmed content.
 
 ## Defaults
 
@@ -212,7 +212,7 @@ All colours are roles ([[Theme Following the System]]). The scrim is `scrim` at 
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/SideSheet_View.tdl`, `SideSheet_Stylesheet.tdl`, `SideSheetModal_View.tdl`, `SideSheetModal_Stylesheet.tdl`, `SideSheetPanel_View.tdl`, `SideSheetPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/overlays.py` (`side_sheet`), `tess-ui:docs/components/side-sheets.md`, tests `tess-ui:tests/test_side_sheet.py` | Partly meets. Meets AC-SSH-1 (standard `surface`; modal `surface_container_low`, level 1, 16 px corners on the open side, tested), AC-SSH-3 in part (width held 256 to 400, default 360, header 56, tested; no density levels, so compact and dense fail), AC-SSH-7 in part (modal layer: Escape and scrim press close, Tab stays inside, focus returns; initial focus is the engine's first focusable node, tested), AC-SSH-8, AC-SSH-11 (content scrolls, a line shows over the actions, tested), AC-SSH-13. Fails AC-SSH-2 (headline `on_surface`, not `on_surface_variant`), AC-SSH-4 and AC-SSH-5 (no size-class switch; the caller picks standard or modal), AC-SSH-6 (the modal scrim is a baked-in colour, not the `scrim` role at 0.32: AC-SCR-3 also fails), AC-SSH-9 (the standard sheet takes no focus when the user opens it), AC-SSH-10 (standard sheet role `group`, modal sheet role `dialog`; no `complementary`), AC-SSH-12 in part (standard width animates 250 ms; the modal sheet does not slide), and the detached sheet is not built. Modal sheet slide-in not built. Not used by any app or example |
+| tess-ui | `tess-ui:src/tess_ui/views/SideSheet_View.tdl`, `SideSheet_Stylesheet.tdl`, `SideSheetModal_View.tdl`, `SideSheetModal_Stylesheet.tdl`, `SideSheetPanel_View.tdl`, `SideSheetPanel_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/overlays.py` (`side_sheet`), `tess-ui:docs/components/side-sheets.md`, tests `tess-ui:tests/test_side_sheet.py` | Partly meets. Meets AC-SSH-1 (standard `surface`; modal `surface_container_low`, level 1, 16 px corners on the open side, tested), AC-SSH-3 in part (width held 256 to 400, default 360, header 56, tested; no density levels, so compact and dense fail), AC-SSH-7 in part (modal layer: Escape and scrim press close, Tab stays inside, focus returns; initial focus is the engine's first focusable node, tested), AC-SSH-8, AC-SSH-11 (content scrolls, a line shows over the actions, tested), AC-SSH-13. Fails AC-SSH-2 (headline `on_surface`, not `on_surface_variant`), AC-SSH-4 and AC-SSH-5 (no size-class switch; the caller picks standard or modal), AC-SSH-6 (the modal scrim is a baked-in color, not the `scrim` role at 0.32: AC-SCR-3 also fails), AC-SSH-9 (the standard sheet takes no focus when the user opens it), AC-SSH-10 (standard sheet role `group`, modal sheet role `dialog`; no `complementary`), AC-SSH-12 in part (standard width animates 250 ms; the modal sheet does not slide), and the detached sheet is not built. Modal sheet slide-in not built. Not used by any app or example |
 | tess-shell | none | Not applicable. The shell has no Side Sheet element; its attached slide-in Panel is specified in [[Panel and Surface#Variants|Attached Panel]] and [[Panel and Surface|Panel Surface]] |
 | tre | `tre:docs/reference/layers.md` | Mechanism only: `show_layer(modal=True, dismissible=True)` blocks input beneath, moves focus to the first focusable node, keeps Tab inside, delivers `dismiss` on a press outside and on Escape; the engine draws no scrim; a layer at its own `x`/`y` without an anchor; roles `complementary` and `region` do not exist |
 
@@ -236,4 +236,4 @@ All colours are roles ([[Theme Following the System]]). The scrim is `scrim` at 
 - APG modal dialog pattern (Tab cycles, Escape closes, focus returns): https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 - WCAG 2.2 SC 2.1.2 No Keyboard Trap, SC 2.5.7 Dragging Movements: https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html, https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
 - tess-ui documentation: `tess-ui:docs/components/side-sheets.md`; engine layers: `tre:docs/reference/layers.md`.
-- Not verified: MD3 specification page values (script-rendered app): sheet maximum width, compact and medium behaviour, slide durations #needs-verification; engine tree inertness under a modal layer #needs-verification.
+- Not verified: MD3 specification page values (script-rendered app): sheet maximum width, compact and medium behavior, slide durations #needs-verification; engine tree inertness under a modal layer #needs-verification.

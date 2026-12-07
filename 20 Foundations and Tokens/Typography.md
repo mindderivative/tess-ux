@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [foundation, typography, tokens]
-related: ["[[Colour Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[Text Field]]", "[[Tooltip]]", "[[Existing Tokens]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0029 Desktop density and type scale]]", "[[Owner Feedback 2026-11-20]]"]
+related: ["[[Color Roles]]", "[[Shape]]", "[[Spacing and Density]]", "[[Text Field]]", "[[Tooltip]]", "[[Existing Tokens]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0029 Desktop density and type scale]]", "[[Owner Feedback 2026-11-20]]"]
 depends_on: ["[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 ---
 
@@ -17,7 +17,7 @@ depends_on: ["[[ADR-0001 MD3 role names are the specification vocabulary]]"]
 
 ## Purpose
 
-One type scale gives every project the same sizes, weights and spacing. Two owner observations bear on it: single-line text in a text field sits at the top of the field and not at its vertical centre (F7), and a path label runs past its container with neither wrapping nor ellipsis (F5), both in [[Owner Feedback 2026-11-20]].
+One type scale gives every project the same sizes, weights and spacing. Two owner observations bear on it: single-line text in a text field sits at the top of the field and not at its vertical center (F7), and a path label runs past its container with neither wrapping nor ellipsis (F5), both in [[Owner Feedback 2026-11-20]].
 
 ## Tokens
 
@@ -69,7 +69,7 @@ A control or container takes its text role from its density level. The token `de
 
 ### Prominent label weight
 
-`label_large` and `label_medium` have a prominent weight of 700 (`label-large-weight-prominent`, `label-medium-weight-prominent` in the same source). It marks a selected or emphasised label.
+`label_large` and `label_medium` have a prominent weight of 700 (`label-large-weight-prominent`, `label-medium-weight-prominent` in the same source). It marks a selected or emphasized label.
 
 ### Per-role tracking in a text engine
 
@@ -92,12 +92,12 @@ tess-shell has 5 roles (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.
 1. Text takes size, line height, weight and tracking from a role by name. A literal size or weight in a view is allowed only for content (user-chosen font) and for icon glyph fonts.
 2. Minimum text size is 11 dp (`label_small`). No UI text is smaller.
 3. Line height is the value in the table; the line box of a single-line label is its line height. Layout uses the line box, not the glyph ink box.
-4. Single-line text in a control is centred vertically in the control: the centre of the line box lies at the centre of the control height at every density ([[Spacing and Density]]). Alignment by padding is allowed only when the padding is derived from control height and line height (`(control height - line height) / 2`). Evidence: F7. For a text field the rule is part of [[Text Field]].
+4. Single-line text in a control is centered vertically in the control: the center of the line box lies at the center of the control height at every density ([[Spacing and Density]]). Alignment by padding is allowed only when the padding is derived from control height and line height (`(control height - line height) / 2`). Evidence: F7. For a text field the rule is part of [[Text Field]].
 5. Single-line text that is wider than its container ends with an ellipsis ("...") at the container edge and never draws past the container. The full text is available by tooltip on the control ([[Tooltip]]) or by selection. Wrapping is allowed only for body text in a container that sets a maximum number of lines; a label never wraps. Evidence: F5.
 6. Tracking uses the table values. A project that cannot apply tracking states it as a deviation.
 7. Roboto is the default family. The fallback chain is Roboto, then the desktop UI font, then the platform sans. Missing glyphs fall back per glyph.
-8. Text colour comes from an `on_` role ([[Colour Roles]]); text smaller than 24 dp regular meets 4.5:1.
-9. Expressive emphasised type styles ([md-sys-typescale-emphasized](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-sys-typescale-emphasized.scss) exists in the latest tokens) are not part of the baseline; a project adopts one only through a named entry in [[Deviations from MD3]].
+8. Text color comes from an `on_` role ([[Color Roles]]); text smaller than 24 dp regular meets 4.5:1.
+9. Expressive emphasized type styles ([md-sys-typescale-emphasized](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-sys-typescale-emphasized.scss) exists in the latest tokens) are not part of the baseline; a project adopts one only through a named entry in [[Deviations from MD3]].
 10. Text size follows the density of its container: the role of each use at `default`, `compact` and `dense` is the density-to-role table. A control reads its body role from `density.font_body`, so a 32 dp field never carries `body_large` and a 28 dp row never carries `body_medium` ([[ADR-0029 Desktop density and type scale]]).
 
 ## Acceptance criteria
@@ -105,8 +105,8 @@ tess-shell has 5 roles (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.
 - [ ] AC-TYP-1: Token test. For each of the 15 roles, the theme returns size, line height and weight equal to the type scale table. Pass: size and weight exact, line height within 0.5 dp (a project that stores line height as a ratio of size passes when the product is within 0.5 dp).
 - [ ] AC-TYP-2: Token test. For each of the 15 roles, the tracking equals the table value. Pass: exact match in dp, 15 of 15, or a recorded deviation for the node kind that cannot apply it.
 - [ ] AC-TYP-3: Token test (static scan). No view stylesheet or module sets `Font_Size`, `Font_Weight`, `Line_Height` or `Letter_Spacing` to a literal outside the allow-list of Rules 1. Pass: zero hits.
-- [ ] AC-TYP-4: Geometry check. In a single-line control at each density (default 40, compact 32, dense 28 dp control height) render the text "Hxg" and measure the line box. Pass: line box centre is within 1 dp of the control centre.
-- [ ] AC-TYP-5: Pixel check for F7. Render a single-line text field containing "Hx" at each density and compute the ink bounding box of the text. Pass: the ink box centre is within 1 dp of the field centre, vertically; the ink box is never closer to the top edge than to the bottom edge by more than 2 dp.
+- [ ] AC-TYP-4: Geometry check. In a single-line control at each density (default 40, compact 32, dense 28 dp control height) render the text "Hxg" and measure the line box. Pass: line box center is within 1 dp of the control center.
+- [ ] AC-TYP-5: Pixel check for F7. Render a single-line text field containing "Hx" at each density and compute the ink bounding box of the text. Pass: the ink box center is within 1 dp of the field center, vertically; the ink box is never closer to the top edge than to the bottom edge by more than 2 dp.
 - [ ] AC-TYP-6: Geometry check for F5. Place a label whose natural width is 3 times the container width. Pass: the rendered text ends with an ellipsis, its right edge is at or inside the container's right edge, and it has one line.
 - [ ] AC-TYP-7: Scripted input. Hover the truncated label of AC-TYP-6 for 500 ms. Pass: a tooltip on that label shows the full text ([[Tooltip]] rules).
 - [ ] AC-TYP-8: Token test. The smallest size in the theme is 11 dp. Pass: no role below 11.
@@ -118,7 +118,7 @@ tess-shell has 5 roles (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/tokens.py` (`TYPE_SCALE`, `MD3_TRACKING`); `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`; `tess-ui:src/tess_ui/composed.py` | Partly meets. AC-TYP-1 meets: sizes and weights equal the table; line heights are ratios whose products differ from the table by at most 0.2 dp (for example 63.84 for 64). AC-TYP-2 fails: tracking is 0 for all 15 roles; `MD3_TRACKING` holds the table values for 9 roles and is not applied. AC-TYP-3 fails: tooltips use literal Roboto 12 and 14/500 (`composed.py` lines 813 to 819), so a theme `Typography` override does not reach them. AC-TYP-4 and AC-TYP-5 partly meet: a single-line config text field is 32 dp high with 7 dp top and bottom padding and no engine vertical-align, so centring is by padding, which holds only for an 18 dp line box (32 minus 2 times 7) and leaves a taller line box off-centre [INFERENCE from the padding values]. AC-TYP-6 meets in the config app tree (label Min_Width 0 with ellipsis) and not in the toolkit default tree row. |
+| tess-ui | `tess-ui:src/tess_ui/tokens.py` (`TYPE_SCALE`, `MD3_TRACKING`); `tess-ui:src/tess_ui/views/*_Stylesheet.tdl`; `tess-ui:src/tess_ui/composed.py` | Partly meets. AC-TYP-1 meets: sizes and weights equal the table; line heights are ratios whose products differ from the table by at most 0.2 dp (for example 63.84 for 64). AC-TYP-2 fails: tracking is 0 for all 15 roles; `MD3_TRACKING` holds the table values for 9 roles and is not applied. AC-TYP-3 fails: tooltips use literal Roboto 12 and 14/500 (`composed.py` lines 813 to 819), so a theme `Typography` override does not reach them. AC-TYP-4 and AC-TYP-5 partly meet: a single-line config text field is 32 dp high with 7 dp top and bottom padding and no engine vertical-align, so centring is by padding, which holds only for an 18 dp line box (32 minus 2 times 7) and leaves a taller line box off-center [INFERENCE from the padding values]. AC-TYP-6 meets in the config app tree (label Min_Width 0 with ellipsis) and not in the toolkit default tree row. |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Partly meets. 5 roles map as in the mapping table; AC-TYP-1 not applicable to the 15-role form. No tracking token. Font family: Roboto fallback and the desktop `font-name` family. `Line_Height` in the shell is a pixel value (tre takes a multiple of the font size): the shell binder converts px to the multiplier once tess-shell fixes it; the specification states line heights in sp. |
 | tre | `tre:docs/reference/properties.md` (Text); `tre:crates/engine-py/src/window_events.rs` | Not applicable as a scale: the engine has no roles. Default text font Roboto 400 at 16 px; `letter_spacing` and `line_height` exist on the text node only (not on `text_input`), so AC-TYP-2 cannot be met for text inputs; bundled faces Roboto Regular and Medium (weight 700 for the prominent label weight has no bundled face #needs-verification). |
 

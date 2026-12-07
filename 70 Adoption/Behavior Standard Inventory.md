@@ -12,7 +12,7 @@ depends_on: []
 
 # Behavior Standard Inventory
 
-Inventory for a Tesserae behavior standard (item 28, direction approved by the owner). It cross-references the upstream UI SDK of vercel-labs/ui (`packages/core/src`: 51 components and 21 foundation jobs; the brief said 52, the components folder lists 51) against the vault notes, `COMPONENT_LIST.md` and the real code of tess-ui, tess-shell and tre. Clean-room: only names and behaviour contracts were taken, no code. Desk research by reading and grep only; nothing was run. Cells marked `[unverified]` rest on a grep hit without reading the logic. Judgement used: `covered` means a Tesserae spec note and code both exist, `divergent` means one exists or it behaves or is named differently, `missing` means neither.
+Inventory for a Tesserae behavior standard (item 28, direction approved by the owner). It cross-references the upstream UI SDK of vercel-labs/ui (`packages/core/src`: 51 components and 21 foundation jobs; the brief said 52, the components folder lists 51) against the vault notes, `COMPONENT_LIST.md` and the real code of tess-ui, tess-shell and tre. Clean-room: only names and behavior contracts were taken, no code. Desk research by reading and grep only; nothing was run. Cells marked `[unverified]` rest on a grep hit without reading the logic. Judgment used: `covered` means a Tesserae spec note and code both exist, `divergent` means one exists or it behaves or is named differently, `missing` means neither.
 
 Sources: upstream https://github.com/vercel-labs/ui and https://ui-sdk.dev/docs (names and contracts); tess-ui, tess-shell and tre at their `origin/main` (tre includes unreleased 0.6.12 work).
 
@@ -20,7 +20,7 @@ Sources: upstream https://github.com/vercel-labs/ui and https://ui-sdk.dev/docs 
 
 - Upstream components: 20 covered, 21 divergent, 10 missing (autocomplete, avatar, command, image-cropper, menubar, otp-input, password-input, rating, timeline, waterfall).
 - Upstream foundation jobs: 6 covered (disclosure, focus, motion, platform, popups, selection), 14 divergent, 1 missing (date).
-- Behaviours implemented separately in two or more projects: roving focus, dismissal, disclosure, focus recovery, tooltip timing, shortcut and chord handling; partly: anchored placement, change reasons, drag threshold and cancel.
+- Behaviors implemented separately in two or more projects: roving focus, dismissal, disclosure, focus recovery, tooltip timing, shortcut and chord handling; partly: anchored placement, change reasons, drag threshold and cancel.
 - tre already offers selection (PR 350, 353), anchored layers (346), state layers (335), outline (336) and accessibility roles (328).
 
 ## Table A and B: coverage
@@ -37,7 +37,7 @@ Sources: upstream https://github.com/vercel-labs/ui and https://ui-sdk.dev/docs 
 | carousel | Carousel | Carousel_View (Python only) | none | animation.rs | covered | AC-CRS |
 | checkbox | Checkbox | Checkbox | shipped/Checkbox | none | covered | AC-CHK |
 | collapsible | Accordion / Expander | AccordionHeader | Expander module | layout_anim.rs | divergent | no single-section primitive; Expander is a shell bar module; AC-ACC |
-| color-picker | Colour Picker | ColourPicker, ColourPickerPanel | none | none | covered | named Colour; AC-CLP |
+| color-picker | Color Picker | ColorPicker, ColorPickerPanel | none | none | covered | named Color; AC-CLP |
 | combobox | Choice Picker | none | none | none | divergent | spec only, no code `[unverified]`; AC-CHO |
 | command | none | none | Launcher is a note, no code `[unverified]` | none | missing | no command palette; Launcher AC-DEN only |
 | date-input | Date Picker (input mode), Time Input | DatePicker, TimeInput | none | none | divergent | time-only input exists; typed segmented date field unverified; AC-DTP, AC-TMI |
@@ -88,7 +88,7 @@ Counts A (51 rows, scripted tally): covered 20, divergent 21, missing 10.
 | Upstream job | What it does | Tesserae counterpart | Status | AC ids |
 |---|---|---|---|---|
 | canvas | connect lines and pan/zoom viewport for node canvases | Node Graph; tre canvas.rs, path.rs | divergent | AC-NGR |
-| color | parse/convert/mix/format colours, gamut mapping, names | tess-ui:colour.py, Colour Roles (vault 02 Colour and Theming); tre scheme.rs | divergent (no gamut/names API `[unverified]`) | AC-CLP |
+| color | parse/convert/mix/format colors, gamut mapping, names | tess-ui:colour.py, Color Roles (vault 02 Color and Theming); tre scheme.rs | divergent (no gamut/names API `[unverified]`) | AC-CLP |
 | date | plain-date type, week calc, parse and format | Date Picker; no date lib found | missing `[unverified]` | AC-DTP |
 | direct-manipulation | move/resize/area drag, hold-repeat, previews | Splitter, Slider, Drag and Drop; tre gesture.rs | divergent | AC-SLD, AC-DND |
 | disclosure | open/closed state for expandable sections | Accordion, Expander, Tree Node | covered | AC-ACC, AC-TRN |
@@ -98,12 +98,12 @@ Counts A (51 rows, scripted tally): covered 20, divergent 21, missing 10.
 | gauge | arc/linear value geometry | Progress Indicator | divergent | AC-PRG |
 | image | image load, crop | Image, SVG, Bitmap; tre svg.rs | divergent (no crop) | AC-IMG, AC-SVG |
 | kernel | action/controller/derive state core | tess-ui:reactive.py, viewmodel.py, binding.py | divergent | none |
-| lists | listbox behaviour, async options, inline edit, findable rows | List, List Editor, Choice Picker; tre list_selection.rs | divergent | AC-LST, AC-LED, AC-CHO |
+| lists | listbox behavior, async options, inline edit, findable rows | List, List Editor, Choice Picker; tre list_selection.rs | divergent | AC-LST, AC-LED, AC-CHO |
 | motion | curves, physics, gesture handoff, panels | vault 06 Motion Rules; tess-ui:motion.py, transition.py; tre animation.rs, easing.rs | covered | AC-MOT, AC-C06 |
 | number | parse/format/step/scale numbers | Spin Box | divergent | AC-SPN |
 | platform | anchoring, announce, layers, keyboard, env | Anchored Placement, Accessibility Tree; tess-ui:a11y.py; tre access.rs, tree/layers.rs | covered | AC-ANC, AC-AXT, AC-A11Y |
 | popups | popup creation, dismissal, hover, modal | 12 Overlays, Popup, Dialog; tess-ui:overlays.py | covered | AC-OVL, AC-POP, AC-TIP |
-| preferences | colour scheme and pointer kind preferences | Theming, Density, shell Themes | divergent | none |
+| preferences | color scheme and pointer kind preferences | Theming, Density, shell Themes | divergent | none |
 | selection | selection model, range, lasso | 40 Selection, Text Selection; tre selection.rs, container_selection.rs | covered | AC-SLT |
 | shortcuts | shortcut registry, order, slots | Key Chord Field; tess-ui:key_chords.py | divergent | AC-KCF |
 | storage | persistence | tess-ui:windowstate.py, shell settings | divergent `[unverified]` | none |
@@ -111,11 +111,11 @@ Counts A (51 rows, scripted tally): covered 20, divergent 21, missing 10.
 
 Counts B (21 rows, scripted tally): covered 6, divergent 14, missing 1.
 
-## Duplicated behaviours
+## Duplicated behaviors
 
-The same behaviour implemented separately in tess-ui, tess-shell and tre, first because they are the candidates for one shared standard.
+The same behavior implemented separately in tess-ui, tess-shell and tre, first because they are the candidates for one shared standard.
 
-| Behaviour | tess-ui (path, how) | tess-shell (path, how) | tre (path, how) | Duplicated? | Vault AC ids | Reusable from tre today |
+| Behavior | tess-ui (path, how) | tess-shell (path, how) | tre (path, how) | Duplicated? | Vault AC ids | Reusable from tre today |
 |---|---|---|---|---|---|---|
 | Roving / arrow-key focus groups | tess-ui:composed.py `_GROUP_KEYS`, key handler near L1154-1216: one tab stop per `focus_group`, arrows by mode (horizontal/vertical/both), Home/End, wrap | tess-shell:binder/build.py L175, L321, L746: "active" menu row driven by arrows, own key_down handler | tre:crates/engine-core/src/tree/dispatch.rs L434-442 arrow keys scroll/move focus; tree/focus.rs Tab order; no group/roving primitive [unverified] | yes (tess-ui, tess-shell) | vault:Keyboard Navigation (40 Patterns) [AC ids not read]; AC-MEN-*; AC-LST-* | none (only Tab order and key events) |
 | Dismissal: Escape, click-away | tess-ui:overlays.py table L11 (per overlay outside press/Escape), `dismiss_surface` L50, composed.py `_dismiss_layer` L1061 writes `open=false` | tess-shell:surfaces/popup.py L793-804 Escape closes innermost level; `_closed` L922 reasons `dismissed`/`failed`/`app`; binder/build.py L134 press anywhere dismisses | tre:overlay.rs L239-240 `dismiss_on_outside_click`, `dismiss_on_escape`; tree/layers.rs `take_dismissals`; `show_layer(..., dismissible)` and `dismiss` event (docs/guide/layers.md L11, L40) | yes (tess-ui layer path vs tess-shell popup path both wrap tre) | vault:AC-POP-*, AC-MEN-*, AC-DLG-*, AC-ANC-* | `show_layer(dismissible=)`, `dismiss` event, `modal` |
@@ -130,13 +130,13 @@ The same behaviour implemented separately in tess-ui, tess-shell and tre, first 
 | Tooltip timing | tess-ui:overlays.py L25 opens 500 ms after hover, at once on keyboard focus; hover grace per ADR-0011 | tess-shell:binder/build.py, binder/marquee.py `tooltip_gate`, binder/tables.py; engine tooltips [unverified delay] | tre:`tooltip` role (node_props.rs L174, docs/guide/accessibility.md L77); hover rules docs/guide/events-and-input.md L48; no delay property found (only scrollbar `hover_delay_ms`) | yes (delay owned in app code in both) | vault:Tooltip#AC-TIP-1..; ADR-0004, ADR-0011 | `tooltip` role only |
 | Drag threshold / cancel | tess-ui:docking.py `_drag_past_threshold` L470, `pointer_cancel` L425 | tess-shell:binder/controls.py Slide `dragging` L394-615 (no threshold; Escape cancel not found) | tre:tree/dispatch.rs L128 press on chosen row may become app drag; scrollbar thumb drag L122; UXREQ-007 asks Escape cancel and edge auto-scroll (not done) | partial | vault:Drag and Drop#AC-DND-1..9; Drag and Drop Pattern#AC-DNP-1..14; UXREQ-007 | none |
 | Scroll into view | tess-ui:scrolling.py L6 focus scrolls into view; answers `scroll_into_view`; a11y.py L34 | tess-shell:binder/controls.py L270 `child.tre.scroll_into_view()` | tre:tree/scroll.rs, tree/focus.rs, tree/container_selection.rs, tree/virtual_scroll.rs; engine-py `scroll_into_view` | no (both call tre) | vault:AC-SCB-*; UXREQ-002 | `scroll_into_view()`, focus scrolls itself |
-| Keyboard shortcuts / chord registry | tess-ui:key_chords.py (`normalise`, `from_event`, `canonical_key`), chord_controls.py | tess-shell:services/shortcuts.py `ShortcutService` (compositor global shortcuts, Action list), schema/keys.py, config/settings.py | tre:input.rs L111-130 `KeyChord` (parse, exact modifier match; PR UXREQ-006); no registry | yes (chord text normalisation in tess-ui key_chords.py, schema/keys.py in shell) [unverified equal] | vault:Key Chord Field#AC-KCF-1..16; ADR-0019; ADR-0021; AC-KBN-* | `KeyChord.parse` (only per-node chord e.g. terminal `escape_chord`) |
+| Keyboard shortcuts / chord registry | tess-ui:key_chords.py (`normalize`, `from_event`, `canonical_key`), chord_controls.py | tess-shell:services/shortcuts.py `ShortcutService` (compositor global shortcuts, Action list), schema/keys.py, config/settings.py | tre:input.rs L111-130 `KeyChord` (parse, exact modifier match; PR UXREQ-006); no registry | yes (chord text normalization in tess-ui key_chords.py, schema/keys.py in shell) [unverified equal] | vault:Key Chord Field#AC-KCF-1..16; ADR-0019; ADR-0021; AC-KBN-* | `KeyChord.parse` (only per-node chord e.g. terminal `escape_chord`) |
 
 ## Reusable from tre today
 
 | Area | Property / event names | Source |
 |---|---|---|
-| Anchored layers (PR 346) | `show_layer(node, anchor, placement, modal, dismissible, offset, flip)`; `placement` sides below/above/start/end and points top_start/top_end/bottom_start/...; `align` start/centre/end; `layer_viewport_margin`, `layer_flip_threshold`; read-back `layer_placement`; events `dismiss`, `closed` | tre:docs/guide/layers.md; overlay.rs |
+| Anchored layers (PR 346) | `show_layer(node, anchor, placement, modal, dismissible, offset, flip)`; `placement` sides below/above/start/end and points top_start/top_end/bottom_start/...; `align` start/center/end; `layer_viewport_margin`, `layer_flip_threshold`; read-back `layer_placement`; events `dismiss`, `closed` | tre:docs/guide/layers.md; overlay.rs |
 | Layer focus | `modal`, `restore_focus`, `dismiss_on_escape`, `dismiss_on_outside_click` | tre:overlay.rs L239-277 |
 | Selection (PR 350, 353) | `selection_mode` none/single/multiple, `selection`, `selection_anchor` (get), `select_all_key`, `select_on_focus`, event `selection_change`; container children selectable; Tab/click skip unselectable | tre:docs/guide/nodes-and-layout.md L563-581 |
 | Roles and AT (PR 328) | `expanded`, `checked` (mixed), `set_size`, `pos_in_set`, `orientation`, `modal`, `active_descendant`, plus 18 roles incl. `tooltip` | tre:node_props.rs L89-105; docs/guide/accessibility.md |
@@ -146,17 +146,17 @@ The same behaviour implemented separately in tess-ui, tess-shell and tre, first 
 
 Not in tre (gaps for a standard): roving/focus group, typeahead, tooltip delay, drag threshold and Escape cancel (UXREQ-007), change-reason enum, shortcut registry.
 
-## Where the vault already defines the behaviour
+## Where the vault already defines the behavior
 
-The vault defines the contract, with acceptance criteria: [[Keyboard Navigation]] (AC-KBN: focus order, roving focus, F6, shortcut display, Shortcut Mode), [[Selection]] (AC-SLT: models, ranges, anchor, announcements, selection_source), [[11 Interaction]] (AC-INT: Escape order, typeahead, chords, double click, drag), [[12 Overlays]] and [[Popup]], [[Menu]], [[Dialog]], [[Tooltip]] (AC-OVL, AC-POP, AC-MEN, AC-DLG, AC-TIP: dismissal, placement, focus return, grace), [[Anchored Placement]] (AC-ANC), [[Active Descendant]] (AC-ADE), [[Drag and Drop]] and [[Drag and Drop Pattern]] (AC-DND, AC-DNP), [[Scrollbar and Scroll Container]] (AC-SCB: keys, scroll into view), [[Focus Ring]] and [[State Layers]] (AC-FOC, AC-STL). Per-id mapping to upstream behaviours was not done: the tables cite note prefixes.
+The vault defines the contract, with acceptance criteria: [[Keyboard Navigation]] (AC-KBN: focus order, roving focus, F6, shortcut display, Shortcut Mode), [[Selection]] (AC-SLT: models, ranges, anchor, announcements, selection_source), [[11 Interaction]] (AC-INT: Escape order, typeahead, chords, double click, drag), [[12 Overlays]] and [[Popup]], [[Menu]], [[Dialog]], [[Tooltip]] (AC-OVL, AC-POP, AC-MEN, AC-DLG, AC-TIP: dismissal, placement, focus return, grace), [[Anchored Placement]] (AC-ANC), [[Active Descendant]] (AC-ADE), [[Drag and Drop]] and [[Drag and Drop Pattern]] (AC-DND, AC-DNP), [[Scrollbar and Scroll Container]] (AC-SCB: keys, scroll into view), [[Focus Ring]] and [[State Layers]] (AC-FOC, AC-STL). Per-id mapping to upstream behaviors was not done: the tables cite note prefixes.
 
 ## Open questions
 
-1. Standard form: a vault chapter of behaviour contracts (one note per behaviour with testable ACs, as for components), or a shared library API? The vault can only specify contracts (hard rule 5, no engine API).
-2. Where should the shared behaviour live? tre already owns selection, layers, focus restore and state layers; roving focus, typeahead, a change-reason enum, a tooltip delay service and a shortcut registry are tre gaps (UXREQ candidates under ADR-0020) or toolkit code in tess-ui that tess-shell reuses.
+1. Standard form: a vault chapter of behavior contracts (one note per behavior with testable ACs, as for components), or a shared library API? The vault can only specify contracts (hard rule 5, no engine API).
+2. Where should the shared behavior live? tre already owns selection, layers, focus restore and state layers; roving focus, typeahead, a change-reason enum, a tooltip delay service and a shortcut registry are tre gaps (UXREQ candidates under ADR-0020) or toolkit code in tess-ui that tess-shell reuses.
 3. The vault has no contract for the 10 missing components (autocomplete, avatar, command, image-cropper, menubar, otp-input, password-input, rating, timeline, waterfall): which are in scope for Tesserae (a desktop shell has no use for some)?
-4. Upstream behaviours the vault lacks as named jobs (for example direct-manipulation, gauge, preferences, storage, canvas, forms) need a decision on whether each becomes a pattern or stays out.
+4. Upstream behaviors the vault lacks as named jobs (for example direct-manipulation, gauge, preferences, storage, canvas, forms) need a decision on whether each becomes a pattern or stays out.
 5. The change-reason vocabulary (pointer, keyboard, api; tre now has `selection_source`) could become one enum across the three projects: confirm the names.
-6. Items marked `[unverified]` need a read by the project bots before they feed a decision (tess-ui selection widgets, the shell tooltip delay, tess-ui and tess-shell chord normalisation).
+6. Items marked `[unverified]` need a read by the project bots before they feed a decision (tess-ui selection widgets, the shell tooltip delay, tess-ui and tess-shell chord normalization).
 
 Back to [[70 Adoption]].

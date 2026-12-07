@@ -17,7 +17,7 @@ depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0014
 
 ## Context
 
-[[Splitter]] and [[Dock]] specify a 24 dp wide handle with a 4 by 48 dp grip, which costs 24 dp of layout between panes (tess-ui had 16). In the configuration application the owner finds that too wide and too prominent: desktop applications use a 4, 6 or 8 px gutter. The 24 dp rule comes from the minimum pointer target of WCAG 2.2 SC 2.5.8 and [[ADR-0002 Desktop density levels and target sizes]] (AC-DCK-2, AC-SPL-1, AC-DEN-7). [[ADR-0014 Window resize border and splitter alternative]] already accepted a 6 dp window resize border below that target, on the argument that an equivalent control exists (the OS keyboard resize and the maximise and restore controls).
+[[Splitter]] and [[Dock]] specify a 24 dp wide handle with a 4 by 48 dp grip, which costs 24 dp of layout between panes (tess-ui had 16). In the configuration application the owner finds that too wide and too prominent: desktop applications use a 4, 6 or 8 px gutter. The 24 dp rule comes from the minimum pointer target of WCAG 2.2 SC 2.5.8 and [[ADR-0002 Desktop density levels and target sizes]] (AC-DCK-2, AC-SPL-1, AC-DEN-7). [[ADR-0014 Window resize border and splitter alternative]] already accepted a 6 dp window resize border below that target, on the argument that an equivalent control exists (the OS keyboard resize and the maximize and restore controls).
 
 ## Options
 
@@ -30,7 +30,7 @@ depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0014
 Option 1.
 
 - The pointer hit region of a [[Splitter]] handle and of a [[Dock]] zone handle is 4 px (dp at scale 1.0) along the split axis and spans the whole cross axis. It is invisible.
-- The visible handle is a line 2 px thick, centred in the hit region, `outline` colour. It is dimmed while the pointer is not over the hit region and the handle has no keyboard focus and is not being dragged; with the pointer over the region, with keyboard focus (plus the focus ring) or while dragging it shows at full strength. The dim value is a design choice of this record, 40 percent opacity at rest #needs-verification-as-design-choice.
+- The visible handle is a line 2 px thick, centered in the hit region, `outline` color. It is dimmed while the pointer is not over the hit region and the handle has no keyboard focus and is not being dragged; with the pointer over the region, with keyboard focus (plus the focus ring) or while dragging it shows at full strength. The dim value is a design choice of this record, 40 percent opacity at rest #needs-verification-as-design-choice.
 - The gutter, the layout space between the two panes that the handle occupies, is 4 px. The 4 by 48 dp grip of the earlier notes is withdrawn.
 - Justification for SC 2.5.8: the handle is a user-interface component smaller than 24 by 24 CSS px, so it relies on the exception for an equivalent control. The keyboard path of ADR-0014 (Tab stop, arrow keys, Home and End, Enter to collapse and restore) is that equivalent: every resize the pointer can do, the keyboard can do, with a focus ring far larger than 24 px. This is the same argument ADR-0014 made for the window border; it is an argued exception, not a plain pass, and a reviewer may disagree #needs-verification.
 - In a touch context the hit region is 48 dp as before.

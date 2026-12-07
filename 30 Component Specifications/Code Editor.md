@@ -6,8 +6,8 @@ owner: phil
 created: 2026-12-06
 updated: 2026-12-06
 tags: [component, input, editor, code, keyboard]
-related: ["[[Text Editor]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Text Selection]]", "[[Focus Ring]]", "[[State Layers]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Config App Layout]]", "[[Tooltip]]", "[[14 Accessibility Basics]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0029 Desktop density and type scale]]"]
-depends_on: ["[[Text Editor]]", "[[Colour Roles]]", "[[ADR-0029 Desktop density and type scale]]"]
+related: ["[[Text Editor]]", "[[Text Field]]", "[[Scrollbar and Scroll Container]]", "[[Text Selection]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Iconography]]", "[[Spacing and Density]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Config App Layout]]", "[[Tooltip]]", "[[14 Accessibility Basics]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0029 Desktop density and type scale]]"]
+depends_on: ["[[Text Editor]]", "[[Color Roles]]", "[[ADR-0029 Desktop density and type scale]]"]
 ---
 
 # Code Editor
@@ -55,7 +55,7 @@ State layers and the focus ring come from [[State Layers]] and [[Focus Ring]]; t
 |---|---|---|
 | Rest | text per syntax roles, gutter numbers `on_surface_variant`, no caret | `surface` background |
 | Focused | the caret shows and blinks; the caret line number is `on_surface`; the container takes the focus indicator of the [[Text Field]] (a 2 dp `primary` line at the edge of the editor, not around the gutter alone) | [[Text Field]] |
-| Caret line | the band behind the caret's line in the role `surface_container` (shell name `surface_raised`); in High_Contrast a 1 dp `outline` line above and below the line instead, because `surface_container` equals `surface` there | [[Colour Roles]] |
+| Caret line | the band behind the caret's line in the role `surface_container` (shell name `surface_raised`); in High_Contrast a 1 dp `outline` line above and below the line instead, because `surface_container` equals `surface` there | [[Color Roles]] |
 | Selection | role `primary` at 30 percent behind the text, text colors unchanged; over the caret-line band it adds to it | [[Text Field]] selection rule |
 | Folded block | the first line shows the folded marker; the hidden lines take no room and no line number; the fold arrow points right | |
 | Hover over a fold arrow or the folded marker | the pointer cursor and an 8 percent `on_surface` state layer on the arrow box | [[State Layers]] |
@@ -67,7 +67,7 @@ The caret line band never hides or reduces the contrast of the text: every synta
 
 ## Tokens used
 
-- Colors: roles in the State table and the syntax roles of the Dark and light section ([[Colour Roles]], Tesserae extensions).
+- Colors: roles in the State table and the syntax roles of the Dark and light section ([[Color Roles]], Tesserae extensions).
 - Type: a monospace family at the body role of the density: `body_large` 16/24 at default, `body_medium` 14/20 at compact, `body_dense` 13/18 at dense; the line height is the row height. The family is the engine's monospace font (`tre`, Hack in the bundled faces #needs-verification); numbers in the gutter use the same size ([[Typography]], [[ADR-0029 Desktop density and type scale]]).
 - Shape: the folded marker corner 4 dp (`shape.extra_small`); the editor corner follows the [[Text Field]].
 - Spacing and density: [[Spacing and Density]].
@@ -97,7 +97,7 @@ The gutter is as wide as the largest line number needs and at least 3 digits wid
 | editor | margin | - | N/A: the parent zone places the editor | N/A: as in Default | N/A: as in Default | [[Config App Layout]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | editor | gap | - | N/A: the gutter and the text area touch | N/A: as in Default | N/A: as in Default | [[Text Editor]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | editor | border width | - | 1 (2 when focused) | 1 (2 when focused) | 1 (2 when focused) | [[Text Field]] outlined container | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| editor | border color | `outline` | `outline` (`primary` when focused) | `outline` (`primary` when focused) | `outline` (`primary` when focused) | [[Text Field]], [[Colour Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| editor | border color | `outline` | `outline` (`primary` when focused) | `outline` (`primary` when focused) | `outline` (`primary` when focused) | [[Text Field]], [[Color Roles]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | editor | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Text Field]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | editor | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (shadows) |
 | text | font | `density.font_body` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], [[ADR-0029 Desktop density and type scale]] (monospace family; tracking 0 in a monospace face) | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
@@ -112,7 +112,7 @@ The gutter is as wide as the largest line number needs and at least 3 digits wid
 | caret line band | border width | - | 0 (1 above and below in High_Contrast) | 0 (1 above and below in High_Contrast) | 0 (1 above and below in High_Contrast) | design choice, [[ADR-0029 Desktop density and type scale]]; the High_Contrast lines are `outline` | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
 | caret | min width | - | 2 | 2 | 2 | [[Text Field]] caret, design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | indent guide | border width | - | 1 | 1 | 1 | design choice, [[ADR-0029 Desktop density and type scale]] | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| indent guide | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Colour Roles]] (decorative, below 3:1 by design; the active guide uses `outline`) | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| indent guide | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Color Roles]] (decorative, below 3:1 by design; the active guide uses `outline`) | tess-ui: n/a: element absent in tess-ui; tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 
 ## Layout and overflow
 
@@ -123,7 +123,7 @@ The gutter is as wide as the largest line number needs and at least 3 digits wid
 - Folding hides whole rows: the rows below move up and the vertical extent shrinks; the scroll position keeps the first visible line when a fold is above it.
 - A tab character is drawn to the next tab stop: its width is the distance from its column to the next multiple of `Tab_Size` columns, never a fixed width (section Editing standards, AC-CED-43).
 
-## Behaviour
+## Behavior
 
 Folding (language TDL):
 
@@ -197,14 +197,14 @@ Settings. The element keys are `Tab_Size`, `Insert_Spaces`, `Auto_Close_Pairs` a
 | Document start and end | Ctrl+Home, Ctrl+End | line 1 column 0; the last line end |
 | Jump to bracket | Ctrl+Shift+\ | from an opening bracket `( [ {` to its match and back; with no bracket at or before the caret nothing happens; strings and comments are ignored (toolkit) |
 
-Folded lines are skipped by Up, Down and the page keys (the caret never rests on a hidden line, Behaviour above).
+Folded lines are skipped by Up, Down and the page keys (the caret never rests on a hidden line, Behavior above).
 
 ### Selection and mouse (guide section 3)
 
 - A selection is an anchor and a head; the caret is at the head.
 - Left with a selection and no Shift collapses to the smaller end; Right collapses to the larger end; neither moves further.
 - A press snaps to the nearest character boundary by the midpoint of each glyph; a press past the end of a line goes to the end of that line; a press below the last line goes to the end of the text.
-- Double click selects the word or the whitespace run under the pointer (the token runs of Word left and right); dragging after it grows by whole words. Triple click selects the line with its line break; dragging grows by whole lines. Quadruple click and Ctrl+A select the whole text. Shift+click keeps the anchor and moves the head to the pressed offset (also from the keyboard selection). The press on a line number selects its line and dragging over numbers selects whole lines (Behaviour, Gutter).
+- Double click selects the word or the whitespace run under the pointer (the token runs of Word left and right); dragging after it grows by whole words. Triple click selects the line with its line break; dragging grows by whole lines. Quadruple click and Ctrl+A select the whole text. Shift+click keeps the anchor and moves the head to the pressed offset (also from the keyboard selection). The press on a line number selects its line and dragging over numbers selects whole lines (Behavior, Gutter).
 - The first press after a file has loaded, or another file has opened, places the caret and gives the editor focus like any other press (no earlier click or key is needed).
 - Multi-cursor (P4): Alt+click adds a caret, and Ctrl+click is a second binding that does the same (KWin may take Alt+click for moving windows on the person's desktop, #needs-verification; the Ctrl+click binding is the owner's decision of 2026-12-06 for that case); Ctrl+Alt+Up and Ctrl+Alt+Down add one on the line above or below; Ctrl+D selects the word under an empty caret, or adds the next occurrence of the selected text; Escape collapses to the primary caret. After every move or edit the selections are sorted and overlapping or touching ones are merged, so no two carets share an offset.
 
@@ -247,7 +247,7 @@ Alt+Up and Alt+Down also belong to Move block up and Move down of the Structure 
 
 ## Syntax roles (TDL)
 
-TDL has the lexical kinds Word, String, Number, Percent, Call, List, Slot and Template and the punctuation `---`, `#`, `{ }`, `:`, `[ ]`, `,` and `<| |>` ([[Colour Roles]] names the roles; the language is defined in the Tesserae Shell vault, `shell-vault:41 TDL Reference/TDL Language.md`, read for this note, not re-checked in the parser #needs-verification).
+TDL has the lexical kinds Word, String, Number, Percent, Call, List, Slot and Template and the punctuation `---`, `#`, `{ }`, `:`, `[ ]`, `,` and `<| |>` ([[Color Roles]] names the roles; the language is defined in the Tesserae Shell vault, `shell-vault:41 TDL Reference/TDL Language.md`, read for this note, not re-checked in the parser #needs-verification).
 
 | Role | Applies to | Examples |
 |---|---|---|
@@ -265,7 +265,7 @@ TDL has the lexical kinds Word, String, Number, Percent, Call, List, Slot and Te
 
 A token has one role; roles never change the font weight or style (no italic, no bold) so the text keeps its width and alignment in a monospace grid. Color is not the only cue for structure: the nesting is also the indentation and the fold arrows, and an error is also the wavy underline and the Problems list ([[14 Accessibility Basics]], WCAG 1.4.1).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltip on the editor. A syntax error token shows a tooltip with its message after 500 ms and on keyboard focus of the caret line ([[Tooltip]]); the fold arrow shows none (it has an accessible name instead). Go to line opens a [[Popup]] anchored under the top edge of the editor.
 
@@ -284,7 +284,7 @@ The caret blink is described above; folding changes the layout in one frame with
 
 ## Dark and light
 
-The editor follows the scheme ([[Theme Following the System]]). The syntax roles are Tesserae color extensions with a value per scheme (Colour Roles, Tesserae extensions). The values below are design choices #needs-verification-as-design-choice; the ratios were computed with the WCAG formula from the hex values and the shell `surface` and `surface_raised` values, not measured on a render.
+The editor follows the scheme ([[Theme Following the System]]). The syntax roles are Tesserae color extensions with a value per scheme (Color Roles, Tesserae extensions). The values below are design choices #needs-verification-as-design-choice; the ratios were computed with the WCAG formula from the hex values and the shell `surface` and `surface_raised` values, not measured on a render.
 
 | Role | Dark | Light | High_Contrast | Ratio dark | Ratio light | Ratio high |
 |---|---|---|---|---|---|---|
@@ -399,4 +399,4 @@ The ratios are against the shell `surface` (#12171D dark, #F4F7FA light, #000000
 - Owner request and reference screenshot (VS Code, JSON text: line numbers, fold arrows, a folded block shown as `{ …`, the caret line highlight, bracket colors, indent guides), 2026-12-06, relayed by bot:Orchestrator.
 - TDL lexical kinds and punctuation: `shell-vault:41 TDL Reference/TDL Language.md` (read for this note).
 - Caret blink period and the keys for folding follow the common editor convention (530 ms is the figure of the Monaco and Visual Studio Code editors #needs-verification); WAI-ARIA Authoring Practices textbox; WCAG 2.2 SC 1.4.1, 1.4.3, 2.1.2, 2.5.8.
-- [[Text Editor]], [[Text Field]], [[Colour Roles]], [[14 Accessibility Basics]].
+- [[Text Editor]], [[Text Field]], [[Color Roles]], [[14 Accessibility Basics]].

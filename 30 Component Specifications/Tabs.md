@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, navigation, tabs]
-related: ["[[Top App Bar]]", "[[Toolbar]]", "[[Pagination]]", "[[Status Bar]]", "[[Segmented Button]]", "[[Navigation Rail]]", "[[Dock Panel]]", "[[Badge]]", "[[Divider]]", "[[Tooltip]]", "[[Menu]]", "[[Icon Button]]", "[[Scrollbar and Scroll Container]]", "[[Keyboard Navigation]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Colour Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]"]
+related: ["[[Top App Bar]]", "[[Toolbar]]", "[[Pagination]]", "[[Status Bar]]", "[[Segmented Button]]", "[[Navigation Rail]]", "[[Dock Panel]]", "[[Badge]]", "[[Divider]]", "[[Tooltip]]", "[[Menu]]", "[[Icon Button]]", "[[Scrollbar and Scroll Container]]", "[[Keyboard Navigation]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]"]
 ---
 
 # Tabs
@@ -41,7 +41,7 @@ The user chooses one of several parallel views (General, Keys, Advanced) and see
 
 | Variant | Use | Differences |
 |---|---|---|
-| Primary | top-level views of a screen or window | indicator 3 dp tall, `primary`, top corners rounded 3 dp, as wide as the label (icon-and-label: the wider of label and icon) and centred in the tab; selected label and icon `primary`; with an icon above the label the bar is 64 dp tall at default |
+| Primary | top-level views of a screen or window | indicator 3 dp tall, `primary`, top corners rounded 3 dp, as wide as the label (icon-and-label: the wider of label and icon) and centered in the tab; selected label and icon `primary`; with an icon above the label the bar is 64 dp tall at default |
 | Secondary | sub-views inside a panel | indicator 2 dp tall, `primary`, full tab width, square; selected label `on_surface`; inactive `on_surface_variant`; no stacked icon form |
 | Fixed | few tabs that fit | each tab is bar width divided by the tab count, never below the tab minimum width |
 | Scrollable | more tabs than fit | tabs take their content width between 72 and 264 dp; the bar scrolls horizontally |
@@ -64,11 +64,11 @@ State layer percentages from [[State Layers]]: hover 8, focus 10, pressed 10 per
 | Disabled | label and icon `on_surface` at 38 percent; the tab takes no focus, pointer or key (the engine flag only announces) | [[State Layers]] |
 | Selected and focused | both layers add: the indicator stays, the ring shows | review |
 
-The selected state differs from inactive by the indicator (a shape) as well as colour (AR-18).
+The selected state differs from inactive by the indicator (a shape) as well as color (AR-18).
 
 ## Tokens used
 
-[[Colour Roles]]: bar `surface`, selected `primary`, inactive `on_surface_variant`, layers `on_surface` and `primary`, ring `secondary`. [[Typography]]: label `title_small` (14 / 20, weight 500). [[Shape]]: container `corner_none`; primary indicator top corners 3 dp. [[Motion]]: indicator slide. [[Spacing and Density]]: heights and paddings. Material Web token files: [primary navigation tab](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss) (indicator height 3 px, container height 48 px, with icon and label 64 px, icon 24 px, container `surface`) and [secondary navigation tab](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss) (indicator 2 px, container 48 px, icon 24 px, active label `on_surface`).
+[[Color Roles]]: bar `surface`, selected `primary`, inactive `on_surface_variant`, layers `on_surface` and `primary`, ring `secondary`. [[Typography]]: label `title_small` (14 / 20, weight 500). [[Shape]]: container `corner_none`; primary indicator top corners 3 dp. [[Motion]]: indicator slide. [[Spacing and Density]]: heights and paddings. Material Web token files: [primary navigation tab](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss) (indicator height 3 px, container height 48 px, with icon and label 64 px, icon 24 px, container `surface`) and [secondary navigation tab](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss) (indicator 2 px, container 48 px, icon 24 px, active label `on_surface`).
 
 ## Sizing and density
 
@@ -85,7 +85,7 @@ Tesserae by density ([[ADR-0029 Desktop density and type scale]], token `density
 - Indicator height is 3 dp (primary) and 2 dp (secondary) at all levels.
 - Tab minimum width 72 dp (scrollable, Android `tabMinWidth`), maximum 264 dp (`tabMaxWidth`); a fixed bar gives each tab bar width divided by tab count and switches to scrollable when that quotient falls below 72 dp.
 - The hit area is the whole tab (full bar height by tab width), at least 24 dp by 24 dp at every level (the dense bar of 28 dp stays above the floor); 48 dp high in a touch context ([[Spacing and Density]], WCAG 2.2 SC 2.5.8).
-- The label line box is centred vertically by construction: 14 dp above and below at 48 dp (20 dp line), 6 dp at 32 dp (20 dp line) and 5 dp at 28 dp (18 dp line of `title_dense`) (derived, not tokens). With an icon beside the label both are centred on the bar's middle line.
+- The label line box is centered vertically by construction: 14 dp above and below at 48 dp (20 dp line), 6 dp at 32 dp (20 dp line) and 5 dp at 28 dp (18 dp line of `title_dense`) (derived, not tokens). With an icon beside the label both are centered on the bar's middle line.
 
 ## Dimensions and defaults
 
@@ -116,7 +116,7 @@ Values agree with Sizing and density above; compact and dense bar heights, paddi
 | active indicator, secondary | height | - | 2 | 2 | 2 | https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | active indicator, secondary | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] (square) | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | divider | height | - | 1 | 1 | 1 | [[Divider]] | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
-| divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Divider]], [[Colour Roles]] | tess-ui: yes (style background); tess-shell: n/a: element absent in tess-shell; tre: yes (background) |
+| divider | border color | `outline_variant` | `outline_variant` | `outline_variant` | `outline_variant` | [[Divider]], [[Color Roles]] | tess-ui: yes (style background); tess-shell: n/a: element absent in tess-shell; tre: yes (background) |
 
 ## Layout and overflow
 
@@ -126,14 +126,14 @@ Values agree with Sizing and density above; compact and dense bar heights, paddi
 - Overflow by a menu listing every tab (as for a [[Toolbar]]) is not part of this specification; a project with very many tabs (more than 12) uses a [[List]] or [[Navigation Rail]] instead.
 - The bar is as wide as its region; the panel sits directly under the divider; the indicator and divider move with the scroll.
 
-## Behaviour
+## Behavior
 
 - Pointer: click on a tab selects it once; press, move out, release selects nothing; hover shows the layer; a click on the selected tab changes nothing.
 - Keyboard ([WAI-ARIA tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), [[Keyboard Navigation]]): the bar is one Tab stop (roving focus). Tab enters the bar on the selected tab (the first tab when none is selected) and the next Tab leaves the bar into the panel or the next control. Right Arrow moves focus to the next tab, Left Arrow to the previous, both wrapping at the ends. Home focuses the first tab, End the last. Disabled tabs are skipped. Automatic activation: focus moves the selection; manual: Enter or Space selects the focused tab. Up and Down do nothing in a horizontal bar. A vertical bar (not specified here) swaps the axes.
 - Touch: tap on the tab; swipe on the bar scrolls it; swiping the panel to change tabs is not specified.
 - Closing and reordering tabs belong to [[Dock Panel]] and a document tab strip; this note does not specify them.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A tab whose label is fully visible and that has an icon and label needs no tooltip. A tab with a truncated label or an icon only carries a plain tooltip on the tab itself with the full label (500 ms on hover, at once on keyboard focus, [[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). The bar and the panel carry no tooltip. Tabs open no overlay.
 
@@ -147,9 +147,9 @@ A tab whose label is fully visible and that has an icon and label needs no toolt
 
 ## Accessibility
 
-- Roles: bar `tablist` (label required, for example "Settings sections"), each tab `tab`, each panel `tabpanel` ([WAI-ARIA 1.2 tab](https://www.w3.org/TR/wai-aria-1.2/#tab)). The engine has the three roles (`tre:docs/reference/node.md`). Exactly one tab has `selected`. A tab's `controls` points to its panel and the panel's name is the tab's label (the engine has `controls`, `labelledby` is not in the engine docs, so the panel label repeats the text).
+- Roles: bar `tablist` (label required, for example "Settings sections"), each tab `tab`, each panel `tabpanel` ([WAI-ARIA 1.2 tab](https://www.w3.org/TR/wai-aria-1.2/#tab)). The engine has the three roles (`tre:docs/reference/node.md`). Exactly one tab has `selected`. A tab's `controls` points to its panel and the panel's name is the tab's label (the engine has `controls`, `labeledby` is not in the engine docs, so the panel label repeats the text).
 - Name: the label text; an icon-only tab's name is its tooltip text; a badge adds its value to the name ("Inbox, 3 new") by the badge's own rule ([[Badge]]).
-- Keys: as in Behaviour. A tab panel without focusable content is itself reachable by Tab (APG `tabindex 0`) so the next Tab after the bar lands on the content region.
+- Keys: as in Behavior. A tab panel without focusable content is itself reachable by Tab (APG `tabindex 0`) so the next Tab after the bar lands on the content region.
 - Contrast: selected label `primary` and inactive label `on_surface_variant` against `surface` at least 4.5 to 1; the indicator against `surface` at least 3 to 1 (WCAG 2.2 SC 1.4.3, 1.4.11).
 - Announcement: selection change is read by the reader from the focused tab's `selected` state; no extra announce call.
 - Focus: ring inside the tab (inward variant, [[Focus Ring]]) so a clipping scroll container never hides it (AC-FOC-5).
@@ -165,7 +165,7 @@ Primary, fixed, automatic activation, density per container (default 48 dp), ind
 ## Acceptance criteria
 
 - [ ] AC-TBS-1 (token test): bar heights 48, 32, 28 dp at default, compact, dense (`density.tab_height`); 64 dp for the icon-above-label primary bar at default only; indicator 3 dp (primary) and 2 dp (secondary) at all levels; icon 24, 20, 18 dp; label `title_small`, `title_small`, `title_dense`. Pass: values equal.
-- [ ] AC-TBS-2 (geometry check): the label line box is vertically centred in the bar at each level and scale 1.0 and 2.0 (space above equals space below within 0.5 dp); with an icon beside the label both centres lie on the bar's middle line within 0.5 dp. Pass: offsets within tolerance.
+- [ ] AC-TBS-2 (geometry check): the label line box is vertically centered in the bar at each level and scale 1.0 and 2.0 (space above equals space below within 0.5 dp); with an icon beside the label both centers lie on the bar's middle line within 0.5 dp. Pass: offsets within tolerance.
 - [ ] AC-TBS-3 (geometry check): tab minimum width 72 dp and maximum 264 dp; in a fixed bar each tab is bar width over tab count, and a bar with count times 72 dp greater than its width is scrollable. Pass: widths equal the rule.
 - [ ] AC-TBS-4 (geometry check): hit area of every tab at least 24 dp by 24 dp (48 dp high in a touch context) and tab hit areas do not overlap. Pass: bounds at or above the limits, zero intersection.
 - [ ] AC-TBS-5 (AT tree assertion): the bar has role `tablist` and a name; every tab has role `tab` and a non-empty name; exactly one tab has `selected` true; each tab's `controls` resolves to a node with role `tabpanel` that is visible only for the selected tab. Pass: all equal.
@@ -173,7 +173,7 @@ Primary, fixed, automatic activation, density per container (default 48 dp), ind
 - [ ] AC-TBS-7 (scripted input): with focus on a tab, Right, Left, Home and End move focus to next (wrapping from last to first), previous (wrapping), first and last; a disabled tab is skipped; Up and Down move nothing. Pass: focus owner equals the expected tab after each key.
 - [ ] AC-TBS-8 (scripted input): automatic mode: after Right the focused tab is selected and its panel is visible within one frame; manual mode: after Right the selection is unchanged and after Enter, then separately Space on another tab, it changes once each. Pass: selection and panel equal.
 - [ ] AC-TBS-9 (scripted input): pointer click selects once; press, move out, release selects nothing; a disabled tab takes no focus, click or key. Pass: selection change counts equal.
-- [ ] AC-TBS-10 (token test): state layers equal 8, 10, 10 percent in the colours of the States table for primary and secondary, disabled content 38 percent; every colour is a role reference. Pass: values equal, no literal colour.
+- [ ] AC-TBS-10 (token test): state layers equal 8, 10, 10 percent in the colors of the States table for primary and secondary, disabled content 38 percent; every color is a role reference. Pass: values equal, no literal color.
 - [ ] AC-TBS-11 (pixel check): under keyboard focus the focus ring is 3 dp wide, role `secondary`, inside the tab bounds, not clipped by the bar or a scroll container, absent after a mouse click. Pass: ring pixels present inside bounds, none clipped.
 - [ ] AC-TBS-12 (geometry check): a label longer than the tab's maximum or share shows an ellipsis and no text pixel lies outside the tab; hover for 600 ms shows a tooltip with the full label, keyboard focus shows it at once, press or Escape dismisses it. Pass: ellipsis present, zero pixels outside, tooltip text equals the label.
 - [ ] AC-TBS-13 (scripted input): with tabs whose summed minimum width exceeds the bar width, the bar shows a horizontal scrollbar thumb, the focused tab and the selected tab lie fully inside the viewport after each arrow key and after a resize, and the last tab is reachable by End and by the pointer. Pass: bounds inside viewport, thumb present, last tab focused.
@@ -185,7 +185,7 @@ Primary, fixed, automatic activation, density per container (default 48 dp), ind
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/Tabs_View.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py`, `tess-ui:docs/components/tabs.md` | partly meets. Role `tablist` on the bar, `tab` with label and `Selected`, `Focus_Group: horizontal` (one Tab stop, Left and Right with wrap, Home and End, type-ahead, `tess-ui:src/tess_ui/composed.py`), focus enter selects (automatic only), indicator 3 dp rounded top, 12 dp inset, slides 250 ms, bar 48 and 64 dp, title_small, primary and on_surface_variant colours, divider (AC-TBS-5 partly, AC-TBS-7 meets by reading, AC-TBS-1 partly). Fails: no `tabpanel`, no `controls` (AC-TBS-5); no manual activation (AC-TBS-8); no density (AC-TBS-1); fixed `Tab_Width` 120 and no scrolling bar (AC-TBS-3, AC-TBS-13: "Not built"); label has no `Max_Lines` or ellipsis and no tooltip (AC-TBS-12); no per-tab disabled (AC-TBS-9); selected-first rule not read (AC-TBS-6 unmeasured); secondary label stays `primary` when selected, not `on_surface` (AC-TBS-10); indicator spans tab width minus 24, not the label (primary); the Python `tabs()` spans the label |
+| tess-ui | `tess-ui:src/tess_ui/views/Tabs_View.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py`, `tess-ui:docs/components/tabs.md` | partly meets. Role `tablist` on the bar, `tab` with label and `Selected`, `Focus_Group: horizontal` (one Tab stop, Left and Right with wrap, Home and End, type-ahead, `tess-ui:src/tess_ui/composed.py`), focus enter selects (automatic only), indicator 3 dp rounded top, 12 dp inset, slides 250 ms, bar 48 and 64 dp, title_small, primary and on_surface_variant colors, divider (AC-TBS-5 partly, AC-TBS-7 meets by reading, AC-TBS-1 partly). Fails: no `tabpanel`, no `controls` (AC-TBS-5); no manual activation (AC-TBS-8); no density (AC-TBS-1); fixed `Tab_Width` 120 and no scrolling bar (AC-TBS-3, AC-TBS-13: "Not built"); label has no `Max_Lines` or ellipsis and no tooltip (AC-TBS-12); no per-tab disabled (AC-TBS-9); selected-first rule not read (AC-TBS-6 unmeasured); secondary label stays `primary` when selected, not `on_surface` (AC-TBS-10); indicator spans tab width minus 24, not the label (primary); the Python `tabs()` spans the label |
 | tess-ui | `tess-ui:src/tess_ui/docking.py` (dock panel tab strips) | role `tablist`, Left and Right arrows; specified in [[Dock Panel]] |
 | tess-shell | none (the shell has no tab element; `Workspaces` shows workspaces, not tabs) | absent |
 | tre | `tre:docs/reference/node.md` | not applicable: roles `tab`, `tablist`, `tabpanel` and `controls` exist; no tab widget; roving focus is built by tess-ui |
@@ -201,12 +201,12 @@ Evidence: no app or example in tess-ui uses `Tabs` outside the gallery; the conf
 | Hit area is the tab, 24 dp floor, 48 dp in touch contexts | desktop target size | [[ADR-0002 Desktop density levels and target sizes]] |
 | Tab bar overflow scrolls with a visible scrollbar thumb | scrollbar rule: content never silently clipped | [[ADR-0003 Scrollbar rule]] |
 | Focus ring inward, 3 dp, `secondary` | the ring must not be clipped by the bar or a scroller | [[ADR-0009 State layer percentages]] |
-| Manual activation mode and roving focus keys (Home, End, wrap) | desktop keyboard-first use, WAI-ARIA tabs pattern | none (no ADR needed; Tesserae-only behaviour) |
+| Manual activation mode and roving focus keys (Home, End, wrap) | desktop keyboard-first use, WAI-ARIA tabs pattern | none (no ADR needed; Tesserae-only behavior) |
 | Focus and pressed state layers 10 percent (Material Web v0_192 has 12) | latest token set | [[ADR-0013 Focus and pressed state layer 10 percent]] |
 
 ## Sources
 
-- [Material Web primary navigation tab tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss) and [secondary navigation tab tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss): heights, indicator, icon size, layer colours.
+- [Material Web primary navigation tab tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-primary-navigation-tab.scss) and [secondary navigation tab tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-secondary-navigation-tab.scss): heights, indicator, icon size, layer colors.
 - [Material Web tabs documentation](https://github.com/material-components/material-web/blob/main/docs/components/tabs.md): primary and secondary, `active` selection, change event.
 - [Material Components Android tabs](https://github.com/material-components/material-components-android/blob/master/docs/components/Tabs.md): height 48 dp or 72 dp, fixed and scrollable modes, min width 72 dp, max width 264 dp, indicator animation 250 ms, content descriptions.
 - [WAI-ARIA Authoring Practices: tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): roles, keys, automatic and manual activation, panel `tabindex`.

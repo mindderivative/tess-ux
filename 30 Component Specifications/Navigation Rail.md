@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, navigation, rail, landmark]
-related: ["[[Navigation Drawer]]", "[[Side Sheet]]", "[[Icon Button]]", "[[Floating Action Button]]", "[[Badge]]", "[[Tooltip]]", "[[Routed View]]", "[[Top App Bar]]", "[[Dock]]", "[[Bar#Variants|Vertical Bar]]", "[[Workspaces Module]]", "[[Frame#Anatomy|Frame Strip]]", "[[Scrollbar and Scroll Container]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+related: ["[[Navigation Drawer]]", "[[Side Sheet]]", "[[Icon Button]]", "[[Floating Action Button]]", "[[Badge]]", "[[Tooltip]]", "[[Routed View]]", "[[Top App Bar]]", "[[Dock]]", "[[Bar#Variants|Vertical Bar]]", "[[Workspaces Module]]", "[[Frame#Anatomy|Frame Strip]]", "[[Scrollbar and Scroll Container]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
 depends_on: ["[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 ---
 
@@ -21,7 +21,7 @@ Switch between the few top-level destinations of an application with one press, 
 
 ## When to use and not
 
-- Use when: the app has three to seven top-level destinations of equal importance; the window is medium or wider (see Window size class behaviour); a vertical column beside the content suits the layout.
+- Use when: the app has three to seven top-level destinations of equal importance; the window is medium or wider (see Window size class behavior); a vertical column beside the content suits the layout.
 - Do not use when: there are more than seven destinations or they need section headings ([[Navigation Drawer]]); the window is compact (a modal drawer opens from the [[Top App Bar]]); the items are commands ([[Menu]]); the items switch content inside one view (tabs); the control is a toolbar of tools ([[Icon Button]] in a toolbar).
 - The shell's [[Dock]], [[Bar#Variants|Vertical Bar]] and [[Frame#Anatomy|Frame Strip]] are shell surfaces with their own specifications; they are not instances of this element. [[Workspaces Module]] is a shell module that lists workspaces.
 
@@ -46,13 +46,13 @@ Expanded form: the label sits beside the icon inside a 56 dp high pill (anatomy 
 | Expanded | 220 dp (220 to 360 in the Material Web token) | pill 56 high, icon and label side by side | wide windows where labels need room; non-modal; replaces the standard drawer for few destinations |
 | Screens rail | as collapsed or expanded | destinations are the app's screens | an app with routed screens ([[Routed View]]) |
 
-Destination alignment inside the column: top (default), centre or bottom (Android `menuGravity`, [Navigation rail guide](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md)); expanded rails align top.
+Destination alignment inside the column: top (default), center or bottom (Android `menuGravity`, [Navigation rail guide](https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md)); expanded rails align top.
 
-The expanded rail is a named Expressive adoption ([[ADR-0006 MD3 baseline with named Expressive adoptions]]; the Android guide describes it as an M3 Expressive element that replaces the navigation drawer). Tesserae adopts it as the wider state of the same region: the baseline is the 2022 rail (80 dp, indicator 56 by 32, active label `on_surface`, as in the Material Web `navigation-rail` tokens); the Expressive collapsed width of 96 dp, item height 64 dp and active label colour `secondary` are not adopted.
+The expanded rail is a named Expressive adoption ([[ADR-0006 MD3 baseline with named Expressive adoptions]]; the Android guide describes it as an M3 Expressive element that replaces the navigation drawer). Tesserae adopts it as the wider state of the same region: the baseline is the 2022 rail (80 dp, indicator 56 by 32, active label `on_surface`, as in the Material Web `navigation-rail` tokens); the Expressive collapsed width of 96 dp, item height 64 dp and active label color `secondary` are not adopted.
 
 ## States
 
-State layer colour: `on_surface` for hover, focus and pressed of the inactive and active destination, as in the [navigation-rail tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-rail.scss); the indicator pill holds the active destination. Opacities hover 8, focus 10, pressed 10 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]).
+State layer color: `on_surface` for hover, focus and pressed of the inactive and active destination, as in the [navigation-rail tokens](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-navigation-rail.scss); the indicator pill holds the active destination. Opacities hover 8, focus 10, pressed 10 percent ([[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]], [[State Layers]]).
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -74,11 +74,11 @@ State layer colour: `on_surface` for hover, focus and pressed of the inactive an
 | Active indicator | `secondary_container`, shape `full` |
 | Icon | 24 dp; `on_surface_variant` inactive, `on_secondary_container` active |
 | Label | `label_medium` (collapsed), `label_large` (expanded); `on_surface_variant` inactive, `on_surface` active (collapsed) |
-| Expanded label (active) | `on_secondary_container` (tess-ui); the Material Web horizontal item tokens carry no colours of their own #needs-verification |
+| Expanded label (active) | `on_secondary_container` (tess-ui); the Material Web horizontal item tokens carry no colors of their own #needs-verification |
 | Badge | `error`, `on_error`; dot 6 dp, large 16 dp |
 | Focus ring | `secondary` |
 
-See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
+See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -104,9 +104,9 @@ Rail width, pill size and spacing follow the density level ([[ADR-0002 Desktop d
 - Expanded width range: 220 to 360 dp (Material Web `container-width-maximum` 360 px).
 - Destination count: three to seven (tess-ui documentation and MD3 guidance #needs-verification); fewer than three or more than seven is a use-the-drawer signal (AC-NRL-12).
 
-## Window size class behaviour
+## Window size class behavior
 
-Size classes are those of [[Spacing and Density]]; pane rules are in [[10 Layout Overflow and Scrolling]]. The full table of the navigation region by class is in [[Navigation Drawer]] (Window size class behaviour); the rail's rows are:
+Size classes are those of [[Spacing and Density]]; pane rules are in [[10 Layout Overflow and Scrolling]]. The full table of the navigation region by class is in [[Navigation Drawer]] (Window size class behavior); the rail's rows are:
 
 | Width class | Rail |
 |---|---|
@@ -160,12 +160,12 @@ Values agree with Sizing and density above; compact and dense values are Tessera
 ## Layout and overflow
 
 - The destination column scrolls vertically when the destinations do not fit the height (a small window height class), with a visible scrollbar thumb inside the rail width ([[ADR-0003 Scrollbar rule]]); the header and footer slots stay fixed. A focused destination scrolls into view with its ring visible (AC-LAY-14). At the compact height class (below 480 dp) the top space reduces to the dense value.
-- Collapsed labels are one line, centred under the icon, with an end ellipsis when wider than the rail minus 8 dp on each side; the full label is the accessible name and the tooltip text (a destination is the control). Expanded labels are one line with an end ellipsis; the badge never truncates.
-- Vertical centring: in the expanded pill the icon and label are centred in the pill height (space above and below differ by at most 1 px, AC-LAY-2).
+- Collapsed labels are one line, centered under the icon, with an end ellipsis when wider than the rail minus 8 dp on each side; the full label is the accessible name and the tooltip text (a destination is the control). Expanded labels are one line with an end ellipsis; the badge never truncates.
+- Vertical centring: in the expanded pill the icon and label are centered in the pill height (space above and below differ by at most 1 px, AC-LAY-2).
 - The rail is full height of its region; a rail never overlaps the content.
 - Space runs out: the rail never narrows below 64 dp (the dense width).
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on a destination chooses it (activation on release inside it); hover shows the state layer; a press on the active destination keeps it active and does nothing else.
 - Keyboard: header controls come first in the Tab order, then the destination list as one Tab stop, then footer controls. Focus enters the list on the selected destination (else the first enabled one). Up and Down Arrow move focus to the previous and next enabled destination (no wrap; disabled destinations are skipped); Home and End move to the first and last; Enter and Space choose the focused destination. Selection does not follow focus: moving focus never changes the screen. Tab leaves the list; Shift+Tab returns to the last focused destination.
@@ -173,7 +173,7 @@ Values agree with Sizing and density above; compact and dense values are Tessera
 - The screens rail follows the screen showing: the selected destination equals the current screen, and choosing a destination navigates to its screen ([[Routed View]]). Focus then moves into the new screen as the routed view specifies; the rail keeps its Tab stop on the selected destination.
 - Expand and collapse: the menu button in the header toggles the form where the project offers both; the button reports `expanded`.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A collapsed destination shows its label permanently, so it needs no tooltip; a plain tooltip with the full label appears only when the label is truncated, on the destination (the control) after 500 ms of hover and at once on keyboard focus, with a 150 ms grace ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). Header icon buttons carry their tooltips ([[Icon Button]]). The rail opens no overlay; a modal drawer opened from its menu button covers the rail ([[Navigation Drawer]]). The rail is page layout, never a layer, and draws no scrim.
 
@@ -187,13 +187,13 @@ A collapsed destination shows its label permanently, so it needs no tooltip; a p
 
 - Role: the rail is a landmark `navigation` named "Navigation" (or the app's label; a second navigation landmark on the page needs a different name, APG); each destination is a `link` named by its label with `current` set to `page` on the destination of the screen showing. The engine has no `navigation` role: `group` named "Navigation" stands in until it does ([[Accessibility Rules]] AR-2; candidate request in the summary).
 - Name: the visible label (AR-3). A badge is read after the label ("Inbox, 3 new"); a dot badge is read as "new" #needs-verification.
-- Keys: see Behaviour. Every destination is reachable by keyboard (AR-9).
-- Contrast: `on_surface_variant` on `surface`, `on_surface` on `surface`, `on_secondary_container` on `secondary_container` each at least 4.5:1 in light and dark; `on_error` on `error` at least 4.5:1; ring 3:1 ([[Colour Roles]]).
+- Keys: see Behavior. Every destination is reachable by keyboard (AR-9).
+- Contrast: `on_surface_variant` on `surface`, `on_surface` on `surface`, `on_secondary_container` on `secondary_container` each at least 4.5:1 in light and dark; `on_error` on `error` at least 4.5:1; ring 3:1 ([[Color Roles]]).
 - Announcement: choosing a destination announces the new page through the routed view; the active destination is announced as current.
 
 ## Dark and light
 
-All colours are roles ([[Theme Following the System]]). The container is `surface` in both; the active pill `secondary_container` and its icon `on_secondary_container` change with the scheme. A frosted variant (container at 72 percent, 20 dp backdrop blur) exists in tess-ui; it is a project effect, not a MD3 surface.
+All colors are roles ([[Theme Following the System]]). The container is `surface` in both; the active pill `secondary_container` and its icon `on_secondary_container` change with the scheme. A frosted variant (container at 72 percent, 20 dp backdrop blur) exists in tess-ui; it is a project effect, not a MD3 surface.
 
 ## Defaults
 
@@ -222,7 +222,7 @@ All colours are roles ([[Theme Following the System]]). The container is `surfac
 - [ ] AC-NRL-12 (review): a rail holds three to seven destinations; a build with fewer than three or more than seven is reported (lint).
 - [ ] AC-NRL-13 (scripted input): in a window of 400 dp height with 7 destinations the column scrolls with a visible thumb; the header and footer stay fixed; focusing the last destination by keyboard scrolls it fully into view with its 5 dp ring.
 - [ ] AC-NRL-14 (scripted input): with a screens rail, navigating to a screen by any route makes its destination the only one with `current` page within one frame; choosing a destination navigates once.
-- [ ] AC-NRL-15 (pixel check): the pill colour change completes 150 ms to 183 ms after the choice at 60 Hz; expand and collapse completes 250 ms to 283 ms; with reduced motion both complete on the next frame.
+- [ ] AC-NRL-15 (pixel check): the pill color change completes 150 ms to 183 ms after the choice at 60 Hz; expand and collapse completes 250 ms to 283 ms; with reduced motion both complete on the next frame.
 - [ ] AC-NRL-16 (contrast script): the pairs listed under Accessibility measure at least 4.5:1 in light and dark; the ring at least 3:1 against `surface` and `secondary_container`.
 - [ ] AC-NRL-17 (scripted input): a rail and a standard drawer are never both laid out at any width in 320 to 2000 dp.
 
@@ -230,7 +230,7 @@ All colours are roles ([[Theme Following the System]]). The container is `surfac
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/NavigationRail_View.tdl`, `NavigationRailItem_View.tdl`, `NavigationRailScreens_View.tdl`, `NavigationRailScreen_View.tdl` and the matching `_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` (`navigation_rail`), `tess-ui:docs/components/navigation-rail.md`, tests `tess-ui:tests/test_navigation_rail.py` | Partly meets. Meets AC-NRL-1 (80 px `surface` column; pill corners 16 and 28), AC-NRL-2 in part (`label_medium`, selected pill and colours, tested; label weight not prominent when active, not verified), AC-NRL-3 at default only (80, 44 top, 12 apart, pill 56 by 32, tested; no density levels: fails compact and dense), AC-NRL-4 at default only (220 wide, 20 side padding, 56 high pill; expanded width is fixed, no 220 to 360 range), AC-NRL-8 in part (header and footer slots; one Tab stop), AC-NRL-9 in part (destinations `link`, `current` page, tested; container `group` named Navigation, no `navigation` role in the engine), AC-NRL-13 not met (the column does not scroll; it aligns only), AC-NRL-14 (the screens rail follows `app.current_screen`, tested). Fails AC-NRL-5 and AC-NRL-6 (no size-class switching; the caller decides), AC-NRL-7 (arrow keys move focus and also choose: `On_Focus_Enter` writes `Selected`), AC-NRL-17 and AC-NRL-12 (no lint). Used by `tess-ui:examples/tutorial` and `tess-ui:examples/window_dock` through `NavigationRailScreens`; the plain `NavigationRail` is unused. The modal expanded rail, sections with headings and the growing pill are not built |
+| tess-ui | `tess-ui:src/tess_ui/views/NavigationRail_View.tdl`, `NavigationRailItem_View.tdl`, `NavigationRailScreens_View.tdl`, `NavigationRailScreen_View.tdl` and the matching `_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/navigation.py` (`navigation_rail`), `tess-ui:docs/components/navigation-rail.md`, tests `tess-ui:tests/test_navigation_rail.py` | Partly meets. Meets AC-NRL-1 (80 px `surface` column; pill corners 16 and 28), AC-NRL-2 in part (`label_medium`, selected pill and colors, tested; label weight not prominent when active, not verified), AC-NRL-3 at default only (80, 44 top, 12 apart, pill 56 by 32, tested; no density levels: fails compact and dense), AC-NRL-4 at default only (220 wide, 20 side padding, 56 high pill; expanded width is fixed, no 220 to 360 range), AC-NRL-8 in part (header and footer slots; one Tab stop), AC-NRL-9 in part (destinations `link`, `current` page, tested; container `group` named Navigation, no `navigation` role in the engine), AC-NRL-13 not met (the column does not scroll; it aligns only), AC-NRL-14 (the screens rail follows `app.current_screen`, tested). Fails AC-NRL-5 and AC-NRL-6 (no size-class switching; the caller decides), AC-NRL-7 (arrow keys move focus and also choose: `On_Focus_Enter` writes `Selected`), AC-NRL-17 and AC-NRL-12 (no lint). Used by `tess-ui:examples/tutorial` and `tess-ui:examples/window_dock` through `NavigationRailScreens`; the plain `NavigationRail` is unused. The modal expanded rail, sections with headings and the growing pill are not built |
 | tess-shell | none | Absent. The shell has no navigation rail; the nearest shell elements are a vertical Bar, the [[Dock]] and the Workspaces module, specified separately; `Text_Rotation` for a vertical Bar is not built |
 | tre | `tre:docs/reference/node.md`, `tre:docs/guide/accessibility.md` | Mechanism only: `link` role, `current` state, focus groups by arrow keys are the toolkit's; no `navigation` role; no size-class switching (tess-ui computes `width_class`) |
 
@@ -255,4 +255,4 @@ All colours are roles ([[Theme Following the System]]). The container is `surfac
 - WAI-ARIA APG navigation landmark (links, `aria-current`, unique labels): https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html
 - WCAG 2.2 SC 2.5.8 Target Size (Minimum): https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 - tess-ui documentation: `tess-ui:docs/components/navigation-rail.md`; window size classes `tess-ui:src/tess_ui/tokens.py`.
-- Not verified: the three to seven destination count on the MD3 specification page (script-rendered app) #needs-verification; the expanded label colours #needs-verification; the dot badge reading #needs-verification.
+- Not verified: the three to seven destination count on the MD3 specification page (script-rendered app) #needs-verification; the expanded label colors #needs-verification; the dot badge reading #needs-verification.

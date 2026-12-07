@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, dialog, file, picker, keyboard, containment]
-related: ["[[Dialog]]", "[[Scrim]]", "[[Text Field]]", "[[Button]]", "[[Icon Button]]", "[[Switch]]", "[[List]]", "[[List Item]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Form Row]]", "[[Deviations from MD3]]"]
+related: ["[[Dialog]]", "[[Scrim]]", "[[Text Field]]", "[[Button]]", "[[Icon Button]]", "[[Switch]]", "[[List]]", "[[List Item]]", "[[Menu]]", "[[Tooltip]]", "[[Scrollbar and Scroll Container]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[12 Overlays]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Form Row]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Dialog]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -22,7 +22,7 @@ Let a person point an application at a file or folder without a window of the op
 ## When to use and not
 
 - Use when: the app needs one or several existing files (`open`), a folder and a file name (`save`), or a folder (`folder`) on a desktop file system.
-- Do not use when: the choice is among a few known options ([[Choice Picker]], [[Menu]]); the value is an icon, font or colour ([[Icon Picker]], [[Font List]], [[Colour Picker]]); the user can type a short path and does not need browsing (a [[Text Field]] with a Browse [[Button]] opens this dialog, as the config app does for path keys).
+- Do not use when: the choice is among a few known options ([[Choice Picker]], [[Menu]]); the value is an icon, font or color ([[Icon Picker]], [[Font List]], [[Color Picker]]); the user can type a short path and does not need browsing (a [[Text Field]] with a Browse [[Button]] opens this dialog, as the config app does for path keys).
 - A confirmation of a destructive step inside the dialog ("Replace file?") uses a nested [[Dialog]], not a message line.
 
 ## Anatomy
@@ -67,7 +67,7 @@ Let a person point an application at a file or folder without a window of the op
 
 ## Tokens used
 
-Roles in [[Colour Roles]]; type roles `headline_small`, `label_large`, `body_large`, `body_medium` in [[Typography]]; corner 28 dp (dialog) and 12 dp (row) in [[Shape]]; elevation level 3 in [[Elevation]]; state layers in [[State Layers]]; ring in [[Focus Ring]]. Folder and file glyphs use [[Iconography]] at 24 dp, `on_surface_variant`.
+Roles in [[Color Roles]]; type roles `headline_small`, `label_large`, `body_large`, `body_medium` in [[Typography]]; corner 28 dp (dialog) and 12 dp (row) in [[Shape]]; elevation level 3 in [[Elevation]]; state layers in [[State Layers]]; ring in [[Focus Ring]]. Folder and file glyphs use [[Iconography]] at 24 dp, `on_surface_variant`.
 
 ## Sizing and density
 
@@ -123,7 +123,7 @@ The panel rows follow [[Dialog]] (28 dp corners, level 3, 24 dp padding); the ro
 
 ## Layout and overflow
 
-- Vertical centring: icon, name, size and time are centred on the row height; the text line box is centred within 1 px ([[10 Layout Overflow and Scrolling]]).
+- Vertical centring: icon, name, size and time are centered on the row height; the text line box is centered within 1 px ([[10 Layout Overflow and Scrolling]]).
 - Name: one line, end ellipsis, minimum width 0 so the size and time columns never move; the full name is available by a tooltip on the name text only when truncated ([[Tooltip]], ADR-0004).
 - Paths: every place that shows a path as plain text truncates in the middle with `…` (U+2026) so the first segment and the file or folder name stay visible, for example `~/Documents/…/2026/plan.tdl`. This covers the path field when not focused, a message that names a path, and the accessible description of an entry. A focused path field scrolls its caret into view and shows the whole text ([[10 Layout Overflow and Scrolling]], middle ellipsis for paths).
 - Crumbs: when the trail is wider than the toolbar, the leading crumbs collapse into one `…` button that opens a [[Menu]] of the hidden folders; the last crumb stays visible and a crumb never wraps.
@@ -142,7 +142,7 @@ Places is a column at the start edge of the panel, 160 dp wide at default (120 a
 - Tab completion: Tab in the path field completes the unique prefix of the next segment; a second Tab opens a list of candidates. Not built.
 - The path field mirrors the current folder after every navigation.
 
-## Behaviour
+## Behavior
 
 - Pointer: a click picks a row; Ctrl and Shift (multiple) flip and extend picks; a double click on a folder enters it, on a file accepts it. A click on a crumb goes to that folder. The wheel scrolls the list. Drag and drop of files into the list is not built.
 - Keyboard: the entry list has focus when the dialog opens. Tab order: list, then Back, Forward, Up, Home, Refresh, path field, crumbs, filter, hidden switch, name field (save), New folder, Cancel, accept. Focus is trapped in the dialog ([[Dialog]]).
@@ -165,7 +165,7 @@ Places is a column at the start edge of the panel, 160 dp wide at default (120 a
 - Save: when the name has no extension the extension of the filter in use is added; a name with `/` or `\` or the name of a folder is a problem shown in the message line; an existing file opens a nested "Replace file?" [[Dialog]] with Cancel and Replace.
 - The dialog never raises on a failed read: the message says why and the dialog stays where it was.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 - Tooltips belong to controls only (ADR-0004, ADR-0011): the five toolbar [[Icon Button]]s show their label (Back, Forward, Up, Home, Refresh) after 500 ms on hover and at once on keyboard focus; the filter button shows the current filter; a truncated name shows its full name. A row, the toolbar and the panel carry no tooltip.
 - The dialog is a modal overlay ([[12 Overlays]]) with a scrim; a press on the scrim and Escape cancel. Initial focus is the entry list. On close focus returns to the opener.
@@ -180,7 +180,7 @@ The panel enters and exits as [[Dialog]] does ([[Motion]]); row focus and picks 
 - Role `dialog`, modal, named by the headline. The entry list is role `listbox` (multiselectable when `Multiple`) with rows `option` named by the file name and `selected` when picked; code uses `list` and `listitem` (see Status). The crumbs are a `group` named "Folders in the path". Every icon button has an accessible name. The message line is role `alert`, live polite.
 - Selection announcements: moving the cursor announces the entry name, kind ("folder" or "file"), size and position ("3 of 120"); extending a pick announces "n selected" once per key press, not per row; entering a folder announces the folder name and the entry count.
 - Keys: the table above; every pointer action has a key equivalent.
-- Contrast: text pairs at least 4.5:1, icons and the cursor fill at least 3:1 ([[Colour Roles]]); `secondary_container` against `surface_container_high` is a fill, the row name uses `on_secondary_container`.
+- Contrast: text pairs at least 4.5:1, icons and the cursor fill at least 3:1 ([[Color Roles]]); `secondary_container` against `surface_container_high` is a fill, the row name uses `on_secondary_container`.
 - Target size: at least 24 by 24 dp at every density ([[ADR-0002 Desktop density levels and target sizes]]).
 
 ## Dark and light
@@ -195,7 +195,7 @@ Mode `open`, one file, `Width` 720 dp, `Rows` 8, hidden names off, filters `All 
 
 - [ ] AC-FDL-1 (geometry check): at default, compact and dense a list row is 40, 32 and 24 dp high and toolbar icon button containers are 40, 32 and 28 dp, at scale 1.0 and 2.0.
 - [ ] AC-FDL-2 (AT tree assertion): the panel has role `dialog` with the headline as name; the list is `listbox` or `list` with an accessible name; each row has a name equal to its file name and `selected` equals pick state.
-- [ ] AC-FDL-3 (scripted input): on open the entry list holds focus; Tab 20 times then Shift+Tab 20 times never leaves the dialog and follows the order in Behaviour.
+- [ ] AC-FDL-3 (scripted input): on open the entry list holds focus; Tab 20 times then Shift+Tab 20 times never leaves the dialog and follows the order in Behavior.
 - [ ] AC-FDL-4 (scripted input): in a folder of 20 entries Down, Up, Home, End, Page Down move the cursor to rows 1, 0, 0, 19 and min(19, Rows) and never past the ends; the cursor row is scrolled into view.
 - [ ] AC-FDL-5 (scripted input): Enter on a folder enters it and the path field text equals its absolute path; Backspace goes up; Alt+Left and Alt+Right retrace the history.
 - [ ] AC-FDL-6 (scripted input): typing "ba" within 1 s moves the cursor to the next name starting with "ba" (case-insensitive); after 1 s idle the buffer is empty.
@@ -218,7 +218,7 @@ Mode `open`, one file, `Width` 720 dp, `Rows` 8, hidden names off, filters `All 
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/FileDialog_View.tdl`, `tess-ui:src/tess_ui/views/FileDialog_Stylesheet.tdl`, `tess-ui:src/tess_ui/file_browser.py`, `tess-ui:src/tess_ui/file_controls.py`, `tess-ui:src/tess_ui/file_dialog.py`, `tess-ui:docs/components/file-dialogs.md` | partly meets. Passes AC-FDL-3, 4, 5, 6, 7, 8, 9, 15, 16 by documented behaviour (not run here). Fails AC-FDL-1 at compact and dense (row 40, header 32, no density input), AC-FDL-2 (role `list` and `listitem` rather than `listbox` and `option`), AC-FDL-11 and AC-FDL-12 (path field and crumb buttons do not truncate in the middle or collapse), AC-FDL-17 (no Ctrl+L), AC-FDL-18 (no places) |
+| tess-ui | `tess-ui:src/tess_ui/views/FileDialog_View.tdl`, `tess-ui:src/tess_ui/views/FileDialog_Stylesheet.tdl`, `tess-ui:src/tess_ui/file_browser.py`, `tess-ui:src/tess_ui/file_controls.py`, `tess-ui:src/tess_ui/file_dialog.py`, `tess-ui:docs/components/file-dialogs.md` | partly meets. Passes AC-FDL-3, 4, 5, 6, 7, 8, 9, 15, 16 by documented behavior (not run here). Fails AC-FDL-1 at compact and dense (row 40, header 32, no density input), AC-FDL-2 (role `list` and `listitem` rather than `listbox` and `option`), AC-FDL-11 and AC-FDL-12 (path field and crumb buttons do not truncate in the middle or collapse), AC-FDL-17 (no Ctrl+L), AC-FDL-18 (no places) |
 | tess-ui (dimensions) | `tess-ui:src/tess_ui/views/FileDialog_Stylesheet.tdl` | Differences in [[#Dimensions and defaults]]: list row 40 at all levels, spec 32 and 24 (AC-FDL-1); column header 32, spec 40, 32 and 24; crumb button container 36, spec 40, 32 and 28; row padding 8 at default, spec 12; icon-to-name gap 12 at default, spec 8. Not settable from the project layer (no hook): the panel margin, crumb container 36, column header 32, column minimums 80 and 140, row height `Item_Height` 40, row padding 8 and icon-to-name gap 12, which are inline in `FileDialog_View.tdl` |
 | tess-ui | Not built, recorded as status per the component doc | places sidebar and bookmarks, preview, drag and drop, renaming and deleting, sorting by a column, a column for file type, the Windows hidden flag, a folder tree, drives on their own |
 | tess-shell | `tess-ui:apps/shell_config` path keys (Browse button opens the shipped dialog) | partly meets: uses the toolkit dialog unchanged; the shell itself has no file dialog |

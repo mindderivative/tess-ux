@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, module, text-input, keyboard]
-related: ["[[Text Field]]", "[[Text Box]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Text Field]]", "[[Text Box]]", "[[Form Row]]", "[[Scrollbar and Scroll Container]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Keyboard Navigation]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -40,7 +40,7 @@ Edits notes, descriptions or messages of several lines.
 
 ## States
 
-States, colours and tokens are those of [[Text Field]] (rest, hover, focus, error, disabled, read-only). This module adds: Empty (placeholder shown), Full (`Max_Length` reached: further input is refused and the supporting text may show the count), Disabled (`Enabled` false: no focus, no key, opacity per [[State Layers#Disabled scheme|Disabled State]]).
+States, colors and tokens are those of [[Text Field]] (rest, hover, focus, error, disabled, read-only). This module adds: Empty (placeholder shown), Full (`Max_Length` reached: further input is refused and the supporting text may show the count), Disabled (`Enabled` false: no focus, no key, opacity per [[State Layers#Disabled scheme|Disabled State]]).
 
 ## Tokens used
 
@@ -68,7 +68,7 @@ The container is the outlined variant of [[Text Field]] #needs-verification-as-d
 | container | margin | - | N/A: the parent form row sets the outer space | N/A: same as the default column | N/A: as in Default | [[Form Row]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | container | gap | - | N/A: one text area; the placeholder overlays it | N/A: same as the default column | N/A: as in Default | [[Text Editor]] (Anatomy) | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | container | border width | - | 1 | 1 | 1 | [[Text Field]] outlined variant (outline 1 dp, 2 dp when focused) | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| container | border color | `outline` | `outline` | `outline` | `outline` | [[Text Field]] (focus `primary`, error `error`), [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| container | border color | `outline` | `outline` | `outline` | `outline` | [[Text Field]] (focus `primary`, error `error`), [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | container | corner radius | `shape.extra_small` | 4 | 4 | 4 | [[Shape]], [[Text Field]] outlined variant; design choice, proposed ADR: text editor uses the outlined variant | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | text | font | `body_large` | 16/24/400/0.5 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]], [[Text Field]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: yes (Font_Size, Font_Weight, Line_Height); tre: yes (font_size, font_weight, line_height) |
 | container | icon size | - | N/A: the editor has no icon | N/A: same as the default column | N/A: as in Default | [[Iconography]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
@@ -78,14 +78,14 @@ The container is the outlined variant of [[Text Field]] #needs-verification-as-d
 
 Wraps by word at the width (`Wrap: WORD`) or scrolls sideways (`NONE`); scrolls vertically when the text is taller than `Lines`; the caret stays in view. A scrollbar follows [[ADR-0003 Scrollbar rule]] ([[Scrollbar and Scroll Container]]). Vertical alignment: first line at the top padding.
 
-## Behaviour
+## Behavior
 
 - Pointer: click places the caret; drag selects; double click selects a word; wheel scrolls.
 - Keyboard: typing, arrows, Home, End, Shift selects, Ctrl+A, Ctrl+C, Ctrl+X, Ctrl+V; Enter inserts a newline (no submit event); Page Up and Page Down move by the viewport minus 10 percent. Tab must leave the field (AR-15); in the engine Tab inserts a tab character and there is no property that lets Tab through (tess-shell request T-048). Until then spec requires Escape then Tab to leave and the field's description says so.
 - Touch: tap places the caret; long press selects a word.
 - Events: `On_Changed` (`event.old`, `event.new`) and `On_Text_Commit` (`event.text`).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 No tooltip by default; a tooltip on the field (the control) is allowed for a hint that is not in the label or the placeholder ([[Tooltip]], ADR-0004). The field opens no overlay; an input-method popup is the platform's.
 
@@ -96,13 +96,13 @@ The caret blinks steady under reduced motion ([[14 Accessibility Basics#Reduced 
 ## Accessibility
 
 - Role: `TEXTBOX`, multi-line; name `Label` else `Placeholder` (the author must give one); `read_only` and `disabled` from the state.
-- Keys: as Behaviour; Tab must not trap focus (WCAG 2.2 SC 2.1.2).
+- Keys: as Behavior; Tab must not trap focus (WCAG 2.2 SC 2.1.2).
 - Announcements: the field does not announce typing; an error or a limit reached is announced politely once ([[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]).
 - Contrast: text 4.5:1, the outline or indicator 3:1 ([[Text Field]]).
 
 ## Dark and light
 
-Colours follow the scheme through [[Text Field]] tokens ([[Theme Following the System]]).
+Colors follow the scheme through [[Text Field]] tokens ([[Theme Following the System]]).
 
 ## Defaults
 

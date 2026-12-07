@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, module, bar, status]
-related: ["[[Bar]]", "[[Label]]", "[[Text]]", "[[Popup]]", "[[Theme Following the System]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Bar]]", "[[Label]]", "[[Text]]", "[[Popup]]", "[[Theme Following the System]]", "[[14 Accessibility Basics#Reduced motion|Reduced Motion]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -73,11 +73,11 @@ The Clock does not scale with density (see Sizing above); the three columns hold
 |---|---|---|---|---|---|---|---|
 | hover box | height | `target.min` | 24 | 24 | 24 | Sizing table of this note, [[Spacing and Density]] | tess-ui: yes (style height); tess-shell: yes (Height); tre: yes (height) |
 | hover box | min height | `target.min` | 24 | 24 | 24 | WCAG 2.2 SC 2.5.8, [[Spacing and Density]] | tess-ui: yes (style min_height); tess-shell: yes (Min_Height); tre: yes (min_height) |
-| hover box | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | Sizing table of this note (horizontal padding 0), [[Spacing and Density]]; the Face line box is centred vertically | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
+| hover box | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | Sizing table of this note (horizontal padding 0), [[Spacing and Density]]; the Face line box is centered vertically | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
 | hover box | margin | - | N/A: the Bar sets the gap between modules (`space.3`, 8 dp) | N/A: as in Default | N/A: as in Default | [[Bar]], [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | hover box | gap | - | N/A: the box holds one child, the Face | N/A: as in Default | N/A: as in Default | `tess-shell:src/tess_shell/shipped/Clock/Clock_Module.tdl` | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | hover box | border width | - | 0 | 0 | 0 | [[Bar]], the module draws no border | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| hover box | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| hover box | border color | - | N/A: the module draws no border | N/A: as in Default | N/A: as in Default | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | hover box | corner radius | - | N/A: the module draws no surface | N/A: as in Default | N/A: as in Default | [[Shape]], this note Tokens section: no shape | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | hover box | icon size | - | N/A: the Clock shows text only, no icon | N/A: as in Default | N/A: as in Default | [[Iconography]] | tess-ui: via widget icon size; tess-shell: yes (Width, Height of the SVG block); tre: yes (width, height of the svg node) |
 | hover box | elevation | `elevation.level0` | 0 | 0 | 0 | [[Elevation]], this note Tokens section: no elevation | tess-ui: yes (style elevation); tess-shell: yes (Elevation percentage); tre: yes (shadows) |
@@ -86,16 +86,16 @@ The Clock does not scale with density (see Sizing above); the three columns hold
 
 ## Layout and overflow
 
-The Face is one line and never wraps (`Wrap` is not set; the text is short). Vertical centring: the line box is centred in the Bar row ([[10 Layout Overflow and Scrolling]]). A format that produces a text wider than the Bar slot clips; the module does not ellipsise. The width follows the text: a 24-hour time at `label_large` is about 5 characters; the module does not reserve width for a changing digit (a proportional font may move neighbours by 1 dp; a tabular-figure font is a later request).
+The Face is one line and never wraps (`Wrap` is not set; the text is short). Vertical centring: the line box is centered in the Bar row ([[10 Layout Overflow and Scrolling]]). A format that produces a text wider than the Bar slot clips; the module does not ellipsize. The width follows the text: a 24-hour time at `label_large` is about 5 characters; the module does not reserve width for a changing digit (a proportional font may move neighbors by 1 dp; a tabular-figure font is a later request).
 
-## Behaviour
+## Behavior
 
 - Pointer: hover shows the date tooltip; click, secondary click and scroll do nothing in v1.
 - Keyboard: not focusable; the time and date are read through the accessible name and description (see Accessibility).
 - Touch: a long press shows the tooltip ([[Tooltip]]).
 - Tick: once a second when the format has seconds, else at the start of each minute; the module sends the new string only when it changes.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 One tooltip, on the hover box around the Face (the control), text = the date. ADR-0004 and ADR-0011 apply: 500 ms show delay, 150 ms hover grace, dismissed by pointer leave, Escape, scroll, press, trigger removal, window focus loss; the tooltip is opaque and one at a time ([[Tooltip]]).
 
@@ -117,7 +117,7 @@ No animation. The time changes in one frame. Reduced motion has no effect ([[14 
 
 ## Dark and light
 
-Colours resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal colour; the contrast acceptance criteria hold in all three. The style file sets the Face foreground to the literal `#ffffff`; on the Light mode surface `#F4F7FA` that is 1.06:1, which fails AC-MOD-CLK-6.
+Colors resolve from theme tokens: the shell theme `Default` has a dark base block, a `Light` mode and a `High_Contrast` mode (`tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl`); the mode follows the system ([[Theme Following the System]], [[ADR-0005 Theme follows the system]]). The module uses roles only, no literal color; the contrast acceptance criteria hold in all three. The style file sets the Face foreground to the literal `#ffffff`; on the Light mode surface `#F4F7FA` that is 1.06:1, which fails AC-MOD-CLK-6.
 
 ## Defaults
 
@@ -136,8 +136,8 @@ Colours resolve from theme tokens: the shell theme `Default` has a dark base blo
 - [ ] AC-MOD-CLK-3 (scripted input): pointer leaves the box and the tooltip: 0 layers within 150 ms plus one frame after leaving both (ADR-0011); Escape removes it within one frame.
 - [ ] AC-MOD-CLK-4 (static check): the Clock tree has exactly one node with a `Tooltip` and it has no tooltip-bearing descendant and no ancestor tooltip.
 - [ ] AC-MOD-CLK-5 (pixel check): the tooltip card equals the plain [[Tooltip]] card: container `inverse_surface`, text `inverse_on_surface`, corner 4 dp, padding 8 by 4 dp, `body_small`; the Clock's own `.tdl` contains no card literal.
-- [ ] AC-MOD-CLK-6 (contrast script): the Face foreground against the Bar surface is at least 4.5:1 in Light, Dark and High_Contrast; the style file holds no colour literal.
-- [ ] AC-MOD-CLK-7 (geometry check): the hover box is at least 24 dp high and as wide as the text; the Face line box is centred in it within 1 px.
+- [ ] AC-MOD-CLK-6 (contrast script): the Face foreground against the Bar surface is at least 4.5:1 in Light, Dark and High_Contrast; the style file holds no color literal.
+- [ ] AC-MOD-CLK-7 (geometry check): the hover box is at least 24 dp high and as wide as the text; the Face line box is centered in it within 1 px.
 - [ ] AC-MOD-CLK-8 (token test): with `hour_cycle` 24, `format` empty and the fake time 14:05:09, the Face text is the 24-hour form without seconds and the ticker next fires at the next minute boundary; with `%H:%M:%S` it fires every second.
 - [ ] AC-MOD-CLK-9 (scripted input): an invalid `timezone` leaves the local zone shown and logs exactly one warning.
 - [ ] AC-MOD-CLK-10 (scripted input): with reduced motion on, nothing changes: the Face is identical (no animation exists).

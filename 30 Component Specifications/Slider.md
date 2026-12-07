@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, input, slider]
-related: ["[[Spin Box]]", "[[Text Field]]", "[[Form Row]]", "[[Tooltip]]", "[[Switch]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
-depends_on: ["[[Colour Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Tooltip]]"]
+related: ["[[Spin Box]]", "[[Text Field]]", "[[Form Row]]", "[[Tooltip]]", "[[Switch]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]", "[[ADR-0013 Focus and pressed state layer 10 percent]]"]
+depends_on: ["[[Color Roles]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[Tooltip]]"]
 ---
 
 # Slider
@@ -28,7 +28,7 @@ Adjust a value in a known range where the position matters more than the exact n
 
 1. Track: the full length, 4 dp thick, split at the handle into the active part (`primary`, start to handle) and the inactive part (`surface_container_highest`, handle to end).
 2. Handle: a circle of 20 dp in `primary` (a 4 dp wide bar in the Expressive form).
-3. State layer: a circle of 40 dp centred on the handle ([[State Layers]]).
+3. State layer: a circle of 40 dp centered on the handle ([[State Layers]]).
 4. Tick marks (discrete slider): a 2 dp mark at each step.
 5. Stop indicator: a 4 dp dot at the end of the inactive track (Tesserae, see Deviations).
 6. Value label: a 28 dp high bubble above the handle with the value; the tooltip of the handle.
@@ -49,7 +49,7 @@ A range slider has two handles; the track between them is active and the parts o
 
 ## States
 
-State layer percentages come from [[State Layers]] (hover 8, focus 10, pressed 10, dragged 16 percent; [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colours from the Material Web slider tokens ([v0_192](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-slider.scss) for the baseline form):
+State layer percentages come from [[State Layers]] (hover 8, focus 10, pressed 10, dragged 16 percent; [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Colors from the Material Web slider tokens ([v0_192](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-slider.scss) for the baseline form):
 
 | State | Active track | Inactive track | Handle | State layer | Other |
 |---|---|---|---|---|---|
@@ -59,11 +59,11 @@ State layer percentages come from [[State Layers]] (hover 8, focus 10, pressed 1
 | Pressed and dragged | as rest | as rest | as rest | `primary` 10 percent (pressed), 16 percent (dragged) | the value label shows |
 | Disabled | `on_surface` at 38 percent | `on_surface` at 12 percent | `on_surface` at 38 percent | none | no label, no focus |
 
-The handle moves; the active track grows; the value label shows the number; a state is never carried by colour alone ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
+The handle moves; the active track grows; the value label shows the number; a state is never carried by color alone ([WCAG 1.4.1](https://www.w3.org/TR/WCAG22/#use-of-color)).
 
 ## Tokens used
 
-[[Colour Roles]] (roles above), [[Shape]] (track and handle `corner-full`), [[Elevation]] (the handle has no shadow in Tesserae), [[Typography]] (`label_medium` for the value label), [[Motion]] (colour `short3` 150 ms; the handle follows the pointer without animation while dragged), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
+[[Color Roles]] (roles above), [[Shape]] (track and handle `corner-full`), [[Elevation]] (the handle has no shadow in Tesserae), [[Typography]] (`label_medium` for the value label), [[Motion]] (color `short3` 150 ms; the handle follows the pointer without animation while dragged), [[Spacing and Density]], [[State Layers]], [[Focus Ring]].
 
 ## Sizing and density
 
@@ -77,7 +77,7 @@ Rule: the slider height (the hit band across the track) equals the control heigh
 | compact | 32 dp | 4 dp | 20 dp | 32 dp | 28 dp | 200 dp |
 | dense | 28 dp | 4 dp | 16 dp | 28 dp | 24 dp | 160 dp |
 
-The compact and dense rows are Tesserae design choices #needs-verification-as-design-choice. The minimum length is 96 dp; the handle centre travels from half a handle to length minus half a handle.
+The compact and dense rows are Tesserae design choices #needs-verification-as-design-choice. The minimum length is 96 dp; the handle center travels from half a handle to length minus half a handle.
 
 Expressive sizes (Material Web latest tokens `_md-comp-slider-xsmall` to `-xlarge`; default density only; the compact and dense levels use the standard form):
 
@@ -101,7 +101,7 @@ Baseline form (Material Web v0_192 slider tokens, [[ADR-0006 MD3 baseline with n
 | slider | height | `density.control_height` | 40 | 32 | 28 | [[Spacing and Density]] (the hit band across the track) | tess-ui: yes (style width, height or widget option width, height); tess-shell: yes (Height on the call); tre: yes (height) |
 | slider | min width | - | 96 | 96 | 96 | [[Slider]], Sizing and density (minimum length; default length 200, 200, 160) | tess-ui: yes (style width, height or widget option width, height); tess-shell: yes (Min_Width); tre: yes (min_width) |
 | slider | min height | `target.min` | 24 | 24 | 24 | [[Spacing and Density]], WCAG 2.5.8 | tess-ui: yes (style width, height or widget option width, height); tess-shell: yes (Min_Height); tre: yes (min_height) |
-| slider | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | design choice, [[ADR-0002 Desktop density levels and target sizes]] (the track and handle are centred in the band) | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
+| slider | padding | `space.0` | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | design choice, [[ADR-0002 Desktop density levels and target sizes]] (the track and handle are centered in the band) | tess-ui: yes (style padding); tess-shell: yes (Padding); tre: yes (padding) |
 | slider | margin | - | N/A: the parent container sets the outer space | N/A: the parent container sets the outer space | N/A: the parent container sets the outer space | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: yes (Margin); tre: yes (margin) |
 | slider | gap | `space.0` | 0 | 0 | 0 | [md-comp-slider v0_192](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-slider.scss) (no gap between handle and track in the baseline; the Expressive form has 6) | tess-ui: yes (style gap); tess-shell: yes (Spacing); tre: yes (gap) |
 | slider | border width | - | 0 | 0 | 0 | [[Spacing and Density]], the slider draws no border; the focus ring is separate | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
@@ -128,11 +128,11 @@ Baseline form (Material Web v0_192 slider tokens, [[ADR-0006 MD3 baseline with n
 
 - The track and handle never shrink below the minimum length; a slider in a flexible row takes the room it is given (minimum 96 dp, then the row scrolls or wraps per [[10 Layout Overflow and Scrolling]]).
 - Label placement: the name sits before the slider in a [[Form Row]] label column; a current-value readout may sit after the slider and must not rely on the value label.
-- The track is vertically centred in the hit band; the handle is centred on the track.
+- The track is vertically centered in the hit band; the handle is centered on the track.
 - The value label is clipped to the window only, never to the slider; it flips below the handle when there is no room above (within 4 dp of the window top).
 - A slider paints only inside its band, the state layer, the focus ring and its value label.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press on the track or handle sets the value to the pointer position (snapped to the step) and begins a drag; the handle follows while the pointer moves, with the pointer captured so a drag may leave the slider; release ends the drag. A press on the handle itself does not move it by the press offset. The mouse wheel over a slider scrolls the container and never changes the value.
 - Keyboard ([WAI-ARIA Authoring Practices slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider/), verified 2026-11-21): the slider takes focus on its handle (a range slider has two focus stops, lower then upper).
@@ -147,7 +147,7 @@ Baseline form (Material Web v0_192 slider tokens, [[ADR-0006 MD3 baseline with n
 - Events: an input event for every value change while a drag is going and for each key; a change event once when a drag ends with a value different from its start and after each key. Setting the value from code raises no event.
 - Assistive technology: increment, decrement and set-value actions change the value by the key step.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The only overlay of a slider is its value label, and it belongs to the handle ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]]); Material Components Android implements the value label as a tooltip ([Slider docs](https://github.com/material-components/material-components-android/blob/master/docs/components/Slider.md)).
 
@@ -159,7 +159,7 @@ The only overlay of a slider is its value label, and it belongs to the handle ([
 
 ## Motion
 
-Handle position follows the pointer in the same frame (no easing while dragged). Key steps move the handle in one frame. Colour changes fade `short3` 150 ms. The value label fades in and out `short2` 100 ms. Reduced motion: no fades; the state changes in one frame ([[14 Accessibility Basics]]).
+Handle position follows the pointer in the same frame (no easing while dragged). Key steps move the handle in one frame. Color changes fade `short3` 150 ms. The value label fades in and out `short2` 100 ms. Reduced motion: no fades; the state changes in one frame ([[14 Accessibility Basics]]).
 
 ## Accessibility
 
@@ -183,7 +183,7 @@ Continuous, horizontal, 0 to 1 in tess-ui and 0 to 100 in tess-shell, length 200
 
 - [ ] AC-SLD-1 (token test): track thickness, handle, state layer and label height equal the table at each level (4, 20, 40, 28 dp at default; 4, 20, 32, 28 at compact; 4, 16, 28, 24 at dense) and the Expressive sizes equal the size table. Pass: all values equal.
 - [ ] AC-SLD-2 (geometry check): the hit band across is 40, 32 and 28 dp at the three levels (at least 48 dp in the touch context) and at least 24 dp always; adjacent sliders' bands do not overlap. Pass: measured bounds at or above the limits.
-- [ ] AC-SLD-3 (geometry check): the handle centre is at half a handle from the start at the minimum and at length minus half a handle at the maximum; the active track ends at the handle centre; vertical: the minimum is at the bottom. Pass: positions equal within 0.5 dp.
+- [ ] AC-SLD-3 (geometry check): the handle center is at half a handle from the start at the minimum and at length minus half a handle at the maximum; the active track ends at the handle center; vertical: the minimum is at the bottom. Pass: positions equal within 0.5 dp.
 - [ ] AC-SLD-4 (scripted input): Right, Up, Left, Down change the value by one step; Page Up and Page Down by ten steps; Home and End set minimum and maximum; at an end the same key fires no event; Ctrl+Right changes nothing. Pass: value sequence and event counts equal.
 - [ ] AC-SLD-5 (scripted input): press on the track at 25, 50 and 100 percent sets the value there (snapped); drag with the pointer leaving the slider keeps following; release fires exactly one change event if the value differs from the start; the input event count equals the number of distinct values passed. Pass: values and counts equal.
 - [ ] AC-SLD-6 (scripted input): a discrete slider with step 5 from 0 to 20 snaps a drag to 0, 5, 10, 15 or 20 and shows 5 tick marks. Pass: values and mark count equal.
@@ -195,13 +195,13 @@ Continuous, horizontal, 0 to 1 in tess-ui and 0 to 100 in tess-shell, length 200
 - [ ] AC-SLD-12 (AT tree assertion): the node has role `slider`, a non-empty name, `value`, `value_min`, `value_max`, `value_step` equal to the state, `disabled` equal to the state; a slider with a value text exposes it; each range handle has its own node named "{label}, minimum" and "{label}, maximum". Pass: all equal.
 - [ ] AC-SLD-13 (scripted input): the assistive actions increment, decrement and set-value change the value by the key step or to the given value and fire the same events as keys. Pass: values and counts equal.
 - [ ] AC-SLD-14 (token test): state layer opacities 0.08, 0.10, 0.10 and 0.16 (dragged); disabled active track and handle 0.38, inactive track 0.12. Pass: values equal.
-- [ ] AC-SLD-15 (scripted input): with reduced motion on, a key step moves the handle and colour in the first frame. Pass: handle at the final position in that frame.
+- [ ] AC-SLD-15 (scripted input): with reduced motion on, a key step moves the handle and color in the first frame. Pass: handle at the final position in that frame.
 
 ## Status in code
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/controls.py` (`Slider`, `RangeSlider`), `tess-ui:docs/components/sliders.md` | partly meets: 4 dp track, 20 dp handle, 40 dp layer in a 48 dp target, `primary` and `surface_container_highest`, ticks, drag capture, press sets value, arrows (all four), Page by ten steps, Home, End, assistive increment, decrement, set-value, vertical, range with separate focus stops and names, dragged layer 16 percent, disabled 38 and 12 percent (AC-SLD-3 to AC-SLD-7, AC-SLD-12 to AC-SLD-14 meet by reading, unrun). Fails: no density (AC-SLD-1, AC-SLD-2 at compact and dense; fixed 48 dp target); the value label (`Value_Indicator`) is `inverse_surface` with `inverse_on_surface`, not `primary` and `on_primary`, shows on drag or key focus but not on handle hover (AC-SLD-9, AC-SLD-10); no stop indicator (AC-SLD-11 unmeasured); Expressive sizes written "from memory, not checked" in code (#250): the medium handle is 52 dp, the token value is 44 dp, and size `s` has a 16 dp inset icon where the tokens give none below `m` (AC-SLD-1); no right-to-left reversal (AC-SLD-4 in RTL); the mouse wheel behaviour is not read (AC-SLD-8 unmeasured); no value text property in the TDL view (AC-SLD-12); settable: track, handle, tick, state layer and value bubble sizes are class constants and literals in `controls.py`, with no style or token hook |
+| tess-ui | `tess-ui:src/tess_ui/controls.py` (`Slider`, `RangeSlider`), `tess-ui:docs/components/sliders.md` | partly meets: 4 dp track, 20 dp handle, 40 dp layer in a 48 dp target, `primary` and `surface_container_highest`, ticks, drag capture, press sets value, arrows (all four), Page by ten steps, Home, End, assistive increment, decrement, set-value, vertical, range with separate focus stops and names, dragged layer 16 percent, disabled 38 and 12 percent (AC-SLD-3 to AC-SLD-7, AC-SLD-12 to AC-SLD-14 meet by reading, unrun). Fails: no density (AC-SLD-1, AC-SLD-2 at compact and dense; fixed 48 dp target); the value label (`Value_Indicator`) is `inverse_surface` with `inverse_on_surface`, not `primary` and `on_primary`, shows on drag or key focus but not on handle hover (AC-SLD-9, AC-SLD-10); no stop indicator (AC-SLD-11 unmeasured); Expressive sizes written "from memory, not checked" in code (#250): the medium handle is 52 dp, the token value is 44 dp, and size `s` has a 16 dp inset icon where the tokens give none below `m` (AC-SLD-1); no right-to-left reversal (AC-SLD-4 in RTL); the mouse wheel behavior is not read (AC-SLD-8 unmeasured); no value text property in the TDL view (AC-SLD-12); settable: track, handle, tick, state layer and value bubble sizes are class constants and literals in `controls.py`, with no style or token hook |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Slider/Slider_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: role `SLIDER` with `value`, `value_min`, `value_max`, `value_step`, `Value_Text`, `Label`; Left and Down decrease, Right and Up increase, Page by ten steps, Home and End, Ctrl, Alt or Meta ignored, no event at an end, pointer capture, press jumps (AC-SLD-4, AC-SLD-5, AC-SLD-12 meet by reading). Fails: 160 by 20 dp, hit band 20 dp, below the density and 24 dp rules (AC-SLD-1, AC-SLD-2); handle 16 dp with a 2 dp `surface` ring, track 4 dp `outline`, no `surface_container_highest` (AC-SLD-1, AC-SLD-14); no state layer: handle border changes, disabled 0.5 literal (AC-SLD-14); no value label, no ticks, no range (AC-SLD-6, AC-SLD-7, AC-SLD-9); no focus-ring spec match; settable: track and handle sizes are literals in `Slider_Module.tdl` (a same-named module file overrides them); the state layer has no hook (absent) |
 | tre | `tre:docs/reference/node.md` (`role="slider"`, `value`, `value_min`, `value_max`, `value_step`, `value_text`) | not applicable: the engine has the role and the value properties and offers increment, decrement and set-value to assistive technology; no vertical orientation property for AT (candidate request: orientation) |
 
@@ -222,7 +222,7 @@ Continuous, horizontal, 0 to 1 in tess-ui and 0 to 100 in tess-shell, length 200
 - [Material Web slider tokens, v0_192](https://github.com/material-components/material-web/blob/main/tokens/versions/v0_192/_md-comp-slider.scss): active and inactive track height 4 px, handle 20 by 20 px, state layer 40 px, label container 28 px, `label-container-color` `primary`, `label-label-text-color` `on_primary`, `inactive-track-color` `surface_container_highest`, disabled opacities 0.38 and 0.12, tick mark size 2 px (verified 2026-11-21).
 - [Material Web slider tokens, latest](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-slider.scss) and the size sets `_md-comp-slider-xsmall.scss`, `-small`, `-medium`, `-large`, `-xlarge`: track heights 16, 24, 40, 56, 96 px; handle heights 44, 44, 44, 68, 108 px; handle width 4 px; handle padding 6 px; stop indicator 4 px; icon 24 px (medium and large) and 32 px (xlarge) (verified).
 - [Material Web slider docs](https://github.com/material-components/material-web/blob/main/docs/components/slider.md): continuous, discrete with ticks, range, value label shown when the handle is selected.
-- [Material Components Android Slider](https://github.com/material-components/material-components-android/blob/master/docs/components/Slider.md): value label is a tooltip, label behaviour, thumb to track gap 6 dp, stop indicator 4 dp.
+- [Material Components Android Slider](https://github.com/material-components/material-components-android/blob/master/docs/components/Slider.md): value label is a tooltip, label behavior, thumb to track gap 6 dp, stop indicator 4 dp.
 - [WAI-ARIA Authoring Practices slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/): arrows, Home, End, Page Up and Page Down keys, focus on the thumb (verified 2026-11-21).
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) SC 1.4.1, 1.4.11, 2.5.8.
 - The m3.material.io sliders page could not be fetched (script-rendered site).

@@ -6,8 +6,8 @@ owner: phil
 created: 2026-12-07
 updated: 2026-12-07
 tags: [component, navigation, stepper, wizard]
-related: ["[[Tabs]]", "[[Progress Indicator]]", "[[Pagination]]", "[[Button]]", "[[Icon Button]]", "[[Forms and Settings]]", "[[Validation]]", "[[Dialog]]", "[[Error States]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[Progress Indicator]]"]
+related: ["[[Tabs]]", "[[Progress Indicator]]", "[[Pagination]]", "[[Button]]", "[[Icon Button]]", "[[Forms and Settings]]", "[[Validation]]", "[[Dialog]]", "[[Error States]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[Progress Indicator]]"]
 ---
 
 # Stepper
@@ -35,7 +35,7 @@ Tells the user how long a flow is, which step is current, which are done, which 
 5. Connector: a line from one step to the next (horizontal: between the steps; vertical: below the marker).
 6. Compact form: text "Step 2 of 5", the current label and a 4 dp determinate bar; no step buttons.
 
-Not part of the stepper: Back, Next, Finish and Cancel. They are ordinary [[Button]]s of the host (see Behaviour). The panel of a step is the host's: below a horizontal stepper, beside a vertical one.
+Not part of the stepper: Back, Next, Finish and Cancel. They are ordinary [[Button]]s of the host (see Behavior). The panel of a step is the host's: below a horizontal stepper, beside a vertical one.
 
 Keys (tess-ui style, stable names): `Steps` (list), `Current` (INT, 1-based, default 1), `Orientation` (`HORIZONTAL` default, `VERTICAL`), `Linear` (BOOL, default true), `Compact` (BOOL, default false: forces the compact form; narrow places choose it too), `On_Select` (event, argument the 1-based index). Per step: `Label`, `Description`, `Icon`, `State` (`NOT_STARTED`, `CURRENT`, `COMPLETED`, `ERROR`, `DISABLED`, `SKIPPED`), `Error_Text`, `Optional` (BOOL). `State` of the current step is `CURRENT` and follows `Current`; the host sets the others #needs-verification-as-design-choice.
 
@@ -71,7 +71,7 @@ An `Optional` step shows "Optional" as its description. The error text states wh
 
 ## Tokens used
 
-[[Colour Roles]] as in States; `surface` behind. [[Typography]]: marker number `label_medium` (`label_small` at dense), label `label_large` (`title_dense` at dense), description `body_small` ([[ADR-0029 Desktop density and type scale]]). [[Shape]]: markers and step layer `shape.full`. [[Elevation]]: none. [[Motion]]: fills `short3`. [[Spacing and Density]]: `density.control_height`, `density.icon_label_gap`, `space.*`, `target.min`. [[Iconography]]: marker glyphs.
+[[Color Roles]] as in States; `surface` behind. [[Typography]]: marker number `label_medium` (`label_small` at dense), label `label_large` (`title_dense` at dense), description `body_small` ([[ADR-0029 Desktop density and type scale]]). [[Shape]]: markers and step layer `shape.full`. [[Elevation]]: none. [[Motion]]: fills `short3`. [[Spacing and Density]]: `density.control_height`, `density.icon_label_gap`, `space.*`, `target.min`. [[Iconography]]: marker glyphs.
 
 ## Sizing and density
 
@@ -109,7 +109,7 @@ Values agree with Sizing and density. Marker, connector and step sizes are Tesse
 | marker | min width | - | 28 | 24 | 20 | [[Spacing and Density]], design choice, proposed ADR: stepper dimensions by density (a circle) | tess-ui: yes (style key); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | marker | corner radius | `shape.full` | 14 | 12 | 10 | [[Shape]] (circle) | tess-ui: yes (style key); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | marker | border width | - | 1 | 1 | 1 | [[Spacing and Density]], design choice, proposed ADR: stepper dimensions by density (not started and skipped ring) | tess-ui: yes (style key); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| marker | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]], [[Stepper]] States | tess-ui: yes (style key); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| marker | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]], [[Stepper]] States | tess-ui: yes (style key); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | marker | icon size | - | 18 | 16 | 16 | [[Iconography]], design choice, proposed ADR: stepper dimensions by density | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
 | marker | font | `label_medium` | 12/16/500/0.5 | 12/16/500/0.5 | `label_small` 11/16/500/0.5 | [[Typography]], [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 | label | font | `label_large` | 14/20/500/0.1 | 14/20/500/0.1 | `title_dense` 13/18/500/0.1 | [[Typography]], [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
@@ -128,7 +128,7 @@ Values agree with Sizing and density. Marker, connector and step sizes are Tesse
 - Vertical: width is the container's; text wraps never, it ends with an ellipsis; the connector between two markers is at least 16, 16 and 12 dp long and grows when a description needs height.
 - Compact form: "Step 2 of 5" (`label_large`), the current label under it (`body_small`, `on_surface_variant`) and a 4 dp determinate bar of value 2 over 5 (track `surface_container_highest`, bar `primary`).
 
-## Behaviour
+## Behavior
 
 - Pointer: a click on a selectable step raises `On_Select` once with its index; press, move out, release raises nothing; a click on the current step raises nothing; an unavailable or disabled step ignores the pointer.
 - Keyboard ([[Keyboard Navigation]]): one Tab stop (roving group). Tab enters on the current step (the last selectable step before it if the current one is disabled); the next Tab leaves. Horizontal: Left and Right move to the previous and next selectable step, no wrap; vertical: Up and Down; the other pair does nothing. Home and End go to the first and last selectable step. Enter and Space select the focused step. Unavailable and disabled steps are skipped.
@@ -136,7 +136,7 @@ Values agree with Sizing and density. Marker, connector and step sizes are Tesse
 - Host contract: the stepper never changes `Current` itself; `On_Select` is a request and the host answers by writing `Current` and the `State` values. Back and Next are host [[Button]]s: Back is disabled on step 1; Next on the last step reads "Finish". Next validates the current step by [[Validation]] (rule 9: the button stays enabled): with errors the host sets that step `ERROR` with `Error_Text`, keeps `Current` and focuses the first invalid control; without errors it sets the step `COMPLETED` and `Current` plus 1. After a selection by the stepper the host moves focus into the new step's panel only when the activation came from the keyboard Enter or Space.
 - Selecting a step with unsaved input follows the host's rule ([[Forms and Settings]]); the stepper only reports.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A step whose label is fully visible needs no tooltip. A markers-only step, a truncated label or description and a truncated error text carry a plain tooltip on the step with the full text (500 ms on hover, at once on keyboard focus, [[ADR-0004 Tooltip rule]], [[Tooltip]]). The compact form carries none. No overlay.
 
@@ -149,7 +149,7 @@ Marker fill and glyph change with the layer fade `short3` 150 ms, `standard`; th
 - Roles: container `list` with a name; each step a `listitem` that holds one `button`; the button carries the name, `current`, `disabled` and `invalid`. Marker, connector and compact bar are hidden from the tree. The engine has `list`, `listitem`, `button` and the `current` state ([[Accessibility Tree]]); it has no `navigation` landmark and no step-specific `current` value type is documented: the spec asks for `current` equal to `step` (ARIA `aria-current="step"`) as a request #needs-verification.
 - Names: "Step 2 of 5: Network, current"; "Step 1 of 5: Account, completed"; "Step 3 of 5: Review, not started"; "Step 2 of 5: Network, error"; "Step 4 of 5: Extras, skipped"; "optional" is appended for an `Optional` step. The description (or error text) is the button's description. Compact form: one text "Step 2 of 5: Network".
 - Announcements: when `Current` changes the stepper makes one polite announcement with the new step's name ("Step 3 of 5: Review, current"); when a step becomes `ERROR` one polite announcement "Step 2 of 5: Network, error: {text}"; focus movement alone and repeating the same value announce nothing ([[14 Accessibility Basics]], WCAG 2.2 SC 4.1.3). The compact text is a polite live region.
-- Keys: as in Behaviour. Contrast: labels and glyphs on their fill and on `surface` at least 4.5 to 1; marker ring and filled marker against `surface` at least 3 to 1 (SC 1.4.3, 1.4.11); connectors are decorative.
+- Keys: as in Behavior. Contrast: labels and glyphs on their fill and on `surface` at least 4.5 to 1; marker ring and filled marker against `surface` at least 3 to 1 (SC 1.4.3, 1.4.11); connectors are decorative.
 - The focus ring is not clipped ([[Focus Ring]]); state is conveyed by glyph and text, not color alone (SC 1.4.1).
 
 ## Dark and light

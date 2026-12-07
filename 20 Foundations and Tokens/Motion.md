@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [foundation, motion, tokens]
-related: ["[[Colour Roles]]", "[[Scrim]]", "[[Elevation]]", "[[Theme Following the System]]", "[[14 Accessibility Basics]]", "[[Tooltip]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
+related: ["[[Color Roles]]", "[[Scrim]]", "[[Elevation]]", "[[Theme Following the System]]", "[[14 Accessibility Basics]]", "[[Tooltip]]", "[[Dialog]]", "[[Existing Tokens]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 depends_on: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]"]
 ---
 
@@ -58,7 +58,7 @@ Tesserae rule: `emphasized` is cubic-bezier(0.2, 0, 0, 1) in every project until
 
 ### Springs (named Expressive adoption only)
 
-Spring tokens are part of the Expressive motion system. [[ADR-0006 MD3 baseline with named Expressive adoptions]] keeps the baseline duration and easing system; a project that adopts springs does so by a named entry in [[Deviations from MD3]]. Spatial springs move things and may overshoot; effects springs animate colour or opacity and do not overshoot. Values: [Android Motion guide, Springs](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) and the latest token file.
+Spring tokens are part of the Expressive motion system. [[ADR-0006 MD3 baseline with named Expressive adoptions]] keeps the baseline duration and easing system; a project that adopts springs does so by a named entry in [[Deviations from MD3]]. Spatial springs move things and may overshoot; effects springs animate color or opacity and do not overshoot. Values: [Android Motion guide, Springs](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) and the latest token file.
 
 | Spring | Damping ratio | Stiffness |
 |---|---|---|
@@ -75,7 +75,7 @@ Conversion of these values to the bounce parameter of an engine spring (tre: def
 
 | Class of change | Duration token | Easing | Source |
 |---|---|---|---|
-| Colour and opacity of a state change (background, border) | `short3` 150 ms | `standard` | `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl` Background 150 ms |
+| Color and opacity of a state change (background, border) | `short3` 150 ms | `standard` | `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl` Background 150 ms |
 | Shape, elevation or size change of a control | `short4` 200 ms | `standard` | Button, Fab, Card sheets: Corner_Radius and Elevation 200 ms |
 | Dialog scrim fade in / out | 500 ms / 150 ms, linear | `linear` | [Material Web dialog animations](https://github.com/material-components/material-web/blob/main/dialog/internal/animations.ts) |
 | Dialog open (slide 50 dp) / close | 500 ms `emphasized` / 150 ms `emphasized_accelerate` | as listed | same file |
@@ -108,10 +108,10 @@ Conversion of these values to the bounce parameter of an engine spring (tre: def
 - [ ] AC-MOT-2: Token test. The theme returns the 7 easings of the Easing table, and every definition of the name `emphasized` in the project (theme, transition spec, binder) equals cubic-bezier(0.2, 0, 0, 1). Pass: one value per name across all definitions.
 - [ ] AC-MOT-3 (token test): Numeric test. Evaluate each easing at x = 0.25, 0.5, 0.75. Pass: results equal the y column within 0.005.
 - [ ] AC-MOT-4 (pixel check): Scripted frame capture. Trigger a `short4` transition (Button Corner_Radius) at 60 Hz and capture frames. Pass: the end state appears no earlier than 200 ms and no later than 200 ms plus 2 frames (233 ms) after the trigger.
-- [ ] AC-MOT-5 (scripted input): Scripted reduced motion. Set the platform stub to reduced motion and trigger a Button hover colour change, a popup open and a marquee. Pass: the Button and popup are in their end state on the next frame; the marquee offset is unchanged over 2 s.
+- [ ] AC-MOT-5 (scripted input): Scripted reduced motion. Set the platform stub to reduced motion and trigger a Button hover color change, a popup open and a marquee. Pass: the Button and popup are in their end state on the next frame; the marquee offset is unchanged over 2 s.
 - [ ] AC-MOT-6: Token test (static scan). No view stylesheet sets `Duration` to a literal that is not in the allow-list (values equal to a token, each listed with its token name), and no stylesheet sets an easing to a literal curve. Pass: zero hits outside the allow-list.
-- [ ] AC-MOT-7 (token test): Numeric test. An effects spring (colour, opacity) never exceeds its target. Pass: the sampled value stays at or below the target (colour channel distance monotonic) for every frame; a spatial spring may exceed it by at most 10 percent of the distance.
-- [ ] AC-MOT-8: Scripted input. Trigger a transition and send a second trigger after 50 ms. Pass: the second transition starts from the current value without a jump larger than 1 dp or 1 colour step.
+- [ ] AC-MOT-7 (token test): Numeric test. An effects spring (color, opacity) never exceeds its target. Pass: the sampled value stays at or below the target (color channel distance monotonic) for every frame; a spatial spring may exceed it by at most 10 percent of the distance.
+- [ ] AC-MOT-8: Scripted input. Trigger a transition and send a second trigger after 50 ms. Pass: the second transition starts from the current value without a jump larger than 1 dp or 1 color step.
 - [ ] AC-MOT-9: Review. No element conveys state by motion alone (Rules 5). Pass: reviewer finds none.
 
 ## Status in code
@@ -119,7 +119,7 @@ Conversion of these values to the bounce parameter of an engine spring (tre: def
 | Project | Path | Status per spec |
 |---|---|---|
 | tess-ui | `tess-ui:src/tess_ui/theme.py` (`DURATIONS`, `EASINGS`, `Theme.spring`); `tess-ui:src/tess_ui/spec/transition.py`; `tess-ui:src/tess_ui/motion.py`; `tess-ui:src/tess_ui/screen_transition.py` | Partly meets. AC-MOT-1 meets (16 durations equal the table). AC-MOT-2 fails: `emphasized` is (0.2, 0, 0, 1) in `theme.py` and (0.3, 0, 0, 1) in `spec/transition.py`. The other six easings equal the table. AC-MOT-5 meets in design: `motion.py` sets every animation duration to 0 and stops repeating animation, following the OS by default (not run here). AC-MOT-6 fails by name: stylesheets use the literals 150 and 200 ms, equal to `short3` and `short4`; Ripple timings are Material Web's own and not tokens. Springs exist (`Theme.spring(bounce)`) and are not mapped to the table. Screen transition 90 and 210 ms matches the fade-through values. |
-| tess-shell | `tess-shell:src/tess_shell/binder/motion.py`; `tess-shell:src/tess_shell/model/look.py`; `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Partly meets. 3 durations (100, 200, 400 ms) instead of 16 tokens; AC-MOT-1 does not apply in full form (values equal `short2`, `short4`, `medium4`). AC-MOT-2 fails: `EMPHASIZED` is (0.05, 0.7, 0.1, 1), the `emphasized_decelerate` curve; `STANDARD` equals the table. AC-MOT-5 meets in code: every `$motion.duration` is 0 under reduced motion and the Marquee does not scroll, from the portal preference or animations off; the theme's `Reduced_Motion { }` block is empty, so the behaviour is code, not theme. |
+| tess-shell | `tess-shell:src/tess_shell/binder/motion.py`; `tess-shell:src/tess_shell/model/look.py`; `tess-shell:src/tess_shell/shipped/Themes/Default_Theme.tdl` | Partly meets. 3 durations (100, 200, 400 ms) instead of 16 tokens; AC-MOT-1 does not apply in full form (values equal `short2`, `short4`, `medium4`). AC-MOT-2 fails: `EMPHASIZED` is (0.05, 0.7, 0.1, 1), the `emphasized_decelerate` curve; `STANDARD` equals the table. AC-MOT-5 meets in code: every `$motion.duration` is 0 under reduced motion and the Marquee does not scroll, from the portal preference or animations off; the theme's `Reduced_Motion { }` block is empty, so the behavior is code, not theme. |
 | tre | `tre:docs/guide/animation.md`; `tre:crates/engine-core/src/tree/scroll.rs` | Not applicable as tokens: default easing is linear, default duration 0 (snap), no named tokens; supports cubic Bezier, `spring` and a bounce parameter (default 0.2). Reduced motion is reported as a signal and is not enforced. Docs use the MD3 `standard` and `emphasized_decelerate` curves as examples. |
 
 ## Deviations from Material Design 3

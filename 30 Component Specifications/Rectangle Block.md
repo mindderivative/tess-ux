@@ -6,8 +6,8 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, block, shape, primitive]
-related: ["[[Box]]", "[[Circle]]", "[[Ring Block]]", "[[Path Block]]", "[[Shape]]", "[[Colour Roles]]", "[[Elevation]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
-depends_on: ["[[Shape]]", "[[Colour Roles]]"]
+related: ["[[Box]]", "[[Circle]]", "[[Ring Block]]", "[[Path Block]]", "[[Shape]]", "[[Color Roles]]", "[[Elevation]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+depends_on: ["[[Shape]]", "[[Color Roles]]"]
 aliases: ["Rectangle"]
 ---
 
@@ -22,7 +22,7 @@ Draw a plain shape whose size may be `AUTO` or `EXPAND`, which a path cannot tak
 
 ## When to use and not
 
-- Use when: a divider (1 dp), a coloured bar, a track or a swatch is needed.
+- Use when: a divider (1 dp), a colored bar, a track or a swatch is needed.
 - Do not use when: children are needed (use [[Box]]); a circle or ring is needed ([[Circle]], [[Ring Block]]); a non-rectangular outline is needed ([[Path Block]]).
 
 ## Anatomy
@@ -38,7 +38,7 @@ Draw a plain shape whose size may be `AUTO` or `EXPAND`, which a path cannot tak
 |---|---|---|
 | Divider | separate regions | height or width 1 dp, fill `outline_variant` |
 | Track | progress or slider track | fill `surface_container_highest`, radius `full` |
-| Swatch | colour preview | fill any role, border `outline` 1 dp |
+| Swatch | color preview | fill any role, border `outline` 1 dp |
 
 ## States
 
@@ -46,7 +46,7 @@ Not applicable: a Rectangle has no states. A Rectangle used as an indicator chan
 
 ## Tokens used
 
-Fill and border: [[Colour Roles]]; radius: [[Shape]] (0, 4, 8, 12, 16, 28 dp, `full`); shadows: [[Elevation]]. A literal colour is not allowed in a block.
+Fill and border: [[Color Roles]]; radius: [[Shape]] (0, 4, 8, 12, 16, 28 dp, `full`); shadows: [[Elevation]]. A literal color is not allowed in a block.
 
 ## Sizing and density
 
@@ -64,7 +64,7 @@ Not applicable: no intrinsic size; set `Width` and `Height`. A divider is 1 dp t
 | rectangle | border width | - | 0 | 0 | 0 | tess-shell:src/tess_shell/binder/tables.py | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
 | rectangle | border color | - | N/A: no border by default; `Border_Color` takes a role | N/A: same as default | N/A: same as default | tess-shell:src/tess_shell/binder/tables.py | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | swatch | border width | - | 1 | 1 | 1 | [[Rectangle Block]] | tess-ui: yes (style border_width); tess-shell: yes (Border_Width); tre: yes (border_width) |
-| swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Colour Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
+| swatch | border color | `outline` | `outline` | `outline` | `outline` | [[Color Roles]] | tess-ui: yes (style border_color); tess-shell: yes (Border_Color); tre: yes (border_color) |
 | rectangle | corner radius | `shape.none` | 0 | 0 | 0 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | track | corner radius | `shape.full` | 9999 | 9999 | 9999 | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: yes (Corner_Radius); tre: yes (corner_radius) |
 | rectangle | font | - | N/A: the block draws no text | N/A: same as default | N/A: same as default | [[Typography]] | tess-ui: n/a: a Rect draws no text; tess-shell: n/a: the block draws no text and has no font key; tre: n/a: the box draws no text |
@@ -79,11 +79,11 @@ The divider is 1 dp at every density; its fill is `outline_variant` and a track 
 - A Rectangle in a flex container shrinks per `Flex_Shrink`; a divider sets `Flex_Shrink` 0 and a fixed thickness.
 - Hit testing: the block is a rounded box, so it is hit over its whole rounded rectangle also when its fill is transparent. The `Hit_Shape` key of [[Path Block]] is not offered; a Rectangle that must let clicks through sets `hit_testable` false through its element.
 
-## Behaviour
+## Behavior
 
 Pointer events and `On_Click` only if a handler is set; not focusable.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Not applicable: decorative.
 
@@ -93,7 +93,7 @@ Not applicable: decorative.
 
 ## Accessibility
 
-Role none; hidden from assistive technology unless `Label` is set; a Rectangle that carries meaning alone (a colour swatch) has a `Label` naming the colour in words and never relies on colour alone (WCAG 2.2 SC 1.4.1). A divider is `A11y_Hidden`, or `Role: SEPARATOR` where the divider separates focusable groups.
+Role none; hidden from assistive technology unless `Label` is set; a Rectangle that carries meaning alone (a color swatch) has a `Label` naming the color in words and never relies on color alone (WCAG 2.2 SC 1.4.1). A divider is `A11y_Hidden`, or `Role: SEPARATOR` where the divider separates focusable groups.
 
 ## Dark and light
 
@@ -105,11 +105,11 @@ Transparent fill, no border, radius 0, no shadow, role none, hidden from AT.
 
 ## Acceptance criteria
 
-- [ ] AC-BLK-RCT-1 (pixel check): a Rectangle of 100 by 40 dp with `Fill: primary` and radius 12 paints the role colour inside and nothing outside; the corner pixels at (0, 0) are background.
+- [ ] AC-BLK-RCT-1 (pixel check): a Rectangle of 100 by 40 dp with `Fill: primary` and radius 12 paints the role color inside and nothing outside; the corner pixels at (0, 0) are background.
 - [ ] AC-BLK-RCT-2 (geometry check): `Border_Width` 2 draws inside the box: the laid-out size is unchanged and the border pixels lie within the box.
 - [ ] AC-BLK-RCT-3 (geometry check): a divider with height 1 is exactly 1 dp (2 px at scale 2.0) at each density level.
 - [ ] AC-BLK-RCT-4 (token test): `Fill`, `Border_Color` and every radius in shipped styles resolve to role or [[Shape]] names; zero literals.
-- [ ] AC-BLK-RCT-5 (AT tree assertion): a Rectangle without `Label` is absent from the tree; with `Label: "Accent colour blue"` it is exposed with role `img` or `none` and that name.
+- [ ] AC-BLK-RCT-5 (AT tree assertion): a Rectangle without `Label` is absent from the tree; with `Label: "Accent color blue"` it is exposed with role `img` or `none` and that name.
 - [ ] AC-BLK-RCT-6 (scripted input): a click in the clipped-away corner of a 12 dp radius reaches the node behind; a click inside the rounded area is delivered to the Rectangle.
 
 ## Status in code

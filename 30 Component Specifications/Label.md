@@ -6,7 +6,7 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-28
 tags: [component, module, text]
-related: ["[[Text]]", "[[Text Box]]", "[[Marquee Text]]", "[[Text Field]]", "[[Form Row]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Owner Feedback 2026-11-20]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
+related: ["[[Text]]", "[[Text Box]]", "[[Marquee Text]]", "[[Text Field]]", "[[Form Row]]", "[[03 Typography and Text Rules#Truncation across components|Text Truncation]]", "[[State Layers#Disabled scheme|Disabled State]]", "[[Owner Feedback 2026-11-20]]", "[[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Motion]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]"]
 depends_on: ["[[ADR-0004 Tooltip rule]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0001 MD3 role names are the specification vocabulary]]", "[[ADR-0011 Tooltip hover grace for all tooltips]]"]
 ---
 
@@ -34,7 +34,7 @@ Names something or shows one short value in one line: a caption beside a control
 | Variant | Use | Differences |
 |---|---|---|
 | Default | Body text | `body_medium` (shell body 14/20) |
-| Muted | Secondary text | colour `on_surface_variant` (shell `on_surface_muted`), set by the caller's style |
+| Muted | Secondary text | color `on_surface_variant` (shell `on_surface_muted`), set by the caller's style |
 | Other roles | Titles, captions | the type role is set by the caller's style |
 
 ## States
@@ -49,7 +49,7 @@ Names something or shows one short value in one line: a caption beside a control
 
 ## Tokens used
 
-Colour role `on_surface` (default stylesheet `Text` rule); type: the shell `body` role (14/400/20) maps to `body_medium` ([[Typography]]); no shape or elevation.
+Color role `on_surface` (default stylesheet `Text` rule); type: the shell `body` role (14/400/20) maps to `body_medium` ([[Typography]]); no shape or elevation.
 
 ## Sizing and density
 
@@ -79,14 +79,14 @@ Colour role `on_surface` (default stylesheet `Text` rule); type: the shell `body
 
 One line, never wraps. Overflow: spec `ELLIPSIS` (the Label silently clipping is the F5 defect in [[Owner Feedback 2026-11-20]]); code default is `CLIP`, so the author must set `Overflow: ELLIPSIS` in a stylesheet. Give the Label a `Width` to make it narrower than its text. Vertical centring by the parent row ([[10 Layout Overflow and Scrolling]]). In a flex row the Label has `Min_Width 0` so it can shrink.
 
-## Behaviour
+## Behavior
 
 - Pointer: none; the Label takes no pointer events unless the caller sets handlers.
 - Keyboard: not focusable.
 - Touch: none.
 - A slot updates the text in place with no rebuild.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 A Label carries a tooltip only when it names something the user needs help with, or when it is cut (the full text); the trigger is the Label itself, never the row ([[Form Row]], ADR-0004, F8). A Label inside a control that has its own tooltip carries none. 500 ms, 150 ms grace ([[Tooltip]]).
 
@@ -118,7 +118,7 @@ Text takes `on_surface` through the Default stylesheet and follows the theme mod
 - [ ] AC-MOD-LBL-1 (AT tree assertion): a Label with text `Volume` exposes name `Volume`; a slot change to `Mute` changes the name within one loop turn without creating a node.
 - [ ] AC-MOD-LBL-2 (pixel check): a Label with a text wider than its `Width` ends with `…` inside the box and paints nothing past the box edge.
 - [ ] AC-MOD-LBL-3 (static check): no project stylesheet sets a Label `Overflow` to `CLIP` for a text that can exceed its box.
-- [ ] AC-MOD-LBL-4 (geometry check): the Label's line box is 20 dp high with `body_medium` (18 dp with `body_dense` at dense) and is centred in a 40, 32 or 28 dp row within 1 px.
+- [ ] AC-MOD-LBL-4 (geometry check): the Label's line box is 20 dp high with `body_medium` (18 dp with `body_dense` at dense) and is centered in a 40, 32 or 28 dp row within 1 px.
 - [ ] AC-MOD-LBL-5 (contrast script): Label text against the surface at least 4.5:1 in Light, Dark and High_Contrast.
 - [ ] AC-MOD-LBL-6 (scripted input): a Label inside a row is never focusable and receives no key.
 - [ ] AC-MOD-LBL-7 (scripted input): a Label with a tooltip shows exactly 1 layer after 500 ms and none from its row.

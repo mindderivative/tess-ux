@@ -6,14 +6,14 @@ owner: phil
 created: 2026-11-21
 updated: 2026-11-21
 tags: [component, containment, carousel, scrolling]
-related: ["[[Card]]", "[[List]]", "[[ScrollBox|Scroll View]]", "[[Scrollbar and Scroll Container#Behaviour|Scroll Behaviour]]", "[[Scrollbar and Scroll Container]]", "[[Icon Button]]", "[[Tooltip]]", "[[Colour Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0012 Scrollbar thumb opacity and hit area exception]]"]
+related: ["[[Card]]", "[[List]]", "[[ScrollBox|Scroll View]]", "[[Scrollbar and Scroll Container#Behavior|Scroll Behavior]]", "[[Scrollbar and Scroll Container]]", "[[Icon Button]]", "[[Tooltip]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Spacing and Density]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[Deviations from MD3]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0012 Scrollbar thumb opacity and hit area exception]]"]
 depends_on: ["[[Scrollbar and Scroll Container]]", "[[Shape]]", "[[Motion]]", "[[ADR-0003 Scrollbar rule]]"]
 ---
 
 # Carousel
 
 > [!info] Summary
-> A carousel is a horizontally scrolling strip of rounded visual items that settles with an item lined up; item sizes follow one of four layouts (uncontained, multi-browse, hero, centre hero). Material Design 3 counterpart: [Carousel](https://m3.material.io/components/carousel/overview). Source of truth in code: see Status in code. No app or example uses it today.
+> A carousel is a horizontally scrolling strip of rounded visual items that settles with an item lined up; item sizes follow one of four layouts (uncontained, multi-browse, hero, center hero). Material Design 3 counterpart: [Carousel](https://m3.material.io/components/carousel/overview). Source of truth in code: see Status in code. No app or example uses it today.
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Let a user browse a collection of visual items (photos, albums, previews) in one
 
 - Use when: the items are mainly pictures with a short caption and the collection is browsed, not scanned.
 - Do not use when: items are text rows to scan, sort or select by keyboard type-ahead ([[List]]); items carry actions and detail ([[Card]] in a wrapping grid); the collection must be fully visible at once (a grid); content is a few steps of a flow (a page or tabs).
-- A carousel never advances by itself by default. Auto-advance is an opt-in that follows WCAG 2.2 SC 2.2.2 and [[Motion]] rule 4 (see Behaviour).
+- A carousel never advances by itself by default. Auto-advance is an opt-in that follows WCAG 2.2 SC 2.2.2 and [[Motion]] rule 4 (see Behavior).
 
 ## Anatomy
 
@@ -44,14 +44,14 @@ MD3 names the sizes large, medium and small item ([Android guide](https://github
 | Uncontained | every item the set item width; the last item is cut by the container edge | start | items with a fixed aspect ratio |
 | Multi-browse | large item, then a medium item, then small items | start | many small thumbnails with one featured |
 | Hero | one large item and a small item that peeks | start | media with one subject at a time |
-| Centre hero | one large item in the middle, small items on both sides | centre | a focused choice with neighbours |
+| Center hero | one large item in the middle, small items on both sides | center | a focused choice with neighbors |
 | Full-screen | one edge-to-edge item | not specified | not built; see Deviations |
 
 The first four are MD3 layouts (Android guide above, Layouts of carousel). In the Android implementation a large item is at most twice as wide as the carousel is tall. Desktop sizes are in Sizing and density.
 
 ## States
 
-State layer colour `on_surface` on the item; percentages hover 8, focus 10, pressed 10 ([[State Layers]], [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Material Web carousel-item tokens: elevation level 0 at rest, 1 on hover, 0 on focus and pressed ([md-comp-carousel-item](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-carousel-item.scss)).
+State layer color `on_surface` on the item; percentages hover 8, focus 10, pressed 10 ([[State Layers]], [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]]). Material Web carousel-item tokens: elevation level 0 at rest, 1 on hover, 0 on focus and pressed ([md-comp-carousel-item](https://github.com/material-components/material-web/blob/main/tokens/versions/latest/sass/_md-comp-carousel-item.scss)).
 
 | State | Visual change | Token values |
 |---|---|---|
@@ -63,7 +63,7 @@ State layer colour `on_surface` on the item; percentages hover 8, focus 10, pres
 | Dragging (the strip) | the strip follows the pointer; no state layer | not applicable |
 | Disabled item | image and caption at 38 percent opacity, no state layer, no focus | [[State Layers]] |
 | Empty | a carousel with no items shows nothing and is not focusable | not applicable |
-| Loading | items without an image show the `surface_container_highest` fill | [[Colour Roles]] |
+| Loading | items without an image show the `surface_container_highest` fill | [[Color Roles]] |
 
 ## Tokens used
 
@@ -71,12 +71,12 @@ State layer colour `on_surface` on the item; percentages hover 8, focus 10, pres
 |---|---|
 | Item container | `surface` (Material Web `container-color`), shape `extra_large` (28 dp, `corner-extra-large`) |
 | Item fill when no image | `surface_container_highest` |
-| Caption band | `scrim` at 0.60 opacity ([[ADR-0016 Carousel caption colour]]) |
-| Title, supporting text | `title_medium`, `body_small`; colour `on_scrim` (supporting text at 80 percent of `on_scrim`) over the band |
+| Caption band | `scrim` at 0.60 opacity ([[ADR-0016 Carousel caption color]]) |
+| Title, supporting text | `title_medium`, `body_small`; color `on_scrim` (supporting text at 80 percent of `on_scrim`) over the band |
 | Outline (optional) | 1 dp `outline` (`with-outline-outline-width` 1 px) |
 | Focus ring | `secondary` ([[Focus Ring]]) |
 
-See [[Colour Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. The caption text colour is the role `on_scrim` ([[ADR-0016 Carousel caption colour]]); there is no colour literal. The contrast figures below assume `on_scrim` resolves to white (the scheme value is defined in [[Colour Roles]]).
+See [[Color Roles]], [[Typography]], [[Shape]], [[Elevation]], [[Motion]], [[Spacing and Density]]. The caption text color is the role `on_scrim` ([[ADR-0016 Carousel caption color]]); there is no color literal. The contrast figures below assume `on_scrim` resolves to white (the scheme value is defined in [[Color Roles]]).
 
 ## Sizing and density
 
@@ -92,7 +92,7 @@ Item height is set by the caller (default 200 dp at default density, 160 and 128
 | Carousel height (default) | 200 | 160 | 128 | 200 (tess-ui) |
 | Peek in hero layouts | 56 + gap | 48 + gap | 40 + gap | tess-ui |
 
-Layouts for a carousel of width W (tess-ui formulas, adopted as the spec at default density): uncontained item width = set item width (default 200 dp); multi-browse: large 0.55 W, medium 0.28 W, then small items; hero: item width W − small width − gap; centre hero: item width W − 2 × small width − 2 × gap, with padding of small width plus gap at both ends. A large item is never wider than twice the carousel height.
+Layouts for a carousel of width W (tess-ui formulas, adopted as the spec at default density): uncontained item width = set item width (default 200 dp); multi-browse: large 0.55 W, medium 0.28 W, then small items; hero: item width W − small width − gap; center hero: item width W − 2 × small width − 2 × gap, with padding of small width plus gap at both ends. A large item is never wider than twice the carousel height.
 
 - Hit area: the whole item, at least 24 by 24 dp at every level (a small item is 40 dp wide at the narrowest, 56 dp wide at default).
 - Minimum carousel width: 120 dp; narrower, the parent uses a single [[Card]] or a vertical list ([[10 Layout Overflow and Scrolling]]).
@@ -109,7 +109,7 @@ Values follow [[Carousel#Sizing and density]] and [[ADR-0002 Desktop density lev
 | small item | min width | - | 56 | 48 | 40 | design choice, proposed ADR (carousel dimensions by density); [[Carousel#Sizing and density]], tess-ui `Carousel_Stylesheet.tdl` | tess-ui: yes (style min_width); tess-shell: n/a: element absent in tess-shell; tre: yes (min_width) |
 | caption band | height | - | 64 | 56 | 48 | design choice, proposed ADR (carousel dimensions by density); [[Carousel#Sizing and density]], tess-ui `Carousel_Stylesheet.tdl` | tess-ui: yes (style height); tess-shell: n/a: element absent in tess-shell; tre: yes (height) |
 | container (strip) | padding | - | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | [[Carousel#Sizing and density]] (uncontained, multi-browse and hero layouts) | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
-| container (centre hero) | padding | - | 0 64 0 64 | 0 56 0 56 | 0 44 0 44 | [[Carousel#Sizing and density]] (small item width plus gap at both ends) | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
+| container (center hero) | padding | - | 0 64 0 64 | 0 56 0 56 | 0 44 0 44 | [[Carousel#Sizing and density]] (small item width plus gap at both ends) | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
 | caption band | padding | `space.5`, `space.4`, `space.3` | 0 16 0 16 | 0 12 0 12 | 0 8 0 8 | design choice, proposed ADR (carousel dimensions by density); [[Carousel#Sizing and density]], tess-ui `Carousel_Stylesheet.tdl` | tess-ui: yes (style padding); tess-shell: n/a: element absent in tess-shell; tre: yes (padding) |
 | container (strip) | margin | - | N/A: the parent sets the outer space around the strip | N/A: same as default | N/A: same as default | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | items | gap | `space.3`, `space.3`, `space.2` | 8 | 8 | 4 | design choice, proposed ADR (carousel dimensions by density); [[Carousel#Sizing and density]], tess-ui `Carousel_Stylesheet.tdl` | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
@@ -128,34 +128,34 @@ Values follow [[Carousel#Sizing and density]] and [[ADR-0002 Desktop density lev
 ## Layout and overflow
 
 - A carousel is a scroll container on the horizontal axis: it shows a scrollbar thumb whenever the items overflow ([[ADR-0003 Scrollbar rule]], thumb opacity per [[ADR-0012 Scrollbar thumb opacity and hit area exception]]); no auto-hide. Vertical overflow does not occur: the height is set.
-- Items are clipped to the 28 dp corner; the image uses cover fit and centre crop. The caption sits at the bottom edge of the item and is clipped with it.
-- Title and supporting text are one line each with an end ellipsis ([[10 Layout Overflow and Scrolling]]); the full text is the accessible name and the tooltip text. Single-line text is vertically centred in the band (space above and below differ by at most 1 px).
-- The scroll range reaches both ends: the first item can align at the start and the last item at the end (or the centre in the centre-hero layout) (AC-LAY-8).
+- Items are clipped to the 28 dp corner; the image uses cover fit and center crop. The caption sits at the bottom edge of the item and is clipped with it.
+- Title and supporting text are one line each with an end ellipsis ([[10 Layout Overflow and Scrolling]]); the full text is the accessible name and the tooltip text. Single-line text is vertically centered in the band (space above and below differ by at most 1 px).
+- The scroll range reaches both ends: the first item can align at the start and the last item at the end (or the center in the center-hero layout) (AC-LAY-8).
 - Space runs out: items keep their widths and the strip scrolls; the strip never squeezes items below the small item width.
 
-## Behaviour
+## Behavior
 
-- Pointer: wheel scrolls the strip horizontally (a vertical wheel turn scrolls sideways when the strip cannot scroll vertically; Shift plus wheel always); dragging the strip scrolls it with momentum; dragging the thumb scrolls it. On release the strip settles with an item at the start (centre in centre hero) (snap, [[Scrollbar and Scroll Container#Behaviour|Scroll Behaviour]]). A press on an item chooses it.
+- Pointer: wheel scrolls the strip horizontally (a vertical wheel turn scrolls sideways when the strip cannot scroll vertically; Shift plus wheel always); dragging the strip scrolls it with momentum; dragging the thumb scrolls it. On release the strip settles with an item at the start (center in center hero) (snap, [[Scrollbar and Scroll Container#Behavior|Scroll Behavior]]). A press on an item chooses it.
 - Keyboard: the carousel is one group; Left and Right Arrow move focus to the previous and next item and scroll it fully into view (AC-LAY-14); Home and End move to the first and last item; Enter and Space choose the focused item; Tab leaves the carousel to the next control (the focus group is one Tab stop; Shift+Tab enters on the last focused item). A carousel never traps focus.
 - Touch: swipe scrolls with momentum and settles on snap; a tap chooses; hit areas are 48 by 48 dp at least in a touch context.
 - Auto-advance (opt-in): off by default. When on, it pauses while the pointer is over the carousel or focus is inside it, offers a visible pause and play control ([[Icon Button]]), and does not start under reduced motion (WCAG 2.2 SC 2.2.2 Pause, Stop, Hide; [[Motion]] rule 4; APG carousel pattern).
 - The caller owns what choosing does (open, select, play); the carousel reports the chosen value.
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 The tooltip belongs to the item, which is the control: when a title or supporting text is truncated, hovering the item for 500 ms or focusing it by keyboard shows a plain tooltip with the full text, kept open over the pointer move onto it for 150 ms ([[ADR-0004 Tooltip rule]], [[ADR-0011 Tooltip hover grace for all tooltips]], [[Tooltip]]). The tooltip is dismissed on scroll of the strip, on press and on Escape. A carousel opens no overlay itself; the caller's action may (a [[Dialog]], a screen). Previous and next buttons, if the caller adds them, carry tooltips per [[Icon Button]].
 
 ## Motion
 
-Scrolling and settling: the scroll offset eases to the snap point; the tre engine settles 120 ms after the last wheel event and then animates 200 ms (`short4`) ([[Scrollbar and Scroll Container#Behaviour|Scroll Behaviour]], `tre:docs/guide/nodes-and-layout.md`). State changes: 150 ms colour, 200 ms elevation ([[Motion]]). MD3 sizes items continuously as they scroll (a large item shrinks as it leaves); this change of size while scrolling is optional in Tesserae and not built. With reduced motion on, settling and state changes complete on the next frame and no auto-advance runs.
+Scrolling and settling: the scroll offset eases to the snap point; the tre engine settles 120 ms after the last wheel event and then animates 200 ms (`short4`) ([[Scrollbar and Scroll Container#Behavior|Scroll Behavior]], `tre:docs/guide/nodes-and-layout.md`). State changes: 150 ms color, 200 ms elevation ([[Motion]]). MD3 sizes items continuously as they scroll (a large item shrinks as it leaves); this change of size while scrolling is optional in Tesserae and not built. With reduced motion on, settling and state changes complete on the next frame and no auto-advance runs.
 
 ## Accessibility
 
 - Role: container `list` named by its label (for example the collection name), each item `listitem` with the title as name; the whole carousel is a group of one set. A `listitem` without a `list` parent is invalid (AC-CRS-9). APG describes a carousel as a group with role description "carousel" and slides as groups ([APG carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)); tre has no role description property, so the list form carries the semantics #needs-verification.
 - Name: item name is the title; an item without a title needs a label. Position is announced as "n of m" through set size and position (AC-LAY-13).
-- Keys: see Behaviour. Escape does nothing in a carousel (no overlay).
+- Keys: see Behavior. Escape does nothing in a carousel (no overlay).
 - Contrast: the caption text on the band is at least 4.5:1 against the worst-case image under the band, a white pixel field (see below); the focus ring at least 3:1.
-- Caption legibility ([[ADR-0016 Carousel caption colour]]): `on_scrim` text (white) on a `scrim` band (black) at alpha a over a white image has contrast 1.05 / (L + 0.05), with L the luminance of the darkened white; 4.5:1 needs L at most 0.183, hence a at least 0.535. At a = 0.60 the band over white is sRGB 102 (0.40 of 255), L = 0.1329, and the contrast is 1.05 / 0.1829 = 5.74:1 (recomputed 2026-11-21, 5.7:1 as in the ADR). The 0.32 band of tess-ui gives 2.2:1 over white and fails.
+- Caption legibility ([[ADR-0016 Carousel caption color]]): `on_scrim` text (white) on a `scrim` band (black) at alpha a over a white image has contrast 1.05 / (L + 0.05), with L the luminance of the darkened white; 4.5:1 needs L at most 0.183, hence a at least 0.535. At a = 0.60 the band over white is sRGB 102 (0.40 of 255), L = 0.1329, and the contrast is 1.05 / 0.1829 = 5.74:1 (recomputed 2026-11-21, 5.7:1 as in the ADR). The 0.32 band of tess-ui gives 2.2:1 over white and fails.
 - Auto-advance, when on, is controllable (SC 2.2.2); content moving under reduced motion is stopped.
 - Images carry a text alternative through the title; a purely decorative image is hidden from assistive technology ([[Accessibility Rules]] AR-5).
 
@@ -171,22 +171,22 @@ The item container, the fill when no image, the state layer and the ring follow 
 | Width, height | 360 dp by 200 dp (tess-ui) |
 | Item width (uncontained) | 200 dp |
 | Gap, corner | 8 dp, 28 dp |
-| Snap | start (centre for centre hero) |
+| Snap | start (center for center hero) |
 | Auto-advance | off |
 | Scrollbar | shown when items overflow |
 
 ## Acceptance criteria
 
 - [ ] AC-CRS-1 (token test): item container `surface`, shape `extra_large` 28 dp at every density; image fill when no image `surface_container_highest`; caption band `scrim` at 0.60.
-- [ ] AC-CRS-2 (geometry check): for width 360 dp and height 200 dp at default density: uncontained items are 200 dp wide, 8 dp apart; multi-browse items are 198 dp (0.55 W), 100.8 dp (0.28 W) and 56 dp wide in order; hero items are 296 dp wide (W − 56 − 8); centre-hero items are 232 dp wide (W − 112 − 16) with 64 dp padding at both ends (±0.5 dp).
+- [ ] AC-CRS-2 (geometry check): for width 360 dp and height 200 dp at default density: uncontained items are 200 dp wide, 8 dp apart; multi-browse items are 198 dp (0.55 W), 100.8 dp (0.28 W) and 56 dp wide in order; hero items are 296 dp wide (W − 56 − 8); center-hero items are 232 dp wide (W − 112 − 16) with 64 dp padding at both ends (±0.5 dp).
 - [ ] AC-CRS-3 (geometry check): at compact and dense the gap is 8 and 4 dp, the caption band 56 and 48 dp, the small item 48 and 40 dp (scale factors 1.0 and 2.0).
-- [ ] AC-CRS-4 (scripted input): after a wheel turn of any size and 400 ms of rest, an item's start edge (centre in centre hero) is at the container start (centre) within 1 dp; a turn too small to move one item returns to the first item.
+- [ ] AC-CRS-4 (scripted input): after a wheel turn of any size and 400 ms of rest, an item's start edge (center in center hero) is at the container start (center) within 1 dp; a turn too small to move one item returns to the first item.
 - [ ] AC-CRS-5 (scripted input): focus the first item; Right Arrow x5 moves focus to item 6 and the item lies fully inside the viewport with its ring (5 dp beyond the border box) visible; End focuses the last item and Home the first; Enter and Space on a focused item deliver its value once.
 - [ ] AC-CRS-6 (scripted input): Tab from the control before the carousel lands on the carousel once; one more Tab leaves it; Shift+Tab returns to the last focused item; no key sequence traps focus.
 - [ ] AC-CRS-7 (geometry check): a carousel with content wider than its width shows a horizontal thumb meeting [[Scrollbar and Scroll Container]] dimensions at 60, 80 and 100 percent opacity for rest, hover and drag; with content that fits, no thumb shows.
 - [ ] AC-CRS-8 (geometry check): a title of 60 characters in a 160 dp wide item shows one line ending in `…`, the accessible name and the tooltip text are the full title, and hovering 500 ms (or keyboard focus) shows the tooltip with the item as trigger.
 - [ ] AC-CRS-9 (AT tree assertion): the container has role `list` and a non-empty name, each item has role `listitem` with the title as name and set size and position, no `listitem` lacks a `list` ancestor.
-- [ ] AC-CRS-10 (contrast script): the caption text role is `on_scrim` and the band role is `scrim` at 0.60 ([[ADR-0016 Carousel caption colour]]); `on_scrim` text over a white image under the band measures at least 5.7:1 (computed 5.74:1) and in no case below 4.5:1; the focus ring at least 3:1 against the image edge sample. Pass: measured ratios and zero colour literals in the caption.
+- [ ] AC-CRS-10 (contrast script): the caption text role is `on_scrim` and the band role is `scrim` at 0.60 ([[ADR-0016 Carousel caption color]]); `on_scrim` text over a white image under the band measures at least 5.7:1 (computed 5.74:1) and in no case below 4.5:1; the focus ring at least 3:1 against the image edge sample. Pass: measured ratios and zero color literals in the caption.
 - [ ] AC-CRS-11 (token test): state layers on an item: hover 0.08, focus 0.10, pressed 0.10 of `on_surface`; elevation 1 on hover, 0 at rest, focus and pressed.
 - [ ] AC-CRS-12 (pixel check): the settle animation after a wheel turn ends at most 400 ms after the last event; with reduced motion the end state is drawn on the next frame and an enabled auto-advance does not start.
 - [ ] AC-CRS-13 (scripted input): with auto-advance enabled, the carousel stops advancing while the pointer is over it and while focus is inside it, and a pause control is reachable by keyboard.
@@ -197,15 +197,15 @@ The item container, the fill when no image, the state layer and the ring follow 
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/Carousel_View.tdl`, `tess-ui:src/tess_ui/views/Carousel_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/containment.py` (`carousel`, `carousel_layout`), `tess-ui:docs/components/carousel.md`, tests `tess-ui:tests/test_carousel.py` | Partly meets. Meets AC-CRS-1 in part (28 px corners, `surface_container_highest` fill; the item container is `surface_container_highest`, not `surface`; caption band `scrim@32%`, not 0.60), AC-CRS-2 (formulas as in the spec, tested at the layout level), AC-CRS-4 in part (snap start or centre, tested; the engine settles 120 ms then 200 ms), AC-CRS-5 in part (items focusable, horizontal focus group; Home and End not verified). Fails AC-CRS-3 (gap fixed 8, no density), AC-CRS-9 (container role `group`, items `listitem` with no `list` parent), AC-CRS-10 (caption `#FFFFFF` on a 32 percent band: 2.2:1 over white), AC-CRS-11 (no hover elevation; state layer and focus ring come from the shared mechanism and are not asserted), AC-CRS-13 (no auto-advance exists, so not applicable until built). Size change while scrolling, parallax, dot indicators, full-screen and autoplay are not built. `COMPONENT_LIST.md` still labels Carousel "Python only" though a TDL view ships ([[Gaps and Contradictions]]). Not used by any app or example |
+| tess-ui | `tess-ui:src/tess_ui/views/Carousel_View.tdl`, `tess-ui:src/tess_ui/views/Carousel_Stylesheet.tdl`, `tess-ui:src/tess_ui/widgets/containment.py` (`carousel`, `carousel_layout`), `tess-ui:docs/components/carousel.md`, tests `tess-ui:tests/test_carousel.py` | Partly meets. Meets AC-CRS-1 in part (28 px corners, `surface_container_highest` fill; the item container is `surface_container_highest`, not `surface`; caption band `scrim@32%`, not 0.60), AC-CRS-2 (formulas as in the spec, tested at the layout level), AC-CRS-4 in part (snap start or center, tested; the engine settles 120 ms then 200 ms), AC-CRS-5 in part (items focusable, horizontal focus group; Home and End not verified). Fails AC-CRS-3 (gap fixed 8, no density), AC-CRS-9 (container role `group`, items `listitem` with no `list` parent), AC-CRS-10 (caption `#FFFFFF` on a 32 percent band: 2.2:1 over white), AC-CRS-11 (no hover elevation; state layer and focus ring come from the shared mechanism and are not asserted), AC-CRS-13 (no auto-advance exists, so not applicable until built). Size change while scrolling, parallax, dot indicators, full-screen and autoplay are not built. `COMPONENT_LIST.md` still labels Carousel "Python only" though a TDL view ships ([[Gaps and Contradictions]]). Not used by any app or example |
 | tess-shell | none | Absent. No shipped module scrolls a strip of visual items |
-| tre | `tre:docs/guide/nodes-and-layout.md` (Scrolling, Snapping), `tre:crates/engine-core/src/tree/scroll.rs` | Mechanism only: `scroll_snap` start, centre, end, `snap_align` per child, always mandatory; scroll chaining to the outer view; no proximity mode; one-axis scroll view; no role description property |
+| tre | `tre:docs/guide/nodes-and-layout.md` (Scrolling, Snapping), `tre:crates/engine-core/src/tree/scroll.rs` | Mechanism only: `scroll_snap` start, center, end, `snap_align` per child, always mandatory; scroll chaining to the outer view; no proximity mode; one-axis scroll view; no role description property |
 
 ## Deviations from Material Design 3
 
 | Deviation | Reason | ADR |
 |---|---|---|
-| Caption band `scrim` at 0.60 with caption text `on_scrim` | the image does not follow the theme, so no role pair under the image guarantees 4.5:1; the band at 0.60 gives 5.7:1 over a white image; no colour literal remains | [[ADR-0016 Carousel caption colour]] |
+| Caption band `scrim` at 0.60 with caption text `on_scrim` | the image does not follow the theme, so no role pair under the image guarantees 4.5:1; the band at 0.60 gives 5.7:1 over a white image; no color literal remains | [[ADR-0016 Carousel caption color]] |
 | Scrollbar thumb shown whenever items overflow | owner rule for every scroll container | [[ADR-0003 Scrollbar rule]] |
 | Gap, caption band and small item width scale with density | desktop information density | [[ADR-0002 Desktop density levels and target sizes]] |
 | Items do not resize continuously while scrolling (not built) | engine has no per-item size animation tied to scroll; MD3 describes the effect | [[Deviations from MD3]] |

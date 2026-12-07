@@ -28,7 +28,7 @@ A focused `terminal` takes every key, so no chord leaves it: a keyboard trap (WC
 ## Request
 
 - A settable chord property on `terminal` (default Ctrl+Shift+Escape, the empty value disables it). The chord is matched before the key reaches the program, is not sent to the shell, and moves focus to the next focusable node outside the terminal.
-- An opt-in scrollbar over the history (the scrollback and the visible rows as content), using the scrollbar tokens, thumb states and lane behaviour of [[UXREQ-001 Two-axis scroll view with the specified scrollbar]].
+- An opt-in scrollbar over the history (the scrollback and the visible rows as content), using the scrollbar tokens, thumb states and lane behavior of [[UXREQ-001 Two-axis scroll view with the specified scrollbar]].
 
 ## Acceptance
 

@@ -38,11 +38,11 @@ Evidence: the `Label`, `Placeholder` and message strings of the config app (`tes
 - Reading level: plain language of about 7th to 8th grade for general text, 9th to 10th for professional tools such as the config app (ux-writing skill benchmark).
 - Technical words are allowed where the audience uses them (block, module, surface, stylesheet) and each has one spelling, taken from [[Glossary]].
 
-## Capitalisation
+## Capitalization
 
-- Sentence case for all interface text: labels, buttons, menu items, tabs, titles, headings, tooltips, placeholders, helper text. Only the first word and proper nouns capitalise: "Apply as I edit", "Format file", "Reload shell", "Keep mine" (all shipped in the config app).
+- Sentence case for all interface text: labels, buttons, menu items, tabs, titles, headings, tooltips, placeholders, helper text. Only the first word and proper nouns capitalize: "Apply as I edit", "Format file", "Reload shell", "Keep mine" (all shipped in the config app).
 - Proper nouns, product names, acronyms and key names keep their form: Tesserae, KWin, PDF, `Ctrl+Shift+N`.
-- A button that names a page keeps the page's own capitalisation: "Open Structure".
+- A button that names a page keeps the page's own capitalization: "Open Structure".
 - All caps only for acronyms and for an overline label of at most 3 words (type role `label_small`); never for prose, buttons, errors or titles.
 - This differs from the ux-writing skill, which sets title case for page titles, dialog titles, navigation items and field labels; the vault takes sentence case everywhere because every shipped string already does and Material Design components use sentence case in their sources #needs-verification. Recorded in Deviations below.
 
@@ -52,7 +52,7 @@ Evidence: the `Label`, `Placeholder` and message strings of the config app (`tes
 - Helper text, error messages, confirmation text and empty-state text are sentences and end with a full stop on each sentence.
 - No exclamation marks anywhere. No trailing colon on a field label (the layout separates label and control).
 - The ellipsis character `…` (U+2026), never three full stops, ends a menu item or button that opens a dialog needing more input ("Save as…"). It is not used for progress ("Loading…" is not used; show the progress indicator and the word "Loading").
-- A shortcut hint goes in parentheses at the end of a tooltip: "Remove the block (Delete)", written with `+` between keys and capitalised key names ([[11 Interaction]]).
+- A shortcut hint goes in parentheses at the end of a tooltip: "Remove the block (Delete)", written with `+` between keys and capitalized key names ([[11 Interaction]]).
 - A user-supplied name in a message is set in plain quotation marks when it could be confused with the sentence: Cannot rename "layout.tdl".
 - Lists of items in a sentence use a comma and no serial "and" ambiguity; avoid slashes ("and/or").
 
@@ -97,7 +97,7 @@ Sentences in running text: 8 to 14 words, never more than 25 (ux-writing benchma
 - The label is a visible noun phrase naming what is entered ("Email address", "Corner radius"). A placeholder is never the label ([[Text Field]], WCAG 2.2 SC 3.3.2).
 - A placeholder is an example of a valid value, short and in the form the field accepts ("name@example.com", "Search applications"). It is never an instruction, never required information and never the only cue of a unit; the unit is a suffix beside the value (the config app puts the unit as a suffix).
 - Helper text says what to enter or why it is needed, before an error occurs, in one sentence, verb first where it instructs ("Use letters, digits and underscores").
-- A required or modified marker is a short word in the label column ("required", "modified by file", `label_small`), never only a colour or an asterisk without a legend.
+- A required or modified marker is a short word in the label column ("required", "modified by file", `label_small`), never only a color or an asterisk without a legend.
 - Units: a number field shows its unit; durations and sizes use the symbol ("200 ms", "16 dp").
 
 ## Error messages
@@ -119,7 +119,7 @@ Rules:
 - The cause is the real cause in the user's words; the system error text follows only when it helps ("Permission denied").
 - Every error offers a recovery step or says that nothing was lost; a message with neither is a dead end.
 - A message that carries a place and a fix is formatted `file:line:column`, the message, then what to write instead (the Problems area of the config app).
-- Severity is a word and an icon, not only a colour: "Error", "Warning", "Note" ([[14 Accessibility Basics]]). Words: Error blocks, Warning may cause trouble, Note informs.
+- Severity is a word and an icon, not only a color: "Error", "Warning", "Note" ([[14 Accessibility Basics]]). Words: Error blocks, Warning may cause trouble, Note informs.
 - Error text is announced once through a polite live region and is the field's description while it shows ([[14 Accessibility Basics]]).
 - Strings are never built by joining fragments in code for one sentence; messages have named placeholders so that word order can change.
 
@@ -139,7 +139,7 @@ Current shell config strings that already meet the pattern: "Cannot save {path}:
 
 ## Empty states
 
-- Say why it is empty or what belongs here, then offer the next step: "No findings. Press F5 to run check." One or two sentences (`List` AC-LST-09 and `Tree` AC-TRE-16 test the text exists and is centred).
+- Say why it is empty or what belongs here, then offer the next step: "No findings. Press F5 to run check." One or two sentences (`List` AC-LST-09 and `Tree` AC-TRE-16 test the text exists and is centered).
 - Three kinds, three texts: first use ("No files yet. Create one with New."), cleared by the user ("All findings cleared."), no results ("No matches for "gap". Check the spelling or clear the search.").
 - The text names the action using the same label as the control ([[Button]]).
 
@@ -147,7 +147,7 @@ Current shell config strings that already meet the pattern: "Cannot save {path}:
 
 - A tooltip repeats or adds to the visible label; it never holds the only information ([[ADR-0004 Tooltip rule]], [[Tooltip]] AC-TIP-20).
 - Icon-only control: the tooltip is the control's name (verb phrase, sentence case, no full stop), with the shortcut hint in parentheses.
-- Labelled control: the tooltip adds the longer description, as a fragment or one sentence.
+- Labeled control: the tooltip adds the longer description, as a fragment or one sentence.
 - No "Click to ...", "Press to ..." or "This button ..."; the role is already announced.
 - A tooltip that explains disabled state names the reason ("Save is off: no changes yet") only where the control opts in ([[Tooltip]]).
 
@@ -158,7 +158,7 @@ Current shell config strings that already meet the pattern: "Cannot save {path}:
 - A number and its unit are separated by a non-breaking space (U+00A0): "200 ms", "16 dp". Ranges use an en dash without spaces: "2015–2016" (the ux-writing skill writes a hyphen; the vault prefers the dash #needs-verification-as-design-choice).
 - Plural forms come from the count: "1 finding", "2 findings"; a message does not write "(s)".
 
-## Localisation and inclusion
+## Localization and inclusion
 
 - Strings live in one place per project, not inside layout code; a message is one string with named placeholders, never assembled from fragments.
 - Layout assumes longer text: a label that is 30 percent longer still ends in an ellipsis or wraps and never overflows its container (chapter 10, [[10 Layout Overflow and Scrolling]]) #needs-verification-as-design-choice.
@@ -204,7 +204,7 @@ Check type "token test" here means a string scan over the strings in the project
 - [ ] AC-WRT-9 (token test, string scan): no error message matches the banned list "invalid", "illegal", "wrong", "bad input", "you must", or consists only of a code or number. Pass: zero matches.
 - [ ] AC-WRT-10 (AT tree assertion): a field with an error has the error text as its description, `invalid` true, and the text is announced once through a polite live region; the same text is visible within 0.5 s. Pass: description equals text; announcement count 1.
 - [ ] AC-WRT-11 (review): a placeholder is never the only label: every text field has a visible label or an accessible name that is not the placeholder. Pass: zero fields fail (tess-shell `TextInput` uses `Placeholder` as the name when no label exists; an audit records it as a deviation, not a pass).
-- [ ] AC-WRT-12 (token test, string scan): a shortcut hint in a string matches `\(([A-Z][A-Za-z0-9]*)(\+[A-Z][A-Za-z0-9]*)*\)$` (capitalised key names joined by `+`, in parentheses at the end). Pass: zero hints that do not match.
+- [ ] AC-WRT-12 (token test, string scan): a shortcut hint in a string matches `\(([A-Z][A-Za-z0-9]*)(\+[A-Z][A-Za-z0-9]*)*\)$` (capitalized key names joined by `+`, in parentheses at the end). Pass: zero hints that do not match.
 - [ ] AC-WRT-13 (review): the same action has one label string across its button, menu item, tooltip and accessible name, apart from a shortcut hint. Pass: reviewer finds zero conflicts in the documented views.
 - [ ] AC-WRT-14 (token test, string scan): no message is built from concatenated fragments: every message template has named placeholders and no literal sentence is split across two strings. Pass: reviewer script finds zero templates ending or starting mid-sentence.
 - [ ] AC-WRT-15 (review): an empty state of each list, tree and search shows a reason and a next step in one or two sentences; no empty area shows no text. Pass: every documented view checked.
@@ -213,7 +213,7 @@ Check type "token test" here means a string scan over the strings in the project
 
 ## Sources
 
-- ux-writing skill: `shell-vault:.claude/skills/ux-writing/SKILL.md` (four standards, patterns for buttons, errors, empty states, form fields, benchmarks for lengths and sentence length, capitalisation, numbers and dates, tense).
+- ux-writing skill: `shell-vault:.claude/skills/ux-writing/SKILL.md` (four standards, patterns for buttons, errors, empty states, form fields, benchmarks for lengths and sentence length, capitalization, numbers and dates, tense).
 - Strings and shortcuts: `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`, `tess-ui:apps/shell_config/README.md` (Problems format); tess-shell strings: `shell-vault:40 Specifications/Runtime/Validation and Errors.md`, `shell-vault:40 Specifications/Modules/Applications Module.md`.
 - WCAG 2.2: SC 2.5.3 Label in Name, SC 3.3.1 Error Identification, SC 3.3.2 Labels or Instructions, SC 3.3.3 Error Suggestion, SC 4.1.3 Status Messages (`https://www.w3.org/TR/WCAG22/`; names checked in the fetched page, anchors not separately fetched).
 - Material Design 3 writing guidance: not readable by tools #needs-verification. Material Web component demos are the visible sentence-case reference #needs-verification.

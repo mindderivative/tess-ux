@@ -38,7 +38,7 @@ Navigate and choose in hierarchical data (files by type, configuration structure
 |---|---|---|
 | Single select | the default | one `aria-selected` node, selection chosen explicitly |
 | Multi select | planned | `aria-multiselectable`, Space toggles, Shift range keys |
-| Virtualised | thousands of rows | only visible rows are built; `aria-setsize`, `aria-posinset` on every node (as in every tree, [[ADR-0028 Tree rows are flat in the accessibility tree]]) |
+| Virtualized | thousands of rows | only visible rows are built; `aria-setsize`, `aria-posinset` on every node (as in every tree, [[ADR-0028 Tree rows are flat in the accessibility tree]]) |
 | Dense, compact, default | density per container | row tokens of [[Tree Node]] |
 
 ## States
@@ -53,7 +53,7 @@ Navigate and choose in hierarchical data (files by type, configuration structure
 
 ## Tokens used
 
-Row tokens are defined once in [[Tree Node]]; colour roles in [[Colour Roles]]; density in [[Spacing and Density]].
+Row tokens are defined once in [[Tree Node]]; color roles in [[Color Roles]]; density in [[Spacing and Density]].
 
 ## Sizing and density
 
@@ -61,7 +61,7 @@ The tree takes the density level of its container or project ([[ADR-0002 Desktop
 
 ## Dimensions and defaults
 
-The tree is a container: it has no fill, border or text of its own, and every row size lives in [[Tree Node#Dimensions and defaults]]. Container defaults are the ones that make the rows line up. Alignment: rows span the full tree width, stack top to bottom with no gap, and each row's content is start-aligned and vertically centred in the row height. The container values are Tesserae choices #needs-verification-as-design-choice (proposed ADR: tree container defaults).
+The tree is a container: it has no fill, border or text of its own, and every row size lives in [[Tree Node#Dimensions and defaults]]. Container defaults are the ones that make the rows line up. Alignment: rows span the full tree width, stack top to bottom with no gap, and each row's content is start-aligned and vertically centered in the row height. The container values are Tesserae choices #needs-verification-as-design-choice (proposed ADR: tree container defaults).
 
 | Part | Property | Token | Default | Compact | Dense | Source | Settable |
 |---|---|---|---|---|---|---|---|
@@ -72,7 +72,7 @@ The tree is a container: it has no fill, border or text of its own, and every ro
 | container | margin | - | N/A: the parent or the scroll container sets the outer space | N/A: same as default | N/A: same as default | [[Spacing and Density]] | tess-ui: yes (style margin); tess-shell: n/a: element absent in tess-shell; tre: yes (margin) |
 | rows | gap | `space.0` | 0 | 0 | 0 | design choice, proposed ADR (tree container defaults); [[Tree Node]] (rows touch and each has the single-line height) | tess-ui: yes (style gap); tess-shell: n/a: element absent in tess-shell; tre: yes (gap) |
 | container | border width | - | N/A: the tree draws no border; the surrounding panel or scroll container owns it | N/A: same as default | N/A: same as default | [[Tree#Anatomy]] | tess-ui: yes (style border_width); tess-shell: n/a: element absent in tess-shell; tre: yes (border_width) |
-| container | border color | - | N/A: the tree draws no border, so it has no border colour | N/A: same as default | N/A: same as default | [[Tree#Anatomy]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
+| container | border color | - | N/A: the tree draws no border, so it has no border color | N/A: same as default | N/A: same as default | [[Tree#Anatomy]] | tess-ui: yes (style border_color); tess-shell: n/a: element absent in tess-shell; tre: yes (border_color) |
 | container | corner radius | - | N/A: the tree has no fill or outline, so it has no corner; rows are rectangular ([[Tree Node]]) | N/A: same as default | N/A: same as default | [[Shape]] | tess-ui: yes (style corner_radius); tess-shell: n/a: element absent in tess-shell; tre: yes (corner_radius) |
 | empty-state text | font | `body_medium` | 14/20/400/0.25 | 14/20/400/0.25 | 13/18/400/0.25 | [[Typography]]; compact and dense: [[ADR-0029 Desktop density and type scale]] | tess-ui: via type role in the theme; tess-shell: n/a: element absent in tess-shell; tre: yes (font_size, font_weight, line_height) |
 | container | icon size | - | N/A: the tree draws no icon of its own; the chevron and the node icon belong to [[Tree Node]] | N/A: same as default | N/A: same as default | [[Iconography]] | tess-ui: via widget icon size; tess-shell: n/a: element absent in tess-shell; tre: yes (width, height of the svg node) |
@@ -82,9 +82,9 @@ The tree is a container: it has no fill, border or text of its own, and every ro
 
 - Width: 100 percent of the parent. Labels truncate with an ellipsis; the tree does not create horizontal overflow from labels ([[Tree Node]]).
 - When rows still exceed the viewport (many rows, or the container narrower than depth x indent + chevron box + 16 dp of label), the surrounding container shows a vertical bar for height overflow and a horizontal bar for width overflow ([[ADR-0003 Scrollbar rule]], F6).
-- Virtualised trees build only the visible rows plus 10 rows of overscan on each side; the scroll extent is rows x row height.
+- Virtualized trees build only the visible rows plus 10 rows of overscan on each side; the scroll extent is rows x row height.
 
-## Behaviour
+## Behavior
 
 - Pointer: a press chooses the row; on a branch it also opens or closes it. A second press on a chosen leaf does nothing. Wheel scrolls the container.
 - Focus: the tree is one Tab stop (roving focus). When it receives focus: the chosen node if there is one, otherwise the first node. Selection does not follow focus; arrow keys move focus only.
@@ -106,10 +106,10 @@ The tree is a container: it has no fill, border or text of its own, and every ro
 | Page Up, Page Down | focus the row one viewport (minus 10 percent) up or down |
 
 - Closing a branch that contains the focused node moves focus to that branch. Opening or closing keeps the chosen node, the scroll offset of rows above, and the focus.
-- Scrolling: moving focus scrolls the row into view by the least distance ([[Scrollbar and Scroll Container]]), also in a virtualised tree.
+- Scrolling: moving focus scrolls the row into view by the least distance ([[Scrollbar and Scroll Container]]), also in a virtualized tree.
 - Touch: the row is the target; 48 dp rows in touch contexts ([[ADR-0002 Desktop density levels and target sizes]]).
 
-## Tooltip and overlay behaviour
+## Tooltip and overlay behavior
 
 Only truncated labels show tooltips, on the label ([[Tree Node]], [[ADR-0004 Tooltip rule]]). A context menu on a node is planned and opens from the Menu key or Shift plus F10 at the focused row ([[Menu]]); it is not specified further here.
 
@@ -146,7 +146,7 @@ Single select, nothing selected, all branches closed, `default` density unless t
 - [ ] AC-TRE-09: AT tree assertion. Exactly one node has `aria-selected` true in a single-select tree; every selectable node has `aria-selected` true or false; non-selectable nodes have none.
 - [ ] AC-TRE-10: AT tree assertion ([[ADR-0028 Tree rows are flat in the accessibility tree]]). Every visible row is a direct child of the tree with role `treeitem`; each branch has `aria-expanded`, each leaf has none; `aria-level` is 1 for roots and increases by 1 per depth; `aria-setsize` equals the number of siblings under the same parent and `aria-posinset` the position among them (not the count of all visible rows); the children of a closed branch are not in the tree. Pass: values equal on a tree with two open levels.
 - [ ] AC-TRE-11: Scripted input and AT tree assertion (applies when multi select exists). Space toggles selection, Shift plus Down extends it, the tree has `aria-multiselectable` true.
-- [ ] AC-TRE-12: Geometry check. In a virtualised tree of 100000 rows with row height 32 dp and a 400 dp viewport, at most 33 rows (13 visible plus 10 overscan rows on each side) exist at any moment; every built row has `aria-setsize`, `aria-posinset` and `aria-level` (as in every tree, AC-TRE-10); End focuses and shows the last row; the focused row is fully inside the viewport after every key.
+- [ ] AC-TRE-12: Geometry check. In a virtualized tree of 100000 rows with row height 32 dp and a 400 dp viewport, at most 33 rows (13 visible plus 10 overscan rows on each side) exist at any moment; every built row has `aria-setsize`, `aria-posinset` and `aria-level` (as in every tree, AC-TRE-10); End focuses and shows the last row; the focused row is fully inside the viewport after every key.
 - [ ] AC-TRE-13: Geometry check (F6). A tree wider than its container (container 120 dp, depth 6 at `default`) shows a horizontal bar in the surrounding container, and the vertical bar appears when rows exceed the viewport.
 - [ ] AC-TRE-14: Scripted input. Closing a branch that contains the focused node moves focus to the branch; opening or closing does not change the chosen node.
 - [ ] AC-TRE-15: Geometry check. All rows in one tree have equal height and take the container density; changing the density re-flows the rows with the values of [[Tree Node]].
@@ -159,10 +159,10 @@ Single select, nothing selected, all branches closed, `default` density unless t
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/Tree_View.tdl`, `TreeLevel_View.tdl`, `TreeNode_View.tdl`, `tess-ui:src/tess_ui/composed.py` (roving focus group, `_typeahead`) | partly meets. Meets: one Tab stop via `Focus_Group: vertical`; Up, Down, Home, End and typeahead with a 1 s reset (AC-TRE-02, 03, 06); Right opens and Left closes a branch; roles tree and treeitem with level and expanded; two-way `Expanded` and `Selected`. Fails: Left does not move to the parent and Right does not move to the first child of an open branch (AC-TRE-04, 05); `*` absent (08); tree label is the literal "Tree" (01); children are not in a `group` element (10); no virtualisation (12); no multi select (11); no empty-state slot (16); no Page keys (18); no scroll-into-view check for rows (inside a vertical `ScrollView`, focus scrolls it, not verified for rows) |
+| tess-ui | `tess-ui:src/tess_ui/views/Tree_View.tdl`, `TreeLevel_View.tdl`, `TreeNode_View.tdl`, `tess-ui:src/tess_ui/composed.py` (roving focus group, `_typeahead`) | partly meets. Meets: one Tab stop via `Focus_Group: vertical`; Up, Down, Home, End and typeahead with a 1 s reset (AC-TRE-02, 03, 06); Right opens and Left closes a branch; roles tree and treeitem with level and expanded; two-way `Expanded` and `Selected`. Fails: Left does not move to the parent and Right does not move to the first child of an open branch (AC-TRE-04, 05); `*` absent (08); tree label is the literal "Tree" (01); children are not in a `group` element (10); no virtualization (12); no multi select (11); no empty-state slot (16); no Page keys (18); no scroll-into-view check for rows (inside a vertical `ScrollView`, focus scrolls it, not verified for rows) |
 | tess-ui (config app) | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (`files_tree`, `structure_tree` in vertical `ScrollView`s, `Compact: true`) | partly meets: same as above; the `ScrollView` is vertical only, so AC-TRE-13 fails if the tree is wider than the pane |
 | tess-shell | none | absent (tree is planned for the configuration application in the shell vault) |
-| tre | `tre:crates/engine-core/src/tree/scroll.rs` | not applicable for the tree; the `virtual_list` the tree would use has no key handling and no `scroll_into_view`, so a virtualised tree needs app code for AC-TRE-12 |
+| tre | `tre:crates/engine-core/src/tree/scroll.rs` | not applicable for the tree; the `virtual_list` the tree would use has no key handling and no `scroll_into_view`, so a virtualized tree needs app code for AC-TRE-12 |
 
 Evidence: F3, F4, F5, F6 in [[Owner Feedback 2026-11-20]]; row geometry and the config-app overrides against the spec are in [[Tree Node]].
 

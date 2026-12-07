@@ -34,7 +34,7 @@ The scrollbar thumb opacity is 70 percent at rest (5.85 to 1 dark and 3.96 to 1 
 
 ## Consequences
 
-Projects set the thumb colour to `on_surface_variant` at the three opacities. Containers that cannot scroll by keyboard do not qualify for the exception.
+Projects set the thumb color to `on_surface_variant` at the three opacities. Containers that cannot scroll by keyboard do not qualify for the exception.
 
 ## Affected notes
 
