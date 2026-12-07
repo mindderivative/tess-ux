@@ -1435,4 +1435,46 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | One Tab stop with arrow keys, no wrap | desktop keyboard-first; same group rule as [[Pagination]] | none |
 | Back and Next belong to the host | one validation and focus owner per flow | none |
 
+## [[Bluetooth Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists though MD3 has no Bluetooth control | a desktop shell needs a radio switch and device list | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Button 32, 24, 24 dp and icon 20, 18, 18 dp | the shell keeps its Bar item sizes | [[ADR-0024 Shell tray and task item sizes]] |
+| Text at the default level is 14/20, not 16/24 | shell popups hold dense status rows | proposed ADR: bluetooth popup layout |
+
+## [[Clipboard History Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists though MD3 has no clipboard history | a desktop shell needs one, with privacy rules MD3 does not cover | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Button 32, 24, 24 dp and icon 20, 18, 18 dp | the shell keeps its Bar item sizes | [[ADR-0024 Shell tray and task item sizes]] |
+| The popup has no padding of its own (a flyout has 12, 8, 4 dp in [[Popup]]) | rows run edge to edge under a fixed header | [[ADR-0029 Desktop density and type scale]] |
+
+## [[Quick Settings Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists though MD3 has no quick settings panel | a desktop shell needs one control point for radios, sound and brightness | [[ADR-0001 MD3 role names are the specification vocabulary]] |
+| Tiles, rows and panel sizes by density; button 32, 24, 24 dp | desktop density and the shell's Bar item sizes | [[ADR-0029 Desktop density and type scale]], [[ADR-0024 Shell tray and task item sizes]] |
+| The slider shows no value bubble; the value is the adjacent text | the text is always visible, a bubble would repeat it | [[ADR-0004 Tooltip rule]] |
+| The chevron is not a Tab stop; Shift+Enter opens details | one stop per tile; the node stays reachable for assistive technology | [[Keyboard Navigation]] |
+| Details popup replaces the panel instead of nesting | one popup at a time | [[Popup]] |
+
+## [[Screenshot Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A Bar split button with a radio submenu, a countdown digit and an in-Bar message | a shell capture control; MD3 has no such element | [[ADR-0029 Desktop density and type scale]] |
+| Sizes 32, 24, 24 dp with a 24 dp trailing button instead of the 40, 32, 28 of [[Split Button]] | Bar items keep the shell sizes; 24 dp is the pointer minimum | [[ADR-0024 Shell tray and task item sizes]] |
+| In-Bar message (a flyout in a vertical Bar) instead of a [[Snackbar]] | the result belongs to the module; no queue, no action, no in-window layer | none (design choice, proposed ADR: in-Bar message) |
+
+## [[Weather Module]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists though MD3 has no weather component; item 32, 24, 24 dp and popup rows 40, 32, 24 dp | a desktop shell Bar needs ambient status, at the shell and desktop sizes | [[ADR-0024 Shell tray and task item sizes]], [[ADR-0029 Desktop density and type scale]] |
+| Loading shows one centered indicator, not a skeleton, in a popup with 15 rows | a skeleton of every row adds no information; deviation from the decision table of [[Loading States]] | none; design choice |
+| The failure icon carries `error`, the message text stays `on_surface` | the 4.5 to 1 pair holds on `surface_container` in every scheme; icon and words carry the state ([[Error States]] rule 4 asks for `error` text) | [[ADR-0025 Shell outline and high contrast status colors, accent never text]] |
+
 Back to [[10 UX Design Specification]].

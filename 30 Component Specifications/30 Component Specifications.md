@@ -128,6 +128,11 @@ One note per element, written from `_templates/Component.md`. The element list a
 
 - [[Notification Mirror Module]]
 - [[Power Menu Module]]
+- [[Quick Settings Module]]
+- [[Bluetooth Module]]
+- [[Clipboard History Module]]
+- [[Screenshot Module]]
+- [[Weather Module]]
 - [[Applications Module]]
 - [[Audio Module]]
 - [[Audio Outputs]]
