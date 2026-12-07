@@ -48,12 +48,14 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[Chip]]
 - [[Slider]]
 - [[Date Picker]]
+- [[Date Range Picker]]
 - [[Time Picker]]
 
 ### Communication and media
 
 - [[Badge]]
 - [[Progress Indicator]]
+- [[Skeleton]]
 - [[Snackbar]]
 - [[Banner]]
 - [[Tooltip]]
@@ -94,6 +96,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 
 - [[Scrollbar and Scroll Container]]
 - [[Popup]]
+- [[Command Palette]]
 - [[Panel and Surface]]
 
 ### Window and dock
@@ -150,6 +153,7 @@ One note per element, written from `_templates/Component.md`. The element list a
 - [[Task Item]]
 - [[Tray Module]]
 - [[Tray Item]]
+- [[Stopwatch and Timer Modules]]
 - [[Tray Menu]]
 - [[Workspaces Module]]
 - [[Expander]]

@@ -4,7 +4,7 @@ type: inventory
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-22
+updated: 2026-12-08
 tags: [inventory, component]
 related: ["[[Existing Tokens]]", "[[Plan]]", "[[Gaps and Contradictions]]"]
 depends_on: []
@@ -18,44 +18,44 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 > - Code status merges the sources: `exists` means every source that lists the element says it is built, `planned` means no source has it built, `partial` means anything in between or a source reports missing parts (reason after the semicolon, taken from the first source that gives one). Shell vault rows describe design intent checked only against code presence, so a `partial` can mean "built in one project, planned in another".
 > - Spec note column: a wikilink means the element has its own note (title or alias matches); `in` followed by a link to a note (or to a heading in it) means a chapter, foundation, pattern or parent component note specifies it; `not yet specified` means no note covers it and the row is listed in the Backlog section at the end.
 > - MD3 counterpart links point to the official component, style or foundation pages; the links were not opened during Phase 0 and carry `#needs-verification` until [[Open Questions]] item OQ-12 is closed.
-> - Raw rows read: 478; merged rows: 276.
+> - Raw rows read: 478; merged rows: 307.
 
 ## Counts
 
 | Kind | Spec notes |
 |---|---|
 | behavior | 55 |
-| widget | 46 |
+| widget | 49 |
 | block | 33 |
 | foundation | 31 |
-| pattern | 22 |
-| module | 13 |
+| pattern | 27 |
+| module | 26 |
 | surface | 13 |
 | state | 12 |
 | overlay | 9 |
 | frame | 8 |
-| input | 8 |
-| indicator | 6 |
-| popup | 6 |
+| input | 10 |
+| indicator | 7 |
+| popup | 11 |
 | layout | 5 |
-| picker | 5 |
+| picker | 6 |
 | dialog | 2 |
-| menu | 1 |
+| menu | 2 |
 | tooltip | 1 |
-| Total | 276 |
+| Total | 307 |
 
 | Code status | Spec notes |
 |---|---|
-| exists | 155 |
-| partial | 107 |
-| planned | 14 |
+| exists | 158 |
+| partial | 116 |
+| planned | 33 |
 
 | Coverage | Rows |
 |---|---|
-| Has its own note | 121 |
+| Has its own note | 152 |
 | Covered in another note | 132 |
 | Not yet specified | 23 |
-| Total | 276 |
+| Total | 307 |
 
 ## Elements by kind
 
@@ -119,7 +119,7 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Typing effects | behavior | tess-ui:src/tess_ui/typing_effects.py, tess-ui:examples/typing_effects/app.py | tess-ui:examples/typing_effects | none (Tesserae-specific) | exists | in [[14 Accessibility Basics#Reduced motion]] | tess-ui |
 | Window transparency | behavior | tre:docs/reference/window.md (transparent, blur_behind) | frameless rounded windows | none (Tesserae-specific) | exists | in [[Application Window#Variants]] | tre |
 
-### Widget (46)
+### Widget (49)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -169,6 +169,9 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Tree | widget | tess-ui:src/tess_ui/views/Tree_View.tdl, tess-ui:src/tess_ui/views/TreeNode_View.tdl, tess-ui:docs/components/trees.md | tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl (Files and Structure trees, Compact: true) | none (Tesserae-specific) | partial; no lazy children, multi-select, drag reorder, context menu | [[Tree]] | tess-ui |
 | Video player | widget | tess-ui:src/tess_ui/views/VideoPlayer_View.tdl, tess-ui:src/tess_ui/widgets/media.py, tess-ui:docs/components/video.md | none found in apps or examples | none (Tesserae-specific) | partial; no decoder, fullscreen, speed, volume, poster (caller supplies Frame) | [[Video Player]] | tess-ui |
 | Virtual list node; Virtual list | widget | tre:docs/reference/properties.md, tre:crates/engine-core/src/node.rs (VirtualListState), tess-ui:src/tess_ui/spec/builtin_widgets.py | long lists, trees, none found in apps or examples | [Lists](https://m3.material.io/components/lists/overview) | partial; wheel and thumb only (no key scrolling, no scroll_into_view, no snap) | in [[List]] | tess-ui, tre |
+| Breadcrumb | widget | tess-ui:src/tess_ui/views/FileDialog_View.tdl (container `crumbs`, parts `crumb`, `crumb_gap`, `crumb_button`) | tess-ui:src/tess_ui/views/FileDialog_View.tdl (path of the File Dialog) | none (Tesserae-specific) | partial; no Breadcrumb element, the File Dialog builds its own row of text Buttons with chevrons, every crumb a button, no collapse | [[Breadcrumb]] | tess-ui |
+| Data table | widget | absent; nearest is the column header row of tess-ui:src/tess_ui/views/FileDialog_View.tdl, tre:crates/engine-py/src/node_props.rs (ROLES grid, row, gridcell, columnheader, rowheader) | none found in apps or examples | none (Tesserae-specific) | planned; no table widget in tess-ui or tess-shell, tre has roles, set size, sticky node and virtual list but no table node and no sort state property | [[Data Table]] | tess-ui, tess-shell, tre |
+| Stepper | widget | absent; searched `src` and `docs` of tess-ui and tess-shell | none found in apps or examples | none (Tesserae-specific) | planned; no stepper, wizard or progress-steps element, the `current` value `step` is an engine request | [[Stepper]] | tess-ui, tess-shell, tre |
 
 ### Block (33)
 
@@ -244,7 +247,7 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Visual effects | foundation | tess-ui:src/tess_ui/spec/effects.py, tess-ui:docs/guide/effects.md | none found in apps or examples | none (Tesserae-specific) | exists | not yet specified | tess-ui |
 | Window size classes | foundation | tess-ui:src/tess_ui/tokens.py, tess-ui:src/tess_ui/app.py | app.width_class, app.height_class | [Window size classes](https://m3.material.io/foundations/layout/applying-layout/window-size-classes) | exists | in [[Spacing and Density#Window size classes]] | tess-ui |
 
-### Pattern (22)
+### Pattern (27)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -270,8 +273,13 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Theme token references | pattern | tess-shell:src/tess_shell/schema/look.py | tess-shell:docs/guide/styling.md#tokens | [Design tokens](https://m3.material.io/foundations/design-tokens/overview) | exists | not yet specified | tess-shell |
 | Validation and field errors; Text input validation hooks; Validation; Validation and error state | pattern | absent, tre:docs/reference/node.md (invalid, description), tre:docs/guide/text.md (max_length, read_only) | absent, forms, TextField error, Checkbox error, config form row_error | [Text fields](https://m3.material.io/components/text-fields/overview) | partial; no error, helper text or invalid state on TextInput; Validation applies to shell files only | [[Validation]] | tess-shell, tess-ui, tre |
 | Validation and error display | pattern | `shell-vault:40 Specifications/Runtime/Validation and Errors.md` | `shell-vault:40 Specifications/Configuration Application.md` | [Text fields](https://m3.material.io/components/text-fields/overview) | partial; load errors report file:line:column with nearest names; the app shows findings with icon and text | in [[Validation]] | shell-vault |
+| Config app layout | pattern | tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl | tess-ui:apps/shell_config | none (Tesserae-specific) | partial; docked layout built, toolbar still a row of seven controls and no menu bar (AC-CFG-9 to AC-CFG-13 fail) | [[Config App Layout]] | tess-ui |
+| Drag and drop pattern | pattern | tess-ui:src/tess_ui/docking.py, tess-ui:docs/guide/docking.md, tess-shell:src/tess_shell/surfaces/manager.py, tre:docs/guide/events-and-input.md (Pointer capture) | tess-ui:apps/shell_config, dock host, Panel Movable | none (Tesserae-specific) | partial; dock tab drag and config block move with keyboard alternatives exist, no drag image, no list or tree reorder, no multi drag, no Escape cancel documented | [[Drag and Drop Pattern]] | tess-shell, tess-ui, tre |
+| Dropdown terminal | pattern | absent; tre:crates/engine-py/src/terminal.rs supplies the Terminal node | none | none (Tesserae-specific) | planned; not built in tess-shell, AC-DDT-1 to 15 fail | [[Dropdown Terminal]] | tess-shell, tre |
+| Forms and settings | pattern | tess-ui:apps/shell_config (Views/Main_View.tdl, form.py, widgets.py, session.py, watcher.py), tess-ui:docs/guide/shell-config.md | tess-ui:apps/shell_config | none (Tesserae-specific) | partial; the config app is the reference: row grid, reset, help on focus, polite error line, undo and redo, atomic save; label column fixed 120 and no shipped FormRow, FormGroup or Banner views | [[Forms and Settings]] | tess-ui |
+| Preview pane | pattern | tess-ui:apps/shell_config (View pane) | tess-ui:apps/shell_config | none (Tesserae-specific) | planned; View pane in progress, not built | [[Preview Pane]] | tess-ui |
 
-### Module (13)
+### Module (26)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -288,6 +296,20 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | TextEditor | module | `shell-vault:50 Design System/Standard Modules.md` | `shell-vault:50 Design System/V1 Widgets.md` | [Text fields](https://m3.material.io/components/text-fields/overview) | exists | [[Text Editor]] | shell-vault |
 | Tray; Tray item; Tray module | module | tess-shell:src/tess_shell/shipped/Tray/Tray_Module.tdl, tess-shell:src/tess_shell/services/tray.py, tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Module.tdl | tess-shell:docs/guide/modules.md#tray, `shell-vault:40 Specifications/Surfaces/Bar.md` | none (Tesserae-specific) | exists | [[Tray Module]] | shell-vault, tess-shell |
 | Workspaces; Workspaces module | module | tess-shell:src/tess_shell/shipped/Workspaces/Workspaces_Module.tdl, `shell-vault:40 Specifications/Modules/Workspaces Module.md` | tess-shell:docs/guide/modules.md#workspaces, `shell-vault:40 Specifications/Surfaces/Bar.md` | [Navigation rail](https://m3.material.io/components/navigation-rail/overview) | exists | [[Workspaces Module]] | shell-vault, tess-shell |
+| Audio outputs | module | tess-shell:src/tess_shell/shipped/Audio_Outputs/Audio_Outputs_Module.tdl, tess-shell:src/tess_shell/schema/default_popups.py | `shell-vault:40 Specifications/Modules/Audio Module.md` | [Menus](https://m3.material.io/components/menus/overview) | partial; menu roles and current marker built; rows are 28 high with a 16 dp icon, the empty case is not handled | [[Audio Outputs]] | shell-vault, tess-shell |
+| Bluetooth | module | absent; searched tess-shell `src` and `docs` for bluez, bluetooth and rfkill (only device kinds and a hardware key name) | none | none (Tesserae-specific) | planned; no module, parts exist (Toggle, List, Run_Button, ctx.dbus.system) | [[Bluetooth Module]] | tess-shell, shell-vault |
+| Clipboard history | module | absent; tre:python/tess_re/_core.pyi (read_clipboard, write_clipboard, text only) | none | none (Tesserae-specific) | planned; no clipboard module or service in tess-shell, tre has text clipboard calls but no change event or mime type list | [[Clipboard History Module]] | tess-shell, tre |
+| Notification mirror | module | absent; searched tess-shell `src` for org.freedesktop.Notifications and BecomeMonitor | none | [Snackbar](https://m3.material.io/components/snackbar/overview) | planned; no notification module or service; Badge and List parts exist | [[Notification Mirror Module]] | tess-shell |
+| Power menu | module | absent; tess-shell:src/tess_shell/shipped/Run_Button/Run_Button_Module.tdl is the in-place confirmation to align with | none | [Menus](https://m3.material.io/components/menus/overview) | planned; no Power or Session module, draft design page on a shell vault branch | [[Power Menu Module]] | tess-shell, shell-vault |
+| Quick settings | module | absent; tess-shell:src/tess_shell/shipped/Toggle/Toggle_Module.tdl and Slider/Slider_Module.tdl are the parts | none | none (Tesserae-specific) | planned; no quick settings module, no rfkill, brightness or night light code | [[Quick Settings Module]] | tess-shell, shell-vault |
+| Screenshot | module | absent; tess-shell:src/tess_shell/services/portal.py reads the Settings portal only | none | none (Tesserae-specific) | planned; no Screenshot module or portal call, tre clipboard takes text only | [[Screenshot Module]] | tess-shell, tre |
+| Weather | module | absent; searched tess-shell `src` and `docs` for weather, open-meteo and forecast (icon names and a teaching class only) | none | none (Tesserae-specific) | planned; no weather module, the pieces exist (on_tick, send from a thread, Popup, List) | [[Weather Module]] | tess-shell |
+| Run button | module | tess-shell:src/tess_shell/shipped/Run_Button/Run_Button_Module.tdl | none found in apps or examples | none (Tesserae-specific) | exists; built with in-place confirmation, AC-RUN-1 to AC-RUN-12 not run | [[Run Button]] | tess-shell |
+| Resource meter | module | tess-shell Resource Meter module (reported by tess-shell, not read from code) | none found in apps or examples | [Progress indicators](https://m3.material.io/components/progress-indicators/overview) | exists; built with variant key `Display`, not run; no `meter` role in tre | [[Resource Meter]] | tess-shell |
+| Monitor field | module | tess-shell Monitor Field module (reported by tess-shell, not read from code) | none found in apps or examples | none (Tesserae-specific) | exists; built, not run, every AC-MON open | [[Monitor Field]] | tess-shell |
+| Task item | module | tess-shell:src/tess_shell/shipped/Task_Item/Task_Item_Module.tdl, tess-shell:src/tess_shell/shipped/Task_Item/Task_Item_Style.tdl | `shell-vault:40 Specifications/Modules/Tasks Module.md` | none (Tesserae-specific) | partial; role, name with state words, active border and attention dot built; no tooltip on the item, 24 high literal, no Delete key | [[Task Item]] | shell-vault, tess-shell |
+| Tray item | module | tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Module.tdl, tess-shell:src/tess_shell/shipped/Tray_Item/Tray_Item_Style.tdl | `shell-vault:40 Specifications/Modules/Tray Module.md` | none (Tesserae-specific) | partial; role, name, description, tooltip and attention look built; 24 by 24 hit area with 18 icon, Menu key absent | [[Tray Item]] | shell-vault, tess-shell |
+| Stopwatch and timer | module | tess-shell:src/tess_shell/shipped/Stopwatch/Stopwatch_Module.tdl, tess-shell:src/tess_shell/shipped/Timer/Timer_Module.tdl, tess-shell:src/tess_shell/modules/countdown.py | none found in apps or examples | none (Tesserae-specific) | partial; formats, toggle, reset, tick only while running, finish announcement and one Notify call built; the view is a plain Button whose name changes every second, no glyph, progress bar or finish look | [[Stopwatch and Timer Modules]] | shell-vault, tess-shell |
 
 ### Surface (13)
 
@@ -351,7 +373,7 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Window root node | frame | tre:docs/reference/window.md (root) | every window | none (Tesserae-specific) | exists | in [[Window#Anatomy]] | tre |
 | Custom title bar; Window drag and resize regions | frame | tre:docs/guide/custom-title-bars.md, tre:docs/reference/window.md, tre:docs/reference/window.md (Title bar and borders) | framework-drawn window chrome, custom title bars, movable widgets | [Top app bar](https://m3.material.io/components/top-app-bar/overview) | exists | in [[Title Bar]] | tre |
 
-### Input (8)
+### Input (10)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -363,8 +385,10 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Spin box | input | tess-ui:src/tess_ui/views/SpinBoxField_View.tdl, tess-ui:src/tess_ui/controls.py (SpinBox), tess-ui:docs/components/spin-boxes.md | none found in apps or examples (shell_config NumberWidget is Python-built) | none (Tesserae-specific) | partial; no accelerating hold, no vertical arrangement | [[Spin Box]] | tess-ui |
 | TextEditor; TextInput; TextField block; TextField ... | input | tess-shell:src/tess_shell/shipped/TextEditor/TextEditor_Module.tdl, tess-shell:src/tess_shell/shipped/TextInput/TextInput_Module.tdl, tess-shell:src/tess_shell/schema/blocks.py | tess-shell:docs/guide/modules.md#texteditor, tess-shell:docs/guide/modules.md#textinput, tess-shell:docs/guide/first-bar.md#the-blocks-you-can-put-in-a-bar | [Text fields](https://m3.material.io/components/text-fields/overview) | partial; multi-line text field, Lines, Wrap, Placeholder, Read_Only, Max_Length | [[Text Field]] | shell-vault, tess-shell, tess-ui, tre |
 | Time input | input | tess-ui:src/tess_ui/views/TimeInput_View.tdl, tess-ui:src/tess_ui/widgets/date_time.py, tess-ui:docs/components/time-input.md | none found in apps or examples | [Time pickers](https://m3.material.io/components/time-pickers/overview) | exists | [[Time Input]] | tess-ui |
+| Autocomplete | input | absent; text search of tess-ui `src`, `apps` and `docs` finds only the role name `combobox` in tess-ui:src/tess_ui/a11y.py | none | [Text fields](https://m3.material.io/components/text-fields/overview) | planned; no component in tess-ui or tess-shell, tre has the `combobox` role and a settable `active_descendant` | [[Autocomplete]] | tess-ui, tre |
+| Code editor | input | tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl (Editor panel, multi-line TextInput), tre:docs/reference/node.md (text_input) | tess-ui:apps/shell_config | none (Tesserae-specific) | partial; plain multi-line TextInput only, no gutter, folding, caret line band or syntax colors; engine hooks `syntax_spans`, `folded_ranges`, `caret_blink` exist, others being built | [[Code Editor]] | tess-ui, tre |
 
-### Indicator (6)
+### Indicator (7)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -374,8 +398,9 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Loading indicator | indicator | tess-ui:src/tess_ui/controls.py, tess-ui:src/tess_ui/widgets/progress.py, tess-ui:docs/components/progress-indicators.md | none found in apps or examples | [Progress indicators](https://m3.material.io/components/progress-indicators/overview) | exists | in [[Progress Indicator]] | tess-ui |
 | Peek handle (dots, bar, chevron) | indicator | tess-shell:src/tess_shell/surfaces/handle.py, `shell-vault:40 Specifications/Surfaces/Frame.md`, `shell-vault:_attachments/Handle Icons/` | tess-shell:docs/guide/surfaces.md#peek, `shell-vault:40 Specifications/Surfaces/Panel.md` | none (Tesserae-specific) | exists | in [[Peek#Anatomy]] | shell-vault, tess-shell |
 | Scroll bar | indicator | tre:docs/reference/paint.md (scrollbar_fill, scrollbar_width), tre:crates/engine-core/src/node.rs, tre:crates/engine-render/src/lib.rs | scroll views and virtual lists | none (Tesserae-specific) | partial; thumb only, 4 px, no track, no arrows, no hover or auto-hide, drawn whenever content overflows; fill outline_variant at | in [[Scrollbar and Scroll Container]] | tre |
+| Skeleton | indicator | absent; nearest parts are tess-ui:src/tess_ui/views/Button_View.tdl (Loading), tess-ui:src/tess_ui/controls.py (progress indicators) and tess-shell:src/tess_shell/shipped/Image/Image_Module.tdl (Placeholder) | none | none (Tesserae-specific) | planned; no skeleton in tess-ui or tess-shell, tre needs no hook | [[Skeleton]] | tess-ui, tess-shell, tre |
 
-### Popup (6)
+### Popup (11)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -385,6 +410,10 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Popup | popup | tess-shell:src/tess_shell/surfaces/popup.py, tess-shell:src/tess_shell/surfaces/popup_measure.py | tess-shell:docs/guide/surfaces.md#popup | [Menus](https://m3.material.io/components/menus/overview) | exists | in [[Popup]] | tess-shell |
 | Popup window | popup | tre:docs/reference/layer-window.md (PopupWindow), tre:crates/engine-py/src/popup_window.rs | bar menus, submenus, tray flyouts | [Menus](https://m3.material.io/components/menus/overview) | exists | [[Popup Window]] | tre |
 | Submenu popup | popup | `shell-vault:50 Design System/Standard Modules.md`, `shell-vault:40 Specifications/Surfaces/Popup.md` | `shell-vault:40 Specifications/Modules/Tray Module.md` | [Menus](https://m3.material.io/components/menus/overview) | exists | in [[Menu]] | shell-vault |
+| Calendar popup | popup | absent; tess-shell:src/tess_shell/shipped/Clock/Clock_Module.tdl is not focusable and opens no popup today | none | [Date pickers](https://m3.material.io/components/date-pickers/overview) | planned; module not built, needs the Clock to take focus and Enter or a press | [[Calendar Popup]] | tess-shell |
+| Confirm popup | popup | absent; tess-shell Run_Button confirms in place (reported by tess-shell, not read from code) | none | [Dialogs](https://m3.material.io/components/dialogs/overview) | planned; popup not built, version 1 confirms in place | [[Confirm Popup]] | tess-shell |
+| Notes popup | popup | absent; tre `text_input` with `multiline` and `tab_navigates` is the editor | none | none (Tesserae-specific) | planned; Notes module not built | [[Notes Popup]] | tess-shell, tre |
+| Command palette | popup | absent; the command source exists: tess-ui:apps/shell_config/src/tess_shell_config/commands.py (Command with id, label, run, shortcut, icon, enabled; no group, description or keywords) | none | [Search](https://m3.material.io/components/search/overview) | planned; no palette in tess-ui or tess-shell, the Launcher is a different element | [[Command Palette]] | tess-ui, tess-shell |
 
 ### Layout (5)
 
@@ -396,7 +425,7 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Grid layout | layout | tre:docs/reference/properties.md, tre:crates/engine-py/src/grid.rs | dashboards, forms | [Layout](https://m3.material.io/foundations/layout/understanding-layout/overview) | partial; no named lines or template areas | in [[Grid]] | tre |
 | Shell overlay layer | layout | tess-shell:src/tess_shell/schema/blocks.py (Layer enum) | tess-shell:docs/design/40 Specifications/Surfaces/Surface Types.md | none (Tesserae-specific) | exists | in [[12 Overlays#Z-order]] | tess-shell |
 
-### Picker (5)
+### Picker (6)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
@@ -405,6 +434,7 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Font list picker | picker | `shell-vault:40 Specifications/Configuration Application.md` | `shell-vault:40 Specifications/Configuration Application.md` | none (Tesserae-specific) | planned; fc-list families, free text without fc-list | in [[Font List]] | shell-vault |
 | Icon picker | picker | `shell-vault:40 Specifications/Configuration Application.md`, tess-ui:src/tess_ui/views/IconPicker_View.tdl, tess-ui:src/tess_ui/views/IconPickerPanel_View.tdl | `shell-vault:41 TDL Reference/Block Reference.md`, tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl, tess-ui:apps/shell_config/src/tess_shell_config/widgets.py (IconWidget) | none (Tesserae-specific) | partial; a toolkit widget to build, searchable over shipped set and user Icons folder | [[Icon Picker]] | shell-vault, tess-ui |
 | Time picker | picker | tess-ui:src/tess_ui/views/TimePicker_View.tdl, tess-ui:src/tess_ui/controls.py (TimePickerDial), tess-ui:docs/components/time-pickers.md | none found in apps or examples | [Time Pickers](https://m3.material.io/components/time-pickers/overview) | partial; no 24-hour inner ring | [[Time Picker]] | tess-ui |
+| Date range picker | picker | absent; tess-ui:src/tess_ui/views/DatePicker_View.tdl has a single `Selected` date, tess-ui:docs/components/date-pickers.md lists "Not built: a range picker" | none | [Date Pickers](https://m3.material.io/components/date-pickers/overview) | planned; absent in tess-ui, tess-shell and tre | [[Date Range Picker]] | tess-ui, tess-shell, tre |
 
 ### Dialog (2)
 
@@ -413,11 +443,12 @@ Every visual and UX element found in the Tesserae projects, one row per future s
 | Modal dialog layer; Dialog; Name prompt | dialog | tre:docs/reference/layers.md (Building one), tess-ui:src/tess_ui/views/Dialog_View.tdl, tess-ui:src/tess_ui/overlays.py | dialogs, sheets, tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl (two Dialogs: prompt and picker), tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl | [Dialogs](https://m3.material.io/components/dialogs/overview) | partial; modal blocks input and traps Tab, but no scrim is drawn (scrim is a window-size box) | [[Dialog]] | tess-ui, tre |
 | File dialog; File browser | dialog | tess-ui:src/tess_ui/views/FileDialog_View.tdl, tess-ui:src/tess_ui/file_dialog.py, tess-ui:docs/components/file-dialogs.md | tess-ui:apps/shell_config (path Browse button), tess-ui:src/tess_ui/views/FileDialog_View.tdl | none (Tesserae-specific) | partial; no places sidebar, preview, drag and drop, rename or delete | [[File Dialog]] | tess-ui |
 
-### Menu (1)
+### Menu (2)
 
 | Element | Kind | Defined | Used | MD3 counterpart | Code status | Spec note | Sources |
 |---|---|---|---|---|---|---|---|
 | Tray context menu | menu | `shell-vault:40 Specifications/Modules/Tray Module.md` | `shell-vault:50 Design System/Standard Modules.md` | [Menus](https://m3.material.io/components/menus/overview) | exists | [[Tray Menu]] | shell-vault |
+| Menu bar | menu | absent; the config app has a `toolbar` container of text buttons in tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl, the Menu overlay is tess-ui:src/tess_ui/overlays.py | none | [Menus](https://m3.material.io/components/menus/overview) | planned; no menu bar component, tre has no `menubar` role | [[Menu Bar]] | tess-ui, tre |
 
 ### Tooltip (1)
 

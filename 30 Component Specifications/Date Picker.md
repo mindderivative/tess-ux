@@ -22,7 +22,7 @@ Choose a calendar date by seeing the month around it, or type it. The picker ret
 ## When to use and not
 
 - Use when: the date is near today or relative to a visible weekday (appointments, deadlines); the range of valid dates is limited.
-- Do not use when: the date is far from today and known to the user (birth dates: type it in a [[Text Field]] with a mask); a time is needed ([[Time Picker]]); a free period is needed (range picker, not specified here).
+- Do not use when: the date is far from today and known to the user (birth dates: type it in a [[Text Field]] with a mask); a time is needed ([[Time Picker]]); a free period is needed ([[Date Range Picker]]).
 
 ## Anatomy
 
@@ -48,7 +48,7 @@ Day cell: a circle holding the number (`body_large`), the state layer over the c
 | Modal | forms and dialogs; the date is chosen in focus | Dialog, Scrim, header, Cancel and OK; the date is committed on OK |
 | Docked | a date field in a form on desktop | popup under the field, no header, no footer; Enter or Space on a day commits and closes |
 | Input (typed) | the user knows the date | a masked text field replaces the grid in the modal picker; the mode button swaps |
-| Range | a period between two dates | not specified: not built in tess-ui and not used in a project; MD3 has it |
+| Range | a period between two dates | specified in [[Date Range Picker]]; not built in tess-ui and not used in a project |
 
 ## States
 
@@ -227,7 +227,6 @@ Evidence: `tess-ui:docs/components/date-pickers.md` ("Not built: a range picker,
 | Docked picker commits on selection; modal commits on OK | MD3 modal has OK and Cancel; docked has none | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Focus layer and pressed layer 10 percent; ring 3 dp, offset 2 dp | foundation rule | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Invalid typed date shows the field error and disables OK | WCAG 3.3.1 error identification; MD3 shows a field error only | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
-| Range picker not specified | not built; no project use | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 
 ## Sources
 

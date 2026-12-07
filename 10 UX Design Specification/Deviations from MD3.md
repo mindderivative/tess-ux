@@ -433,7 +433,6 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | Docked picker commits on selection; modal commits on OK | MD3 modal has OK and Cancel; docked has none | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 | Focus layer and pressed layer 10 percent; ring 3 dp, offset 2 dp | foundation rule | [[ADR-0009 State layer percentages]], [[ADR-0013 Focus and pressed state layer 10 percent]] |
 | Invalid typed date shows the field error and disables OK | WCAG 3.3.1 error identification; MD3 shows a field error only | [[ADR-0006 MD3 baseline with named Expressive adoptions]] (accessibility rule) |
-| Range picker not specified | not built; no project use | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
 
 ## [[Dialog]]
 
@@ -1476,5 +1475,42 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 | The element exists though MD3 has no weather component; item 32, 24, 24 dp and popup rows 40, 32, 24 dp | a desktop shell Bar needs ambient status, at the shell and desktop sizes | [[ADR-0024 Shell tray and task item sizes]], [[ADR-0029 Desktop density and type scale]] |
 | Loading shows one centered indicator, not a skeleton, in a popup with 15 rows | a skeleton of every row adds no information; deviation from the decision table of [[Loading States]] | none; design choice |
 | The failure icon carries `error`, the message text stays `on_surface` | the 4.5 to 1 pair holds on `surface_container` in every scheme; icon and words carry the state ([[Error States]] rule 4 asks for `error` text) | [[ADR-0025 Shell outline and high contrast status colors, accent never text]] |
+
+## [[Command Palette]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| An element MD3 lacks (a command palette) | keyboard-first command access on the desktop; the MD3 search view searches content | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| The first enabled row is active while typing, and Up and Down wrap ([[Autocomplete]]: none active, no wrap) | the palette runs the best match by Enter | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Disabled rows are reachable by keys ([[Menu]], [[List]], [[Autocomplete]] skip them) | the reason must be readable by keyboard and screen reader | none |
+| Scrim and container fade 150 ms, not the 500 ms of the [[Dialog]] | a keyboard-first overlay opens often | none |
+| Text 14/20 at default density ([[ADR-0029 Desktop density and type scale]] gives body 16/24) | an overlay of dense rows, 40 dp high | [[ADR-0029 Desktop density and type scale]] |
+
+## [[Date Range Picker]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| Range band `surface_container_highest` with a 2 dp `primary` bar and `on_surface` numbers (Material Web: `secondary_container` band, `on_secondary_container` numbers) | the band must not read as an accent and needs a shape cue that is not color alone; proposed ADR: range band color and bar #needs-verification-as-design-choice | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Docked field pair with a popup of two months; MD3 range picker is modal (not verified #needs-verification) | desktop forms, typed entry beside the calendar | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Text `body_medium` and `body_dense` (14/20 and 13/18) in the days; the Date Picker days use `body_large` | desktop type scale, two panels fit a window | [[ADR-0029 Desktop density and type scale]] |
+| Pitch 40, 32, 28 dp (MD3 date 40 dp, docked 48 dp) | desktop density | [[ADR-0002 Desktop density levels and target sizes]] |
+| Outside-month days are blank, no year list | two panels show neighbors; years by Shift+Page keys and typing | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Presets column; keys and range rules | MD3 gives none | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+
+## [[Skeleton]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| The element exists although MD3 has no skeleton component | desktop regions wait for content and need a shape placeholder with no layout jump | none (Tesserae element) |
+| No shimmer or pulse, a still placeholder for everyone | calm, no flashing, safe under reduced motion by construction; stricter than [[Loading States]] rule 11 | [[ADR-0006 MD3 baseline with named Expressive adoptions]] |
+| Text bar height, circle sizes and row heights follow the desktop densities | rows must equal the rows they replace (40, 32, 24 dp lists, [[ADR-0029 Desktop density and type scale]] text) | [[ADR-0002 Desktop density levels and target sizes]] |
+| One polite "Loading" announcement when the skeleton appears | the reader should hear that something is loading when something is drawn; MD3 gives no rule | none; design choice |
+
+## [[Stopwatch and Timer Modules]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| A Bar item with a 2 dp progress rule instead of a 4 dp linear indicator | the item is 24 dp high at compact and dense; the rule is decorative, the numbers carry the information | none, proposed ADR: Timer progress bar thickness |
+| Item heights 32, 24, 24 and text of the Bar | shell Bar items keep the compact size | [[ADR-0024 Shell tray and task item sizes]] |
 
 Back to [[10 UX Design Specification]].
