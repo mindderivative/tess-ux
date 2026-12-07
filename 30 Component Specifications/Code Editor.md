@@ -179,14 +179,14 @@ Ownership (decision of bot:Orchestrator, delegated by the owner, 2026-12-06):
 | Toolkit (tess-ui), on two engine APIs | the parts that need the syntax of the document: toggle line comment (TDL `#`), auto-close, overtype, pair deletion, selection wrapping, bracket block expansion, jump to bracket | AC-CED-28, AC-CED-42, AC-CED-47 to AC-CED-50 |
 | Engine, first, for the toolkit | (a) a cancellable key and text hook: the handler of a key or an inserted text can mark the event handled; (b) a range edit API: replace a range with undo grouping, set the selection, from Python | the shape is designed by tess-re and reported before building |
 
-Settings. The element keys are `Tab_Size`, `Insert_Spaces`, `Auto_Close_Pairs` and `Wrap` (see Anatomy); an application that edits text for a person stores them with its other settings and offers them to the person (`Wrap` as the Word wrap command of [[Config App Layout]]; where the others are offered is an open question there). Everything else in this section is not configurable. Subword navigation has no default key; the binding is optional (a project may bind it).
+Settings. The element keys are `Tab_Size`, `Insert_Spaces`, `Auto_Close_Pairs` and `Wrap` (see Anatomy); an application that edits text for a person stores them with its other settings and offers them to the person. Decided (owner, 2026-12-06, relayed by bot:Orchestrator): the configuration application offers `Wrap` as the Word wrap command and the other three in a View, Editor submenu next to it (Tab size, Indent using spaces, Auto-close brackets), all persisted like Word wrap ([[Config App Layout]] AC-CFG-16, AC-CFG-17). Everything else in this section is not configurable. Subword navigation has no default key; the binding is optional (a project may bind it).
 
 ### Movement (guide section 2)
 
 | Command | Keys (Linux, KDE) | Rule |
 |---|---|---|
 | Character left and right | Left, Right | one grapheme cluster (an emoji or a letter with a combining mark never splits); at a line start or end the caret wraps to the neighboring line |
-| Word left and right | Ctrl+Left, Ctrl+Right | Right skips whitespace and stops at the end of the next token run; Left skips whitespace and stops at the start of the previous token run; the runs are an identifier (letters, digits, underscore), a run of punctuation characters, and whitespace #needs-verification-as-design-choice |
+| Word left and right | Ctrl+Left, Ctrl+Right | Right skips whitespace and stops at the end of the next token run; Left skips whitespace and stops at the start of the previous token run; the runs are an identifier (letters, digits, underscore), a run of punctuation characters, and whitespace (decided, owner, 2026-12-06) |
 | Subword | optional binding | stops inside camelCase and snake_case: `my`, `Var`, `Name` |
 | Smart Home | Home | first press: the first character that is not whitespace; again: column 0; each press toggles between the two; at column 0 of a line with no indentation it stays |
 | Line end | End | immediately before the line break |
@@ -220,7 +220,7 @@ Folded lines are skipped by Up, Down and the page keys (the caret never rests on
 | Insert line above | Ctrl+Shift+Enter | a new auto-indented line above, caret there |
 | Toggle line comment | Ctrl+/ | comments or uncomments the line or all selected lines with `#` at the smallest shared indentation (toolkit) |
 
-Alt+Up and Alt+Down also belong to Move block up and Move down of the Structure menu ([[Config App Layout]] Menu map). With the Editor focused they move lines; the block commands act when the Structure panel has focus. This is an open question for the owner (recommended as written).
+Alt+Up and Alt+Down also belong to Move block up and Move down of the Structure menu ([[Config App Layout]] Menu map). Decided (owner, 2026-12-06): the focused panel decides. With the Editor focused they move lines; with the Structure panel focused they are the block commands ([[Config App Layout]] AC-CFG-18).
 
 ### Indentation and whitespace (guide section 1)
 
@@ -238,7 +238,7 @@ Alt+Up and Alt+Down also belong to Move block up and Move down of the Structure 
 
 ### Undo, clipboard and line endings (guide section 6)
 
-- Continuous typing is one undo step. A new step begins at a space or a line break, at a caret move by key or pointer, when a deletion changes direction (Backspace to Delete or back), and after a pause of 400 ms between key presses #needs-verification-as-design-choice.
+- Continuous typing is one undo step. A new step begins at a space or a line break, at a caret move by key or pointer, when a deletion changes direction (Backspace to Delete or back), and after a pause of 400 ms between key presses (decided, owner, 2026-12-06).
 - Every undo and redo step stores the selection before and after the change and restores it.
 - Multi-cursor clipboard (P4): copying with N carets joins the N texts with a line feed; pasting N lines into N carets puts line i at caret i; any other count pastes the whole text at every caret.
 - Incoming text is normalized to line feeds, so a caret index never falls between a carriage return and a line feed; the file keeps the line ending it was loaded with (LF or CRLF) when saved. A new file uses LF.
