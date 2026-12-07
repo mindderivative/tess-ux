@@ -43,7 +43,7 @@ The Editor tab of the configuration application edits TDL files by hand ([[Confi
 | Code, `Language: TDL` | the configuration application's Editor tab | syntax colors for TDL, folding of `Name { }` blocks |
 | Code, `Language: NONE` (default) | other source text | gutter and caret line, no syntax colors, folding by indentation is not offered |
 
-Keys (TDL style, stable): `Language` (`TDL` or `NONE`, default `NONE`), `Line_Numbers` (BOOL, default true), `Folding` (BOOL, default true; it needs `Language: TDL`), `Highlight_Current_Line` (BOOL, default true), `Indent_Guides` (BOOL, default true), `Bracket_Colors` (BOOL, default false: optional, see Variants of colors), `Wrap` (`NONE` default, or `WORD`), `Read_Only` (BOOL, default false). The text, the selection, `On_Changed` and `On_Text_Commit` are those of the [[Text Editor]].
+Keys (TDL style, stable): `Language` (`TDL` or `NONE`, default `NONE`), `Line_Numbers` (BOOL, default true), `Folding` (BOOL, default true; it needs `Language: TDL`), `Highlight_Current_Line` (BOOL, default true), `Indent_Guides` (BOOL, default true), `Bracket_Colors` (BOOL, default false: optional, see Variants of colors), `Wrap` (`NONE` default, or `WORD`), `Read_Only` (BOOL, default false), `Tab_Size` (NUMBER, 2 to 8, default 2), `Insert_Spaces` (BOOL, default true; false inserts a tab character), `Auto_Close_Pairs` (BOOL, default true). The text, the selection, `On_Changed` and `On_Text_Commit` are those of the [[Text Editor]].
 
 ## States
 
@@ -119,7 +119,7 @@ The gutter is as wide as the largest line number needs and at least 3 digits wid
 - User choice: the editor itself only has the `Wrap` key; an application that edits text for the user offers it as a command "Word wrap" (a check item in its View menu, default off, so `Wrap: NONE`) that sets `Wrap` live, and keeps the choice in its settings ([[Config App Layout]] Menu map). Switching changes only the layout: caret, selection, undo history, fold state and the visibility of the caret line are kept.
 - The text area never draws under the gutter and the gutter never overlaps the vertical scrollbar.
 - Folding hides whole rows: the rows below move up and the vertical extent shrinks; the scroll position keeps the first visible line when a fold is above it.
-- Tab characters are shown as the engine draws them; the tab width is the engine's #needs-verification.
+- A tab character is drawn to the next tab stop: its width is the distance from its column to the next multiple of `Tab_Size` columns, never a fixed width (section Editing standards, AC-CED-43).
 
 ## Behaviour
 
@@ -147,14 +147,14 @@ Caret:
 - The caret blinks while the editor has keyboard focus: visible for 530 ms, hidden for 530 ms, repeating. It is drawn solid (no blink) while the editor is not focused (no caret is drawn) and, under reduced motion ([[14 Accessibility Basics#Reduced motion|Reduced Motion]]), it is drawn solid and does not blink at all. Every key press, caret move and mouse press that moves the caret restarts the cycle with the caret visible. The caret does not blink during an active selection drag.
 - A read-only editor draws no caret.
 
-Keyboard (in addition to the keys of the [[Text Editor]]; Home, End, Page Up and Page Down are unchanged):
+Keyboard (the editing and navigation keys of the section Editing standards replace the keys of the [[Text Editor]] where both define one; the folding keys are):
 
 | Keys | Result |
 |---|---|
 | Ctrl+Shift+[ | fold the innermost open block that contains the caret line (the block that starts on the caret line when it has one) |
 | Ctrl+Shift+] | unfold the folded block that starts on the caret line, else the innermost folded block that contains it |
 | Ctrl+G | go to line (optional; a small popup with one number field; Enter goes, Escape closes) |
-| Tab | leaves the editor, as in the [[Text Editor]] (F6 and the shortcuts of [[Config App Layout]] are the other ways out); an indent key is not defined in v1 |
+| Tab | indents (AC-CED-43, AC-CED-44); it does not leave the editor. F6 and Shift+F6 and the shortcuts of [[Config App Layout]] are the ways out (AC-CED-56) |
 
 Ctrl+Shift+[ and Ctrl+Shift+] work with the editor focused, are shown in the Edit menu entries "Fold block" and "Unfold block" when the application has them ([[Menu Bar]]), and are the keyboard equivalent of the fold arrows. Fold all and unfold all are not in v1.
 
@@ -163,6 +163,84 @@ Highlight, guides and brackets:
 - The caret line band follows the caret on every move and edit within one frame; with a selection that spans lines the band is not drawn (the selection is the highlight) #needs-verification-as-design-choice.
 - Indent guides (`Indent_Guides` true): one guide per indent level of the nesting of `{ }` blocks, from the line after a block's first line to the line before its closing line, in `outline_variant`; the guide of the block that contains the caret is drawn in `outline`. Optional: a project may turn them off.
 - Bracket-pair colors (`Bracket_Colors`, default false, optional): the braces of nested blocks cycle through three colors by depth: `syntax.number`, `syntax.constant` and `syntax.block` in that order, instead of `syntax.punctuation`; the pair matching the brace next to the caret gets a 1 dp `outline` box around both. Both are optional extras; the contrast rule holds for the colors used.
+
+## Editing standards
+
+Source of this section: the owner's standards guide for code editors (owner, 2026-12-06, relayed by bot:Orchestrator; section numbers 1 to 6 are the guide's). The guide becomes the standard for the Tesserae code editor. Linux with KDE is the only platform now ([[ADR-0031 Platform scope, Linux only until the frameworks are stable]]): the guide also lists macOS shortcuts (Option and Command variants); they are kept in the guide and are deferred here, not specified. Each rule below is an acceptance criterion with a phase tag: P1 (sections 2 and 3, delete word and delete line, selection state in undo, the first click after a file loads), P2 (section 1, the line operations of section 4, line copy, line endings), P3 (section 5, toggle comment, jump to bracket, bracket block expansion), P4 (multi-cursor and its clipboard).
+
+Every navigation command of the movement table also extends the selection when Shift is held (AC-CED-27).
+
+Ownership (decision of bot:Orchestrator, delegated by the owner, 2026-12-06):
+
+| Owner | What | Keys and ACs |
+|---|---|---|
+| Engine (tre, `text_input`, a code mode or properties) | pure text mechanics: grapheme caret movement, word and subword boundaries by token class, word and line deletion, smart Home, sticky goal column, page keys, direction-aware collapse, Shift+click, double, triple and quadruple click and drag by word or line, gutter click support, undo coalescing with the selection before and after, line ending normalization, line cut and copy, move, duplicate, insert and delete line, Tab and Shift+Tab, soft and hard tabs with tab stops, smart Backspace, auto-indent on Enter, multi-cursor | AC-CED-23 to AC-CED-27, AC-CED-29 to AC-CED-41, AC-CED-43 to AC-CED-46, AC-CED-51 to AC-CED-54 |
+| Toolkit (tess-ui), on two engine APIs | the parts that need the syntax of the document: toggle line comment (TDL `#`), auto-close, overtype, pair deletion, selection wrapping, bracket block expansion, jump to bracket | AC-CED-28, AC-CED-42, AC-CED-47 to AC-CED-50 |
+| Engine, first, for the toolkit | (a) a cancellable key and text hook: the handler of a key or an inserted text can mark the event handled; (b) a range edit API: replace a range with undo grouping, set the selection, from Python | the shape is designed by tess-re and reported before building |
+
+Settings. The element keys are `Tab_Size`, `Insert_Spaces`, `Auto_Close_Pairs` and `Wrap` (see Anatomy); an application that edits text for a person stores them with its other settings and offers them to the person (`Wrap` as the Word wrap command of [[Config App Layout]]; where the others are offered is an open question there). Everything else in this section is not configurable. Subword navigation has no default key; the binding is optional (a project may bind it).
+
+### Movement (guide section 2)
+
+| Command | Keys (Linux, KDE) | Rule |
+|---|---|---|
+| Character left and right | Left, Right | one grapheme cluster (an emoji or a letter with a combining mark never splits); at a line start or end the caret wraps to the neighboring line |
+| Word left and right | Ctrl+Left, Ctrl+Right | Right skips whitespace and stops at the end of the next token run; Left skips whitespace and stops at the start of the previous token run; the runs are an identifier (letters, digits, underscore), a run of punctuation characters, and whitespace #needs-verification-as-design-choice |
+| Subword | optional binding | stops inside camelCase and snake_case: `my`, `Var`, `Name` |
+| Smart Home | Home | first press: the first character that is not whitespace; again: column 0; each press toggles between the two; at column 0 of a line with no indentation it stays |
+| Line end | End | immediately before the line break |
+| Up and Down | Up, Down | sticky goal column: the widest column reached by horizontal movement or a click is kept through shorter and empty lines until a horizontal move or an edit resets it |
+| Page Up and Page Down | Page Up, Page Down | scroll by one viewport and keep the caret at the same screen row |
+| Document start and end | Ctrl+Home, Ctrl+End | line 1 column 0; the last line end |
+| Jump to bracket | Ctrl+Shift+\ | from an opening bracket `( [ {` to its match and back; with no bracket at or before the caret nothing happens; strings and comments are ignored (toolkit) |
+
+Folded lines are skipped by Up, Down and the page keys (the caret never rests on a hidden line, Behaviour above).
+
+### Selection and mouse (guide section 3)
+
+- A selection is an anchor and a head; the caret is at the head.
+- Left with a selection and no Shift collapses to the smaller end; Right collapses to the larger end; neither moves further.
+- A press snaps to the nearest character boundary by the midpoint of each glyph; a press past the end of a line goes to the end of that line; a press below the last line goes to the end of the text.
+- Double click selects the word or the whitespace run under the pointer (the token runs of Word left and right); dragging after it grows by whole words. Triple click selects the line with its line break; dragging grows by whole lines. Quadruple click and Ctrl+A select the whole text. Shift+click keeps the anchor and moves the head to the pressed offset (also from the keyboard selection). The press on a line number selects its line and dragging over numbers selects whole lines (Behaviour, Gutter).
+- The first press after a file has loaded, or another file has opened, places the caret and gives the editor focus like any other press (no earlier click or key is needed).
+- Multi-cursor (P4): Alt+click adds a caret; Ctrl+Alt+Up and Ctrl+Alt+Down add one on the line above or below; Ctrl+D selects the word under an empty caret, or adds the next occurrence of the selected text; Escape collapses to the primary caret. After every move or edit the selections are sorted and overlapping or touching ones are merged, so no two carets share an offset. Whether KWin takes Alt+click for moving windows on the person's desktop is #needs-verification and is an open question (Ctrl+click as a second binding).
+
+### Editing and lines (guide section 4)
+
+| Action | Keys | Rule |
+|---|---|---|
+| Delete character | Backspace, Delete | one grapheme cluster back or forward; a non-empty selection is deleted instead |
+| Delete word | Ctrl+Backspace, Ctrl+Delete | back or forward to the token boundary of Word left and right |
+| Delete line | Ctrl+Shift+K | removes the whole line with its break; the clipboard is untouched |
+| Cut and copy with no selection | Ctrl+X, Ctrl+C | act on the whole current line and mark the clipboard entry as a line copy; pasting a line copy inserts it as a full line above the caret line; pasting it with a selection replaces the selection as plain text |
+| Move line | Alt+Up, Alt+Down | swaps the caret line, or every line a selection touches, with the line above or below; the selection is kept on the same text |
+| Duplicate line | Shift+Alt+Up, Shift+Alt+Down | copies the line or the selected lines above or below |
+| Insert line below | Ctrl+Enter | a new auto-indented line below, caret there, from any column |
+| Insert line above | Ctrl+Shift+Enter | a new auto-indented line above, caret there |
+| Toggle line comment | Ctrl+/ | comments or uncomments the line or all selected lines with `#` at the smallest shared indentation (toolkit) |
+
+Alt+Up and Alt+Down also belong to Move block up and Move down of the Structure menu ([[Config App Layout]] Menu map). With the Editor focused they move lines; the block commands act when the Structure panel has focus. This is an open question for the owner (recommended as written).
+
+### Indentation and whitespace (guide section 1)
+
+- `Insert_Spaces` true: Tab inserts spaces up to the next multiple of `Tab_Size` (at column 1 with a size of 4 it inserts 3); false: Tab inserts a tab character, drawn to the next tab stop.
+- Tab with a selection that spans lines adds one indent level to every touched line and keeps the selection; Shift+Tab removes up to one level of leading whitespace from the line or every touched line, wherever the caret is on it.
+- Backspace with only spaces between the line start and the caret (soft tabs) deletes back to the previous tab stop.
+- Enter copies the leading whitespace of the line; when the line ends in `{`, `[` or `(` it adds one level. Enter between a bracket pair `{|}` puts the opener on its line, the caret one level deeper on the next line, and the closer on a third line at the first line's indentation (toolkit).
+
+### Auto-closing pairs (guide section 5; toolkit; `Auto_Close_Pairs` true)
+
+- Typing `(`, `[`, `{`, a double quote, an apostrophe or a backtick inserts the pair with the caret between; a quote is not paired directly after a letter or digit (`don't`).
+- Typing the closing character directly before the same auto-closed character moves past it instead of inserting a second one.
+- Backspace inside an empty auto-closed pair deletes both characters.
+- With a selection the typed opener wraps the selected text and keeps the inner text selected.
+
+### Undo, clipboard and line endings (guide section 6)
+
+- Continuous typing is one undo step. A new step begins at a space or a line break, at a caret move by key or pointer, when a deletion changes direction (Backspace to Delete or back), and after a pause of 400 ms between key presses #needs-verification-as-design-choice.
+- Every undo and redo step stores the selection before and after the change and restores it.
+- Multi-cursor clipboard (P4): copying with N carets joins the N texts with a line feed; pasting N lines into N carets puts line i at caret i; any other count pastes the whole text at every caret.
+- Incoming text is normalized to line feeds, so a caret index never falls between a carriage return and a line feed; the file keeps the line ending it was loaded with (LF or CRLF) when saved. A new file uses LF.
 
 ## Syntax roles (TDL)
 
@@ -228,6 +306,8 @@ The ratios are against the shell `surface` (#12171D dark, #F4F7FA light, #000000
 | `Line_Numbers`, `Folding`, `Highlight_Current_Line`, `Indent_Guides` | true |
 | `Bracket_Colors` | false |
 | `Wrap` | `NONE` |
+| `Tab_Size` | 2 (the TDL files of the configuration application are indented by 2 spaces, read in `Main_View.tdl` at `origin/main`) |
+| `Insert_Spaces`, `Auto_Close_Pairs` | true |
 | Caret blink | 530 ms on, 530 ms off, none under reduced motion |
 | Level | the application level (compact in the config application) |
 
@@ -255,6 +335,40 @@ The ratios are against the shell `surface` (#12171D dark, #F4F7FA light, #000000
 - [ ] AC-CED-20 (geometry check, wrap and numbers): with `Wrap: WORD` a 200 character line wraps into several rows; the line number and the fold arrow are on the first row only, the wrapped continuation rows have none; the next line carries the next logical number (a text of 3 lines of which the second wraps to 3 rows shows 1, 2, 3 at rows 1, 2 and 5); the caret line band covers all rows of the line. Pass: rows per line, numbers and band height.
 - [ ] AC-CED-21 (review): the editor uses roles for every color (no hex literal in the stylesheet) except the syntax role values, which are theme entries; the module or view file sets no size that a density token provides. Pass: reviewer finds none.
 - [ ] AC-CED-22 (scripted input, user wrap toggle): the host's Word wrap command sets `Wrap` to `WORD` and back to `NONE` live, without a restart or a reload of the file; after each switch the same text keeps its caret and selection, the folds keep their state, the gutter numbers are the logical numbers of AC-CED-20, the caret line band covers all rows of the caret line, and the horizontal scrollbar exists only with `Wrap: NONE` (absent from the tree and the layout, not hidden) while the vertical scrollbar stays. Pass: caret, selection, fold state, numbers, band height and scrollbar presence equal after each switch.
+- [ ] AC-CED-23 (P1, scripted input, characters): in the text `a`, the code point U+1F600 (an emoji outside the Basic Multilingual Plane), `e` and U+0301 (a combining acute) Right moves 1, 2, then 3 graphemes and never stops inside the emoji or between `e` and its mark; Left from a line start goes to the end of the line above and Right from a line end to the start of the next. Pass: caret offsets equal.
+- [ ] AC-CED-24 (P1, scripted input, words): in `foo_bar === (x)  y` Ctrl+Right from the start stops at the end of `foo_bar`, of `===`, of `(`, of `x`, of `)`, of `y`; Ctrl+Left from the end stops at the start of `y`, `)`, `x`, `(`, `===`, `foo_bar`; whitespace runs are skipped. Pass: offsets equal.
+- [ ] AC-CED-25 (P1, scripted input, Home and End): on the line `    x` Home from the end goes to column 4, Home again to column 0, Home again to column 4; End goes to the end; on a line with no indentation Home goes to column 0 and stays. Pass: columns equal.
+- [ ] AC-CED-26 (P1, scripted input, vertical): from column 40 of a 60 character line, Down through an empty line to a 50 character line puts the caret at column 40 again; a Left press resets the goal; Page Down keeps the caret on the same screen row and scrolls by the viewport height; Ctrl+Home and Ctrl+End go to the document start and end. Pass: line, column and screen row equal.
+- [ ] AC-CED-27 (P1, scripted input, Shift with movement): every key of the movement table with Shift held keeps the anchor and moves the head to the place the key without Shift goes to; Shift+Home from an indented caret selects to the first non-whitespace character. Pass: anchor and head per key equal.
+- [ ] AC-CED-28 (P3, scripted input, jump to bracket): in `a { b ( c ) } "}"` Ctrl+Shift+\ with the caret on the opening `{` goes to its matching `}` and, pressed again there, back to the `{`; on `(` it goes to its `)`; the `}` inside the quoted string is ignored; with no bracket at the caret nothing moves. Pass: caret offsets equal.
+- [ ] AC-CED-29 (P1, scripted input, collapse): with the selection head left of the anchor, Left collapses to the head and Right to the anchor; with the head right of the anchor, Left collapses to the anchor and Right to the head; the caret does not move further; with Shift held the selection extends instead. Pass: caret offset and anchor equal.
+- [ ] AC-CED-30 (P1, scripted input, hit-testing): a press on the left half of a glyph puts the caret before it and on the right half after it; a press right of a line's end goes to that line's end; a press below the last line goes to the text end; the first press after a file has loaded or another file has opened places the caret and focus at once, and a typed character then appears there. Pass: offset, focus owner and text equal.
+- [ ] AC-CED-31 (P1, scripted input, multi-click): double click on `foo_bar` selects the whole word and on a whitespace run selects the run; double click then drag to the right grows the selection by whole words; triple click selects the line with its break and a drag grows it by lines; quadruple click and Ctrl+A select everything. Pass: selection ranges equal.
+- [ ] AC-CED-32 (P1, scripted input, Shift+click): with the anchor at offset 10 and the head at 20, Shift+click at offset 5 gives anchor 10 and head 5; Shift+click with no selection extends from the caret. Pass: anchor and head equal.
+- [ ] AC-CED-33 (P1, scripted input, gutter selection): a press on a line number selects that line with its break; a press-drag over three numbers selects those three lines; Shift+press extends from the anchor line to the pressed line; with a folded block among them the hidden text is included. Pass: selection ranges equal.
+- [ ] AC-CED-34 (P4, scripted input, multi-cursor): Alt+click adds a caret; Ctrl+Alt+Down clones the caret to the line below and Ctrl+Alt+Up to the line above (clamped at the ends); Ctrl+D with an empty caret selects the word and again adds the next occurrence, wrapping at the end of the text; Escape returns to the primary caret; typing and Backspace act at every caret. Pass: selection list equal after each step.
+- [ ] AC-CED-35 (P4, scripted input, selection merging): two carets moved onto the same offset, or two selections that overlap or touch, become one after the move or edit; the list stays sorted by offset. Pass: selection list equal.
+- [ ] AC-CED-36 (P1, scripted input, delete character and word): Backspace and Delete remove one grapheme cluster (the emoji of AC-CED-23 in one press); with a selection they remove the selection; Ctrl+Backspace and Ctrl+Delete remove back and forward to the boundaries of AC-CED-24, skipping a whitespace run first. Pass: text and caret equal.
+- [ ] AC-CED-37 (P1, scripted input, delete line): Ctrl+Shift+K removes the caret line with its break (the last line removes the break before it), leaves the caret at the same column on the line that follows, and does not change the clipboard; with a multi-line selection it removes every touched line. Pass: text, caret and clipboard equal.
+- [ ] AC-CED-38 (P2, scripted input, line copy): with no selection Ctrl+C then Ctrl+V on line 3 inserts a copy of line 3 as a new line above it and the caret keeps its column on the original line; Ctrl+X removes the line and puts it on the clipboard as a line copy; pasting a line copy over a selection pastes it as plain text; text copied from a selection is not a line copy. Pass: text, caret and clipboard flag equal.
+- [ ] AC-CED-39 (P2, scripted input, move line): Alt+Down on line 2 swaps it with line 3 and the caret goes with it; with lines 2 to 4 selected Alt+Up moves those three lines above the old line 1, so they become lines 1 to 3, and the selection still covers the same text; at the first line Alt+Up and at the last line Alt+Down do nothing. Pass: text and selection equal.
+- [ ] AC-CED-40 (P2, scripted input, duplicate line): Shift+Alt+Down on line 2 inserts a copy below and puts the caret on the copy; Shift+Alt+Up puts the copy above and the caret stays on the original; a selection of lines is duplicated as a block. Pass: text and selection equal.
+- [ ] AC-CED-41 (P2, scripted input, insert line): Ctrl+Enter in the middle of an indented line adds a line below with the same indentation and puts the caret at its end, leaving the split line unchanged; Ctrl+Shift+Enter adds one above likewise. Pass: text and caret equal.
+- [ ] AC-CED-42 (P3, scripted input, toggle comment): Ctrl+/ on `  a: 1` gives `  # a: 1`; on lines 1 to 3 with indentations 4, 2 and 4 it puts `# ` at column 2 of all three; applying it to a block whose non-blank lines are all commented removes one `# ` from each; blank lines stay blank; the selection is kept on the same text. Pass: text and selection equal.
+- [ ] AC-CED-43 (P2, scripted input, tabs and tab stops): with `Insert_Spaces` true and `Tab_Size` 4, Tab at column 1 inserts 3 spaces and at column 4 inserts 4; with `Insert_Spaces` false Tab inserts one tab character, and `a`, tab, `b` draws `b` at column 4 while `abc`, tab, `b` also draws it at column 4 (a tab is drawn to the next stop, not a fixed width). Pass: text and glyph columns equal.
+- [ ] AC-CED-44 (P2, scripted input, indent and outdent): with a selection that spans lines 2 to 4 Tab adds one level to each of the three lines and keeps the selection; Shift+Tab removes up to one level from each (a line with 1 space loses 1; a line with none is unchanged) wherever the caret is; Shift+Tab with no selection acts on the caret line. Pass: text and selection equal.
+- [ ] AC-CED-45 (P2, scripted input, smart Backspace): with `Insert_Spaces` true, `Tab_Size` 4 and the caret after 8 spaces of leading whitespace, Backspace leaves 4 spaces, then 0; after 6 spaces it leaves 4; with text before the caret in the line, or with `Insert_Spaces` false, it deletes one character. Pass: text equal.
+- [ ] AC-CED-46 (P2, scripted input, auto-indent): Enter at the end of `    a: 1` gives a new line with 4 spaces; Enter after `Block {` gives 4 spaces more than the line (one `Tab_Size` level); Enter after `x: [` and `f(` likewise; Enter in the middle of a line moves the rest to the new line with the indentation. Pass: text and caret equal.
+- [ ] AC-CED-47 (P3, scripted input, bracket block expansion): Enter with the caret between `{` and `}` gives three lines: the opener line, a line one level deeper holding the caret, and the closer at the indentation of the first line; the same for `[]` and `()`. Pass: text and caret equal.
+- [ ] AC-CED-48 (P3, scripted input, auto-close): with `Auto_Close_Pairs` true typing `(` gives `()` with the caret inside, likewise `[`, `{`, a double quote, an apostrophe and a backtick; typing an apostrophe right after `n` in `don` gives one apostrophe; with the key false nothing is inserted but the typed character. Pass: text and caret equal.
+- [ ] AC-CED-49 (P3, scripted input, overtype and pair deletion): typing `(` then `)` leaves `()` with the caret after it (the `)` moved past the auto-inserted one, not a second one); typing `)` with the caret before a `)` that was not auto-inserted (loaded or pasted text) inserts one; Backspace inside `()` removes both; Backspace inside `(a)` removes only `a`. Pass: text and caret equal.
+- [ ] AC-CED-50 (P3, scripted input, selection wrapping): with `abc` selected, typing `(` gives `(abc)` with `abc` still selected; typing a double quote then gives `"(abc)"` around the selection; with the key false typing `(` replaces the selection. Pass: text and selection equal.
+- [ ] AC-CED-51 (P1, scripted input, undo grouping): typing `hello world` and pressing Ctrl+Z three times removes `world`, then the space, then `hello` (a new step begins at a space); an arrow key between two typed runs starts a new step; Backspace then Delete are two steps; typing, a pause of 450 ms and typing again are two steps. Pass: text after each undo equal.
+- [ ] AC-CED-52 (P1, scripted input, undo selection): select `world` in `hello world`, type `x`, Ctrl+Z: the text is `hello world` with `world` selected again; Ctrl+Y: `hello x` with the caret after `x`; for a move-line step undo restores the selection of the moved lines. Pass: text, anchor and head equal.
+- [ ] AC-CED-53 (P4, scripted input, multi-cursor clipboard): copying with 3 carets puts three texts joined by line feeds on the clipboard; pasting 3 lines into 3 carets puts line 1 at caret 1, line 2 at caret 2, line 3 at caret 3; pasting 2 lines into 3 carets pastes both lines at every caret. Pass: text equal.
+- [ ] AC-CED-54 (P2, scripted input, line endings): a file with CRLF line breaks loads with every caret offset counting a break as one position (Right at a line end moves to the next line in one press); pasted text with CR or CRLF is stored with line feeds; saving writes CRLF back for a file that had it and LF for a file that had LF and for a new file. Pass: offsets and saved bytes equal.
+- [ ] AC-CED-55 (P2, scripted input, settings): changing `Tab_Size`, `Insert_Spaces`, `Auto_Close_Pairs` or `Wrap` while the editor has a file takes effect at once with no reload (existing tab characters redraw to the new stops, the text is unchanged); the host keeps the last values across a restart. Pass: text bytes equal, drawn columns equal, values after a restart equal.
+- [ ] AC-CED-56 (scripted input, no keyboard trap): Tab in the editor indents and never moves focus; F6 moves focus out to the next panel and Shift+F6 back; the application's Go to menu entries move focus to the editor and away; the accessible description of the editor, or the menu entry that opens the shortcuts list when the application has one, names F6 as the way out (WCAG 2.1.2). Pass: focus owner after each key equal.
 
 ## Status in code
 
@@ -262,7 +376,7 @@ The ratios are against the shell `surface` (#12171D dark, #F4F7FA light, #000000
 |---|---|---|
 | tess-ui | `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl` (the Editor panel, a multi-line `TextInput`); `tess-ui:apps/shell_config/src/tess_shell_config/tdl.py` (a TDL reader that never raises on a syntax error) | not built: no gutter, no folding, no caret line band, no syntax colors; the owner reports that the I-beam cursor and the caret blink are missing (2026-12-06, relayed by bot:Orchestrator); read at `origin/main`, not run. The engine hooks for these exist or are being built (tre row below) |
 | tess-shell | none | not applicable: element absent in tess-shell |
-| tre | `tre:docs/reference/node.md` (`text_input`), reported by tess-re through bot:Orchestrator (2026-12-06), not read from code, not run | exist: `syntax_spans` (color ranges), `folded_ranges`, `caret_blink` and the cursor property. Being built (not yet available): `fold_marker`, `style_spans` (weight and italic ranges; this spec uses none, AC-CED-13), `current_line_fill` and `line_rect` / `text_scroll` for aligning the gutter with the text. No UXREQ is needed. The gutter itself is made of toolkit nodes (numbers and fold arrows), not of the engine |
+| tre | `tre:docs/reference/node.md` (`text_input`), reported by tess-re through bot:Orchestrator (2026-12-06), not read from code, not run | exist: `syntax_spans` (color ranges), `folded_ranges`, `caret_blink` and the cursor property. Being built (not yet available): `fold_marker`, `style_spans` (weight and italic ranges; this spec uses none, AC-CED-13), `current_line_fill` and `line_rect` / `text_scroll` for aligning the gutter with the text. No UXREQ is needed. The gutter itself is made of toolkit nodes (numbers and fold arrows), not of the engine. The editing standards (AC-CED-23 to AC-CED-56): not audited yet; the engine audit (have, partial, missing) per section and the shape of the key hook and the range edit API are requested from tess-re; the owner reports that several rules fail today (2026-12-06) |
 
 ## Deviations from Material Design 3
 

@@ -124,7 +124,7 @@ View group (owner decision, 2026-12-03): the View tab has its own toolbar group,
 
 ### Keyboard
 
-Alt or F10 focuses the menu bar; Alt+F, Alt+E, Alt+V and Alt+S open the four menus; Escape returns focus to where it was ([[Menu Bar]]). F6 cycles panels only (the menu bar and the toolbar are not F6 stops); Tab walks the toolbar as one stop ([[Toolbar]]). The existing shortcuts keep working with every menu closed, from any control including the Editor, which takes Tab for itself.
+Alt or F10 focuses the menu bar; Alt+F, Alt+E, Alt+V and Alt+S open the four menus; Escape returns focus to where it was ([[Menu Bar]]). F6 cycles panels only (the menu bar and the toolbar are not F6 stops); Tab walks the toolbar as one stop ([[Toolbar]]). The existing shortcuts keep working with every menu closed, from any control including the Editor, which takes Tab for itself (it indents; F6 is the way out), with one proposed exception: with the Editor focused, Alt+Up and Alt+Down move the text line ([[Code Editor]] Editing standards) and the Structure commands Move up and Move down act while the Structure panel has focus; the menu entries keep showing Alt+Up and Alt+Down. Owner decision pending (open question below).
 
 ## Status in code
 
@@ -144,6 +144,8 @@ Alt or F10 focuses the menu bar; Alt+F, Alt+E, Alt+V and Alt+S open the four men
 
 - Whether 380 dp still suits the longest Properties rows: the widest need about 420 px, so such a row is clipped or wrapped at the default ([[10 Layout Overflow and Scrolling]] applies).
 - Corner ownership is specified in [[Dock]] AC-DCK-17; tess-ui's `Dock` behaviour is not re-checked.
+- Alt+Up and Alt+Down: move line in the Editor against Move up and Move down of the Structure menu (see Keyboard). Recommended: the focused panel decides; the owner confirms.
+- Where the Editor settings Tab size, Indent using spaces and Auto-close brackets are offered to the person (recommended: a View submenu "Editor" holding the three, next to Word wrap, saved with the other settings; not specified until the owner agrees).
 - Help menu (a keyboard shortcuts list, an about view) is not specified: no such view exists.
 
 ## Sources
