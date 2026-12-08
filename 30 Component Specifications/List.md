@@ -149,6 +149,7 @@ Plain list, vertical scroll, no dividers, `default` density unless the project s
 - [ ] AC-LST-10: Geometry check. Sticky section header stays at the top of the viewport while its rows scroll, and is replaced by the next header when that reaches the top.
 - [ ] AC-LST-11: Scripted input. Shift plus F10 and the Menu key on a focused row emit the context-menu request for that row (applies when a context menu exists).
 - [ ] AC-LST-12: Scripted input. A single click on a row of a selectable list selects it and a double click activates it (the row's primary action) without changing the selection; a click on a row of a list that is not selectable activates it at once and selects nothing; Enter and Space are unchanged. Pass: selection and activation counts after each click ([[Selection]] rule 16).
+- [ ] AC-LST-13: AT tree assertion, run as an AT-SPI test on a private bus in CI. In a selectable list whose container keeps the keyboard, moving the active row from row 1 to row 2 reports `StateChanged(focused)` off row 1 and on row 2 (the accessibility tree's view of the active descendant; the application's focus model keeps focus on the container and fires no `focus` or `unfocus` event), `aria-selected` follows the selection and not the active row, and no `ActiveDescendantChanged` is expected ([[Active Descendant]] AC-ADE-9). Pass: event sequence and selection states equal.
 
 ## Status in code
 

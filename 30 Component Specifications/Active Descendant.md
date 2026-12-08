@@ -13,7 +13,7 @@ depends_on: ["[[Accessibility Tree]]", "[[14 Accessibility Basics]]"]
 # Active Descendant
 
 > [!info] Summary
-> Active descendant lets a node that keeps the keyboard (a search field) tell assistive technology which row of a list under it is current, while keyboard focus stays on the field. It has no MD3 counterpart; the pattern is the WAI-ARIA `aria-activedescendant` of the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/). It is carried by tre 0.6.10 (TRE-REQ-023); the tre guide still calls it unreleased.
+> Active descendant lets a node that keeps the keyboard (a search field) tell assistive technology which row of a list under it is current, while keyboard focus stays on the field in the application's own focus model. It has no MD3 counterpart; the pattern is the WAI-ARIA `aria-activedescendant` of the [combobox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/). It is carried by tre 0.6.10 (TRE-REQ-023); the tre guide still calls it unreleased. On Linux the accessibility tree reports it by moving the focused state to the row (the accepted AT-SPI model, decision of bot:Orchestrator 2026-12-09 on tess-re's finding: AccessKit has no ActiveDescendantChanged).
 
 ## Purpose
 
@@ -28,7 +28,7 @@ Let a user type in a field and move through results with Up and Down while the s
 
 1. Container node: the field (role `textbox`, later `combobox`) that keeps keyboard focus.
 2. Target node: the current row (role `listitem`, a name, `selected` true).
-3. Relation: `active_descendant` set on the field; cleared with `None`.
+3. Relation: `active_descendant` set on the field; cleared with `None`. In the accessibility tree the focused state moves from the field to the row and back (AT-SPI: `StateChanged(focused)` on the row; there is no `ActiveDescendantChanged`); in the application's focus model the field keeps focus.
 4. Visual current-row mark: the list's selection style, not a focus ring, since focus is on the field.
 
 ## Variants
@@ -81,7 +81,7 @@ The current row is scrolled into view by the least distance that shows it when i
 ## Behavior
 
 - Keyboard: Up and Down move the current row and set `active_descendant`; at the first or last row they stop or wrap as the owning pattern says (a launcher wraps, a menu does not #needs-verification); Home and End go to the ends; Enter activates the current row; Escape clears the field or closes the list; Tab leaves the field.
-- Keyboard focus does not move: `focused` stays true on the field and no focus or unfocus event fires.
+- Keyboard focus does not move in the application's model: `focused` stays true on the field (`field.get("focused")`) and no `focus` or `unfocus` event fires. This is not what the accessibility tree reports: there the focused state is on the current row (AT-SPI `StateChanged(focused)`), so a screen reader reads the row. Both statements are true at once and neither contradicts the other: one is the app's focus model, the other is the AT view of it.
 - Pointer: hovering a row does not set the relation; a click activates the row.
 - Touch: as pointer.
 
@@ -110,14 +110,15 @@ Not applicable.
 
 ## Acceptance criteria
 
-- [ ] AC-ADE-1 (AT tree assertion): after `field.set(active_descendant=row)`, the accessibility tree marks the row as the active descendant (or as focused) and `field.get("focused")` stays true.
-- [ ] AC-ADE-2 (scripted input): setting `active_descendant` fires no `focus` or `unfocus` event on the field or the row.
+- [ ] AC-ADE-1 (AT tree assertion): after `field.set(active_descendant=row)`, the accessibility tree reports the focused state on the row (and not on the field) and `field.get("focused")` stays true in the application's model.
+- [ ] AC-ADE-2 (scripted input): setting `active_descendant` fires no `focus` or `unfocus` application event on the field or the row.
 - [ ] AC-ADE-3 (scripted input): in a launcher with 10 results, pressing Down three times sets the relation to the fourth row each time in order, and the row is fully inside the viewport after each key.
-- [ ] AC-ADE-4 (AT tree assertion): `field.set(active_descendant=None)` returns the tree to the field as the only current node.
+- [ ] AC-ADE-4 (AT tree assertion): `field.set(active_descendant=None)` moves the focused state in the accessibility tree back to the field, which is then the only focused node.
 - [ ] AC-ADE-5 (AT tree assertion): a hidden target is absent from the update and a destroyed target reads back `None`.
 - [ ] AC-ADE-6 (AT tree assertion): the current row has a role and a non-empty name, and the field has `controls` naming the list.
 - [ ] AC-ADE-7 (scripted input): where the relation is not delivered, a polite announce of the row name is raised once per change (fallback), and the queue stays at 16 or fewer.
 - [ ] AC-ADE-8 (pixel check): the current row shows the selected style and no focus ring; the ring stays on the field.
+- [ ] AC-ADE-9 (AT tree assertion, run as an AT-SPI test on a private bus in CI): moving the current row from row 1 to row 2 produces `StateChanged(focused)` off row 1 and on row 2 and no `ActiveDescendantChanged`; clearing the relation moves it back to the field; no application `focus` event is recorded during the sequence. Pass: the event sequence equal.
 
 ## Status in code
 
@@ -125,7 +126,7 @@ Not applicable.
 |---|---|---|
 | tess-ui | none found for `active_descendant` in `tess-ui:src` | absent: fails AC-ADE-1 to 8 |
 | tess-shell | `tess-shell:docs/design/60 Quality/Accessibility.md` (Launcher waits for tre), `tess-shell:src/tess_shell/modules/context.py` (`announce`) | absent: no `active_descendant` key; fallback announcements exist (AC-ADE-7 not verified) |
-| tre | `tre:docs/guide/accessibility.md` (Active descendant), `tre:crates/engine-core/src/tree/access.rs`, `tre:crates/engine-core/src/access.rs` | partly meets: property on any node, same-window target, hidden target left out; in tre 0.6.10 (TRE-REQ-023; the tre guide still says unreleased); no `ActiveDescendantChanged` on Linux |
+| tre | `tre:docs/guide/accessibility.md` (Active descendant), `tre:crates/engine-core/src/tree/access.rs`, `tre:crates/engine-core/src/access.rs` | partly meets: property on any node, same-window target, hidden target left out; in tre 0.6.10 (TRE-REQ-023; the tre guide still says unreleased); AccessKit moves the focused state to the row and sends no `ActiveDescendantChanged` on Linux, which is the accepted model (checked on a private bus per the tre guide; tess-re's automated test is `tests/test_tree_list_atspi_live.py`, reported by the Orchestrator, not read by me) |
 
 ## Deviations from Material Design 3
 
