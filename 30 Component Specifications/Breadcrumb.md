@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [component, navigation, breadcrumb, tesserae-specific]
 related: ["[[Link]]", "[[Button]]", "[[Menu]]", "[[Menu Item]]", "[[Tabs]]", "[[Toolbar]]", "[[Top App Bar]]", "[[File Dialog]]", "[[Pagination]]", "[[Navigation Rail]]", "[[Tooltip]]", "[[Icon Button]]", "[[Keyboard Navigation]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[Iconography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[UXREQ-004 Accessibility roles]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Button]]", "[[Menu]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]"]
@@ -167,11 +167,11 @@ All colors are roles and follow the scheme ([[Theme Following the System]]); the
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/FileDialog_View.tdl` (container `crumbs`, parts `crumb`, `crumb_gap`, `crumb_button`), `tess-ui:src/tess_ui/views/FileDialog_Stylesheet.tdl`, `tess-ui:docs/components/file-dialogs.md` | partly meets, read at `github/main`, not run: no Breadcrumb element; the File Dialog builds a `group` named "Folders in the path" of text Buttons (`Size: xs`) with `chevron_right` icons 20 dp in `on_surface_variant`, height 36, gap 0 (AC-BRC-1 fails at every level); every crumb is a button including the last (AC-BRC-3, AC-BRC-12 fail); the loop shows all crumbs, no collapse seen (AC-BRC-5 to 7 fail) |
+| tess-ui | `tess-ui:src/tess_ui/breadcrumb.py`, `tess-ui:src/tess_ui/views/Breadcrumb_View.tdl`, `tess-ui:src/tess_ui/views/Breadcrumb_Stylesheet.tdl`, `tess-ui:docs/components/breadcrumb.md`, `tess-ui:tests/test_breadcrumb.py` | partly meets, read at `github/main`, not run: the `Breadcrumb` view is shipped with `Items`, `Variant`, `Label`, `Max_Item_Width`, `Overflow_Label`, `Value`, `Index` and `On_Navigate`. Confirmed from tests (13 of 15): AC-BRC-1 (tokens, heights, padding, icon, 2 dp gap), AC-BRC-2, AC-BRC-3, AC-BRC-4, AC-BRC-5, AC-BRC-6, AC-BRC-7, AC-BRC-8, AC-BRC-9, AC-BRC-10 (link, current and separator roles; the 38 percent disabled opacity is in the stylesheet, state layer percentages and the `secondary` 3 dp ring are not asserted), AC-BRC-11, AC-BRC-12 (navigation, list, `current: page`, overflow button named "More items"; the role of the menu is not asserted #needs-verification), AC-BRC-13. Fail: AC-BRC-15 (no right-to-left mirroring, listed as not built in `tess-ui:docs/components/breadcrumb.md`). Not determined without running: AC-BRC-14 (no contrast test) |
 | tess-shell | none | absent (searched `tess-shell/src` for "breadcrumb" and "crumb": no hits) |
 | tre | `tre:docs/reference/node.md` | not applicable: the engine supplies `link`, `list`, `listitem`, `menu` and `current`, no `navigation` role ([[UXREQ-004 Accessibility roles]]) |
 
-The [[File Dialog]] Layout rule collapses the leading crumbs including the first; this note keeps the first item, so the File Dialog follows this note when it adopts the element #needs-verification.
+The [[File Dialog]] Layout rule collapses the leading crumbs including the first; this note keeps the first item. Whether the File Dialog now uses the `Breadcrumb` view was not found at `github/main` (no reference in `tess-ui:src/tess_ui/views/FileDialog_View.tdl`) #needs-verification.
 
 ## Deviations from Material Design 3
 

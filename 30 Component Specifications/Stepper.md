@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [component, navigation, stepper, wizard]
 related: ["[[Tabs]]", "[[Progress Indicator]]", "[[Pagination]]", "[[Button]]", "[[Icon Button]]", "[[Forms and Settings]]", "[[Validation]]", "[[Dialog]]", "[[Error States]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Accessibility Tree]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[10 Layout Overflow and Scrolling]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0029 Desktop density and type scale]]", "[[Deviations from MD3]]"]
 depends_on: ["[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[State Layers]]", "[[Focus Ring]]", "[[10 Layout Overflow and Scrolling]]", "[[Progress Indicator]]"]
@@ -184,9 +184,9 @@ Horizontal, `Linear` true, `Current` 1, density per container, number markers, l
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | none (searched `git grep -i "stepper\|wizard"` in `src` and `docs` of `github/main`: one unrelated hit, an installer setting in `tess-ui:src/tess_ui/build.py`; the `step` in `tess-ui:apps/shell_config/src/tess_shell_config/form.py` is the number-field increment, not a stepper) | absent |
+| tess-ui | `tess-ui:src/tess_ui/stepper.py`, `tess-ui:src/tess_ui/views/Stepper_View.tdl`, `tess-ui:src/tess_ui/views/StepperStep_View.tdl`, their `_Stylesheet.tdl` files, `tess-ui:docs/components/stepper.md`, `tess-ui:tests/test_stepper.py` (read from `github/main`, not run) | partly meets. Read in tests and passing by assertion: AC-STP-1, AC-STP-2 (middle line, no overlap, 24 dp minimum; the 48 dp touch height is not built), AC-STP-4, AC-STP-5, AC-STP-6, AC-STP-7, AC-STP-8, AC-STP-9, AC-STP-10, AC-STP-11, AC-STP-12, AC-STP-13. Partly: AC-STP-3 (state roles, connector roles, 38 percent disabled and role-only colors are tested; the 8, 10, 10 percent hover, focus and pressed layers are not asserted #needs-verification), AC-STP-15 (hover tooltip after a rest on a cut or markers-only label and none on a whole label are tested; the keyboard-focus tooltip and Escape dismissal are not asserted), AC-STP-16 (a 150 ms `Background` transition is set in the step stylesheet; reduced motion is not tested). Absent: AC-STP-14 (the docs say a contrast check across schemes is not built). Cannot determine: AC-STP-17 (review of the host view; the docs example shows only the Stepper, without Back and Next) #needs-verification. The docs list a right-to-left layout as not built |
 | tess-shell | none (searched `src`, `docs` and the shipped module list: no stepper, wizard or progress-steps module; `ProgressBar` is a bar only) | absent |
-| tre | `list`, `listitem`, `button`, `current`, live regions and `announce` per [[Accessibility Tree]] | not applicable: no widget needed; the `current` value `step` is a request #needs-verification |
+| tre | `list`, `listitem`, `button`, `current`, live regions and `announce` per [[Accessibility Tree]]; tess-ui sets `current: step`, `invalid` and `disabled` on the step buttons with these | not applicable: no widget needed; the `current` value `step` is used by tess-ui, so no request is open #needs-verification (tre side not read) |
 
 ## Deviations from Material Design 3
 

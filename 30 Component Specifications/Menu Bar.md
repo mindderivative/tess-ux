@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-08
 tags: [component, menu, keyboard, desktop]
 related: ["[[Menu]]", "[[Menu Item]]", "[[Popup]]", "[[Toolbar]]", "[[Top App Bar]]", "[[Title Bar]]", "[[Application Window]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[11 Interaction]]", "[[12 Overlays]]", "[[Config App Layout]]", "[[UXREQ-004 Accessibility roles]]", "[[UXREQ-011 Menubar role]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Menu]]", "[[ADR-0029 Desktop density and type scale]]"]
@@ -13,7 +13,7 @@ depends_on: ["[[Menu]]", "[[ADR-0029 Desktop density and type scale]]"]
 # Menu Bar
 
 > [!info] Summary
-> The desktop application menu bar: a horizontal row of menu titles (File, Edit, View, ...) at the top of a window, each opening a [[Menu]] of commands with shortcuts shown beside them. Material Design 3 has no counterpart (it targets touch and has the [[Top App Bar]]); the baseline is the WAI-ARIA Authoring Practices menubar pattern and the desktop convention of Windows, KDE and GTK. Status in code: absent in every project.
+> The desktop application menu bar: a horizontal row of menu titles (File, Edit, View, ...) at the top of a window, each opening a [[Menu]] of commands with shortcuts shown beside them. Material Design 3 has no counterpart (it targets touch and has the [[Top App Bar]]); the baseline is the WAI-ARIA Authoring Practices menubar pattern and the desktop convention of Windows, KDE and GTK. Status in code: built in tess-ui, see the section Status in code.
 
 ## Purpose
 
@@ -179,7 +179,7 @@ All roles come from the scheme ([[Theme Following the System]]); the bar and the
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | none (text search of `src`, `apps` and `docs` on `origin/main` for menubar or menu bar finds no component); the config app has a `toolbar` container of text buttons in `tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`; the [[Menu]] overlay exists (`tess-ui:src/tess_ui/overlays.py`) and can open under a title | absent. Everything above is new: a bar view, Alt and F10 activation, mnemonics, roving, the hover switch between menus. Read at `origin/main`, nothing run |
+| tess-ui | `tess-ui:src/tess_ui/views/MenuBar_View.tdl`, `tess-ui:src/tess_ui/views/MenuBar_Stylesheet.tdl`, `tess-ui:docs/components/menu-bars.md`, `tess-ui:tests/test_menu_bar.py`; used in the config app (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`, commands in `tess-ui:apps/shell_config/src/tess_shell_config/commands.py`, tests `tess-ui:apps/shell_config/tests/test_shell_config_commands.py`) | partly meets. Built: a `MenuBar` view with titles that each open a [[Menu]] (`Menus` as label and items, `Chosen`, `Mnemonics` on_alt, always or never, `Menu_Width`, `On_Pick`), `&` mnemonics, one roving strip, Alt and F10 activation, Alt+letter, type-ahead, hover switching, Left and Right between menus. Read in tests (`tess-ui:tests/test_menu_bar.py`, nothing run): AC-MBR-1 (bar and title height 40, 32, 28; the 24 by 24 hit area and centering are not asserted), AC-MBR-4, AC-MBR-6, AC-MBR-7, AC-MBR-8, AC-MBR-9 (the multi-line text field case is not asserted), AC-MBR-10, AC-MBR-11. Failing: AC-MBR-2 (the bar has role `group` named "Menu bar", not `menubar`; titles are `menuitem` with `expanded`, roles of the menus are not asserted), AC-MBR-5 (Up opens at the first row, the note says the last), AC-MBR-15 (the "More" overflow item is not built; `tess-ui:docs/components/menu-bars.md` says so). Not determined without running or not covered by a test: AC-MBR-3 (one Tab stop: `Focus_Group` is set, no test), AC-MBR-12, AC-MBR-13 (the shortcut is the caller's to bind; the config app test AC-CFG-10 runs one shortcut with the menu closed and an entry by pointer), AC-MBR-14, AC-MBR-16, AC-MBR-17, AC-MBR-18 (the 28 dp dense bar height is covered by the AC-MBR-1 test and the config app checks 32 dp at compact; the dense menu item height is unchecked). The config app uses the bar with File, Edit, View and Shell menus, mnemonics and shortcuts (AC-CFG-9 to AC-CFG-12). Pass count 8 of 18, fail 3, undetermined 7 |
 | tess-shell | none; the shell `Bar` is a panel of modules (see [[Bar]]) and the Menu and MenuItem modules exist (`tess-shell:src/tess_shell/shipped/Menu/Menu_Module.tdl`) | absent; the shell has no application window to hold a menu bar, so it is not applicable until an application surface exists |
 | tre | `tre:docs/reference/node.md` (role list), `tre:crates/engine-py/src/node_props.rs` | the role `menubar` is not in the role list (0.6.11 adds `toolbar` but not `menubar`); `menu` and `menuitem` exist. A tre hook: the role `menubar` ([[UXREQ-011 Menubar role]]); until then the bar can use role `group` named "Menu bar", a deviation recorded below. The engine has a settable `active_descendant` on any node (TRE-REQ-023, `tre:LOG.md`, read at `origin/main`): the highlighted item can be exposed with it; the screen reader result (AccessKit sends the focused state moving, not `ActiveDescendantChanged`) is not checked with Orca |
 

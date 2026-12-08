@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-08
 tags: [component, action, owner-feedback]
 related: ["[[Owner Feedback 2026-11-20]]", "[[Icon Button]]", "[[Text Field]]", "[[Switch]]", "[[Form Row]]", "[[Dialog]]", "[[Tooltip]]", "[[Spacing and Density]]", "[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Motion]]", "[[State Layers]]", "[[Focus Ring]]", "[[Iconography]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[Test Method]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0004 Tooltip rule]]", "[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[ADR-0009 State layer percentages]]"]
 depends_on: ["[[Color Roles]]", "[[Typography]]", "[[Shape]]", "[[Elevation]]", "[[Spacing and Density]]", "[[State Layers]]", "[[Focus Ring]]"]
@@ -170,8 +170,7 @@ Variant filled in tess-ui; tess-shell ships one bordered surface-raised look. De
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/Button_View.tdl`, `Button_Stylesheet.tdl` | partly meets: five variants, icon, trailing icon, toggle, loading, Enter and Space, role button (AC-BTN-4, AC-BTN-5, AC-BTN-7 meet by reading the docs); sizes xs to xl are 32, 40, 56, 96, 136 px, default 40, so heights match default and compact but not dense (AC-BTN-1 partly); padding 24 (16 with icon, text 12) and gap 8 match MD3 at default; state layer, ripple and focus ring are the node's interaction (AC-BTN-6 partly: 8, 10, 10 percent in `tess-ui:src/tess_ui/interaction.py`); disabled filled container at 12 percent not built, a whole-button fade is used (AC-BTN-6 fails); Button sheet hard-codes shape radii 12, 16, 28 (Expressive, undocumented as a deviation) |
-| tess-ui | `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl` dimensions | differs: text variant padding 12 at every size (spec 8 at compact and dense); heights 32, 40, 56, 96, 136 by size, no 28 (fails AC-BTN-1) |
+| tess-ui | `tess-ui:src/tess_ui/views/Button_View.tdl`, `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl`, `tess-ui:docs/components/buttons.md`, tests `tess-ui:tests/test_button.py` | partly meets: five variants, icon, trailing icon, toggle, loading, Enter and Space, role button with `Pressed` and `Busy` (AC-BTN-4 meets by reading the stylesheet and `test_each_variant_has_its_colours`; AC-BTN-5 meets by reading and `test_a_press_runs_the_call_s_handler...`, `test_a_disabled_button_does_not_respond...`, `test_a_loading_button...`; AC-BTN-7 meets by reading the A11y block); heights now follow density: size `s` is `control_height` 40, 32, 28 dp and `xs` is `min(32, icon_button_container)`, so heights match all three densities for `s` (AC-BTN-1 partly: the density rules are not asserted in `test_button.py`, whose size test runs without a density; paddings, icon size (18 at `s`) and gap (8) do not change with density, so compact and dense paddings and the 16 dp dense icon and 4 dp dense gap fail the Sizing table); text variant padding is 12 at every size (spec 8 at compact and dense); label type is `label_large` at every density (spec `title_dense` at dense, ADR-0029; fails); state layer, ripple and focus ring are the node's interaction (AC-BTN-6 partly: 8, 10, 10 percent in `tess-ui:src/tess_ui/interaction.py`); the disabled filled container at 12 percent is not built, a whole-button fade is used (AC-BTN-6 fails); Button sheet hard-codes shape radii 12, 16, 28 (Expressive, listed under Deviations); AC-BTN-2, AC-BTN-3, AC-BTN-8 to AC-BTN-11 not determinable without running (no test asserts them) |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` dimensions | differs: height 32 literal (spec 40 at default; AC-BTN-1) |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Button/Button_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | partly meets: role BUTTON with name from `Label` else `Text`, icon position, Enter and Space with pressed state, disabled via `Enabled: false` (AC-BTN-5, AC-BTN-7 meet by reading); one bordered surface-raised look, no variants (AC-BTN-4 absent), 32 px height literal (AC-BTN-1 partly), hover changes only the border, pressed background `outline`, disabled opacity 0.5 (AC-BTN-6 fails), label centring failed on KWin in 2026-11 (AC-BTN-2 unmeasured); the label letter spacing of 0.1 cannot be set (no Letter_Spacing key in the block key table) |
 | tre | none (no button primitive; hit-testable box with text) | not applicable |
@@ -182,7 +181,7 @@ Evidence: F8 (reset button showed the row tooltip), the shell Launcher hand chec
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/Button_View.tdl`, `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl`, `tess-ui:docs/components/buttons.md` | exists |
+| tess-ui | `tess-ui:src/tess_ui/views/Button_View.tdl`, `tess-ui:src/tess_ui/views/Button_Stylesheet.tdl`, `tess-ui:docs/components/buttons.md` | exists, five variants and sizes, heights follow density |
 | tess-shell | `tess-shell:src/tess_shell/shipped/Button/Button_Module.tdl`, `tess-shell:src/tess_shell/shipped/Stylesheets/Default_Stylesheet.tdl` | exists, one look |
 
 ## Deviations from Material Design 3

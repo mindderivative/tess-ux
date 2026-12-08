@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-08
 tags: [component, input, combobox, keyboard, desktop]
 related: ["[[Text Field]]", "[[Choice Picker]]", "[[Search]]", "[[Menu]]", "[[Popup]]", "[[Active Descendant]]", "[[List]]", "[[Selection]]", "[[Empty States]]", "[[Font List]]", "[[Icon Picker]]", "[[Color Picker]]", "[[Form Row]]", "[[Config App Layout]]", "[[Tooltip]]", "[[Keyboard Navigation]]", "[[Scrollbar and Scroll Container]]", "[[Focus Ring]]", "[[State Layers]]", "[[Color Roles]]", "[[Shape]]", "[[Elevation]]", "[[Typography]]", "[[Spacing and Density]]", "[[Accessibility Tree]]", "[[ADR-0003 Scrollbar rule]]", "[[ADR-0029 Desktop density and type scale]]"]
 depends_on: ["[[Text Field]]", "[[Popup]]", "[[ADR-0029 Desktop density and type scale]]"]
@@ -13,7 +13,7 @@ depends_on: ["[[Text Field]]", "[[Popup]]", "[[ADR-0029 Desktop density and type
 # Autocomplete
 
 > [!info] Summary
-> A text field with a popup list of suggestions that narrows as the user types (the combo box): the user types to find an option in a long closed set, or types a free value and may take a suggestion. Material Design 3 has no combo box (it has the menu-based select, [[Choice Picker]], and the [[Search]] view); the baseline is the WAI-ARIA Authoring Practices combobox pattern with a listbox popup. Status in code: absent in every project.
+> A text field with a popup list of suggestions that narrows as the user types (the combo box): the user types to find an option in a long closed set, or types a free value and may take a suggestion. Material Design 3 has no combo box (it has the menu-based select, [[Choice Picker]], and the [[Search]] view); the baseline is the WAI-ARIA Authoring Practices combobox pattern with a listbox popup. Status in code: built in tess-ui, see the section Status in code.
 
 ## Purpose
 
@@ -183,7 +183,7 @@ Strict, no inline completion, no chevron at dense, open on typing and on Down, 8
 
 | Project | Path | Status |
 |---|---|---|
-| tess-ui | none (text search of `src`, `apps` and `docs` on `origin/main` finds the role name `combobox` in `tess-ui:src/tess_ui/a11y.py` and no component); the config app opens its token, font and icon pickers and its Role and Move choices as dialogs or lists | absent. Read at `origin/main`, nothing run. When the component lands: that Escape is consumed only when it changed something is model-only until the engine can consume keys (the tess-ui `KNOWN_GAPS` entry); the rest of AC-ACP-7 holds |
+| tess-ui | `tess-ui:src/tess_ui/views/Autocomplete_View.tdl`, `tess-ui:src/tess_ui/views/Autocomplete_Stylesheet.tdl`, `tess-ui:src/tess_ui/combobox_controls.py` (the `Combobox` mind, no window), `tess-ui:docs/components/autocompletes.md`, `tess-ui:tests/test_autocomplete.py`, `tess-ui:tests/test_combobox_model.py`; used in the config app (`tess-ui:apps/shell_config/src/tess_shell_config/Views/Main_View.tdl`: a choice cell with more than 12 choices, and the `find` picker box with `Start_Open`) | partly meets. Built: an outlined `TextField` with role `combobox`, a popup list of eight rows that scrolls, filtering by containing text with the match in weight 500, Strict and Free, the keys, row templates (swatch, icon, font, hint), "No matches". Read in tests (nothing run): AC-ACP-2, AC-ACP-3, AC-ACP-4, AC-ACP-5, AC-ACP-6, AC-ACP-7 (the model keeps Escape not consumed when nothing changes; that the engine can consume keys is the `KNOWN_GAPS` entry), AC-ACP-1 for compact 32 and dense 28 and rows 40, 32, 28 (default with a floating label is 56 and passes; the 40 dp field without a label at default is not built, the test records the Text Field's 56). Partly: AC-ACP-8 (`combobox`, `expanded`, `active_descendant`, popup `listbox` and rows `option` are asserted; `haspopup` and `controls` are not), AC-ACP-10 (width capped at 360, eight rows, active row scrolled into view are asserted; flip above and the 8 dp window margin are not), AC-ACP-11 (focus stays in the field for keys and row presses; there is no chevron), AC-ACP-15 (the config app uses Autocomplete for long choice lists and the picker box; the Choice Picker view is still used in `Main_View.tdl`; that the token, font and icon pickers and "Move block into" are all Autocomplete #needs-verification). Failing, not built: AC-ACP-9 (count announcement), AC-ACP-12 (inline completion), the chevron and clear buttons of the Anatomy. Not determined without running: AC-ACP-13, AC-ACP-14. Pass count 7 of 15, partly 4, fail 2, undetermined 2 |
 | tess-shell | none | absent; the shell launcher's search list is the nearest ([[Search]], [[Launcher]]) |
 | tre | `tre:docs/reference/node.md` (role list), `tre:LOG.md` (TRE-REQ-023) | the role `combobox` is in the 0.6.11 role list; a settable `active_descendant` exists. Missing, not requested yet: nothing known; a screen reader check of the active descendant is open ([[Active Descendant]]) |
 
