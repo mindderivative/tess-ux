@@ -122,7 +122,31 @@ Follows the system scheme at start where the platform tells it (Linux portal kno
 
 ## Defaults
 
-Size 480 by 200 in the engine, so the project sets its own; decorations on; resizable; transparent off; root 16 dp padding and gap; `partial_redraw` on.
+Size 480 by 320 and title "Tesserae App" as `App()` gives without arguments (the engine alone gives 480 by 200, so the project sets its own); decorations on; resizable; transparent off; `Dark: SYSTEM`; `Density` the project's default; root 16 dp padding and gap; `partial_redraw` on.
+
+## Window block (TDL)
+
+The window is declared in the root `Window` block of a `Window_View.tdl` (owner request 2026-12-08, decided by bot:Orchestrator: window settings are design elements and live in TDL, not only in Python). There is one per app and no new file kind. The keys that exist today in tess-ui are `Title` (required), `Min_Width`, `Min_Height`, `Remember`, `Borderless`, `Fullscreen`, `Maximized`, `Transparent`, `Blur_Behind`, `Click_Through` and `Title_Bar`, and the size in `Style`. This section adds keys whose names match the `App()` arguments one to one:
+
+| Key | Values | Default | Applies |
+|---|---|---|---|
+| `Width`, `Height` | length in dp, whole number, at least the minimum size | 480 and 320 | first open only; `Remember` wins from the second run on |
+| `Icon` | an icon name such as `mdi:note` or a file path | none (the platform's default icon) | live |
+| `Resizable` | `true` or `false` | `true` | live |
+| `Start_Position` | `CENTER` or `DEFAULT` | `DEFAULT` | first open only; no effect on Wayland, one log line |
+| `Theme_Seed` | a color, `"#RRGGBB"` | none: the app is themed as `App()` without a seed is | live |
+| `Dark` | `SYSTEM`, `LIGHT` or `DARK` | `SYSTEM` | live |
+| `Density` | `DEFAULT`, `COMPACT` or `DENSE` ([[ADR-0029 Desktop density and type scale]]) | the project's default | live |
+| `Theme` | the name of a `*_Theme.tdl` file of the project, without the suffix | none (the Default theme) | live |
+
+Decisions (all marked #needs-verification-as-design-choice where they are not a platform fact):
+
+- Precedence, per key: an explicit Python argument beats the `Window` property, which beats the toolkit default; when the argument and the property both exist and differ, one line is logged naming the key and both values. `App(root=ROOT)` alone is enough.
+- Live keys: `Title`, `Min_Width`, `Min_Height`, `Theme_Seed`, `Dark`, `Density`, `Resizable` and `Icon` follow a hot reload at once, without reopening the window. `Width`, `Height` and `Start_Position` apply only when the window first opens, so a reload never resizes or moves a window the person has resized or moved; with `Remember` the remembered size wins from the second run on (the same idea as the yes/no keys, which are applied only when written).
+- A value that is not allowed keeps the previous value (the default when there was none), shows one entry in the Problems list and never blanks or closes the window; the reader never raises. `Title` must stay non-empty.
+- The Theme file keeps its own key `Seed`; the window's key is `Theme_Seed` so that it has one name with `App(theme_seed=...)`.
+- `Borderless` and `Resize_Border` stay as they are ([[ADR-0030 OS window frames on Windows and macOS]]); `Style` `Width` and `Height` stay valid and the Window keys win when both are written (AC-APW-19).
+- The tess-ui `App` reads the root `Window` block before it creates the OS window, so the first frame already has its size, title and scheme.
 
 ## Acceptance criteria
 
@@ -136,12 +160,22 @@ Size 480 by 200 in the engine, so the project sets its own; decorations on; resi
 - [ ] AC-APW-8 (scripted input): a `resize` event re-evaluates the class and the pane count of [[10 Layout Overflow and Scrolling]] (AC-LAY-9) in the same frame.
 - [ ] AC-APW-9 (pixel check): overlays opened near the window edge are clipped to the window and nothing paints outside it.
 - [ ] AC-APW-10 (review): on Linux, an undecorated window offers a keyboard path to move, resize, minimize and close (in-app commands); the reviewer records which compositors lack it. Deferred (ADR-0031): Windows and macOS windows always use the OS frame, which provides it.
+- [ ] AC-APW-11 (scripted input, precedence): with `Window { Width: 800 }` and no Python argument the window opens 800 dp wide; with `App(width=640)` as well it opens 640 wide and one log line names the key and both values; with neither it opens at the toolkit default (480). The same three cases hold for `Height`, `Title`, `Theme_Seed`, `Dark`, `Density`, `Resizable` and `Start_Position`. Pass: opened size and the log lines (exactly one per differing key) equal.
+- [ ] AC-APW-12 (scripted input, first open): `Width` and `Height` apply only when the window is first opened: after the person resizes the window, editing the `Window` block and reloading does not resize it; with `Remember` the remembered size wins over `Width` and `Height` from the second run on. Pass: window size after reload and after a restart equal.
+- [ ] AC-APW-13 (scripted input, live keys): editing `Title`, `Min_Width`, `Min_Height`, `Theme_Seed`, `Dark`, `Density`, `Resizable` or `Icon` in the open `Window` block changes the open window at once with no reopen; the window keeps its place, size and focus. Pass: window title, minimum size, theme roles, density and focus owner equal after each edit.
+- [ ] AC-APW-14 (scripted input, invalid value): `Width: -5`, `Dark: PURPLE`, `Density: HUGE`, `Theme_Seed: "red"` or `Theme: Missing` keeps the previous value (the toolkit default when there was none), shows one Problems entry naming the key, the value and the allowed values, and never blanks or closes the window; the TDL reader does not raise. Pass: effective values and Problems entries equal.
+- [ ] AC-APW-15 (AT tree assertion, title): an empty or missing `Title` is refused (AC-APW-14 rule) and the previous non-empty title stays; the window name equals the effective title after each edit. Pass: window name equal.
+- [ ] AC-APW-16 (scripted input, theme keys): `Theme_Seed: "#6750A4"` themes the window as `App(theme_seed=(0x67, 0x50, 0xA4, 0xFF))` does; `Dark: SYSTEM` follows the system scheme and changes with it, `LIGHT` and `DARK` fix it; `Density: COMPACT` and `DENSE` apply the density levels of [[ADR-0029 Desktop density and type scale]] to the whole window; `Theme: Mine` loads `Mine_Theme.tdl` of the project and `Theme_Seed` still sets the seed it derives from. Pass: theme roles, scheme and control heights equal.
+- [ ] AC-APW-17 (scripted input, size keys): `Resizable: false` removes the OS resize band and the maximize control and makes the window ignore resize requests (an undecorated Linux window also keeps no resize border); `Start_Position: CENTER` centers the window on its output at first open where the platform gives a position (Wayland gives none: the key has no effect there and one log line says so), `DEFAULT` leaves the placement to the platform; `Icon` shows the named icon or file as the window icon where the platform has one. Pass: window flags, position and icon equal; the Wayland case logs once.
+- [ ] AC-APW-18 (static check, names): the new keys are written as `Width`, `Height`, `Icon`, `Resizable`, `Start_Position`, `Theme_Seed`, `Dark`, `Density` and `Theme`; `Dark` takes `SYSTEM`, `LIGHT` or `DARK`, `Density` takes `DEFAULT`, `COMPACT` or `DENSE`, `Start_Position` takes `CENTER` or `DEFAULT`; `Theme_Seed` takes the color kind (`"#RRGGBB"`); the Theme file keeps its own `Seed`; the schema export lists the keys with type, values, default and a one-line description. Pass: schema entries equal this list.
+- [ ] AC-APW-19 (scripted input, size inside Style): a `Window` that sets both `Style { Width: 960 }` and `Width: 800` opens 800 wide (the Window key wins) and shows one Problems entry about the duplicate; a `Window` with only `Style` `Width` and `Height` opens as it does today (additive: no existing file changes meaning). Pass: opened size and entries equal.
+- [ ] AC-APW-20 (scripted input, App with root only): `App(root=ROOT)` with a `Window_View.tdl` that has `Title`, `Width`, `Height`, `Theme_Seed` and `Dark` opens the window with those values and needs no other Python argument; the OS window is created after the root `Window` block is read, so the first frame already has the size, title and scheme (no resize or recolor after the first frame). Pass: the first frame's size, title and scheme equal the block's.
 
 ## Status in code
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/spec/window.py`, `tess-ui:src/tess_ui/appwindows.py`, `tess-ui:src/tess_ui/tokens.py` (width and height classes), `tess-ui:docs/components/window.md` | partly meets: size classes meet AC-APW-1; `Title`, `Borderless` (honored on Linux only, ignored with one logged warning on Windows and macOS: [[ADR-0030 OS window frames on Windows and macOS]]), `Min_Width`, `Min_Height`, `Remember`; second windows and modal dimming layer; no native menu bar; minimum size set per view, floor not enforced (AC-APW-2 not verified); keyboard path for undecorated Linux windows not verified (AC-APW-10) |
+| tess-ui | `tess-ui:src/tess_ui/spec/window.py`, `tess-ui:src/tess_ui/appwindows.py`, `tess-ui:src/tess_ui/tokens.py` (width and height classes), `tess-ui:docs/components/window.md`, `tess-ui:docs/guide/windows-and-docks.md`, `tess-ui:docs/guide/window-options.md` | partly meets: size classes meet AC-APW-1; `Title`, `Borderless` (honored on Linux only, ignored with one logged warning on Windows and macOS: [[ADR-0030 OS window frames on Windows and macOS]]), `Min_Width`, `Min_Height`, `Remember`, `Fullscreen`, `Maximized`, `Transparent`, `Blur_Behind`, `Click_Through` and `Title_Bar` are keys of the root `Window` block (read in the two guide pages at `github/main`, not run); the size is `Style` `Width` and `Height` today; `Width`, `Height`, `Icon`, `Resizable`, `Start_Position`, `Theme_Seed`, `Dark`, `Density` and `Theme` as Window keys, and the precedence rule (AC-APW-11 to AC-APW-20) are not built (the App takes them as Python arguments only); second windows and modal dimming layer; no native menu bar; minimum size set per view, floor not enforced (AC-APW-2 not verified); keyboard path for undecorated Linux windows not verified (AC-APW-10) |
 | tess-shell | none | not applicable: the shell draws layer surfaces ([[Layer Window]]); its settings app is a tess-ui window |
 | tre | `tre:docs/reference/window.md`, `tre:crates/engine-platform/src/lib.rs` | meets AC-APW-3 to 5, 7 by documented behavior; `min_width` and `min_height` grow the window except where tiled; `parent`, `modal` and centring on a parent are not provided (winit); Wayland gives no window position |
 
