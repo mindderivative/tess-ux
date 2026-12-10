@@ -15,6 +15,9 @@ depends_on: []
 > [!important] Status
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-11-21. The owner can overturn it. Raised in the Phase 2 review (decision 2).
 
+> [!note] Platform scope
+> Linux only for now (owner decision 2026-12-02, [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]): the designs of this record are Linux first; what it says about Windows or macOS is deferred, not deleted.
+
 > [!note] Amended
 > [[ADR-0030 OS window frames on Windows and macOS]] (accepted, 2026-12-01): borderless windows exist on Linux only, so this record applies to Linux only; on Windows and macOS the OS provides the system menu.
 

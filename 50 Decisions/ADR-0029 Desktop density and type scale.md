@@ -15,6 +15,9 @@ depends_on: ["[[ADR-0002 Desktop density levels and target sizes]]"]
 > [!important] Status
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-11-28 (the owner decided scale A, the desktop Switch track and density on every element). The owner can overturn it. Amends [[ADR-0002 Desktop density levels and target sizes]]. Raised by the owner's feedback on the config app: buttons, switches and dropdowns are too big and do not match the text or the input box; the text in Files and Structure is too large; the specifications read as if for mobile, not desktop.
 
+> [!note] Platform scope
+> Linux only for now (owner decision 2026-12-02, [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]): the designs of this record are Linux first; what it says about Windows or macOS is deferred, not deleted.
+
 ## Context
 
 [[ADR-0002 Desktop density levels and target sizes]] fixed three density levels and the control heights 40, 32 and 28 dp for button, text field, icon button container, switch row and menu item, but left two things at the touch size:

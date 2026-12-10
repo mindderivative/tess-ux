@@ -15,6 +15,9 @@ depends_on: []
 > [!important] Status
 > `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-11-21. The owner can overturn it. Raised in the Phase 2 review (decision 1).
 
+> [!note] Platform scope
+> Linux only for now (owner decision 2026-12-02, [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]): the designs of this record are Linux first; what it says about Windows or macOS is deferred, not deleted.
+
 > [!note] Amended
 > [[ADR-0030 OS window frames on Windows and macOS]] (accepted, 2026-12-01): the 6 dp window resize border of this record applies to the borderless window on Linux only; Windows and macOS windows use the OS frame. The splitter rules apply everywhere.
 
