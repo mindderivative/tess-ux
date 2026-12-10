@@ -4,7 +4,7 @@ type: component
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-11-28
+updated: 2026-12-09
 tags: [component, list, keyboard, virtualization]
 related: ["[[List Item]]", "[[Tree]]", "[[Scrollbar and Scroll Container]]", "[[Menu]]", "[[Spacing and Density]]", "[[14 Accessibility Basics]]", "[[Accessibility Rules]]", "[[ADR-0002 Desktop density levels and target sizes]]", "[[ADR-0003 Scrollbar rule]]", "[[Deviations from MD3]]"]
 depends_on: ["[[List Item]]", "[[Scrollbar and Scroll Container]]"]
@@ -155,7 +155,7 @@ Plain list, vertical scroll, no dividers, `default` density unless the project s
 
 | Project | Path | Status per spec |
 |---|---|---|
-| tess-ui | `tess-ui:src/tess_ui/views/ListItem_View.tdl`, `tess-ui:docs/components/lists.md`, `VirtualList` node | partly meets. There is no `List` view: a list is a container of `ListItem` rows (or a `For`, or a `VirtualList`). No roving focus group, no type-ahead, no Home, End on a plain list (fails AC-LST-02 to 06); sticky headers exist (`Sticky: 0`); no empty-state slot (AC-LST-09 fails); virtual list uses the engine node (see tre) |
+| tess-ui | `tess-ui:src/tess_ui/views/ListItem_View.tdl`, `tess-ui:docs/components/lists.md`, `VirtualList` node, `tess-ui:src/tess_ui/composed.py` (the Active row and `scroll_to_index`), `tess-ui:src/tess_ui/scrolling.py`, tests `tess-ui:tests/test_virtual_list.py` (read at `github/main`, not run; PR 497) | partly meets. There is no `List` view: a list is a container of `ListItem` rows (or a `For`, or a `VirtualList`). A plain list has no roving focus group, no type-ahead, no Home, End (fails AC-LST-02, 04, 05, 06 there); sticky headers exist (`Sticky: 0`); no empty-state slot (AC-LST-09 fails). A `VirtualList` with `Active` bound has a current row by data index: Up, Down, Page Up, Page Down, Home and End move it and keep it in view, Page is a viewport less a tenth in rows rounded down, the keys stop at the ends, End and Home reach rows 9999 and 0 of 10000 with at most 25 rows built, `active_descendant` names the row while it is built, and `scroll_to_index('list', n, 'start' or 'center' or 'end' or 'nearest')` scrolls and builds a row (AC-LST-03 and AC-LST-07 in part, asserted at 10000 rows, not 100000). Not built per `docs/components/lists.md`: skipping disabled rows (AC-LST-06), type-ahead (AC-LST-04), Enter and Space on the current row (AC-LST-05). No `aria-setsize` or `aria-posinset` on built rows, and no container role `list` or `listbox`, was found in the code read (AC-LST-01, AC-LST-07 fail on that part) #needs-verification |
 | tess-shell | `tess-shell:src/tess_shell/shipped/List/List_Module.tdl` | partly meets. One Tab stop; Up, Down, Page Up, Page Down, Home, End, Enter and Space choose when none is chosen, type-ahead with a 1 s end of search, disabled rows skipped, each move is a choice that scrolls the row into view (meets AC-LST-02, 03 in part, 04, 06; the Page distance is not 90 percent of the viewport: not verified); single select only, no multi select (AC-LST-05 partly); role LIST with LISTITEM rows (not listbox and option); no scrollbar (AC-LST-08 fails); no empty state; 240 by 200 default size |
 | tre | `tre:crates/engine-core/src/tree/scroll.rs`, `dispatch.rs`, `tre:docs/guide/nodes-and-layout.md` (Virtual lists) | partly meets. `virtual_list` builds only visible rows (`materialize`, `item_extent`, `size_hint`) and has a draggable vertical thumb; no key handling, `scroll_into_view` skips it (fails AC-LST-07 without app code) |
 
