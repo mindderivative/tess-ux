@@ -48,5 +48,6 @@ Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0
 - [[ADR-0030 OS window frames on Windows and macOS]]
 - [[ADR-0031 Platform scope, Linux only until the frameworks are stable]]
 - [[ADR-0032 Resize handle hit region of 4 px]]
+- [[ADR-0033 Text translation and locale in the toolkit]]
 
 Back to [[Index]].
