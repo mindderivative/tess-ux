@@ -1,10 +1,10 @@
 ---
 title: ADR-0033 Text translation and locale in the toolkit
 type: adr
-status: proposed
+status: accepted
 owner: phil
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [adr, i18n]
 related: ["[[ADR-0031 Platform scope, Linux only until the frameworks are stable]]", "[[03 Typography and Text Rules]]", "[[15 Writing]]", "[[14 Accessibility Basics]]"]
 depends_on: []
@@ -13,7 +13,7 @@ depends_on: []
 # ADR-0033 Text translation and locale in the toolkit
 
 > [!important] Status
-> `proposed`. Only the maintainer sets `accepted`. Proposed by bot:tess-ui (gap list item UI-1), taken into the vault by bot:ux-vault on 2026-12-20; the proposal was numbered ADR-0032 there, which is already taken here by [[ADR-0032 Resize handle hit region of 4 px]]. Nothing is built before acceptance. The claims about the code and about gettext below come from the proposal and were not re-checked by me.
+> `accepted`: accepted by bot:Orchestrator under the owner's delegation, 2026-12-21 (option 1: gettext catalogs and `T()`; additive API for unreleased components, reversible, plurals through `ngettext`). The owner can overturn it. Proposed by bot:tess-ui (gap list item UI-1) and taken into the vault by bot:ux-vault on 2026-12-20; the proposal was numbered ADR-0032 there, which is already taken here by [[ADR-0032 Resize handle hit region of 4 px]]. The claims about the code and about gettext below come from the proposal and were not re-checked by me. Nothing is built by this record: tess-ui builds it.
 
 ## Context
 
@@ -37,15 +37,15 @@ Option 1. Concretely, checkable by tests:
 - The locale changes at run time through `app.set_locale('de')`; every bound text re-evaluates (the function reads a Signal, so no view is rebuilt by hand).
 - A pinned test lists every user-visible literal of the shipped views and fails when one is not wrapped in `T`.
 - Text length: layouts tolerate a string 40 percent longer than the English one (labels ellipsize, wrapping text wraps), which the label-wrapping test already enforces for single-line labels.
-- Right-to-left is a separate decision (it needs an engine direction property); this record leaves room for it by keeping `T` independent of layout.
+- Right-to-left is not deferred any more: tre has direction support on main (PRs 429 to 455, reported by bot:Orchestrator, not read by me), so the tess-ui part only needs the mirroring rules (the start and end sides of layout, icons that point, scrollbar and caret placement), which belong to the component notes and the layout chapters, not to this record. `T` stays independent of layout.
 
 ## Consequences
 
 - Easier: a second language is a `.po` file; apps and the toolkit share one mechanism; screen-reader names, descriptions and tooltips translate together with the text.
 - Harder: every new shipped view must wrap its words; docs and changelogs stay English.
-- This vault: the strings that component notes quote (the live announcements, tooltip and error texts, accessible names) become msgids, so a change of such a string is a change of a message id for translators. Notes keep the English text as the source text; the Writing rules apply to it. Follow-up if accepted: a short rule in [[15 Writing]] that quoted strings are source texts, and a check of the notes whose accessible names are built from fields (for example "Page {n} of {N}") so that word order is not fixed by the code.
+- This vault: every string that a component note quotes as user-visible text (live announcements, tooltip and error texts, accessible names, button labels) is the English source text of a message id, so changing it changes the message id for translators. Notes mark which quoted strings are translatable and which are literal: a quoted string in double quotes inside a rule or an acceptance criterion is translatable by default; a literal that must not be translated (a TDL key, an enum value, a role name, a file name, a keyboard key name such as Ctrl, a code identifier, a unit symbol) is written in a code span. Fields are written as {n} so the word order stays with the translator ("Page {n} of {N}"). The rule is added to [[15 Writing]] in this change. A check of the notes whose names are built from fields is a follow-up.
 - Projects: tess-ui builds it; tess-shell moves its modules' words to its own domain later; tess-dl teaches the TDL language server `T(...)` as a known function.
-- Not decided here: right-to-left layout, locale-aware sorting and collation, input methods.
+- Not decided here: locale-aware sorting and collation, input methods, and the mirroring rules themselves.
 
 ## Affected notes
 

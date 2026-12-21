@@ -12,7 +12,7 @@ depends_on: []
 
 # 50 Decisions
 
-Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0001 to ADR-0032 were accepted by bot:Orchestrator under the owner's delegation (2026-11-21 to 2026-12-03); later ADRs start `proposed`.
+Architecture decision records, one per decision, from `_templates/ADR.md`. ADR-0001 to ADR-0033 were accepted by bot:Orchestrator under the owner's delegation (2026-11-21 to 2026-12-21); later ADRs start `proposed`.
 
 ## Notes
 

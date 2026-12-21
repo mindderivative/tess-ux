@@ -161,6 +161,7 @@ Current shell config strings that already meet the pattern: "Cannot save {path}:
 ## Localization and inclusion
 
 - Strings live in one place per project, not inside layout code; a message is one string with named placeholders, never assembled from fragments.
+- Quoted strings in these notes are English source texts ([[ADR-0033 Text translation and locale in the toolkit]]): a quoted string in double quotes in a rule or an acceptance criterion is translatable by default and is the source text of a message id; a literal that must not be translated (a TDL key, an enum value, a role name, a file name, a key name such as Ctrl, a code identifier, a unit symbol) is written in a code span; fields are written {n} so word order stays with the translator.
 - Layout assumes longer text: a label that is 30 percent longer still ends in an ellipsis or wraps and never overflows its container (chapter 10, [[10 Layout Overflow and Scrolling]]) #needs-verification-as-design-choice.
 - No idioms, sports or cultural metaphors, ableist or gendered wording ("sanity check", "master", "blacklist"); prefer "check", "primary", "blocklist".
 - Left-to-right assumptions (arrows in words such as "see the table on the right") are avoided; use names.
