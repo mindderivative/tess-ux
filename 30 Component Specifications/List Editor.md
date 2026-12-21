@@ -134,7 +134,7 @@ Rows do not animate when moved or removed by default; an optional 150 ms slide o
 ## Accessibility
 
 - The group is a `group` named by `Label` (default "Items"). The rows container is `list`; each row is `listitem` named "Label n" (for example "Shortcuts 2"); the item control has the same name; the buttons are named "Move up", "Move down", "Remove" and the Add label. The message line is role `alert`, polite.
-- Announcements: Add announces "Label n added, n items"; Remove announces "removed, n items"; a move announces "moved to position n of N"; the at-limit message is spoken once when an edit is refused.
+- Announcements: Add announces "Label n added, n items"; Remove announces "removed, n items"; a move announces "moved to position {n} of {N}"; the at-limit message is spoken once when an edit is refused.
 - Keys: the table above. Every action reachable by pointer is reachable by Tab and Enter.
 - Contrast: empty note and hints `on_surface_variant` at least 4.5:1; controls per their own notes.
 - Target size: at least 24 by 24 dp at every density.

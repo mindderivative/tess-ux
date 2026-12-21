@@ -145,7 +145,7 @@ Layer fade 150 ms in, 100 ms out ([[Motion]]); reduced motion 0 ms. No cell anim
 
 - The picker is a `group` named by `Label` (default "Icon"). The trigger is a `button` named "Icon: name" with `expanded`. The grid is role `grid` with `row` and `gridcell` (code today: `list` of `listitem`), each cell named by its icon name and `selected` when it is the value. The search is a `searchbox`.
 - Keys: the table above; the grid follows the WAI-ARIA grid keys (arrows, Home, End, Ctrl+Home, Ctrl+End, Page Up and Page Down).
-- Announcements: moving the cursor announces the icon name and "n of N"; a pick announces "name selected"; no match and an unreadable folder are `alert` messages (polite).
+- Announcements: moving the cursor announces the icon name and "{n} of {N}"; a pick announces "name selected"; no match and an unreadable folder are `alert` messages (polite).
 - Contrast: glyph on `secondary_container` uses `on_secondary_container` at least 3:1 (icons) and the cell fill at least 3:1 against the layer ([[Color Roles]]); the focus ring at least 3:1.
 - Target size at least 24 by 24 dp at every density.
 

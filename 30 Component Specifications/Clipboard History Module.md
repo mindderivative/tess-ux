@@ -155,7 +155,7 @@ The popup fades in and out in 200 ms ([[ADR-0027 Shell popup and tooltip fade]])
 
 ## Accessibility
 
-- Button: role `button`, name "Clipboard history" or "Clipboard history, paused"; the glyph is hidden from the tree.
+- Button: role `button`, name "Clipboard history" or "Clipboard history, paused" (two message templates, not the first plus a fragment); the glyph is hidden from the tree.
 - Popup: role `dialog` named "Clipboard history". Switch: role `switch` with `checked`, name "Record clipboard". Search: role `textbox` today named "Search clipboard" (`searchbox` is a candidate request, [[UXREQ-004 Accessibility roles]]). List: role `list` named "Clipboard entries"; section headers are `group`s named "Pinned" and "Recent"; each entry a `listitem` named "{preview}, {time}" with ", pinned" when pinned, for example "meeting notes for friday, 3 minutes ago, pinned", with the description "{n} characters, {absolute time}" (the count only when shown); Pin or Unpin, Delete and "Clear history" are `button`s. The confirmation is a `group` named "Clear history" today (`alertdialog` is a candidate request).
 - Announcements ([[14 Accessibility Basics#Announcements and live regions|Accessibility Announcements]]), all polite, each once: "Copied" after a copy back; "Pinned" or "Unpinned" after the pin changes; "History cleared"; the search result count. A captured entry is never announced: it would read the user's text aloud without being asked. No assertive announcement exists.
 - Keys: as Behavior; focus never leaves the popup until it closes (WCAG 2.2 SC 2.1.2, 2.4.3).

@@ -154,7 +154,7 @@ The popup fades in 150 ms and out in 100 ms; the dialog follows [[Dialog]] ([[Mo
 ## Accessibility
 
 - The button has role `button` with `haspopup` listbox, `expanded`, and the name "Label: current option". The list is `listbox` named by the title ("Choose Label") with rows `option`, `selected` for the value, described by the hint (code today: `list` and `listitem`, name only). The filter is a `searchbox`.
-- Selection announcements: moving the cursor announces label, hint and "n of N"; a pick announces "label selected"; filtering announces "n matches" or "No matches" once (role `status`, polite).
+- Selection announcements: moving the cursor announces label, hint and "{n} of {N}"; a pick announces "label selected"; filtering announces "n matches" or "No matches" once (role `status`, polite).
 - Keys: the table above; every pointer action has a key equivalent.
 - Contrast: label on `secondary_container` uses `on_secondary_container` at least 4.5:1; hint `on_surface_variant` on the surface at least 4.5:1; the swatch border `outline` at least 3:1 ([[Color Roles]]).
 - Target size at least 24 by 24 dp at every density.

@@ -147,7 +147,7 @@ The layer fades in 150 ms and out in 100 ms ([[Motion]]); reduced motion 0 ms. S
 
 - The picker is a `group` named by `Label` (default "Font"). The trigger is a `button` named "Font: family" with `expanded`. The list is a `listbox` (code today: `list` named "Font families") of `option` rows (code: `listitem`) each named by its family and `selected` for the value. The search is a `searchbox` with the same label.
 - Keys: the table above.
-- Announcements: moving the cursor announces the family and "n of N"; a pick announces "family selected"; a search that finds nothing announces "No fonts match" once (role `alert`, polite); the fallback text field announces its reason.
+- Announcements: moving the cursor announces the family and "{n} of {N}"; a pick announces "family selected"; a search that finds nothing announces "No fonts match" once (role `alert`, polite); the fallback text field announces its reason.
 - Contrast: row name on `secondary_container` uses `on_secondary_container` at least 4.5:1; the trigger border `outline` at least 3:1 against `surface` ([[Color Roles]]).
 - Target size: at least 24 by 24 dp at every density.
 - A row shown in a decorative face stays legible: the accessible name is the plain family string, and the face is not the only carrier of the name.
