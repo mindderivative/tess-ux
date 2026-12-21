@@ -129,7 +129,7 @@ A group is a set of related items that are one Tab stop. Roving focus is the tec
 | Page Up, Page Down | (viewport minus 10 percent) divided by row height, rounded down (list, tree, menu with scrolling) |
 | Wrap | menus, radio groups, toolbars and tab lists wrap at the ends; lists, trees and tables do not; a component note may state otherwise |
 | Disabled items | skipped by arrows, Home, End and typeahead |
-| Right-to-left | horizontal arrows mirror |
+| Right-to-left | arrows in a row group are visual (Left moves to the next item in a right-to-left row), structural arrows swap (Left opens a tree row), Home and End are logical: [[Layout Direction]] |
 | Arrows and selection | arrows move focus and do not change the chosen item; choosing is Space or Enter. A single-choice group where focus equals choice (radio group, tabs with automatic activation, the shell List) states so in its note |
 | Entering the group | the last focused, else the selected, else the first enabled item |
 

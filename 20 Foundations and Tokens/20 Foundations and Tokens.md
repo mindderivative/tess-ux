@@ -22,6 +22,7 @@ Color roles, type scale, shape, elevation, motion, spacing, density, iconography
 - [[Defaults Matrix]]: every component default by property and density, with whether it is settable from Python (generated)
 - [[Focus Ring]]
 - [[Iconography]]
+- [[Layout Direction]]
 - [[Motion]]
 - [[Scrim]]
 - [[Shape]]

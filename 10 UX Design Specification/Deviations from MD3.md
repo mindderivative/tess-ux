@@ -4,7 +4,7 @@ type: register
 status: draft
 owner: phil
 created: 2026-11-21
-updated: 2026-12-07
+updated: 2026-12-21
 tags: [register, md3]
 related: ["[[ADR-0006 MD3 baseline with named Expressive adoptions]]", "[[10 UX Design Specification]]"]
 depends_on: []
@@ -1512,5 +1512,12 @@ The register of every departure from Material Design 3 recorded in the notes, wi
 |---|---|---|
 | A Bar item with a 2 dp progress rule instead of a 4 dp linear indicator | the item is 24 dp high at compact and dense; the rule is decorative, the numbers carry the information | none, proposed ADR: Timer progress bar thickness |
 | Item heights 32, 24, 24 and text of the Bar | shell Bar items keep the compact size | [[ADR-0024 Shell tray and task item sizes]] |
+
+## [[Layout Direction]]
+
+| Deviation | Reason | ADR |
+|---|---|---|
+| Direction follows the locale at the window root and `auto` is limited to user content | chrome must not flip because of a file name; MD3 bidirectionality page not read | [[ADR-0033 Text translation and locale in the toolkit]] |
+| Horizontal arrows are visual in row groups | the engine and the person see the picture; tre says widgets choose their own keys | none |
 
 Back to [[10 UX Design Specification]].
